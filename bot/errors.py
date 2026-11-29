@@ -28,6 +28,9 @@ MESSAGES: dict[str, str] = {
     "dsh_model_gone": "The saved DeepSeek Harness model is no longer offered. Pick a model again.",
     "dsh_no_account_model": "No DeepSeek account model is available. Sign in to the DeepSeek Harness app, or pick an "
                             "API-key model in the model menu.",
+    "codebuddy_not_found": "CodeBuddy Code was not found. Install it with the installer from the CodeBuddy Code "
+                           "docs, or with `npm install -g @tencent-ai/codebuddy-code`.",
+    "codebuddy_login": "CodeBuddy is not signed in. Run `codebuddy` in a terminal and sign in with /login.",
     "local_llm_no_endpoint": "no Local LLM endpoint configured — set the endpoint URL in {settings}",
     "local_llm_no_model": "no model available on the Local LLM endpoint",
     "local_llm_too_many_steps": "too many tool-call iterations",

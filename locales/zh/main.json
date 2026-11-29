@@ -582,6 +582,11 @@
         "desc": "留空 = 使用 Hermes 自己配置的模型。",
         "placeholder": "Hermes 默认"
       },
+      "bot-model-codebuddy": {
+        "label": "CodeBuddy 模型",
+        "desc": "留空 = 使用 CodeBuddy 自己选定的模型。模型列表在第一次对话后出现。",
+        "placeholder": "CodeBuddy 默认"
+      },
       "enable-skills": {
         "label": "启用 Agent Skills",
         "desc": "把已安装的技能通过 MCP(skill 工具 + prompts)提供给外部 agent 和内嵌 bot。"

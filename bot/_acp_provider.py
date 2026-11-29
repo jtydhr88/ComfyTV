@@ -1,7 +1,7 @@
 import asyncio
 import logging
 import time
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Any, Optional
 
 from ._acp import AcpError, AcpProcessError, AcpTransport
@@ -55,6 +55,7 @@ class AcpLaunch:
     cwd: str
     session_cwd: str
     mcp_url: str
+    env: dict = field(default_factory=base_spawn_env)
 
 
 def _usage(raw: Any) -> Optional[dict]:
@@ -79,6 +80,7 @@ def _tool_result_text(content: Any) -> str:
 class AcpProvider(AgentProvider):
     supports_branch = False
     stop_reason_errors: dict[str, str] = {}
+    close_timeout_s = CLOSE_TIMEOUT_S
 
     def __init__(self, *, host: AgentHost, home_dir: str) -> None:
         self._host = host
@@ -207,7 +209,7 @@ class AcpProvider(AgentProvider):
             if method == "session/update":
                 await self._on_update(params.get("update") or {}, emit, names, live[3])
 
-        transport = AcpTransport(launch.argv, cwd=launch.cwd, env=base_spawn_env(),
+        transport = AcpTransport(launch.argv, cwd=launch.cwd, env=launch.env,
                                  on_notification=on_notification, on_request=self._on_request)
         live[0] = transport
         self._live[handle] = live
@@ -294,7 +296,7 @@ class AcpProvider(AgentProvider):
                                         timeout=CLOSE_TIMEOUT_S)
             except (AcpError, AcpProcessError) as e:
                 _log.warning("[%s/%s] session/close failed: %s", self._host.label, self.id, e)
-        await transport.close(CLOSE_TIMEOUT_S)
+        await transport.close(self.close_timeout_s)
         if transport.returncode is None:
             await kill_process_tree(handle)
         await transport.dispose()

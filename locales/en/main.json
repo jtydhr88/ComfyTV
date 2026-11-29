@@ -582,6 +582,11 @@
         "desc": "Blank = the model configured in Hermes itself.",
         "placeholder": "Hermes default"
       },
+      "bot-model-codebuddy": {
+        "label": "CodeBuddy model",
+        "desc": "Blank = the model selected in CodeBuddy itself. The list appears after the first chat turn.",
+        "placeholder": "CodeBuddy default"
+      },
       "enable-skills": {
         "label": "Enable Agent Skills",
         "desc": "Serve installed skills to agents over MCP (skill tool + prompts) and to the embedded bot."

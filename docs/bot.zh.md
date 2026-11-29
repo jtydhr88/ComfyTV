@@ -19,7 +19,7 @@
 
 ## 不碰 API key,这是设计
 
-Bot 不直接调用任何云端模型 API,ComfyTV 也永远不存 key。它驱动的是**你机器上已经装好的 agent CLI**(用 CLI 自己的登录态),或者通过 Local LLM / ComfyUI LLM provider 驱动**你自己硬件上跑的模型**。当前内置七个:
+Bot 不直接调用任何云端模型 API,ComfyTV 也永远不存 key。它驱动的是**你机器上已经装好的 agent CLI**(用 CLI 自己的登录态),或者通过 Local LLM / ComfyUI LLM provider 驱动**你自己硬件上跑的模型**。当前内置八个:
 
 | Provider | 安装 | 登录 | 附件 |
 | --- | --- | --- | --- |
@@ -28,6 +28,7 @@ Bot 不直接调用任何云端模型 API,ComfyTV 也永远不存 key。它驱�
 | [Qwen Code](https://qwenlm.github.io/qwen-code-docs/zh/) | 官方安装脚本(见其文档) | 运行 `qwen` 后 `/auth` | 暂不支持 |
 | DeepSeek Harness | `dsh`(DeepSeek Harness 命令行) | 在 DeepSeek Harness 应用内登录 | 图片(需视觉模型) |
 | [Hermes](https://github.com/NousResearch/hermes-agent) | 本机或另一台机器装好 Hermes Agent | 在 Hermes 里配置好模型(`hermes setup`) | 图片(需视觉模型) |
+| [CodeBuddy](https://www.workbuddy.ai/docs/cli/installation) | CodeBuddy Code(WorkBuddy 的引擎):官方安装器,或 `npm install -g @tencent-ai/codebuddy-code` | 运行 `codebuddy`,再 `/login` | 图片 |
 | Local LLM | 任意 OpenAI 兼容的本地模型服务 | 无 — 在设置里填端点 URL 即可 | 暂不支持 |
 | ComfyUI LLM | 往 `models/text_encoders` 放一个 Qwen3 或 Gemma 系权重 | 无 | 暂不支持 |
 
@@ -38,7 +39,7 @@ Bot 不直接调用任何云端模型 API,ComfyTV 也永远不存 key。它驱�
 
 聊天上方的工具条选择新对话用哪个引擎(以及每个引擎用哪个模型);对话固定用它开始时的引擎,切换引擎就会开一个新对话。引擎 chip 上的红点表示没装或没登录 — 悬停可看原因。
 
-隔离策略按引擎各自落实:Claude Code 走每轮独立的严格 MCP 配置+工具白名单;Codex 的 `codex exec` 沙箱限定在 bot 工作目录,shell 和联网搜索关闭,该回合只保留 ComfyTV 一个 MCP 服务,审批请求交给 Codex 自带的自动审察(headless 无法弹批准框);Qwen Code 走 bot 工作目录内的项目级 `.qwen/settings.json`(只挂 ComfyTV MCP,内置 shell/文件工具全部排除);DeepSeek Harness 以 ACP 模式运行 `dsh`,使用专用 profile,内置工具全部关闭;Hermes 以 ACP 模式运行,保留它自己的技能、记忆和工具 — 你的全局 CLI 配置和应用自身设置永远不被改动。
+隔离策略按引擎各自落实:Claude Code 走每轮独立的严格 MCP 配置+工具白名单;Codex 的 `codex exec` 沙箱限定在 bot 工作目录,shell 和联网搜索关闭,该回合只保留 ComfyTV 一个 MCP 服务,审批请求交给 Codex 自带的自动审察(headless 无法弹批准框);Qwen Code 走 bot 工作目录内的项目级 `.qwen/settings.json`(只挂 ComfyTV MCP,内置 shell/文件工具全部排除);DeepSeek Harness 以 ACP 模式运行 `dsh`,使用专用 profile,内置工具全部关闭;Hermes 以 ACP 模式运行,保留它自己的技能、记忆和工具;CodeBuddy 以 ACP 模式运行,去掉全部内置工具 — 你的全局 CLI 配置和应用自身设置永远不被改动。
 
 ## Local LLM provider
 
@@ -95,6 +96,21 @@ ComfyUI LLM 更进一步:连外部服务也不需要 — 推理直接跑在 **Co
 - **会话**:每个对话对应一个 Hermes 会话,ComfyTV 重启后仍可继续。不能分支对话。删除 ComfyTV 对话不会删除 Hermes 侧的会话。
 - **附件**:只发送图片,由 Hermes 当前模型决定能否识图。
 
+## CodeBuddy provider
+
+每轮以 ACP 模式启动一次 `codebuddy`(CodeBuddy Code,腾讯 WorkBuddy 的命令行引擎),复用它自己的登录,ComfyTV 不读也不存任何凭据。
+
+准备:
+
+1. 用官方文档里的安装器安装 CodeBuddy Code,或运行 `npm install -g @tencent-ai/codebuddy-code`。
+2. 在终端里运行一次 `codebuddy`,用 `/login` 登录。账号和 Credits 与 WorkBuddy 通用。
+
+- **模型与计费**:模型菜单列出该账号的模型和各自的 Credits 倍率。留空用 CodeBuddy 里选定的模型。模型列表在第一次对话后出现。
+- **工具**:去掉 CodeBuddy 的全部内置工具(shell、文件、联网、子代理等),只能调用 ComfyTV MCP 工具。
+- **会话**:每个对话对应一个 CodeBuddy 会话,ComfyTV 重启后仍可继续。ACP 不支持 fork,所以不能分支对话。
+- **附件**:图片。
+- **文件位置**:工作目录在 ComfyUI 用户目录 `comfytv/bot-home-codebuddy`。
+
 ## 面板用法
 
 - **画布**:Bot 永远操作当前屏幕上的标签页,切换标签页它就跟着切。
@@ -109,7 +125,7 @@ ComfyUI LLM 更进一步:连外部服务也不需要 — 推理直接跑在 **Co
 
 ## 简述原理
 
-CLI provider 每回合启动一个新的 headless 进程并恢复对话会话。DeepSeek Harness 和 Hermes 每回合以 ACP 模式启动并恢复会话。ComfyTV 数据库保存一份用于显示的记录镜像。画布写操作仍遵循 MCP 规则——由打开着的 ComfyTV 页面执行，Comfy Desktop 与浏览器都可以。
+CLI provider 每回合启动一个新的 headless 进程并恢复对话会话。DeepSeek Harness、Hermes 和 CodeBuddy 每回合以 ACP 模式启动并恢复会话。ComfyTV 数据库保存一份用于显示的记录镜像。画布写操作仍遵循 MCP 规则——由打开着的 ComfyTV 页面执行，Comfy Desktop 与浏览器都可以。
 
 ## 排障
 

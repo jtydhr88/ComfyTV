@@ -30,6 +30,7 @@ SETTINGS_SPEC: dict[str, dict[str, Any]] = {
     "bot-hermes-ssh-host": {"type": "string", "default": ""},
     "bot-hermes-profile": {"type": "string", "default": "comfytv"},
     "bot-model-hermes": {"type": "string", "default": ""},
+    "bot-model-codebuddy": {"type": "string", "default": ""},
     "bot-enable-comfy-mcp": {"type": "boolean", "default": False},
     "bot-comfy-mcp-command": {"type": "string", "default": ""},
     "bot-always-allow-runs": {"type": "boolean", "default": True},
