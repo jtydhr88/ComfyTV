@@ -12,6 +12,7 @@ from ._cli_common import (
     MCP_TOOL_TIMEOUT_MS,
     PROBE_CACHE_S,
     base_spawn_env,
+    cmd_shim_argv,
     kill_process_tree,
     run_cli_turn,
     run_command,
@@ -101,7 +102,7 @@ def resolve_qwen_command() -> Optional[list[str]]:
             return [node, str(cli_js)]
         cmd = p.with_suffix(".cmd")
         if cmd.exists():
-            return ["cmd.exe", "/d", "/s", "/c", str(cmd)]
+            return cmd_shim_argv(cmd)
         return [str(p)]
     home = Path.home()
     nvm_dir = home / ".nvm"

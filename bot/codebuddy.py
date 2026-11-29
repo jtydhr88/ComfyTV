@@ -8,7 +8,7 @@ from typing import Any, Optional
 
 from ._acp import AcpError, AcpTransport
 from ._acp_provider import SESSION_TIMEOUT_S, AcpLaunch, AcpProvider
-from ._cli_common import base_spawn_env
+from ._cli_common import base_spawn_env, cmd_shim_argv
 from .errors import coded
 from .providers import EmitFn, TurnHandle, TurnRequest, TurnResult
 
@@ -42,7 +42,7 @@ def resolve_command() -> tuple[Optional[list[str]], str]:
     node = shutil.which("node")
     if script.is_file() and node:
         return [node, str(script)], ""
-    return ["cmd.exe", "/d", "/s", "/c", str(path.with_suffix(".cmd"))], ""
+    return cmd_shim_argv(path.with_suffix(".cmd")), ""
 
 
 def model_options_from(models: Any) -> list[dict]:

@@ -40,6 +40,17 @@ def base_spawn_env() -> dict:
     return env
 
 
+def cmd_shim_argv(path: object) -> list[str]:
+    return ["cmd.exe", "/d", "/c", "call", str(path)]
+
+
+def decode_console(data: bytes) -> str:
+    try:
+        return data.decode("utf-8")
+    except UnicodeDecodeError:
+        return data.decode("oem" if sys.platform == "win32" else "utf-8", "replace")
+
+
 async def run_command(argv: list[str], *, timeout: float,
                       env: Optional[dict] = None) -> tuple[int, bytes, bytes]:
     proc = await asyncio.create_subprocess_exec(
@@ -337,7 +348,7 @@ async def run_cli_turn(
                           error=coded("agent_error", parser.result_error, cli=exe_label,
                                       detail=parser.result_error), usage=parser.usage)
     if proc.returncode not in (0, None) or not parser.result_seen:
-        err = b"".join(stderr_buf).decode("utf-8", "replace").strip()
+        err = decode_console(b"".join(stderr_buf)).strip()
         return TurnResult(
             resume_token=parser.session_id,
             error=coded("cli_failed", err[-800:], cli=exe_label, exit_code=proc.returncode, detail=err[-800:]),

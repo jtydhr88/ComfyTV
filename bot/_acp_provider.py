@@ -13,6 +13,7 @@ from ._cli_common import (
     TURN_IDLE_TIMEOUT_S,
     TURN_MAX_S,
     base_spawn_env,
+    decode_console,
     kill_process_tree,
     run_command,
 )
@@ -64,6 +65,12 @@ def _usage(raw: Any) -> Optional[dict]:
     out = {target: int(raw[key]) for key, target in _USAGE_KEYS.items()
            if isinstance(raw.get(key), (int, float))}
     return out or None
+
+
+def _error_text(error: Exception) -> str:
+    data = getattr(error, "data", None)
+    extra = data.get("details") if isinstance(data, dict) else data
+    return f"{error}: {extra}" if isinstance(extra, str) and extra else str(error)
 
 
 def _tool_result_text(content: Any) -> str:
@@ -137,7 +144,7 @@ class AcpProvider(AgentProvider):
                     version = out.decode("utf-8", "replace").strip().splitlines()
                     status = ProviderStatus(available=True, version=version[0] if version else "")
                 else:
-                    detail = err.decode("utf-8", "replace").strip()[-200:]
+                    detail = decode_console(err).strip()[-200:]
                     status = ProviderStatus(available=False, detail=coded(
                         "version_check_failed", f"{self.label} --version exited with {code}: {detail}",
                         agent=self.label, detail=detail))
@@ -219,7 +226,7 @@ class AcpProvider(AgentProvider):
             if handle.stop_requested:
                 return TurnResult(resume_token=live[1] or None, aborted=True)
             detail = transport.error_detail()
-            text = str(e) + (f" — {detail}" if detail else "")
+            text = _error_text(e) + (f" — {detail}" if detail else "")
             return TurnResult(resume_token=live[1] or None,
                               error=coded("agent_failed", agent=self.label, detail=text))
         finally:

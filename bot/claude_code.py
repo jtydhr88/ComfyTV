@@ -11,6 +11,7 @@ from ._cli_common import (
     CliStreamParser,
     PROBE_CACHE_S,
     base_spawn_env,
+    cmd_shim_argv,
     kill_process_tree,
     run_cli_turn,
     run_command,
@@ -131,7 +132,7 @@ def resolve_claude_command() -> Optional[list[str]]:
         return [node, str(cli_js)]
     cmd = p.with_suffix(".cmd")
     if cmd.exists():
-        return ["cmd.exe", "/d", "/s", "/c", str(cmd)]
+        return cmd_shim_argv(cmd)
     return None
 
 

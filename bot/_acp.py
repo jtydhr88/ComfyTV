@@ -5,6 +5,8 @@ import subprocess
 import sys
 from typing import Any, Awaitable, Callable, Optional
 
+from ._cli_common import decode_console
+
 _log = logging.getLogger(__name__)
 
 STREAM_LIMIT = 10 * 1024 * 1024
@@ -221,5 +223,5 @@ class AcpTransport:
         self._fail_pending(self.closed_reason or "ACP transport disposed")
 
     def error_detail(self) -> str:
-        stderr = self._stderr.decode("utf-8", "replace").strip()
+        stderr = decode_console(bytes(self._stderr)).strip()
         return " | ".join(p for p in (self.closed_reason, stderr[-800:]) if p)

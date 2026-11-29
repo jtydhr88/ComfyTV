@@ -7,7 +7,7 @@ import sys
 from pathlib import Path
 from typing import Optional
 
-from ._cli_common import base_spawn_env
+from ._cli_common import base_spawn_env, cmd_shim_argv, decode_console
 from .errors import coded
 
 MAC_APP_COMMAND = Path("/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh")
@@ -20,7 +20,7 @@ DISABLED_ENTRY_IDS = (
     "tool-skill", "skill", "skill-filesystem", "skill-badge",
     "tool-subagent", "tool-subagent-fork", "tool-subagent-control",
     "tool-subagent-list-agents", "subagent", "subagent-spawn-in-process",
-    "subagent-fork-in-process",
+    "subagent-fork-in-process", "agent-team", "tool-agent-team",
     "tool-workflow", "workflow-ptc", "ptc-runtime",
     "tool-todo", "tool-goal", "tool-ralph",
     "tool-web", "web-search-deepseek",
@@ -31,7 +31,7 @@ DISABLED_ENTRY_IDS = (
 
 def _argv_for(path: Path) -> list[str]:
     if sys.platform == "win32" and path.suffix.lower() in (".cmd", ".bat"):
-        return ["cmd.exe", "/d", "/s", "/c", str(path)]
+        return cmd_shim_argv(path)
     return [str(path)]
 
 
@@ -92,6 +92,6 @@ async def ensure_profile(argv: list[str], profile: str) -> str:
         return coded("dsh_profile_failed", profile=profile, detail=str(e))
     if (profile_dir(profile) / "package.json").is_file():
         return ""
-    detail = (err or b"").decode("utf-8", "replace").strip()
+    detail = decode_console(err or b"").strip()
     text = f"could not create the {profile} profile" + (f": {detail[-400:]}" if detail else "")
     return coded("dsh_profile_failed", text, profile=profile, detail=detail[-400:])
