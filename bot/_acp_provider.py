@@ -154,6 +154,9 @@ class AcpProvider(AgentProvider):
     def _on_extra_update(self, kind: str, update: dict) -> None:
         pass
 
+    def _note_usage(self, update: dict, usage: dict) -> None:
+        pass
+
     async def _on_update(self, update: dict, emit: EmitFn, names: dict[str, str], prompting: bool) -> None:
         kind = update.get("sessionUpdate")
         call_id = str(update.get("toolCallId") or "")
@@ -210,18 +213,25 @@ class AcpProvider(AgentProvider):
             return TurnResult(aborted=True)
 
         names: dict[str, str] = {}
+        usage: dict = {}
         live: list = [None, "", False, False]
 
         async def on_notification(method: str, params: dict) -> None:
             if method == "session/update":
-                await self._on_update(params.get("update") or {}, emit, names, live[3])
+                update = params.get("update") or {}
+                if live[3]:
+                    self._note_usage(update, usage)
+                await self._on_update(update, emit, names, live[3])
 
         transport = AcpTransport(launch.argv, cwd=launch.cwd, env=launch.env,
                                  on_notification=on_notification, on_request=self._on_request)
         live[0] = transport
         self._live[handle] = live
         try:
-            return await self._run_turn(turn, emit, handle, transport, live, launch)
+            result = await self._run_turn(turn, emit, handle, transport, live, launch)
+            if usage:
+                result.usage = {**(result.usage or {}), **usage}
+            return result
         except (AcpError, AcpProcessError) as e:
             if handle.stop_requested:
                 return TurnResult(resume_token=live[1] or None, aborted=True)

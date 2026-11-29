@@ -8,7 +8,7 @@ from typing import Any, Optional
 
 from ._acp import AcpError, AcpTransport
 from ._acp_provider import SESSION_TIMEOUT_S, AcpLaunch, AcpProvider
-from ._cli_common import base_spawn_env, cmd_shim_argv
+from ._cli_common import base_spawn_env, cmd_shim_argv, merge_usage
 from .errors import coded
 from .providers import EmitFn, TurnHandle, TurnRequest, TurnResult
 
@@ -19,6 +19,7 @@ QUIET_SETTINGS_FILE = "codebuddy-quiet-settings.json"
 SPAWN_ENV = {"CODEBUDDY_DEFER_TOOL_LOADING": "false"}
 QUIET_ENV = {"CODEBUDDY_DISABLE_SYSTEM_REMINDER_MD": "1", "CODEBUDDY_DISABLE_AUTO_MEMORY": "1"}
 TOOL_NAME_META = "codebuddy.ai/toolName"
+WEB_TOOLS = ("WebSearch", "WebFetch")
 
 
 def native_install() -> Path:
@@ -92,7 +93,8 @@ class CodeBuddyProvider(AcpProvider):
     async def _launch(self, turn: TurnRequest, argv: list[str]) -> tuple[Optional[AcpLaunch], str]:
         home = Path(self._home_dir)
         home.mkdir(parents=True, exist_ok=True)
-        args = ["--acp", "--tools", f"mcp__{self._host.name}"]
+        tools = [f"mcp__{self._host.name}", *(WEB_TOOLS if turn.web_search else ())]
+        args = ["--acp", "--tools", ",".join(tools)]
         env = {**base_spawn_env(), **SPAWN_ENV}
         if turn.mcp_endpoint and self._host.claude_prompt:
             args += ["--append-system-prompt", self._host.claude_prompt]
@@ -119,16 +121,33 @@ class CodeBuddyProvider(AcpProvider):
 
     async def _on_update(self, update: dict, emit: EmitFn, names: dict[str, str], prompting: bool) -> None:
         kind = update.get("sessionUpdate")
-        if kind == "tool_call" and (update.get("status") == "in_progress"
-                                    or str(update.get("toolCallId") or "") in names):
-            return
+        if kind == "tool_call":
+            if update.get("status") == "in_progress" or str(update.get("toolCallId") or "") in names:
+                return
+            tool = (update.get("_meta") or {}).get(TOOL_NAME_META)
+            if tool:
+                update = {**update, "title": str(tool)}
         if kind == "tool_call_update" and update.get("status") in ("completed", "failed"):
             update = {**update, "content": unpack_tool_content(update.get("content"))}
         await super()._on_update(update, emit, names, prompting)
 
+    def _note_usage(self, update: dict, usage: dict) -> None:
+        raw = (update.get("_meta") or {}).get("usage")
+        if update.get("sessionUpdate") != "usage_update" or not isinstance(raw, dict):
+            return
+        prompt = int(raw.get("prompt_tokens") or 0)
+        cached = int(raw.get("prompt_cache_hit_tokens") or 0)
+        merge_usage(usage, {"input_tokens": prompt - cached, "output_tokens": raw.get("completion_tokens"),
+                            "cache_read_input_tokens": cached})
+        if self._host.context_usage:
+            usage["context_tokens"] = prompt
+            if isinstance(update.get("size"), (int, float)):
+                usage["context_window"] = int(update["size"])
+
     async def _on_request(self, method: str, params: dict) -> dict:
         tool = str(((params.get("toolCall") or {}).get("_meta") or {}).get(TOOL_NAME_META) or "")
-        if method == "session/request_permission" and tool.startswith(f"mcp__{self._host.name}__"):
+        if method == "session/request_permission" and (tool.startswith(f"mcp__{self._host.name}__")
+                                                       or tool in WEB_TOOLS):
             for option in params.get("options") or []:
                 if option.get("kind") == "allow_once":
                     return {"outcome": {"outcome": "selected", "optionId": option["optionId"]}}
