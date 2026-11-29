@@ -23,7 +23,7 @@ def payload_to_content(payload) -> list[dict]:
     images = payload.pop("_images", None) if isinstance(payload, dict) else None
     blocks = [{"type": "text", "text": json.dumps(payload, ensure_ascii=False, default=str)}]
     for img in images or []:
-        blocks.append({"type": "image", "data": img["data"], "mimeType": img["mime"]})
+        blocks.append({"type": "image", "data": img["data"], "mimeType": img.get("mime") or "image/png"})
     return blocks
 
 
@@ -31,7 +31,9 @@ class McpServer:
     def __init__(self, *, name: str, title: str, version: str, instructions: str, tools: dict,
                  tool_visible: Callable[[str], bool] = lambda name: True,
                  prompts: Optional[Callable[[], list[dict]]] = None,
-                 get_prompt: Optional[Callable[[str], Optional[dict]]] = None) -> None:
+                 get_prompt: Optional[Callable[[str], Optional[dict]]] = None,
+                 has_chat: Optional[Callable[[], bool]] = None,
+                 chatless_guard: Optional[Callable[[str, dict], Optional[str]]] = None) -> None:
         self.name = name
         self.title = title
         self.version = version
@@ -40,6 +42,19 @@ class McpServer:
         self.tool_visible = tool_visible
         self.prompts = prompts
         self.get_prompt = get_prompt
+        self.has_chat = has_chat
+        self.chatless_guard = chatless_guard
+
+    def chatless_refusal(self, name: str, spec: dict, arguments: dict) -> Optional[str]:
+        """Why a call from a session without a chat is refused, or None. Only with has_chat set."""
+        if self.has_chat is None or self.has_chat():
+            return None
+        if spec.get("needs_chat"):
+            return spec.get("no_chat_error") or (
+                f"{name} shows a card in a {self.title} chat; an external MCP client has no chat")
+        if self.chatless_guard is not None:
+            return self.chatless_guard(name, arguments)
+        return None
 
     def initialize(self, params: dict) -> dict:
         requested = params.get("protocolVersion")
@@ -72,6 +87,9 @@ class McpServer:
         arguments = params.get("arguments") or {}
         if not isinstance(arguments, dict):
             arguments = {}
+        refusal = self.chatless_refusal(name, spec, arguments)
+        if refusal:
+            return {"content": [{"type": "text", "text": refusal}], "isError": True}
         handler: Callable[[dict], Awaitable] = spec["handler"]
         try:
             return {"content": payload_to_content(await handler(arguments)), "isError": False}

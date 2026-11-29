@@ -27,6 +27,8 @@ class AgentHost:
     qwen_guide: str = ""
     wait_tool: str = ""
     settings_location: str = "the agent settings"
+    context_usage: bool = False
+    quiet_home: bool = False
 
     @property
     def local_llm_key_env(self) -> str:

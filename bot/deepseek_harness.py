@@ -4,6 +4,7 @@ from typing import Any, Optional
 
 from ._acp import AcpTransport
 from ._acp_provider import SESSION_TIMEOUT_S, AcpLaunch, AcpProvider
+from .errors import coded
 from .deepseek_harness_runtime import (
     chat_cwd,
     ensure_profile,
@@ -76,13 +77,12 @@ class DeepSeekHarnessProvider(AcpProvider):
         values = [row["value"] for row in self._catalog]
         if saved:
             if parse_model_value(saved) is None or (values and saved not in values):
-                return "", "The saved DeepSeek Harness model is no longer offered. Pick a model again."
+                return "", coded("dsh_model_gone")
             return saved, ""
         for row in self._catalog:
             if row["group"] == ACCOUNT_ROUTE:
                 return row["value"], ""
-        return "", ("No DeepSeek account model is available. Sign in to the DeepSeek Harness "
-                    "app, or pick an API-key model in the model menu.")
+        return "", coded("dsh_no_account_model")
 
     async def _select_model(self, transport: AcpTransport, session_id: str,
                             turn: TurnRequest, opened: dict, launch: AcpLaunch) -> str:

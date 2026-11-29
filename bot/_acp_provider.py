@@ -6,6 +6,7 @@ from typing import Any, Optional
 
 from ._acp import AcpError, AcpProcessError, AcpTransport
 from .agent_host import AgentHost
+from .errors import coded
 from ._cli_common import (
     PROBE_CACHE_S,
     TOOL_RESULT_CAP,
@@ -127,15 +128,17 @@ class AcpProvider(AgentProvider):
                 code, out, err = await run_command(self._version_argv(argv), timeout=VERSION_TIMEOUT_S,
                                                    env=base_spawn_env())
             except (OSError, asyncio.TimeoutError) as e:
-                status = ProviderStatus(available=False, detail=f"{self.label} --version failed: {e}")
+                status = ProviderStatus(available=False, detail=coded(
+                    "version_check_failed", f"{self.label} --version failed: {e}", agent=self.label, detail=str(e)))
             else:
                 if code == 0:
                     version = out.decode("utf-8", "replace").strip().splitlines()
                     status = ProviderStatus(available=True, version=version[0] if version else "")
                 else:
                     detail = err.decode("utf-8", "replace").strip()[-200:]
-                    status = ProviderStatus(available=False,
-                                            detail=f"{self.label} --version exited with {code}: {detail}")
+                    status = ProviderStatus(available=False, detail=coded(
+                        "version_check_failed", f"{self.label} --version exited with {code}: {detail}",
+                        agent=self.label, detail=detail))
         self._probe_cache = (now, argv, status)
         return status
 
@@ -179,10 +182,9 @@ class AcpProvider(AgentProvider):
                 continue
             mime = str(attachment.get("media_type") or "").lower()
             if mime not in IMAGE_MIME_TYPES:
-                return [], f"{self.label} only accepts image attachments; this one is {mime or 'of an unknown type'}."
+                return [], coded("attachment_not_image", agent=self.label, mime=mime or "of an unknown type")
             if not image_supported:
-                return [], (f"The selected {self.label} model does not accept images. "
-                            "Remove the attachment or pick another model.")
+                return [], coded("model_no_images", agent=self.label)
             blocks.append({"type": "image", "mimeType": "image/jpeg" if mime == "image/jpg" else mime,
                            "data": attachment["data"]})
         blocks.append({"type": "text", "text": turn.user_text})
@@ -215,8 +217,9 @@ class AcpProvider(AgentProvider):
             if handle.stop_requested:
                 return TurnResult(resume_token=live[1] or None, aborted=True)
             detail = transport.error_detail()
+            text = str(e) + (f" — {detail}" if detail else "")
             return TurnResult(resume_token=live[1] or None,
-                              error=f"{self.label}: {e}" + (f" — {detail}" if detail else ""))
+                              error=coded("agent_failed", agent=self.label, detail=text))
         finally:
             await self._teardown(handle, transport, live[1] if live[2] else "")
 
@@ -225,7 +228,7 @@ class AcpProvider(AgentProvider):
         try:
             await transport.start()
         except OSError as e:
-            return TurnResult(error=f"could not start {self.label}: {e}")
+            return TurnResult(error=coded("agent_start_failed", agent=self.label, detail=str(e)))
         handle.process = transport.proc
 
         init = await transport.request("initialize", {
@@ -250,7 +253,7 @@ class AcpProvider(AgentProvider):
             }, timeout=SESSION_TIMEOUT_S) or {}
             session_id = str(opened.get("sessionId") or "")
             if not session_id:
-                return TurnResult(error=f"{self.label} returned no session id")
+                return TurnResult(error=coded("agent_no_session", agent=self.label))
         live[1] = session_id
         self._catalog = self._catalog_from(opened) or self._catalog
         await emit(BotEvent(t="session", id=session_id))
@@ -273,8 +276,15 @@ class AcpProvider(AgentProvider):
         usage = _usage(response.get("usage"))
         if handle.stop_requested or stop_reason == "cancelled":
             return TurnResult(resume_token=session_id, aborted=True, usage=usage)
-        return TurnResult(resume_token=session_id, usage=usage,
-                          error=self.stop_reason_errors.get(stop_reason, ""))
+        return TurnResult(resume_token=session_id, usage=usage, error=self._stop_error(stop_reason))
+
+    _STOP_CODES = {"max_tokens": "stop_max_tokens", "refusal": "stop_refusal",
+                   "max_turn_requests": "stop_max_requests"}
+
+    def _stop_error(self, stop_reason: str) -> str:
+        text = self.stop_reason_errors.get(stop_reason, "")
+        code = self._STOP_CODES.get(stop_reason)
+        return coded(code, text, agent=self.label) if text and code else text
 
     async def _teardown(self, handle: TurnHandle, transport: AcpTransport, session_id: str) -> None:
         self._live.pop(handle, None)

@@ -23,6 +23,7 @@ from ._cli_common import (
     run_command,
 )
 from .agent_host import AgentHost
+from .errors import AgentError, coded
 from .providers import (
     AgentProvider,
     BotEvent,
@@ -35,6 +36,9 @@ from .providers import (
 )
 
 _MCP_TOOL_TIMEOUT_SEC = 600
+
+# The user's own Codex features that run inside every turn; quiet_home turns them off for the agent.
+QUIET_FEATURES = ("hooks", "plugins", "memories", "apps")
 
 _MEDIA_EXT = {
     "image/jpeg": ".jpg",
@@ -271,14 +275,14 @@ class CodexCodeProvider(AgentProvider):
             return self._probe_cache[1]
         argv = resolve_codex_command()
         if not argv:
-            status = ProviderStatus(available=False, detail="codex executable not found")
+            status = ProviderStatus(available=False, detail=coded("cli_not_found", cli="codex"))
             self._probe_cache = (now, status)
             return status
         try:
             _, out, _ = await run_command([*argv, "--version"], timeout=15, env=base_spawn_env())
             version = (out or b"").decode("utf-8", "replace").strip()
         except (OSError, asyncio.TimeoutError) as e:
-            status = ProviderStatus(available=False, detail=f"version check failed: {e}")
+            status = ProviderStatus(available=False, detail=coded("version_check_failed", detail=str(e)))
             self._probe_cache = (now, status)
             return status
         status = ProviderStatus(
@@ -325,7 +329,7 @@ class CodexCodeProvider(AgentProvider):
     def _build_argv(self, turn: TurnRequest, home: str) -> tuple[list[str], list[str]]:
         argv = resolve_codex_command()
         if not argv:
-            raise RuntimeError("codex executable not found")
+            raise AgentError("cli_not_found", cli="codex")
 
         flags = ["--json", "--skip-git-repo-check"]
         if turn.mcp_endpoint:
@@ -338,6 +342,9 @@ class CodexCodeProvider(AgentProvider):
         flags += ["-c", "features.shell_tool=false"]
         flags += ["-c", 'web_search="disabled"']
         flags += ["-c", 'approvals_reviewer="auto_review"']
+        if self._host.quiet_home:
+            for feature in QUIET_FEATURES:
+                flags += ["-c", f"features.{feature}=false"]
         if turn.model:
             flags += ["-m", turn.model]
 

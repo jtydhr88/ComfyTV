@@ -16,6 +16,7 @@ class ProviderCaps:
     stateful: bool = True
     tools: str = "mcp"
     attachments: bool = True
+    context_window: int = 0
 
 
 @dataclass
@@ -29,6 +30,7 @@ class TurnRequest:
     attachments: list[dict] = field(default_factory=list)
     model: str = ""
     comfy_mcp_argv: list[str] = field(default_factory=list)
+    web_search: bool = False
 
 
 @dataclass

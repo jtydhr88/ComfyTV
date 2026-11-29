@@ -17,6 +17,7 @@ from ._cli_common import (
     tool_result_text,
 )
 from .agent_host import AgentHost
+from .errors import AgentError, coded
 from .providers import (
     AgentProvider,
     EmitFn,
@@ -29,14 +30,48 @@ from .providers import (
 
 _tool_result_text = tool_result_text
 
+CONTEXT_WINDOW = 200_000
+
 
 class _StreamParser(CliStreamParser):
-    def __init__(self) -> None:
-        super().__init__(text_from_assistant=False)
+    def __init__(self, *, context_usage: bool = False) -> None:
+        super().__init__(text_from_assistant=False, context_usage=context_usage)
 
 
 def spawn_env() -> dict:
     return base_spawn_env()
+
+
+def _user_settings() -> dict:
+    root = Path(os.environ.get("CLAUDE_CONFIG_DIR") or Path.home() / ".claude")
+    try:
+        data = json.loads((root / "settings.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return data if isinstance(data, dict) else {}
+
+
+def quiet_settings(user: dict) -> dict:
+    """Project settings that switch off the user's own hooks, plugins, CLAUDE.md files and auto memory."""
+    plugins = user.get("enabledPlugins")
+    return {
+        "disableAllHooks": True,
+        "enabledPlugins": {name: False for name in plugins} if isinstance(plugins, dict) else {},
+        "claudeMdExcludes": ["**/CLAUDE.md", "**/CLAUDE.local.md"],
+        "autoMemoryEnabled": False,
+    }
+
+
+def write_quiet_settings(home: str) -> None:
+    folder = Path(home) / ".claude"
+    text = json.dumps(quiet_settings(_user_settings()), indent=2)
+    try:
+        folder.mkdir(parents=True, exist_ok=True)
+        path = folder / "settings.json"
+        if not path.is_file() or path.read_text(encoding="utf-8") != text:
+            path.write_text(text, encoding="utf-8")
+    except OSError:
+        pass
 
 
 def build_stream_input(turn: TurnRequest) -> str:
@@ -110,10 +145,12 @@ class ClaudeCodeProvider(AgentProvider):
         self._probe_cache: Optional[tuple[float, ProviderStatus]] = None
 
     def capabilities(self) -> ProviderCaps:
-        return ProviderCaps(stateful=True, tools="mcp", attachments=True)
+        return ProviderCaps(stateful=True, tools="mcp", attachments=True, context_window=CONTEXT_WINDOW)
 
     def _resolve_home(self) -> str:
         os.makedirs(self._home_dir, exist_ok=True)
+        if self._host.quiet_home:
+            write_quiet_settings(self._home_dir)
         return self._home_dir
 
     async def probe(self) -> ProviderStatus:
@@ -122,14 +159,14 @@ class ClaudeCodeProvider(AgentProvider):
             return self._probe_cache[1]
         argv = resolve_claude_command()
         if not argv:
-            status = ProviderStatus(available=False, detail="claude executable not found")
+            status = ProviderStatus(available=False, detail=coded("cli_not_found", cli="claude"))
             self._probe_cache = (now, status)
             return status
         try:
             _, out, _ = await run_command([*argv, "--version"], timeout=15)
             version = (out or b"").decode("utf-8", "replace").strip()
         except (OSError, asyncio.TimeoutError) as e:
-            status = ProviderStatus(available=False, detail=f"version check failed: {e}")
+            status = ProviderStatus(available=False, detail=coded("version_check_failed", detail=str(e)))
             self._probe_cache = (now, status)
             return status
         creds = Path.home() / ".claude" / ".credentials.json"
@@ -146,11 +183,12 @@ class ClaudeCodeProvider(AgentProvider):
         "Read", "Glob", "Grep", "WebFetch", "WebSearch", "Task", "Agent",
         "TodoWrite",
     )
+    _WEB_TOOLS = ("WebSearch", "WebFetch")
 
     def _build_argv(self, turn: TurnRequest) -> list[str]:
         argv = resolve_claude_command()
         if not argv:
-            raise RuntimeError("claude executable not found")
+            raise AgentError("cli_not_found", cli="claude")
         if turn.attachments:
             argv = argv + ["-p", "--input-format", "stream-json"]
         else:
@@ -174,9 +212,10 @@ class ClaudeCodeProvider(AgentProvider):
                     "args": list(turn.comfy_mcp_argv[1:]),
                 }
             argv += ["--mcp-config", json.dumps({"mcpServers": servers})]
-        if turn.allowed_tools:
-            argv += ["--allowedTools", ",".join(turn.allowed_tools)]
-        argv += ["--disallowedTools", ",".join(self._DISALLOWED_BUILTIN_TOOLS)]
+        web = self._WEB_TOOLS if turn.web_search else ()
+        if turn.allowed_tools or web:
+            argv += ["--allowedTools", ",".join([*turn.allowed_tools, *web])]
+        argv += ["--disallowedTools", ",".join(t for t in self._DISALLOWED_BUILTIN_TOOLS if t not in web)]
         if turn.resume_token:
             argv += ["--resume", turn.resume_token]
         return argv
@@ -189,7 +228,7 @@ class ClaudeCodeProvider(AgentProvider):
             env=spawn_env(),
             emit=emit,
             handle=handle,
-            parser=_StreamParser(),
+            parser=_StreamParser(context_usage=self._host.context_usage),
             stdin_payload=build_stream_input(turn) if turn.attachments else None,
             exe_label="claude",
         )

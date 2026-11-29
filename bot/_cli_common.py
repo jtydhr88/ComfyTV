@@ -10,6 +10,7 @@ import sys
 import time
 from typing import Optional
 
+from .errors import coded
 from .providers import BotEvent, EmitFn, TurnHandle, TurnResult
 
 _log = logging.getLogger(__name__)
@@ -102,11 +103,13 @@ def tool_result_text(content) -> str:
 
 
 class CliStreamParser:
-    def __init__(self, *, text_from_assistant: bool = False) -> None:
+    def __init__(self, *, text_from_assistant: bool = False, context_usage: bool = False) -> None:
         self.session_id: Optional[str] = None
         self.result_error: str = ""
         self.result_seen = False
         self.usage: Optional[dict] = None
+        self.context_tokens = 0
+        self._context_usage = context_usage
         self._text_from_assistant = text_from_assistant
         self._saw_stream_delta = False
         self._tool_names: dict[str, str] = {}
@@ -137,6 +140,8 @@ class CliStreamParser:
             self.session_id = data.get("session_id") or self.session_id
             self.usage = normalize_usage(
                 data.get("usage"), data.get("total_cost_usd")) or self.usage
+            if self._context_usage and self.usage is not None and self.context_tokens:
+                self.usage["context_tokens"] = self.context_tokens
             if data.get("is_error"):
                 self.result_error = str(data.get("result") or data.get("subtype") or "error")
             return []
@@ -155,6 +160,10 @@ class CliStreamParser:
         return []
 
     def _parse_assistant(self, msg: dict) -> list[BotEvent]:
+        usage = msg.get("usage")
+        if isinstance(usage, dict):
+            self.context_tokens = sum(int(usage.get(k) or 0) for k in (
+                "input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens")) or self.context_tokens
         events: list[BotEvent] = []
         for block in msg.get("content") or []:
             if not isinstance(block, dict):
@@ -278,6 +287,7 @@ async def run_cli_turn(
 
     stderr_task = asyncio.create_task(_drain_stderr())
     timeout_reason = ""
+    timeout_kind = ""
     try:
         started = time.monotonic()
         last_activity = started
@@ -285,10 +295,12 @@ async def run_cli_turn(
             now = time.monotonic()
             if now - started >= TURN_MAX_S:
                 timeout_reason = f"turn exceeded the {TURN_MAX_S // 3600}h hard cap"
+                timeout_kind = "max"
                 raise asyncio.TimeoutError()
             if now - last_activity >= TURN_IDLE_TIMEOUT_S:
                 timeout_reason = (
                     f"no activity for {TURN_IDLE_TIMEOUT_S // 60} minutes")
+                timeout_kind = "idle"
                 raise asyncio.TimeoutError()
             wait = min(TURN_MAX_S - (now - started),
                        TURN_IDLE_TIMEOUT_S - (now - last_activity))
@@ -309,7 +321,8 @@ async def run_cli_turn(
     except asyncio.TimeoutError:
         await kill_process_tree(handle)
         return TurnResult(resume_token=parser.session_id,
-                          error=f"turn timed out ({timeout_reason})",
+                          error=coded(f"turn_{timeout_kind}_timeout", f"turn timed out ({timeout_reason})",
+                                      minutes=TURN_IDLE_TIMEOUT_S // 60, hours=TURN_MAX_S // 3600),
                           aborted=True, usage=parser.usage)
     finally:
         stderr_task.cancel()
@@ -321,12 +334,13 @@ async def run_cli_turn(
                           usage=parser.usage)
     if parser.result_error:
         return TurnResult(resume_token=parser.session_id,
-                          error=parser.result_error, usage=parser.usage)
+                          error=coded("agent_error", parser.result_error, cli=exe_label,
+                                      detail=parser.result_error), usage=parser.usage)
     if proc.returncode not in (0, None) or not parser.result_seen:
         err = b"".join(stderr_buf).decode("utf-8", "replace").strip()
         return TurnResult(
             resume_token=parser.session_id,
-            error=err[-800:] or f"{exe_label} exited with code {proc.returncode}",
+            error=coded("cli_failed", err[-800:], cli=exe_label, exit_code=proc.returncode, detail=err[-800:]),
             usage=parser.usage,
         )
     return TurnResult(resume_token=parser.session_id, usage=parser.usage)

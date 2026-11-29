@@ -13,8 +13,9 @@ from ._cli_common import (
     TOOL_RESULT_CAP,
     merge_usage,
 )
-from . import lms
+from . import bot_asks, lms
 from .agent_host import AgentHost
+from .errors import coded
 from .providers import (
     AgentProvider,
     BotEvent,
@@ -97,11 +98,8 @@ class LocalLlmProvider(AgentProvider):
         if self._probe_cache and self._probe_cache[1] == base and now - self._probe_cache[0] < PROBE_CACHE_S:
             return self._probe_cache[2]
         if not base:
-            status = ProviderStatus(
-                available=False,
-                detail="no endpoint configured — set the Local LLM endpoint "
-                       f"URL in {self._host.settings_location}",
-            )
+            status = ProviderStatus(available=False, detail=coded(
+                "local_llm_probe_no_endpoint", settings=self._host.settings_location))
             self._probe_cache = (now, base, status)
             return status
         try:
@@ -113,17 +111,13 @@ class LocalLlmProvider(AgentProvider):
             models = [str(m.get("id") or "") for m in data.get("data") or []]
             models = [m for m in models if m]
             if not models:
-                status = ProviderStatus(
-                    available=False,
-                    detail="the endpoint is up but reports no models — load "
-                           "a model first",
-                )
+                status = ProviderStatus(available=False, detail=coded("local_llm_probe_no_models"))
             else:
                 status = ProviderStatus(
                     available=True, version=models[0], logged_in=True,
                 )
         except _NET_ERRORS as e:
-            status = ProviderStatus(available=False, detail=str(e))
+            status = ProviderStatus(available=False, detail=coded("local_llm_unreachable", str(e), detail=str(e)))
         self._probe_cache = (now, base, status)
         return status
 
@@ -160,7 +154,7 @@ class LocalLlmProvider(AgentProvider):
             json_body={"jsonrpc": "2.0", "id": f"call-{name}",
                        "method": "tools/call",
                        "params": {"name": name, "arguments": arguments}},
-            timeout=560 if name == "ask_user" else 200,
+            timeout=bot_asks.tool_call_timeout_s(name, 200),
         )
         result = data.get("result") or {}
         content = result.get("content")
@@ -241,9 +235,7 @@ class LocalLlmProvider(AgentProvider):
                    handle: TurnHandle) -> TurnResult:
         base = self._base_url()
         if not base:
-            return TurnResult(
-                error="no Local LLM endpoint configured — set the endpoint "
-                      f"URL in {self._host.settings_location}")
+            return TurnResult(error=coded("local_llm_no_endpoint", settings=self._host.settings_location))
         try:
             async with aiohttp.ClientSession() as session:
                 handle.process = session
@@ -252,8 +244,7 @@ class LocalLlmProvider(AgentProvider):
                     models = await self.list_models()
                     model = models[0] if models else ""
                 if not model:
-                    return TurnResult(
-                        error="no model available on the Local LLM endpoint")
+                    return TurnResult(error=coded("local_llm_no_model"))
 
                 tools = self._build_tools(
                     await self._mcp_list_tools(session, turn.mcp_endpoint)) if turn.mcp_endpoint else []
@@ -348,15 +339,14 @@ class LocalLlmProvider(AgentProvider):
                                 *({"type": "image_url", "image_url": {"url": u}}
                                   for u in images),
                             ]})
-                return TurnResult(error="too many tool-call iterations",
-                                  usage=usage)
+                return TurnResult(error=coded("local_llm_too_many_steps"), usage=usage)
         except asyncio.CancelledError:
             raise
         except Exception as e:
             if handle.stop_requested:
                 return TurnResult(aborted=True)
             _log.exception("[%s/local-llm] turn failed", self._host.label)
-            return TurnResult(error=str(e) or type(e).__name__)
+            return TurnResult(error=coded("local_llm_failed", detail=str(e) or type(e).__name__))
         finally:
             handle.process = None
 

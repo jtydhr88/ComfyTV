@@ -8,6 +8,7 @@ from pathlib import Path
 from typing import Optional
 
 from ._cli_common import base_spawn_env
+from .errors import coded
 
 MAC_APP_COMMAND = Path("/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh")
 
@@ -40,8 +41,7 @@ def resolve_command() -> tuple[Optional[list[str]], str]:
         return _argv_for(Path(found)), ""
     if sys.platform == "darwin" and MAC_APP_COMMAND.is_file():
         return [str(MAC_APP_COMMAND)], ""
-    return None, ("dsh was not found on PATH. Use \"Manage dsh Command…\" in the "
-                  "DeepSeek Harness app, or `npm install -g @deepseek-ai/dsh`.")
+    return None, coded("dsh_not_found")
 
 
 def profile_dir(profile: str) -> Path:
@@ -89,8 +89,9 @@ async def ensure_profile(argv: list[str], profile: str) -> str:
             env=base_spawn_env())
         _, err = await asyncio.wait_for(proc.communicate(), timeout=PROFILE_BOOT_TIMEOUT_S)
     except (OSError, asyncio.TimeoutError) as e:
-        return f"could not create the {profile} profile: {e}"
+        return coded("dsh_profile_failed", profile=profile, detail=str(e))
     if (profile_dir(profile) / "package.json").is_file():
         return ""
     detail = (err or b"").decode("utf-8", "replace").strip()
-    return f"could not create the {profile} profile" + (f": {detail[-400:]}" if detail else "")
+    text = f"could not create the {profile} profile" + (f": {detail[-400:]}" if detail else "")
+    return coded("dsh_profile_failed", text, profile=profile, detail=detail[-400:])

@@ -17,6 +17,7 @@ from ._cli_common import (
     run_command,
 )
 from .agent_host import COMFY_MCP_ALLOWED_TOOLS, AgentHost
+from .errors import AgentError, coded
 from .providers import (
     AgentProvider,
     EmitFn,
@@ -47,10 +48,23 @@ _EXCLUDED_CORE_TOOLS = [
 
 _LLM_REQUEST_TIMEOUT_MS = 180_000
 
+# With quiet_home the agent's guide gets its own file name, so Qwen Code skips the user's QWEN.md and AGENTS.md files
+# (in ~/.qwen and in the folders above the agent's).
+QUIET_CONTEXT_FILE = "AGENTKIT.md"
+
+
+def quiet_settings() -> dict:
+    return {
+        "disableAllHooks": True,
+        "memory": {"enableManagedAutoMemory": False, "enableManagedAutoDream": False, "enableAutoSkill": False},
+        "skills": {"disabledLevels": ["user", "extension", "project"]},
+        "context": {"fileName": QUIET_CONTEXT_FILE},
+    }
+
 
 class _QwenStreamParser(CliStreamParser):
-    def __init__(self) -> None:
-        super().__init__(text_from_assistant=True)
+    def __init__(self, *, context_usage: bool = False) -> None:
+        super().__init__(text_from_assistant=True, context_usage=context_usage)
 
 
 def spawn_env() -> dict:
@@ -144,9 +158,13 @@ def write_project_settings(host: AgentHost, home_dir: str, mcp_endpoint: str,
         generator = {}
     generator.setdefault("timeout", _LLM_REQUEST_TIMEOUT_MS)
     data["contentGenerator"] = generator
+    guide = "QWEN.md"
+    if host.quiet_home:
+        data.update(quiet_settings())
+        guide = QUIET_CONTEXT_FILE
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
     if host.qwen_guide:
-        (Path(home_dir) / "QWEN.md").write_text(host.qwen_guide + "\n", encoding="utf-8")
+        (Path(home_dir) / guide).write_text(host.qwen_guide + "\n", encoding="utf-8")
     return path
 
 
@@ -172,14 +190,14 @@ class QwenCodeProvider(AgentProvider):
             return self._probe_cache[1]
         argv = resolve_qwen_command()
         if not argv:
-            status = ProviderStatus(available=False, detail="qwen executable not found")
+            status = ProviderStatus(available=False, detail=coded("cli_not_found", cli="qwen"))
             self._probe_cache = (now, status)
             return status
         try:
             _, out, _ = await run_command([*argv, "--version"], timeout=15, env=spawn_env())
             version = (out or b"").decode("utf-8", "replace").strip()
         except (OSError, asyncio.TimeoutError) as e:
-            status = ProviderStatus(available=False, detail=f"version check failed: {e}")
+            status = ProviderStatus(available=False, detail=coded("version_check_failed", detail=str(e)))
             self._probe_cache = (now, status)
             return status
         creds_dir = Path.home() / ".qwen"
@@ -214,7 +232,7 @@ class QwenCodeProvider(AgentProvider):
     def _build_argv(self, turn: TurnRequest) -> list[str]:
         argv = resolve_qwen_command()
         if not argv:
-            raise RuntimeError("qwen executable not found")
+            raise AgentError("cli_not_found", cli="qwen")
         argv = argv + [
             "-p", turn.user_text,
             "--output-format", "stream-json",
@@ -224,6 +242,8 @@ class QwenCodeProvider(AgentProvider):
             argv += ["-m", turn.model]
         if turn.resume_token:
             argv += ["--resume", turn.resume_token]
+        if self._host.quiet_home:
+            argv += ["-e", "none"]
         return argv
 
     async def send(self, turn: TurnRequest, emit: EmitFn,
@@ -238,7 +258,7 @@ class QwenCodeProvider(AgentProvider):
             env=spawn_env(),
             emit=emit,
             handle=handle,
-            parser=_QwenStreamParser(),
+            parser=_QwenStreamParser(context_usage=self._host.context_usage),
             exe_label="qwen",
         )
 

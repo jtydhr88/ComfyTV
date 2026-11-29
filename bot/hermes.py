@@ -9,6 +9,7 @@ from urllib.parse import urlsplit, urlunsplit
 from ._acp import AcpTransport
 from ._acp_provider import SESSION_TIMEOUT_S, AcpLaunch, AcpProvider
 from .agent_host import AgentHost
+from .errors import coded
 from .providers import TurnRequest
 
 _log = logging.getLogger(__name__)
@@ -66,20 +67,19 @@ class HermesProvider(AcpProvider):
     def _command(self) -> tuple[Optional[list[str]], str]:
         name = self._profile().strip()
         if name and not _PROFILE_RE.fullmatch(name):
-            return None, f"The Hermes profile name {name!r} is not valid; use lowercase letters, digits, - and _."
+            return None, coded("hermes_bad_profile", profile=name)
         host = self._ssh_host().strip()
         if host.startswith("-"):
-            return None, f"The Hermes SSH host {host!r} is not valid; it cannot start with -."
+            return None, coded("hermes_bad_ssh_host", host=host)
         if host:
             ssh = shutil.which("ssh")
             if not ssh:
-                return None, "ssh was not found on PATH; it is needed to reach Hermes on " + host
+                return None, coded("ssh_not_found", host=host)
             return [ssh, host], ""
         found = shutil.which("hermes")
         if found:
             return [found], ""
-        return None, ("hermes was not found on PATH. Install Hermes Agent on this machine, "
-                      "or set the Hermes SSH host to use it on another machine.")
+        return None, coded("hermes_not_found")
 
     def _version_argv(self, argv: list[str]) -> list[str]:
         if self._ssh_host().strip():
