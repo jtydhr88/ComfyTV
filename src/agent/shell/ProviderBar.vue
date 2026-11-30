@@ -57,6 +57,7 @@ const modelDraft = ref('')
 const LABELS: Record<string, string> = {
   'local-llm': 'Local LLM', 'claude-code': 'Claude Code', codex: 'Codex', 'qwen-code': 'Qwen Code',
   'deepseek-harness': 'DeepSeek Harness', hermes: 'Hermes', codebuddy: 'CodeBuddy', opencode: 'OpenCode',
+  antigravity: 'Antigravity',
 }
 const ROUTES: Record<string, string> = {
   'deepseek-account': 'agentBar.routeAccount',

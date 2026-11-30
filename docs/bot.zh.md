@@ -19,7 +19,7 @@
 
 ## 不碰 API key,这是设计
 
-Bot 不直接调用任何云端模型 API,ComfyTV 也永远不存 key。它驱动的是**你机器上已经装好的 agent CLI**(用 CLI 自己的登录态),或者通过 Local LLM / ComfyUI LLM provider 驱动**你自己硬件上跑的模型**。当前内置九个:
+Bot 不直接调用任何云端模型 API,ComfyTV 也永远不存 key。它驱动的是**你机器上已经装好的 agent CLI**(用 CLI 自己的登录态),或者通过 Local LLM / ComfyUI LLM provider 驱动**你自己硬件上跑的模型**。当前内置十个:
 
 | Provider | 安装 | 登录 | 附件 |
 | --- | --- | --- | --- |
@@ -30,6 +30,7 @@ Bot 不直接调用任何云端模型 API,ComfyTV 也永远不存 key。它驱�
 | [Hermes](https://github.com/NousResearch/hermes-agent) | 本机或另一台机器装好 Hermes Agent | 在 Hermes 里配置好模型(`hermes setup`) | 图片(需视觉模型) |
 | [CodeBuddy](https://www.workbuddy.ai/docs/cli/installation) | CodeBuddy Code(WorkBuddy 的引擎):官方安装器,或 `npm install -g @tencent-ai/codebuddy-code` | 运行 `codebuddy`,再 `/login` | 图片 |
 | [OpenCode](https://opencode.ai) | `npm install -g opencode-ai`,或 opencode.ai 的安装器 | `opencode auth login`,或在 OpenCode 里接入一个模型服务商 | 图片(需视觉模型) |
+| [Antigravity](https://antigravity.google) | Antigravity CLI(`agy`) | `agy acp --login` | 图片 |
 | Local LLM | 任意 OpenAI 兼容的本地模型服务 | 无 — 在设置里填端点 URL 即可 | 暂不支持 |
 | ComfyUI LLM | 往 `models/text_encoders` 放一个 Qwen3 或 Gemma 系权重 | 无 | 暂不支持 |
 
@@ -40,7 +41,7 @@ Bot 不直接调用任何云端模型 API,ComfyTV 也永远不存 key。它驱�
 
 聊天上方的工具条选择新对话用哪个引擎(以及每个引擎用哪个模型);对话固定用它开始时的引擎,切换引擎就会开一个新对话。引擎 chip 上的红点表示没装或没登录 — 悬停可看原因。
 
-隔离策略按引擎各自落实:Claude Code 走每轮独立的严格 MCP 配置+工具白名单;Codex 的 `codex exec` 沙箱限定在 bot 工作目录,shell 和联网搜索关闭,该回合只保留 ComfyTV 一个 MCP 服务,审批请求交给 Codex 自带的自动审察(headless 无法弹批准框);Qwen Code 走 bot 工作目录内的项目级 `.qwen/settings.json`(只挂 ComfyTV MCP,内置 shell/文件工具全部排除);DeepSeek Harness 以 ACP 模式运行 `dsh`,使用专用 profile,内置工具全部关闭;Hermes 以 ACP 模式运行,保留它自己的技能、记忆和工具;CodeBuddy 以 ACP 模式运行,去掉全部内置工具;OpenCode 以 ACP 模式运行,每轮带一份权限配置,内置工具一律拒绝 — 你的全局 CLI 配置和应用自身设置永远不被改动。
+隔离策略按引擎各自落实:Claude Code 走每轮独立的严格 MCP 配置+工具白名单;Codex 的 `codex exec` 沙箱限定在 bot 工作目录,shell 和联网搜索关闭,该回合只保留 ComfyTV 一个 MCP 服务,审批请求交给 Codex 自带的自动审察(headless 无法弹批准框);Qwen Code 走 bot 工作目录内的项目级 `.qwen/settings.json`(只挂 ComfyTV MCP,内置 shell/文件工具全部排除);DeepSeek Harness 以 ACP 模式运行 `dsh`,使用专用 profile,内置工具全部关闭;Hermes 以 ACP 模式运行,保留它自己的技能、记忆和工具;CodeBuddy 以 ACP 模式运行,去掉全部内置工具;OpenCode 以 ACP 模式运行,每轮带一份权限配置,内置工具一律拒绝;Antigravity 以 ACP 模式运行,每个对话一个配置文件夹,里面的自定义 agent 只有 ComfyTV 的工具 — 你的全局 CLI 配置和应用自身设置永远不被改动。
 
 ## Local LLM provider
 
@@ -128,6 +129,21 @@ ComfyUI LLM 更进一步:连外部服务也不需要 — 推理直接跑在 **Co
 - **报错**:服务商报错(额度、网络、密钥)时,回合立刻结束并显示对方的报错信息。
 - **文件位置**:工作目录在 ComfyUI 用户目录 `comfytv/bot-home-opencode`。
 
+## Antigravity provider
+
+每轮以 ACP 模式启动一次 Google 的 Antigravity CLI(`agy`),复用它自己的 Google 登录,ComfyTV 不读也不存任何凭据。
+
+准备:
+
+1. 从 antigravity.google 安装 Antigravity CLI(`agy`),Windows 上也可以用 `winget install Google.AntigravityCLI`。
+2. 用 `agy acp --login` 登录,或者打开 `agy` 登录。
+
+- **模型与计费**:模型菜单列出 Antigravity 账号下的模型,每个都带推理强度。留空用账号的默认模型。用量算在你的 Antigravity 套餐里。
+- **工具**:每个对话跑一个自定义 agent,它的工具只有 ComfyTV MCP 工具。回合里一旦出现别的工具,立刻结束。
+- **会话**:每个对话对应一个 Antigravity 会话,ComfyTV 重启后仍可继续。ACP 不支持 fork,所以不能分支对话。
+- **附件**:图片。
+- **文件位置**:工作目录在 ComfyUI 用户目录 `comfytv/bot-home-antigravity`。每个对话在里面有自己的 Antigravity 配置文件夹,你的 `~/.gemini` 文件夹保持原样。
+
 ## 面板用法
 
 - **画布**:Bot 永远操作当前屏幕上的标签页,切换标签页它就跟着切。
@@ -142,7 +158,7 @@ ComfyUI LLM 更进一步:连外部服务也不需要 — 推理直接跑在 **Co
 
 ## 简述原理
 
-CLI provider 每回合启动一个新的 headless 进程并恢复对话会话。DeepSeek Harness、Hermes、CodeBuddy 和 OpenCode 每回合以 ACP 模式启动并恢复会话。ComfyTV 数据库保存一份用于显示的记录镜像。画布写操作仍遵循 MCP 规则——由打开着的 ComfyTV 页面执行，Comfy Desktop 与浏览器都可以。
+CLI provider 每回合启动一个新的 headless 进程并恢复对话会话。DeepSeek Harness、Hermes、CodeBuddy、OpenCode 和 Antigravity 每回合以 ACP 模式启动并恢复会话。ComfyTV 数据库保存一份用于显示的记录镜像。画布写操作仍遵循 MCP 规则——由打开着的 ComfyTV 页面执行，Comfy Desktop 与浏览器都可以。
 
 ## 排障
 

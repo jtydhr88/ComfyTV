@@ -592,6 +592,11 @@
         "desc": "留空 = 使用 OpenCode 自己选定的模型。菜单里列出 OpenCode 已接入的各家服务商的模型。",
         "placeholder": "OpenCode 默认"
       },
+      "bot-model-antigravity": {
+        "label": "Antigravity 模型",
+        "desc": "留空 = 使用 Antigravity 账号的默认模型。菜单里列出账号下的模型,每个都带推理强度。",
+        "placeholder": "Antigravity 默认"
+      },
       "enable-skills": {
         "label": "启用 Agent Skills",
         "desc": "把已安装的技能通过 MCP(skill 工具 + prompts)提供给外部 agent 和内嵌 bot。"

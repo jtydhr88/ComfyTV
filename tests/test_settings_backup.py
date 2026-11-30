@@ -264,7 +264,7 @@ class TestSettingsApi:
             "bot-enable-comfy-mcp", "bot-comfy-mcp-command",
             "bot-always-allow-runs", "bot-provider", "bot-run-mode",
             "bot-model-deepseek-harness", "bot-hermes-ssh-host", "bot-hermes-profile", "bot-model-hermes",
-            "bot-model-codebuddy", "bot-model-opencode",
+            "bot-model-codebuddy", "bot-model-opencode", "bot-model-antigravity",
             "enable-skills", "skills-disabled",
             "enable-collab",
             "enable-eagle", "eagle-api-url", "eagle-library-path",

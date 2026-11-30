@@ -592,6 +592,11 @@
         "desc": "Blank = the model selected in OpenCode itself. The menu lists the models of every provider connected in OpenCode.",
         "placeholder": "OpenCode default"
       },
+      "bot-model-antigravity": {
+        "label": "Antigravity model",
+        "desc": "Blank = the default model of your Antigravity account. The menu lists the account's models, each with its reasoning level.",
+        "placeholder": "Antigravity default"
+      },
       "enable-skills": {
         "label": "Enable Agent Skills",
         "desc": "Serve installed skills to agents over MCP (skill tool + prompts) and to the embedded bot."
