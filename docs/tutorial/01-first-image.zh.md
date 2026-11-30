@@ -12,7 +12,7 @@
 
 在 ComfyUI 桌面版点击 `管理拓展功能`，搜索 `ComfyTV`，版本选择 `每夜`，安装。
 
-![桌面版安装](images/桌面版安装.png)
+![桌面版安装](images/00-0-desktop-install.png)
 
 **方式二：命令行**
 

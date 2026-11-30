@@ -9,7 +9,7 @@
 | 第三课：资产库与参考引用（存入、上传、@图1 @图2） | `03-assets.zh.md` | 完成，8189 实拍 |
 | 第四课：自定义阶段（Custom Stage） | — | 未开始，下一课 |
 
-- 第一课的安装截图由你自己补：桌面版那张 `images/桌面版安装.png` 已有，命令行安装没配图。
+- 第一课的安装截图由你自己补：桌面版那张 `images/00-0-desktop-install.png` 已有，命令行安装没配图。
 - 代码和教程都在 ComfyTV 本地分支 `docs/tutorial-zh-l1-l3`，只有一个 commit，未 push。空分支 `docs/tutorial-zh` 可以删掉。
 
 ## 已定的规矩
