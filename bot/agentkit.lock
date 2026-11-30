@@ -1,8 +1,8 @@
 {
-  "kit": "b0ea9d0",
+  "kit": "16dc37f",
   "files": {
     "_acp.py": "1bd26b981448d8e00f304f02a4009a742335ed8f39c4fffcf1e51cd6e339f43d",
-    "_acp_provider.py": "441f4a3d62af6b7a1a4bb263f107fb2af4870d4df936e49e90cb1d1d6b561d99",
+    "_acp_provider.py": "9eb43965b8892e0bc90cc613625b0c5461332a7a5390e993447ec4dc80497ced",
     "_cli_common.py": "fcde5b33d62b9f91002aa69ff64ce3e92b4b2ef3dabc960e38f44f32e121749c",
     "agent_host.py": "ae3a7111cd08a84ad05b9bac79002a3edf140d3c3f6b8ea50a8d27dd46405124",
     "bot_asks.py": "7b3349bfeadf6884aa0a17f79a97e31961496eee58d7dc8bf892a4d0cc8bf329",

@@ -36,6 +36,8 @@ IMAGE_MIME_TYPES = frozenset({"image/png", "image/jpeg", "image/jpg", "image/web
 VERSION_TIMEOUT_S = 15.0
 SESSION_TIMEOUT_S = 120.0
 CLOSE_TIMEOUT_S = 30.0
+CATALOG_RETRY_S = 300.0
+CATALOG_CHAT = "models"
 CANCEL_GRACE_S = 8.0
 
 _USAGE_KEYS = {
@@ -94,6 +96,8 @@ class AcpProvider(AgentProvider):
         self._home_dir = home_dir
         self._probe_cache: Optional[tuple[float, Optional[list[str]], ProviderStatus]] = None
         self._catalog: list[dict] = []
+        self._catalog_task: Optional[asyncio.Task] = None
+        self._catalog_retry_at = 0.0
         self._live: dict[TurnHandle, list] = {}
 
     def capabilities(self) -> ProviderCaps:
@@ -103,7 +107,58 @@ class AcpProvider(AgentProvider):
         return list(self._catalog)
 
     async def list_models(self) -> list[str]:
+        self._warm_catalog()
         return [row["value"] for row in self._catalog]
+
+    def _warm_catalog(self) -> None:
+        now = time.monotonic()
+        if self._catalog or self._catalog_task is not None or now < self._catalog_retry_at:
+            return
+        self._catalog_retry_at = now + CATALOG_RETRY_S
+        self._catalog_task = asyncio.ensure_future(self._load_catalog())
+
+    async def _load_catalog(self) -> None:
+        try:
+            argv, _ = self._command()
+            if argv is None or not (await self.probe()).available:
+                return
+            launch, _ = await self._launch(TurnRequest(chat_id=CATALOG_CHAT, user_text=""), argv)
+            if launch is None:
+                return
+            await self._read_catalog(launch)
+        finally:
+            self._catalog_task = None
+
+    async def _read_catalog(self, launch: AcpLaunch) -> None:
+        async def ignore(method: str, params: dict) -> None:
+            return None
+
+        transport = AcpTransport(launch.argv, cwd=launch.cwd, env=launch.env,
+                                 on_notification=ignore, on_request=self._on_request)
+        handle = TurnHandle()
+        session_id, closable = "", False
+        try:
+            await transport.start()
+            handle.process = transport.proc
+            caps = (await self._initialize(transport)).get("agentCapabilities") or {}
+            closable = "close" in (caps.get("sessionCapabilities") or {})
+            opened = await transport.request("session/new", {
+                "cwd": launch.session_cwd, "mcpServers": [],
+            }, timeout=SESSION_TIMEOUT_S) or {}
+            session_id = str(opened.get("sessionId") or "")
+            self._catalog = self._catalog_from(opened) or self._catalog
+        except (OSError, AcpError, AcpProcessError) as e:
+            _log.info("[%s/%s] could not read the model list: %s", self._host.label, self.id, e)
+        finally:
+            await self._teardown(handle, transport, session_id if closable else "")
+
+    async def _initialize(self, transport: AcpTransport) -> dict:
+        return await transport.request("initialize", {
+            "protocolVersion": ACP_PROTOCOL_VERSION,
+            "clientInfo": {"name": self._host.name, "version": "1.0"},
+            "clientCapabilities": {"fs": {"readTextFile": False, "writeTextFile": False},
+                                   "terminal": False},
+        }, timeout=SESSION_TIMEOUT_S) or {}
 
     def _mcp_servers(self, launch: AcpLaunch) -> list[dict]:
         if not launch.mcp_url:
@@ -250,13 +305,7 @@ class AcpProvider(AgentProvider):
             return TurnResult(error=coded("agent_start_failed", agent=self.label, detail=str(e)))
         handle.process = transport.proc
 
-        init = await transport.request("initialize", {
-            "protocolVersion": ACP_PROTOCOL_VERSION,
-            "clientInfo": {"name": self._host.name, "version": "1.0"},
-            "clientCapabilities": {"fs": {"readTextFile": False, "writeTextFile": False},
-                                   "terminal": False},
-        }, timeout=SESSION_TIMEOUT_S) or {}
-        caps = init.get("agentCapabilities") or {}
+        caps = (await self._initialize(transport)).get("agentCapabilities") or {}
         image_supported = bool((caps.get("promptCapabilities") or {}).get("image"))
         live[2] = "close" in (caps.get("sessionCapabilities") or {})
 
