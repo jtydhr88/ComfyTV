@@ -31,6 +31,11 @@ MESSAGES: dict[str, str] = {
     "codebuddy_not_found": "CodeBuddy Code was not found. Install it with the installer from the CodeBuddy Code "
                            "docs, or with `npm install -g @tencent-ai/codebuddy-code`.",
     "codebuddy_login": "CodeBuddy is not signed in. Run `codebuddy` in a terminal and sign in with /login.",
+    "opencode_not_found": "OpenCode was not found. Install it with `npm install -g opencode-ai` or the installer "
+                          "from opencode.ai.",
+    "opencode_login": "OpenCode has no model to use. Run `opencode auth login` in a terminal, or connect a "
+                      "provider in OpenCode.",
+    "opencode_model_gone": "The saved OpenCode model is no longer offered. Pick a model again.",
     "local_llm_no_endpoint": "no Local LLM endpoint configured — set the endpoint URL in {settings}",
     "local_llm_no_model": "no model available on the Local LLM endpoint",
     "local_llm_too_many_steps": "too many tool-call iterations",

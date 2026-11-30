@@ -4,7 +4,7 @@ import time
 from dataclasses import dataclass, field
 from typing import Any, Optional
 
-from ._acp import AcpError, AcpProcessError, AcpTransport
+from ._acp import CODE_AGENT_REPORTED, AcpError, AcpProcessError, AcpTransport
 from .agent_host import AgentHost
 from .errors import coded
 from ._cli_common import (
@@ -212,6 +212,9 @@ class AcpProvider(AgentProvider):
     def _note_usage(self, update: dict, usage: dict) -> None:
         pass
 
+    def _update_error(self, update: dict) -> str:
+        return ""
+
     async def _on_update(self, update: dict, emit: EmitFn, names: dict[str, str], prompting: bool) -> None:
         kind = update.get("sessionUpdate")
         call_id = str(update.get("toolCallId") or "")
@@ -276,6 +279,9 @@ class AcpProvider(AgentProvider):
                 update = params.get("update") or {}
                 if live[3]:
                     self._note_usage(update, usage)
+                    failure = self._update_error(update)
+                    if failure:
+                        transport.fail(AcpError(CODE_AGENT_REPORTED, failure))
                 await self._on_update(update, emit, names, live[3])
 
         transport = AcpTransport(launch.argv, cwd=launch.cwd, env=launch.env,
@@ -290,7 +296,8 @@ class AcpProvider(AgentProvider):
         except (AcpError, AcpProcessError) as e:
             if handle.stop_requested:
                 return TurnResult(resume_token=live[1] or None, aborted=True)
-            detail = transport.error_detail()
+            reported = isinstance(e, AcpError) and e.code == CODE_AGENT_REPORTED
+            detail = "" if reported else transport.error_detail()
             text = _error_text(e) + (f" — {detail}" if detail else "")
             return TurnResult(resume_token=live[1] or None,
                               error=coded("agent_failed", agent=self.label, detail=text))
