@@ -65,7 +65,7 @@ ComfyUI LLM 更进一步:连外部服务也不需要 — 推理直接跑在 **Co
 
 ## DeepSeek Harness provider
 
-每轮以 ACP 模式启动一次 `dsh`(DeepSeek Harness 命令行),复用它自己的登录,ComfyTV 不读也不存任何凭据。
+每轮以 ACP 模式启动一次 `dsh`(DeepSeek Harness 命令行),复用它自己的登录,ComfyTV 不读也不存任何凭据。模型列表包含你在 DeepSeek Harness 其他 profile 里添加的提供方的模型。
 
 准备:
 

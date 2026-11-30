@@ -65,7 +65,7 @@ Compared to the Local LLM provider:
 
 ## DeepSeek Harness provider
 
-Each turn starts `dsh` (the DeepSeek Harness command line) in ACP mode and uses its own login; ComfyTV never reads or stores credentials.
+Each turn starts `dsh` (the DeepSeek Harness command line) in ACP mode and uses its own login; ComfyTV never reads or stores credentials. The model list includes the models of the providers you added in your other DeepSeek Harness profiles.
 
 Setup:
 

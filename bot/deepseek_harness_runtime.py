@@ -5,7 +5,9 @@ import re
 import shutil
 import sys
 from pathlib import Path
-from typing import Optional
+from typing import Any, Optional
+
+import yaml
 
 from ._cli_common import base_spawn_env, cmd_shim_argv, decode_console
 from .errors import coded
@@ -56,9 +58,62 @@ def chat_cwd(home: str, chat_id: str) -> Path:
     return path
 
 
-def overlay_entries(prefix: str, route: Optional[tuple[str, str]]) -> list[dict]:
+PROVIDERS_ENTRY_ID = "llm-pi-ai"
+YAML_BOOL_TAG = "tag:yaml.org,2002:bool"
+
+
+class _Tagged:
+    pass
+
+
+class _PatchLoader(yaml.SafeLoader):
+    pass
+
+
+_PatchLoader.yaml_implicit_resolvers = {
+    first: [(tag, pattern) for tag, pattern in resolvers if tag != YAML_BOOL_TAG]
+    for first, resolvers in yaml.SafeLoader.yaml_implicit_resolvers.items()}
+_PatchLoader.add_implicit_resolver(YAML_BOOL_TAG, re.compile(r"^(?:true|True|TRUE|false|False|FALSE)$"), list("tTfF"))
+_PatchLoader.add_multi_constructor("", lambda loader, suffix, node: _Tagged())
+
+
+def _plain(value: Any) -> bool:
+    if isinstance(value, dict):
+        return all(isinstance(k, str) and _plain(v) for k, v in value.items())
+    if isinstance(value, list):
+        return all(_plain(v) for v in value)
+    return value is None or isinstance(value, (str, int, float, bool))
+
+
+def _providers_in(patch: Path) -> dict:
+    try:
+        entries = yaml.load(patch.read_text(encoding="utf-8"), Loader=_PatchLoader)
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        return {}
+    for entry in entries if isinstance(entries, list) else []:
+        if isinstance(entry, dict) and entry.get("id") == PROVIDERS_ENTRY_ID:
+            config = entry.get("config")
+            providers = config.get("providers") if isinstance(config, dict) else None
+            return providers if isinstance(providers, dict) else {}
+    return {}
+
+
+def user_providers(own_profile: str) -> dict:
+    root = profile_dir(own_profile).parent
+    patches = sorted((p for p in root.glob("*/cordis.patch.yml") if p.parent.name != own_profile),
+                     key=lambda p: p.stat().st_mtime)
+    found: dict = {}
+    for patch in patches:
+        for name, config in _providers_in(patch).items():
+            if isinstance(name, str) and isinstance(config, dict) and _plain(config):
+                found[name] = config
+    return found
+
+
+def overlay_entries(prefix: str, route: Optional[tuple[str, str]], providers: Optional[dict] = None) -> list[dict]:
     preset = f"{prefix}-mcp-only"
-    entries: list[dict] = [{
+    entries: list[dict] = [{"id": PROVIDERS_ENTRY_ID, "config": {"providers": providers}}] if providers else []
+    entries += [{
         "id": "permission",
         "config": {
             "presets": {preset: {"sandbox": "danger-full-access",
@@ -74,7 +129,8 @@ def overlay_entries(prefix: str, route: Optional[tuple[str, str]]) -> list[dict]
 
 def write_turn_overlay(prefix: str, cwd: Path, route: Optional[tuple[str, str]]) -> Path:
     target = cwd / f"{prefix}-turn-overlay.yml"
-    target.write_text(json.dumps(overlay_entries(prefix, route), indent=2), encoding="utf-8")
+    entries = overlay_entries(prefix, route, user_providers(f"{prefix}-{TEMPLATE_PROFILE}"))
+    target.write_text(json.dumps(entries, indent=2), encoding="utf-8")
     return target
 
 

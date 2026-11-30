@@ -1,5 +1,5 @@
 {
-  "kit": "8cce3f2",
+  "kit": "b0ea9d0",
   "files": {
     "_acp.py": "1bd26b981448d8e00f304f02a4009a742335ed8f39c4fffcf1e51cd6e339f43d",
     "_acp_provider.py": "441f4a3d62af6b7a1a4bb263f107fb2af4870d4df936e49e90cb1d1d6b561d99",
@@ -11,7 +11,7 @@
     "codex.py": "3907f1228dae73335a7b69ecad0cc82eba4c1e9354b022890e715d3fdf0e16b1",
     "command_relay.py": "e02e1b43f0e097a2371e19f131a71d74ee449cb790ddb6297bd82a38f0a2abc6",
     "deepseek_harness.py": "276bef7b40ad47da532f7adb80c6f6368a86114af11f7f8562e8ae59abbde923",
-    "deepseek_harness_runtime.py": "c0c14cc94fe3e2dae31689cd147b1e59773b6c4142fdd4aee9538dda11fa4f64",
+    "deepseek_harness_runtime.py": "522ac717c58d999d5017335c00bac1e7c948e20ca71ae71d649c5959894a491e",
     "documents.py": "1ddd17ddbf39817fd068de6e39898427eea8f81ba43cba35e6f3a26ed2a0a017",
     "errors.py": "f3a22078b3e3921862354914c325bc88d78b5db3e5c86e6fa1b0c90080721cfc",
     "hermes.py": "9511de73c146ed6671d7d1641d1d8d83cf069d4bffbfa7d60b60a339fbd89ea1",
