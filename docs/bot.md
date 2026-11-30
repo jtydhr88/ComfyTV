@@ -19,7 +19,7 @@ Typical asks:
 
 ## No API keys, by design
 
-The bot does not talk to any cloud model API directly and ComfyTV never stores a key. Instead it drives an **agent CLI already installed on your machine** using that CLI's own login — or, with the Local LLM and ComfyUI LLM providers, a **model running on your own hardware**. Eight providers ship today:
+The bot does not talk to any cloud model API directly and ComfyTV never stores a key. Instead it drives an **agent CLI already installed on your machine** using that CLI's own login — or, with the Local LLM and ComfyUI LLM providers, a **model running on your own hardware**. Nine providers ship today:
 
 | Provider | Install | Sign in | Attachments |
 | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ The bot does not talk to any cloud model API directly and ComfyTV never stores a
 | DeepSeek Harness | `dsh` (DeepSeek Harness command line) | sign in inside the DeepSeek Harness app | images, on vision models |
 | [Hermes](https://github.com/NousResearch/hermes-agent) | Hermes Agent on this machine or another one | configure a model in Hermes (`hermes setup`) | images, on vision models |
 | [CodeBuddy](https://www.workbuddy.ai/docs/cli/installation) | CodeBuddy Code, the engine of WorkBuddy: its installer or `npm install -g @tencent-ai/codebuddy-code` | run `codebuddy`, then `/login` | images |
+| [OpenCode](https://opencode.ai) | `npm install -g opencode-ai`, or the installer from opencode.ai | `opencode auth login`, or connect a provider in OpenCode | images, on vision models |
 | Local LLM | any OpenAI-compatible local server | none — set the endpoint URL in Settings | not yet |
 | ComfyUI LLM | a Qwen3- or Gemma-family checkpoint in `models/text_encoders` | none | not yet |
 
@@ -39,7 +40,7 @@ Prerequisites:
 
 The bar above the chat picks the engine (and, per engine, the model) for new chats; a chat keeps the engine it started with, so switching the engine starts a new chat. A red dot on the engine chip means it is not installed or not signed in — hover it for the reason.
 
-Provider isolation is per-engine: Claude Code runs with a strict per-turn MCP config and a tool whitelist; Codex runs `codex exec` sandboxed to the bot's working directory with shell and web search disabled, every MCP server except ComfyTV's turned off, and its localhost canvas-tool approvals routed through Codex's automatic reviewer (headless runs cannot prompt); Qwen Code runs against a project-scoped `.qwen/settings.json` inside the bot's working directory (ComfyTV MCP server only, built-in shell/file tools excluded); DeepSeek Harness runs `dsh` in ACP mode with a dedicated profile whose built-in tools are all disabled; Hermes runs in ACP mode and keeps its own skills, memory and tools; CodeBuddy runs in ACP mode with its built-in tools removed — your global CLI configuration and the app's own settings are never touched.
+Provider isolation is per-engine: Claude Code runs with a strict per-turn MCP config and a tool whitelist; Codex runs `codex exec` sandboxed to the bot's working directory with shell and web search disabled, every MCP server except ComfyTV's turned off, and its localhost canvas-tool approvals routed through Codex's automatic reviewer (headless runs cannot prompt); Qwen Code runs against a project-scoped `.qwen/settings.json` inside the bot's working directory (ComfyTV MCP server only, built-in shell/file tools excluded); DeepSeek Harness runs `dsh` in ACP mode with a dedicated profile whose built-in tools are all disabled; Hermes runs in ACP mode and keeps its own skills, memory and tools; CodeBuddy runs in ACP mode with its built-in tools removed; OpenCode runs in ACP mode with a per-turn permission config that denies its built-in tools — your global CLI configuration and the app's own settings are never touched.
 
 ## Local LLM provider
 
@@ -111,6 +112,22 @@ Setup:
 - **Attachments**: images.
 - **Files**: the working directory is `comfytv/bot-home-codebuddy` under ComfyUI's user directory.
 
+## OpenCode provider
+
+Each turn starts `opencode` in ACP mode and uses OpenCode's own login and providers; ComfyTV never reads or stores credentials. The 1.x and 2.x lines of OpenCode both work.
+
+Setup:
+
+1. Install OpenCode with `npm install -g opencode-ai` or the installer from opencode.ai, so `opencode` is on PATH.
+2. Run `opencode auth login` in a terminal, or connect a provider in OpenCode.
+
+- **Model and billing**: the model menu lists every model of your OpenCode setup, grouped by provider, including the providers in your own OpenCode config. Blank uses the model selected in OpenCode. Billing follows the provider behind the model.
+- **Tools**: OpenCode's built-in tools (shell, files, web, sub-agents, …) are denied for the turn; only ComfyTV MCP tools are callable.
+- **Sessions**: each chat has one OpenCode session and survives a ComfyTV restart. ACP cannot fork, so these chats cannot be branched.
+- **Attachments**: images, on vision models.
+- **Errors**: a provider error (quota, network, key) ends the turn at once with the provider's message.
+- **Files**: the working directory is `comfytv/bot-home-opencode` under ComfyUI's user directory.
+
 ## Using the panel
 
 - **Canvas**: the bot always works on the tab on screen; switch tabs and it follows.
@@ -125,7 +142,7 @@ Setup:
 
 ## How it works, briefly
 
-CLI providers spawn a fresh headless process per turn and resume the chat's session. DeepSeek Harness, Hermes and CodeBuddy start in ACP mode each turn and resume their session. ComfyTV's database keeps a display mirror of the transcript. Canvas writes still follow MCP rules — an open ComfyTV page executes them, whether it is in Comfy Desktop or a browser.
+CLI providers spawn a fresh headless process per turn and resume the chat's session. DeepSeek Harness, Hermes, CodeBuddy and OpenCode start in ACP mode each turn and resume their session. ComfyTV's database keeps a display mirror of the transcript. Canvas writes still follow MCP rules — an open ComfyTV page executes them, whether it is in Comfy Desktop or a browser.
 
 ## Troubleshooting
 

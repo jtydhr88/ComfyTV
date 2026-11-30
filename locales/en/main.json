@@ -587,6 +587,11 @@
         "desc": "Blank = the model selected in CodeBuddy itself. The list appears after the first chat turn.",
         "placeholder": "CodeBuddy default"
       },
+      "bot-model-opencode": {
+        "label": "OpenCode model",
+        "desc": "Blank = the model selected in OpenCode itself. The menu lists the models of every provider connected in OpenCode.",
+        "placeholder": "OpenCode default"
+      },
       "enable-skills": {
         "label": "Enable Agent Skills",
         "desc": "Serve installed skills to agents over MCP (skill tool + prompts) and to the embedded bot."

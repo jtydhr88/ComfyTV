@@ -22,6 +22,7 @@ from .deepseek_harness import DeepSeekHarnessProvider  # noqa: F401
 from .guide import HOST
 from .hermes import HermesProvider  # noqa: F401
 from .local_llm import LocalLlmProvider  # noqa: F401
+from .opencode import OpenCodeProvider  # noqa: F401
 from .qwen_code import QwenCodeProvider  # noqa: F401
 
 
@@ -45,4 +46,5 @@ register_provider(HermesProvider(host=HOST, home_dir=_home("bot-home-hermes"),
                                  ssh_host=lambda: _setting("bot-hermes-ssh-host"),
                                  profile=lambda: _setting("bot-hermes-profile")))
 register_provider(CodeBuddyProvider(host=HOST, home_dir=_home("bot-home-codebuddy")))
+register_provider(OpenCodeProvider(host=HOST, home_dir=_home("bot-home-opencode")))
 register_provider(LocalLlmProvider(host=HOST, base_url=lambda: _setting("bot-local-llm-url")))

@@ -587,6 +587,11 @@
         "desc": "留空 = 使用 CodeBuddy 自己选定的模型。模型列表在第一次对话后出现。",
         "placeholder": "CodeBuddy 默认"
       },
+      "bot-model-opencode": {
+        "label": "OpenCode 模型",
+        "desc": "留空 = 使用 OpenCode 自己选定的模型。菜单里列出 OpenCode 已接入的各家服务商的模型。",
+        "placeholder": "OpenCode 默认"
+      },
       "enable-skills": {
         "label": "启用 Agent Skills",
         "desc": "把已安装的技能通过 MCP(skill 工具 + prompts)提供给外部 agent 和内嵌 bot。"
