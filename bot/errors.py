@@ -36,6 +36,17 @@ MESSAGES: dict[str, str] = {
     "opencode_login": "OpenCode has no model to use. Run `opencode auth login` in a terminal, or connect a "
                       "provider in OpenCode.",
     "opencode_model_gone": "The saved OpenCode model is no longer offered. Pick a model again.",
+    "antigravity_not_found": "The Antigravity CLI (`agy`) was not found. Install it from antigravity.google, or with "
+                             "`winget install Google.AntigravityCLI` on Windows.",
+    "antigravity_login": "Antigravity is not signed in. Run `agy acp --login` in a terminal, or open `agy` and "
+                         "sign in.",
+    "antigravity_model_gone": "The saved Antigravity model is no longer offered. Pick a model again.",
+    "antigravity_tools_failed": "Antigravity could not be given the tools of this chat: {detail}",
+    "antigravity_agent_fallback": "Antigravity did not load the restricted agent of this chat, so the turn was "
+                                  "stopped before it started.",
+    "antigravity_agent_broken": "Antigravity could not set up its agent: {detail}",
+    "antigravity_unexpected_tool": "Antigravity tried to use a tool it is not allowed to use here ({tool}), so the "
+                                   "turn was stopped.",
     "local_llm_no_endpoint": "no Local LLM endpoint configured — set the endpoint URL in {settings}",
     "local_llm_no_model": "no model available on the Local LLM endpoint",
     "local_llm_too_many_steps": "too many tool-call iterations",
