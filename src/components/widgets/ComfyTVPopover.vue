@@ -12,7 +12,7 @@
         :side="side"
         :align="align"
         :side-offset="6"
-        :collision-padding="{ top: 10, bottom: 10, left: -Infinity, right: -Infinity }"
+        :collision-padding="{ top: 48, bottom: 10, left: -Infinity, right: -Infinity }"
         update-position-strategy="always"
         :style="width ? { width } : undefined"
         @wheel.stop

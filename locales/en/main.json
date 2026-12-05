@@ -890,7 +890,8 @@
     "aperture": "Aperture",
     "empty": "Pick a camera, lens, focal length or aperture to build a cinematic suffix.",
     "insert": "Insert into prompt",
-    "clear": "Clear"
+    "clear": "Clear",
+    "auto": "Auto"
   },
   "imageRefs": {
     "title": "Asset references",
@@ -2205,6 +2206,111 @@
   "promptUpstream": {
     "connected": "{n} connected text input(s) will be appended to this prompt at run",
     "pending": "(upstream not run yet)"
+  },
+  "promptTools": {
+    "helper": "Helper",
+    "looks": "Style",
+    "moves": "Moves",
+    "camera": "Camera",
+    "parse": "Mentions",
+    "save": "Save",
+    "entries": "Entries"
+  },
+  "promptMoves": {
+    "open": "Camera moves — add a move or an angle to the prompt",
+    "search": "Search camera moves",
+    "group": {
+      "move": "Moves",
+      "angle": "Angles"
+    },
+    "empty": "No matching camera move.",
+    "move": {
+      "static": "Static",
+      "pushIn": "Push in",
+      "pullOut": "Pull out",
+      "panLeft": "Pan left",
+      "panRight": "Pan right",
+      "tiltUp": "Tilt up",
+      "tiltDown": "Tilt down",
+      "orbit": "Orbit",
+      "tracking": "Tracking",
+      "crane": "Crane",
+      "handheld": "Handheld",
+      "truckLeft": "Truck left",
+      "truckRight": "Truck right",
+      "craneDown": "Crane down",
+      "pedestalUp": "Pedestal up",
+      "dollyZoom": "Dolly zoom",
+      "arc": "Arc",
+      "followBehind": "Follow behind",
+      "aerial": "Aerial",
+      "fpv": "FPV flight"
+    },
+    "angle": {
+      "birdEye": "High angle",
+      "level": "Eye level",
+      "overShoulder": "Over the shoulder",
+      "wormEye": "Low angle"
+    }
+  },
+  "promptLooks": {
+    "open": "Style library — add a film look to the prompt",
+    "group": {
+      "photo": "Photography",
+      "anime": "Anime & games",
+      "illustration": "Illustration",
+      "cg": "3D animation"
+    },
+    "look": {
+      "natural": "Natural Realism",
+      "storybook": "Storybook Symmetry",
+      "noir": "Film Noir",
+      "documentary": "Observational Documentary",
+      "coming-of-age": "Coming-of-Age Summer",
+      "wuxia-epic": "Wuxia Epic",
+      "palace": "Palace Splendour",
+      "cloud-realm": "Cloud-Realm Fantasy",
+      "neon-alley": "Neon Alley 90s",
+      "shanghai-intrigue": "Old Shanghai Intrigue",
+      "faded-eighties": "Faded Eighties",
+      "glass-city": "Glass City Drama",
+      "ancestral-horror": "Ancestral Hall Horror",
+      "dust-wasteland": "Dust Storm Wasteland",
+      "cold-scifi": "Cold Light Sci-Fi",
+      "cyberpunk": "Cyberpunk City",
+      "anime-cel": "Japanese Cel Animation",
+      "painted-animation": "Hand-Painted Animation",
+      "ink-wash": "Ink-Wash Animation",
+      "watercolor": "Delicate Watercolour",
+      "fantasy-3d": "3D Fantasy Animation",
+      "family-3d": "Family 3D Animation",
+      "claymation": "Stop-Motion Claymation"
+    },
+    "desc": {
+      "natural": "True-to-life colour and skin, soft window daylight, a 35mm lens at eye level, moderate depth of field, clean detail with no stylisation.",
+      "storybook": "Flat frontal staging mirrored around the centre; pastel sets with a few saturated accents; even soft light with almost no shadow; a wide lens at deep focus.",
+      "noir": "High-contrast black and white; one hard low side key with window-blind shadows over walls and faces; smoke and haze, inky blacks, deep focus, fine grain.",
+      "documentary": "Available light only; handheld 35mm that follows the action and catches unposed moments; true, muted colour, mild grain and motion blur.",
+      "coming-of-age": "Warm late-afternoon backlight, lens flare and glowing hair; soft pastel-warm grade; 50mm at shallow depth; gentle 16mm grain.",
+      "wuxia-epic": "Painterly low-saturation jade and ink tones with one warm accent; drifting mist and backlit haze; wind in hair and clothes; diffuse overcast light; long anamorphic flares.",
+      "palace": "Rich lacquer red, gold and jade colour scheme; warm low practical light with a golden glow falling off into deep shadow; 85mm portrait lens, glossy opulent finish.",
+      "cloud-realm": "Ethereal look in luminous silk white and pale cyan; soft mist and drifting glowing particles; high-key diffusion with bloom; airy and weightless.",
+      "neon-alley": "Wet streets reflecting neon; green and magenta spill light on faces; smeared motion blur; wide handheld close to the face; heavy grain.",
+      "shanghai-intrigue": "1930s suits and qipao; smoky interiors lit by tungsten lamps; deep shadows; sepia and teal grade; 40mm anamorphic, restrained camera.",
+      "faded-eighties": "Warm faded stock with soft halation; mint green walls with red accents; overcast light through net curtains; 35mm grain, slightly soft vintage glass.",
+      "glass-city": "Glass towers at blue hour; cool steel blue and neutral grade with warm skin; clean soft key; 50mm shallow depth, polished digital image.",
+      "ancestral-horror": "Dim candlelit wooden halls with paper charms and faded red lanterns; sickly green-yellow tint; underexposed with crushed shadows; wide lens close to faces.",
+      "dust-wasteland": "Dust-choked orange sky, bleached sand and rust; harsh hazy top light; desaturated warm grade; long lens compressing heat shimmer; gritty texture.",
+      "cold-scifi": "Cold cyan-white light from practical strips; hard clean surfaces; haze in the air; symmetrical framing; clean deep blacks, large-format sharpness.",
+      "cyberpunk": "Megastructures and holographic billboards; rain-soaked streets; magenta and cyan neon against deep blue shadow; volumetric haze; wide anamorphic lens.",
+      "anime-cel": "Clean confident line art, flat cel shading with one hard shadow tone, bright saturated colour, painted skies, large expressive eyes.",
+      "painted-animation": "Soft gouache and watercolour backgrounds full of greenery, gentle line art, warm natural palette, cosy and whimsical.",
+      "ink-wash": "Brush strokes and ink gradients on rice paper, mostly black ink with pale vermilion and indigo washes, flat staging, wide empty paper.",
+      "watercolor": "Transparent washes bleeding into each other, visible paper texture, soft edges, light pencil underdrawing, airy pastel palette with paper left white.",
+      "fantasy-3d": "Stylised characters with detailed hair and cloth, soft subsurface skin, volumetric god rays through haze, saturated fantasy colour, cinematic shallow depth.",
+      "family-3d": "Rounded appealing shapes, soft global illumination and bounce light, cheerful saturated colour, smooth subsurface materials, gentle depth of field.",
+      "claymation": "Characters and props as handmade plasticine models with thumbprints, miniature handcrafted sets, warm practical light, shallow macro depth, uneven tactile textures."
+    }
   },
   "promptSave": {
     "open": "Save this prompt as a reusable asset (Entries → Prompts)",

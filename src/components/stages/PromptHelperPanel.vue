@@ -1,16 +1,16 @@
 <template>
-  <div class="ctv:flex ctv:flex-col ctv:gap-2 ctv:mt-1 ctv:p-2 ctv:rounded ctv:text-xs
+  <div class="ctv:flex ctv:flex-col ctv:gap-3 ctv:mt-1 ctv:p-3 ctv:rounded-lg ctv:text-sm
               ctv:bg-interface-menu-surface ctv:text-base-foreground
               ctv:border ctv:border-border-default">
     <div
       v-for="group in groups"
       :key="group.key"
-      class="ctv:flex ctv:flex-col ctv:gap-1"
+      class="ctv:flex ctv:flex-col ctv:gap-1.5"
     >
-      <span class="ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground">
+      <span class="ctv:text-xs ctv:text-muted-foreground">
         {{ $t(group.key) }}
       </span>
-      <div class="ctv:flex ctv:flex-wrap ctv:gap-1">
+      <div class="ctv:flex ctv:flex-wrap ctv:gap-1.5">
         <button
           v-for="m in group.modules"
           :key="m.id"
@@ -38,7 +38,7 @@ defineEmits<{
 }>()
 
 const CHIP_BASE = 'ctv:inline-flex ctv:items-center ctv:cursor-pointer ctv:[font-family:inherit]'
-  + ' ctv:rounded-full ctv:border ctv:py-0.5 ctv:px-2 ctv:text-2xs ctv:transition-colors'
+  + ' ctv:rounded-full ctv:border ctv:py-1 ctv:px-2.5 ctv:text-xs ctv:transition-colors'
 
 function chipClass(active: boolean): string {
   return CHIP_BASE + (active
@@ -48,7 +48,7 @@ function chipClass(active: boolean): string {
 }
 
 const templateClass = 'ctv:inline-flex ctv:items-center ctv:cursor-pointer ctv:[font-family:inherit]'
-  + ' ctv:rounded ctv:border ctv:py-0.5 ctv:px-2 ctv:text-2xs ctv:transition-colors'
+  + ' ctv:rounded ctv:border ctv:py-1 ctv:px-2.5 ctv:text-xs ctv:transition-colors'
   + ' ctv:bg-secondary-background ctv:border-border-default ctv:text-base-foreground'
   + ' ctv:hover:bg-primary-background/20 ctv:hover:border-primary-background/50'
   + ' ctv:hover:text-primary-background'

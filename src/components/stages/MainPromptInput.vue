@@ -14,54 +14,48 @@
       <div class="ctv:text-muted-foreground ctv:whitespace-pre-wrap ctv:break-words ctv:line-clamp-2">{{ upstreamTextPreview }}</div>
     </div>
     <EditorContent :editor="editor" class="comfytv-prompt-editor" />
-    <div class="ctv:flex ctv:gap-1 ctv:mt-1">
-      <ComfyTVPopover v-model:open="helperOpen" width="320px">
+    <div class="ctv:flex ctv:flex-wrap ctv:gap-1.5 ctv:mt-1.5">
+      <ComfyTVPopover v-model:open="helperOpen" width="420px">
         <template #trigger>
-          <button
-            type="button"
-            :class="[iconBtnClass, helperOpen
-              ? 'ctv:bg-primary-background/20 ctv:border-primary-background/50 ctv:text-primary-background'
-              : 'ctv:bg-secondary-background ctv:border-border-default ctv:text-muted-foreground ctv:hover:bg-secondary-background-hover ctv:hover:text-base-foreground']"
-            :title="$t('promptHelper.open')"
-          ><i class="pi pi-sparkles" /></button>
+          <PromptToolButton icon="pi-sparkles" :label="$t('promptTools.helper')" :title="$t('promptHelper.open')" :active="helperOpen" />
         </template>
         <PromptHelperPanel :groups="helper.groups" :is-active="helper.isActive" @apply="helper.apply" />
       </ComfyTVPopover>
-      <ComfyTVPopover v-model:open="cameraOpen" width="320px">
+      <ComfyTVPopover v-model:open="looksOpen" width="640px">
         <template #trigger>
-          <button
-            type="button"
-            :class="[iconBtnClass, cameraOpen
-              ? 'ctv:bg-primary-background/20 ctv:border-primary-background/50 ctv:text-primary-background'
-              : 'ctv:bg-secondary-background ctv:border-border-default ctv:text-muted-foreground ctv:hover:bg-secondary-background-hover ctv:hover:text-base-foreground']"
-            :title="$t('cameraPrompt.open')"
-          ><i class="pi pi-video" /></button>
+          <PromptToolButton icon="pi-palette" :label="$t('promptTools.looks')" :title="$t('promptLooks.open')" :active="looksOpen" />
+        </template>
+        <PresetLibraryPanel :modules="LOOK_MODULES" :is-active="helper.isActive" :columns="4" sections @apply="onLook" />
+      </ComfyTVPopover>
+      <ComfyTVPopover v-model:open="movesOpen" width="460px">
+        <template #trigger>
+          <PromptToolButton icon="pi-video" :label="$t('promptTools.moves')" :title="$t('promptMoves.open')" :active="movesOpen" />
+        </template>
+        <PresetLibraryPanel
+          :modules="MOVE_MODULES"
+          :is-active="helper.isActive"
+          :search-placeholder="$t('promptMoves.search')"
+          :empty-text="$t('promptMoves.empty')"
+          @apply="helper.apply"
+        />
+      </ComfyTVPopover>
+      <ComfyTVPopover v-model:open="cameraOpen" width="560px">
+        <template #trigger>
+          <PromptToolButton icon="pi-camera" :label="$t('promptTools.camera')" :title="$t('cameraPrompt.open')" :active="cameraOpen" />
         </template>
         <CameraPromptPanel @insert="onCameraInsert" />
       </ComfyTVPopover>
-      <button
-        type="button"
-        :class="[iconBtnClass,
-          'ctv:bg-secondary-background ctv:border-border-default ctv:text-muted-foreground ctv:hover:bg-secondary-background-hover ctv:hover:text-base-foreground']"
-        :title="$t('mention.parse')"
-        @click="onParseMentions"
-      ><i class="pi pi-at" /></button>
-      <ComfyTVPopover v-model:open="saveOpen" width="260px" @update:open="onSaveToggle">
+      <PromptToolButton icon="pi-at" :label="$t('promptTools.parse')" :title="$t('mention.parse')" @click="onParseMentions" />
+      <ComfyTVPopover v-model:open="saveOpen" width="340px" @update:open="onSaveToggle">
         <template #trigger>
-          <button
-            type="button"
-            :class="[iconBtnClass, saveOpen
-              ? 'ctv:bg-primary-background/20 ctv:border-primary-background/50 ctv:text-primary-background'
-              : 'ctv:bg-secondary-background ctv:border-border-default ctv:text-muted-foreground ctv:hover:bg-secondary-background-hover ctv:hover:text-base-foreground']"
-            :title="$t('promptSave.open')"
-          ><i class="pi pi-bookmark" /></button>
+          <PromptToolButton icon="pi-bookmark" :label="$t('promptTools.save')" :title="$t('promptSave.open')" :active="saveOpen" />
         </template>
-        <div class="ctv:p-2 ctv:flex ctv:flex-col ctv:gap-1.5
-                    ctv:bg-interface-menu-surface ctv:border ctv:border-border-default ctv:rounded">
-          <span class="ctv:text-2xs ctv:text-muted-foreground">{{ $t('promptSave.hint') }}</span>
+        <div class="ctv:p-3 ctv:flex ctv:flex-col ctv:gap-2
+                    ctv:bg-interface-menu-surface ctv:border ctv:border-border-default ctv:rounded-lg">
+          <span class="ctv:text-xs ctv:leading-snug ctv:text-muted-foreground">{{ $t('promptSave.hint') }}</span>
           <input
             v-model="saveLabel"
-            class="ctv:h-6 ctv:box-border ctv:px-2 ctv:rounded-sm ctv:text-xs ctv:[font-family:inherit]
+            class="ctv:h-8 ctv:box-border ctv:px-2 ctv:rounded ctv:text-sm ctv:[font-family:inherit]
                    ctv:bg-interface-panel-surface ctv:border ctv:border-border-subtle ctv:text-base-foreground
                    ctv:placeholder:text-muted-foreground ctv:focus-visible:outline-none ctv:focus:border-border-default"
             :placeholder="$t('promptSave.labelPlaceholder')"
@@ -69,7 +63,7 @@
             @keydown.enter.prevent="onSavePrompt"
             @keydown.escape="saveOpen = false"
           />
-          <span v-if="saveError" class="ctv:text-2xs ctv:text-destructive-background">{{ saveError }}</span>
+          <span v-if="saveError" class="ctv:text-xs ctv:text-destructive-background">{{ saveError }}</span>
           <div class="ctv:flex ctv:justify-end ctv:gap-1.5">
             <button :class="saveBtnClass" :disabled="!canSavePrompt" @click="onSavePrompt">
               {{ $t('promptSave.save') }}
@@ -77,15 +71,9 @@
           </div>
         </div>
       </ComfyTVPopover>
-      <ComfyTVPopover v-model:open="entriesOpen" width="300px">
+      <ComfyTVPopover v-model:open="entriesOpen" width="520px">
         <template #trigger>
-          <button
-            type="button"
-            :class="[iconBtnClass, entriesOpen
-              ? 'ctv:bg-primary-background/20 ctv:border-primary-background/50 ctv:text-primary-background'
-              : 'ctv:bg-secondary-background ctv:border-border-default ctv:text-muted-foreground ctv:hover:bg-secondary-background-hover ctv:hover:text-base-foreground']"
-            :title="$t('promptEntries.open')"
-          ><i class="pi pi-book" /></button>
+          <PromptToolButton icon="pi-book" :label="$t('promptTools.entries')" :title="$t('promptEntries.open')" :active="entriesOpen" />
         </template>
         <EntriesQuickPanel @insert="onEntryInsert" />
       </ComfyTVPopover>
@@ -103,6 +91,8 @@ import 'tippy.js/dist/tippy.css'
 import type { Entry } from '@/api/schemas'
 import type { CameraSelection } from '@/composables/stages/cameraControlCatalog'
 import { CAMERA_BUILDER } from '@/composables/stages/promptModules/builders'
+import { LOOK_MODULES, MOVE_MODULES, pickLook } from '@/composables/stages/promptModules/presetLibrary'
+import type { PromptModule } from '@/composables/stages/promptModules/types'
 import { nonSlotMentionLabels, normalizeMentionText } from '@/composables/stages/imageSlotMentions'
 import { inlineContentFromText, upstreamTextInputs, useMainPromptInput } from '@/composables/stages/useMainPromptInput'
 import { usePromptModules } from '@/composables/stages/usePromptModules'
@@ -116,7 +106,9 @@ import ComfyTVPopover from '@/components/widgets/ComfyTVPopover.vue'
 import CameraPromptPanel from './CameraPromptPanel.vue'
 import EntriesQuickPanel from './EntriesQuickPanel.vue'
 import MentionList from './MentionList.vue'
+import PresetLibraryPanel from './PresetLibraryPanel.vue'
 import PromptHelperPanel from './PromptHelperPanel.vue'
+import PromptToolButton from './PromptToolButton.vue'
 
 const props = defineProps<{ node?: LGraphNode }>()
 
@@ -137,6 +129,13 @@ const upstreamTextPreview = computed(() =>
 
 const helperOpen = ref(false)
 const helper = usePromptModules(() => promptText.value, applyPromptText)
+
+const looksOpen = ref(false)
+function onLook(m: PromptModule) {
+  applyPromptText(pickLook(promptText.value, m))
+}
+
+const movesOpen = ref(false)
 
 const cameraOpen = ref(false)
 function onCameraInsert(selection: CameraSelection) {
@@ -201,11 +200,8 @@ async function onSavePrompt() {
   }
 }
 
-const iconBtnClass = 'ctv:inline-flex ctv:items-center ctv:justify-center ctv:size-5 ctv:cursor-pointer'
-  + ' ctv:rounded-sm ctv:border ctv:text-2xs ctv:leading-none ctv:[font-family:inherit] ctv:transition-colors'
-
 const saveBtnClass = 'ctv:inline-flex ctv:items-center ctv:justify-center ctv:gap-1 ctv:cursor-pointer'
-  + ' ctv:h-6 ctv:rounded-sm ctv:px-2 ctv:text-xs ctv:font-medium ctv:border-none ctv:transition-colors'
+  + ' ctv:h-7 ctv:rounded ctv:px-3 ctv:text-xs ctv:font-medium ctv:border-none ctv:transition-colors'
   + ' ctv:bg-primary-background ctv:text-base-foreground ctv:hover:bg-primary-background-hover'
   + ' ctv:disabled:pointer-events-none ctv:disabled:opacity-50'
 </script>

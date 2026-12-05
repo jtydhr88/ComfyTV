@@ -155,3 +155,5 @@ Stages that take images also have an **Image references** strip: pin images from
 ### Prompt helper
 
 The ✨ **prompt helper** on generator cards offers quick starters (portrait, landscape, product, …), templates (storyboard grid, character sheet, mood board, upscale), and enhancement tags grouped by quality / lighting / mood / style — one click appends them to the prompt.
+
+The row under the prompt box also has **Style** (a library of film looks with preview pictures; picking one replaces the look already in the prompt), **Moves** (camera moves with animated previews, plus camera angles, searchable), **Camera** (four wheels for camera body, lens, focal length and aperture) and **Entries** (your saved entries as cards). Click a card to add it to the prompt, click it again to take it out.
