@@ -112,6 +112,7 @@ from .geometry import (
     LineArtStage, MeshOpStage, MeshPrimitiveStage, MeshBooleanStage, MeshBakeMapsStage,
 )
 from .scene3d import Scene3DStage
+from .director3d import Director3DStage
 from .blender import BlenderSceneStage, BlenderCameraStage, BlenderAnimationStage
 from .layer_editor import LayerEditorStage
 from .poster import PosterStage
@@ -182,6 +183,7 @@ def stage_classes() -> list:
         MeshOpStage, MeshPrimitiveStage, MeshBooleanStage, MeshBakeMapsStage,
         LineArtStage,
         Scene3DStage,
+        Director3DStage,
         BlenderSceneStage, BlenderCameraStage, BlenderAnimationStage,
         LayerEditorStage,
         PosterStage,

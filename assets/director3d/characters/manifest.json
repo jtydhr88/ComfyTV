@@ -1,0 +1,230 @@
+[
+  {
+    "id": "lin-wan",
+    "style": "realistic",
+    "voice": "zf_xiaobei",
+    "attrs": {
+      "gender": "female",
+      "age": "young",
+      "region": "eastAsia",
+      "era": "present",
+      "build": "slim",
+      "hair": "black"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  },
+  {
+    "id": "kofi-mensah",
+    "style": "realistic",
+    "voice": "bm_george",
+    "attrs": {
+      "gender": "male",
+      "age": "middle",
+      "region": "africa",
+      "era": "present",
+      "build": "athletic",
+      "hair": "black"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  },
+  {
+    "id": "shen-yuanzhi",
+    "style": "realistic",
+    "voice": "b-elder",
+    "attrs": {
+      "gender": "male",
+      "age": "senior",
+      "region": "eastAsia",
+      "era": "ancient",
+      "build": "slim",
+      "hair": "white"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  },
+  {
+    "id": "elena-varga",
+    "style": "realistic",
+    "voice": "b-oldlady",
+    "attrs": {
+      "gender": "female",
+      "age": "senior",
+      "region": "western",
+      "era": "present",
+      "build": "standard",
+      "hair": "white"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  },
+  {
+    "id": "tao-xiaoyu",
+    "style": "realistic",
+    "voice": "b-child",
+    "attrs": {
+      "gender": "female",
+      "age": "child",
+      "region": "eastAsia",
+      "era": "present",
+      "build": "slim",
+      "hair": "black"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  },
+  {
+    "id": "rania-haddad",
+    "style": "realistic",
+    "voice": "bf_emma",
+    "attrs": {
+      "gender": "female",
+      "age": "young",
+      "region": "middleEast",
+      "era": "modern",
+      "build": "athletic",
+      "hair": "brown"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  },
+  {
+    "id": "ren-aoba",
+    "style": "anime",
+    "voice": "b-youth",
+    "attrs": {
+      "gender": "male",
+      "age": "teen",
+      "region": "eastAsia",
+      "era": "future",
+      "build": "slim",
+      "hair": "other"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  },
+  {
+    "id": "bai-qingshuang",
+    "style": "anime",
+    "voice": "zf_xiaoxiao",
+    "attrs": {
+      "gender": "female",
+      "age": "young",
+      "region": "eastAsia",
+      "era": "ancient",
+      "build": "slim",
+      "hair": "black"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  },
+  {
+    "id": "pip",
+    "style": "3d",
+    "voice": "zf_xiaoyi",
+    "attrs": {
+      "gender": "neutral",
+      "age": "child",
+      "region": "other",
+      "era": "ancient",
+      "build": "full",
+      "hair": "other"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  },
+  {
+    "id": "bolt-9",
+    "style": "3d",
+    "voice": "am_michael",
+    "attrs": {
+      "gender": "neutral",
+      "age": "young",
+      "region": "other",
+      "era": "future",
+      "build": "standard",
+      "hair": "other"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  },
+  {
+    "id": "granny-mo",
+    "style": "illustrated",
+    "voice": "b-granny",
+    "attrs": {
+      "gender": "female",
+      "age": "senior",
+      "region": "eastAsia",
+      "era": "modern",
+      "build": "full",
+      "hair": "white"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  },
+  {
+    "id": "oscar-fennel",
+    "style": "3d",
+    "voice": "am_adam",
+    "attrs": {
+      "gender": "male",
+      "age": "middle",
+      "region": "western",
+      "era": "present",
+      "build": "full",
+      "hair": "red"
+    },
+    "files": {
+      "full": "full.webp",
+      "avatar": "avatar.webp",
+      "expression": "expression.webp",
+      "turnaround": "turnaround.webp"
+    }
+  }
+]

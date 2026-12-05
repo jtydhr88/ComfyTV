@@ -229,6 +229,10 @@ def _ensure_comfyui_stubs():
         comfy_mod.utils = utils_mod
         comfy_mod.model_management = mm_mod
 
+    if "comfy.cli_args" not in sys.modules:
+        sys.modules["comfy"].cli_args = _make_module("comfy.cli_args", args=types.SimpleNamespace(
+            listen="127.0.0.1", port=8188, tls_keyfile=None, tls_certfile=None))
+
     if "app" not in sys.modules:
         _make_module("app")
         app_database = _make_module("app.database")

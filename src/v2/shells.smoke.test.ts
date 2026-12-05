@@ -17,6 +17,9 @@ vi.mock('@/components/stages/RelightStageCard.vue', () => ({
 vi.mock('@/components/stages/Scene3DStageCard.vue', () => ({
   default: defineComponent({ name: 'Scene3DStub', render: () => null }),
 }))
+vi.mock('@/director3d/Director3dNode.vue', () => ({
+  default: defineComponent({ name: 'Director3dStub', render: () => null }),
+}))
 vi.mock('@/components/dialog/ComfyTVDialog.vue', () => ({
   default: defineComponent({ name: 'DialogStub', render: () => null }),
 }))
@@ -53,6 +56,7 @@ import '@/v2/videoFxToolConfigs'
 import '@/v2/audioFxV2'
 import '@/v2/richV2'
 import '@/v2/scene3dV2'
+import '@/v2/director3dV2'
 import '@/v2/relightV2'
 import '@/v2/loadersV2'
 import '@/v2/generatorV2'
@@ -163,6 +167,7 @@ const SHELL_META: Record<string, Meta> = {
   'ComfyTV.FXChainStage': { kind: 'video' },
   'ComfyTV.RelightStage': { kind: 'image', variant: 'loader' },
   'ComfyTV.Scene3DStage': { kind: 'image', variant: 'loader' },
+  'ComfyTV.Director3DStage': { kind: 'image', variant: 'loader' },
   'ComfyTV.TextLoaderStage': { kind: 'text', variant: 'loader' },
   'ComfyTV.ImageLoaderStage': { kind: 'image', variant: 'loader' },
   'ComfyTV.VideoLoaderStage': { kind: 'video', variant: 'loader' },

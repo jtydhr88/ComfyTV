@@ -32,6 +32,7 @@ import DirectorStageCard from '@/components/stages/DirectorStageCard.vue'
 import OutpaintStageCard from '@/components/stages/OutpaintStageCard.vue'
 import StoryboardStageCard from '@/components/stages/StoryboardStageCard.vue'
 import Scene3DStageCard from '@/components/stages/Scene3DStageCard.vue'
+import Director3DStageCard from '@/components/stages/Director3DStageCard.vue'
 import BlenderSceneStageCard from '@/components/stages/BlenderSceneStageCard.vue'
 import BlenderCameraStageCard from '@/components/stages/BlenderCameraStageCard.vue'
 import LayerEditorStageCard from '@/components/stages/LayerEditorStageCard.vue'
@@ -229,6 +230,7 @@ export const RICH_STAGE_CARDS: Record<string, any> = {
   'ComfyTV.OutpaintStage':            OutpaintStageCard,
   'ComfyTV.StoryboardStage':          StoryboardStageCard,
   'ComfyTV.Scene3DStage':             Scene3DStageCard,
+  'ComfyTV.Director3DStage':          Director3DStageCard,
   'ComfyTV.BlenderSceneStage':        BlenderSceneStageCard,
   'ComfyTV.BlenderCameraStage':       BlenderCameraStageCard,
   'ComfyTV.BlenderAnimationStage':    BlenderCameraStageCard,
@@ -378,6 +380,7 @@ export const RICH_STAGE_MIN_HEIGHTS: Record<string, number> = {
   'ComfyTV.ImageConcatStage':         560,
   'ComfyTV.OutpaintStage':            620,
   'ComfyTV.Scene3DStage':             640,
+  'ComfyTV.Director3DStage':          360,
   'ComfyTV.BlenderSceneStage':        720,
   'ComfyTV.LayerEditorStage':         680,
   'ComfyTV.StoryboardEditorStage':    780,

@@ -186,6 +186,7 @@ STAGE_META: dict[str, dict] = {
     'AssetAudioLoaderStage':        {'kind': 'audio',       'variant': 'loader'},
     'AssetTextLoaderStage':         {'kind': 'text',        'variant': 'loader'},
     'Scene3DStage':                 {'kind': 'image',       'variant': 'loader'},
+    'Director3DStage':              {'kind': 'image',       'variant': 'loader'},
     'LayerEditorStage':             {'kind': 'image',       'variant': 'loader'},
     'StoryboardEditorStage':        {'kind': 'image',       'variant': 'loader'},
     'MaterialStage':                {'kind': 'material',     'workflow_kind': 'material-estimate'},

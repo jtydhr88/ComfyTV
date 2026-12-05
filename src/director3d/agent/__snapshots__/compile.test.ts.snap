@@ -1,0 +1,1272 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`compile: animation > writes camera keys and preset moves on the main track 1`] = `
+[
+  {
+    "id": "director-main-camera-track",
+    "interpolation": "linear",
+    "keyframes": [
+      {
+        "fov": 55,
+        "lookAt": {
+          "x": 1,
+          "y": 1.2,
+          "z": 0,
+        },
+        "position": {
+          "x": 1,
+          "y": 1.45,
+          "z": 6,
+        },
+        "time": 0,
+      },
+      {
+        "fov": 40,
+        "lookAt": {
+          "x": 1,
+          "y": 1.2,
+          "z": 0,
+        },
+        "position": {
+          "x": 1,
+          "y": 0.25,
+          "z": 2.6,
+        },
+        "time": 3,
+      },
+      {
+        "fov": 40,
+        "lookAt": {
+          "x": 1,
+          "y": 1.2,
+          "z": 0,
+        },
+        "position": {
+          "x": -1.6,
+          "y": 0.25,
+          "z": 0,
+        },
+        "time": 3.75,
+      },
+      {
+        "fov": 40,
+        "lookAt": {
+          "x": 1,
+          "y": 1.2,
+          "z": 0,
+        },
+        "position": {
+          "x": 1,
+          "y": 0.25,
+          "z": -2.6,
+        },
+        "time": 4.5,
+      },
+      {
+        "fov": 40,
+        "lookAt": {
+          "x": 1,
+          "y": 1.2,
+          "z": 0,
+        },
+        "position": {
+          "x": 3.6,
+          "y": 0.25,
+          "z": -0,
+        },
+        "time": 5.25,
+      },
+      {
+        "fov": 40,
+        "lookAt": {
+          "x": 0.4,
+          "y": 1.2,
+          "z": 2,
+        },
+        "position": {
+          "x": 1,
+          "y": 0.25,
+          "z": 2.6,
+        },
+        "time": 6,
+      },
+      {
+        "fov": 40,
+        "lookAt": {
+          "x": 2,
+          "y": 1.2,
+          "z": 2,
+        },
+        "position": {
+          "x": 2.39,
+          "y": 0.583,
+          "z": 2.39,
+        },
+        "time": 10,
+      },
+    ],
+    "name": "d3t.mainCamera",
+    "targetId": "director-main-camera",
+  },
+]
+`;
+
+exports[`compile: animation > writes character tracks with poses, paths and walk cycles 1`] = `
+{
+  "activeCameraTrackId": null,
+  "cameraTracks": [],
+  "characterTracks": [
+    {
+      "autoWalk": true,
+      "id": "000004ab",
+      "interpolation": "linear",
+      "motionClips": [
+        {
+          "end": 6,
+          "id": "000005ab",
+          "motion": "walk",
+          "start": 0,
+        },
+      ],
+      "poseKeyframes": [
+        {
+          "jointAngles": {
+            "body": {
+              "bend": 0,
+              "tilt": 0,
+              "turn": 0,
+            },
+            "head": {
+              "nod": -10,
+              "tilt": 0,
+              "turn": 0,
+            },
+            "l_arm": {
+              "raise": -5,
+              "straddle": 12,
+              "turn": 0,
+            },
+            "l_elbow": {
+              "bend": 15,
+            },
+            "l_knee": {
+              "bend": 0,
+            },
+            "l_leg": {
+              "raise": 0,
+              "straddle": 0,
+              "turn": 0,
+            },
+            "r_arm": {
+              "raise": -5,
+              "straddle": 14,
+              "turn": 0,
+            },
+            "r_elbow": {
+              "bend": 15,
+            },
+            "r_knee": {
+              "bend": 0,
+            },
+            "r_leg": {
+              "raise": 0,
+              "straddle": 0,
+              "turn": 0,
+            },
+            "torso": {
+              "bend": 2,
+              "tilt": 0,
+              "turn": 0,
+            },
+          },
+          "time": 0,
+        },
+        {
+          "jointAngles": {
+            "body": {
+              "bend": -5,
+              "tilt": 0,
+              "turn": 0,
+            },
+            "head": {
+              "nod": -5,
+              "tilt": 0,
+              "turn": 0,
+            },
+            "l_arm": {
+              "raise": 0,
+              "straddle": 8,
+              "turn": 6,
+            },
+            "l_elbow": {
+              "bend": 80,
+            },
+            "l_knee": {
+              "bend": 90,
+            },
+            "l_leg": {
+              "raise": 90,
+              "straddle": 5,
+              "turn": 0,
+            },
+            "r_arm": {
+              "raise": 0,
+              "straddle": 15,
+              "turn": 16,
+            },
+            "r_elbow": {
+              "bend": 80,
+            },
+            "r_knee": {
+              "bend": 90,
+            },
+            "r_leg": {
+              "raise": 90,
+              "straddle": 5,
+              "turn": 0,
+            },
+            "torso": {
+              "bend": 5,
+              "tilt": 0,
+              "turn": 0,
+            },
+          },
+          "time": 6,
+        },
+      ],
+      "targetId": "000002ab",
+      "transformKeyframes": [
+        {
+          "position": {
+            "x": 0,
+            "y": 0,
+            "z": 2,
+          },
+          "rotation": {
+            "x": 0,
+            "y": 0,
+            "z": 0,
+          },
+          "time": 0,
+        },
+        {
+          "position": {
+            "x": 2,
+            "y": 0,
+            "z": 0,
+          },
+          "rotation": undefined,
+          "time": 6,
+        },
+      ],
+    },
+    {
+      "autoWalk": false,
+      "id": "000006ab",
+      "interpolation": "catmullRom",
+      "motionClips": [],
+      "poseKeyframes": [],
+      "targetId": "000003ab",
+      "transformKeyframes": [
+        {
+          "position": {
+            "x": 3,
+            "y": 0,
+            "z": 0,
+          },
+          "rotation": {
+            "x": 0,
+            "y": -106.699,
+            "z": 0,
+          },
+          "time": 1,
+        },
+        {
+          "position": {
+            "x": 1.659,
+            "y": 0,
+            "z": -2.49,
+          },
+          "time": 2,
+        },
+        {
+          "position": {
+            "x": 4.149,
+            "y": 0,
+            "z": -3.831,
+          },
+          "time": 3,
+        },
+        {
+          "position": {
+            "x": 5.49,
+            "y": 0,
+            "z": -1.341,
+          },
+          "time": 4,
+        },
+        {
+          "position": {
+            "x": 3,
+            "y": 0,
+            "z": 0,
+          },
+          "rotation": {
+            "x": 0,
+            "y": 73.301,
+            "z": 0,
+          },
+          "time": 5,
+        },
+      ],
+    },
+  ],
+  "duration": 6,
+  "groupTracks": [],
+  "motionPaths": [],
+  "propTracks": [],
+  "version": 1,
+}
+`;
+
+exports[`compile: placement warnings > warns about bodies placed into each other, seats and flat props aside 1`] = `
+[
+  "Placement overlap: characters "a" and "b" are ~0.2 world units apart but their bodies span ~0.8 — they will visibly intersect. Respace with update ops (keep >= 0.25 stage units between entity centers).",
+  "Placement overlap: character "a" and prop "rock" are ~0.2 world units apart but their bodies span ~0.85 — they will visibly intersect. Respace with update ops (keep >= 0.25 stage units between entity centers).",
+  "Placement overlap: character "b" and prop "rock" are ~0.283 world units apart but their bodies span ~0.85 — they will visibly intersect. Respace with update ops (keep >= 0.25 stage units between entity centers).",
+]
+`;
+
+exports[`compile: scene commands > builds characters, props, cameras, empties and groups 1`] = `
+{
+  "composition": {
+    "animation": {
+      "activeCameraTrackId": null,
+      "cameraTracks": [],
+      "characterTracks": [],
+      "duration": 8,
+      "groupTracks": [],
+      "motionPaths": [],
+      "propTracks": [],
+      "version": 1,
+    },
+    "aspectRatio": null,
+    "cameras": [
+      {
+        "cameraRotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+        },
+        "fov": 50,
+        "id": "director-main-camera",
+        "label": "Main",
+        "locked": false,
+        "lookAt": {
+          "x": 0,
+          "y": 1.2,
+          "z": 0,
+        },
+        "lookAtTarget": "",
+        "position": {
+          "x": 0,
+          "y": 2.2,
+          "z": 10,
+        },
+        "screenshots": [],
+        "visible": true,
+        "zoom": 1,
+      },
+      {
+        "cameraQuaternion": undefined,
+        "cameraRotation": {
+          "x": 39.8055710922652,
+          "y": 90,
+          "z": 0,
+        },
+        "fov": 55,
+        "id": "000008ab",
+        "label": "wide",
+        "locked": false,
+        "lookAt": {
+          "x": 2,
+          "y": 1.2,
+          "z": 0,
+        },
+        "lookAtTarget": "000007ab",
+        "position": {
+          "x": -4,
+          "y": 6.2,
+          "z": 0,
+        },
+        "screenshots": [],
+        "visible": true,
+        "zoom": 1,
+      },
+      {
+        "cameraQuaternion": undefined,
+        "cameraRotation": {
+          "x": 8.880659150520245,
+          "y": 180,
+          "z": 0,
+        },
+        "fov": 30,
+        "id": "000010ab",
+        "label": "detail",
+        "locked": false,
+        "lookAt": {
+          "x": 2,
+          "y": 0.5,
+          "z": 1,
+        },
+        "lookAtTarget": "",
+        "position": {
+          "x": 2,
+          "y": 0.75,
+          "z": 2.6,
+        },
+        "screenshots": [],
+        "visible": true,
+        "zoom": 1,
+      },
+    ],
+    "characterGroups": [
+      {
+        "characterIds": [
+          "000002ab",
+          "000003ab",
+        ],
+        "id": "000007ab",
+        "label": "pair",
+        "members": [
+          {
+            "id": "000002ab",
+            "kind": "character",
+          },
+          {
+            "id": "000003ab",
+            "kind": "character",
+          },
+        ],
+      },
+    ],
+    "characters": [
+      {
+        "animalType": undefined,
+        "bodyType": "mannequin",
+        "color": "#4F8EF7",
+        "id": "000002ab",
+        "jointAngles": {
+          "body": {
+            "bend": 0,
+            "tilt": 0,
+            "turn": 0,
+          },
+          "head": {
+            "nod": -10,
+            "tilt": 0,
+            "turn": 0,
+          },
+          "l_arm": {
+            "raise": -5,
+            "straddle": 12,
+            "turn": 0,
+          },
+          "l_elbow": {
+            "bend": 15,
+          },
+          "l_knee": {
+            "bend": 0,
+          },
+          "l_leg": {
+            "raise": 0,
+            "straddle": 0,
+            "turn": 0,
+          },
+          "r_arm": {
+            "raise": -5,
+            "straddle": 14,
+            "turn": 0,
+          },
+          "r_elbow": {
+            "bend": 15,
+          },
+          "r_knee": {
+            "bend": 0,
+          },
+          "r_leg": {
+            "raise": 0,
+            "straddle": 0,
+            "turn": 0,
+          },
+          "torso": {
+            "bend": 2,
+            "tilt": 0,
+            "turn": 0,
+          },
+        },
+        "label": "hero",
+        "locked": false,
+        "modelName": undefined,
+        "modelUrl": undefined,
+        "panoramaGroundSnapEnabled": false,
+        "pose": "stand",
+        "poseSkeleton": undefined,
+        "position": {
+          "x": 1,
+          "y": 0,
+          "z": 0,
+        },
+        "rotation": {
+          "x": 0,
+          "y": -5.711,
+          "z": 0,
+        },
+        "samBoneAdjustments": undefined,
+        "samSkinnedMesh": undefined,
+        "scale": {
+          "x": 1.03,
+          "y": 1.03,
+          "z": 1.03,
+        },
+        "shadowEnabled": false,
+        "uniformScale": 1,
+        "useMannequin": false,
+        "visible": true,
+      },
+      {
+        "animalType": "wolf",
+        "bodyType": "mannequin",
+        "color": "#112233",
+        "id": "000003ab",
+        "jointAngles": {
+          "body": {
+            "bend": 0,
+            "tilt": 0,
+            "turn": 0,
+          },
+          "head": {
+            "nod": -10,
+            "tilt": 0,
+            "turn": 0,
+          },
+          "l_arm": {
+            "raise": -5,
+            "straddle": 12,
+            "turn": 0,
+          },
+          "l_elbow": {
+            "bend": 15,
+          },
+          "l_knee": {
+            "bend": 0,
+          },
+          "l_leg": {
+            "raise": 0,
+            "straddle": 0,
+            "turn": 0,
+          },
+          "r_arm": {
+            "raise": -5,
+            "straddle": 14,
+            "turn": 0,
+          },
+          "r_elbow": {
+            "bend": 15,
+          },
+          "r_knee": {
+            "bend": 0,
+          },
+          "r_leg": {
+            "raise": 0,
+            "straddle": 0,
+            "turn": 0,
+          },
+          "torso": {
+            "bend": 2,
+            "tilt": 0,
+            "turn": 0,
+          },
+        },
+        "label": "friend",
+        "locked": false,
+        "modelName": undefined,
+        "modelUrl": undefined,
+        "panoramaGroundSnapEnabled": false,
+        "pose": "stand",
+        "position": {
+          "x": 3,
+          "y": 0,
+          "z": 0,
+        },
+        "rotation": {
+          "x": 0,
+          "y": -106.699,
+          "z": 0,
+        },
+        "scale": {
+          "x": 1.05,
+          "y": 1.05,
+          "z": 1.05,
+        },
+        "shadowEnabled": false,
+        "uniformScale": 1.2,
+        "useMannequin": false,
+        "visible": true,
+      },
+    ],
+    "emptyObjects": [
+      {
+        "id": "000006ab",
+        "label": "mark",
+        "locked": false,
+        "position": {
+          "x": 0,
+          "y": 0,
+          "z": 2,
+        },
+        "visible": true,
+      },
+    ],
+    "environment": {
+      "groundHeight": 0,
+      "groundOpacity": 0.4,
+      "groundVisible": true,
+      "panoramaRadius": 60,
+      "panoramaRotationY": 0,
+      "panoramaUrl": "/view?filename=sky.png",
+      "sceneRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+      },
+      "sceneScale": 3,
+      "sceneTranslation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+      },
+      "skyColor": "#203040",
+    },
+    "props": [
+      {
+        "assetId": "chair",
+        "color": "#d7e7ff",
+        "id": "000004ab",
+        "label": "seat",
+        "locked": false,
+        "position": {
+          "x": 2,
+          "y": 0,
+          "z": 1,
+        },
+        "rotation": {
+          "x": 0,
+          "y": 90,
+          "z": 0,
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1,
+        },
+        "uniformScale": 1,
+        "visible": true,
+      },
+      {
+        "assetId": "image_board",
+        "color": "#d7e7ff",
+        "id": "000005ab",
+        "imageUrl": "/view?filename=poster.png",
+        "label": "board",
+        "locked": false,
+        "position": {
+          "x": -2,
+          "y": 0,
+          "z": 2,
+        },
+        "rotation": {
+          "x": 0,
+          "y": 0,
+          "z": 0,
+        },
+        "scale": {
+          "x": 1,
+          "y": 1,
+          "z": 1,
+        },
+        "uniformScale": 1,
+        "visible": true,
+      },
+    ],
+  },
+  "hasSceneMutations": true,
+  "outputPlans": [],
+  "refIds": {
+    "board": "000005ab",
+    "detail": "000010ab",
+    "friend": "000003ab",
+    "hero": "000002ab",
+    "mark": "000006ab",
+    "pair": "000007ab",
+    "seat": "000004ab",
+    "wide": "000008ab",
+  },
+  "warnings": [],
+}
+`;
+
+exports[`compile: scene commands > plans captures and recordings without touching the scene 1`] = `
+[
+  {
+    "aspectRatio": "16:9",
+    "cameraId": "director-main-camera",
+    "commandIndex": 1,
+    "op": "capture",
+    "views": "current",
+  },
+  {
+    "aspectRatio": "16:9",
+    "commandIndex": 2,
+    "continueFrom": "take",
+    "op": "record",
+    "resolution": "720p",
+  },
+]
+`;
+
+exports[`compile: scene commands > removes entities with their groups and tracks 1`] = `
+{
+  "animation": {
+    "activeCameraTrackId": null,
+    "cameraTracks": [],
+    "characterTracks": [],
+    "duration": 10,
+    "groupTracks": [],
+    "motionPaths": [],
+    "propTracks": [],
+    "version": 1,
+  },
+  "aspectRatio": null,
+  "cameras": [
+    {
+      "cameraRotation": {
+        "x": 0,
+        "y": 0,
+        "z": 0,
+      },
+      "fov": 50,
+      "id": "director-main-camera",
+      "label": "Main",
+      "locked": false,
+      "lookAt": {
+        "x": 0,
+        "y": 1.2,
+        "z": 0,
+      },
+      "lookAtTarget": "",
+      "position": {
+        "x": 0,
+        "y": 2.2,
+        "z": 10,
+      },
+      "screenshots": [],
+      "visible": true,
+      "zoom": 1,
+    },
+  ],
+  "characterGroups": [],
+  "characters": [
+    {
+      "animalType": "wolf",
+      "bodyType": "mannequin",
+      "color": "#112233",
+      "id": "000003ab",
+      "jointAngles": {
+        "body": {
+          "bend": 0,
+          "tilt": 0,
+          "turn": 0,
+        },
+        "head": {
+          "nod": -10,
+          "tilt": 0,
+          "turn": 0,
+        },
+        "l_arm": {
+          "raise": -5,
+          "straddle": 12,
+          "turn": 0,
+        },
+        "l_elbow": {
+          "bend": 15,
+        },
+        "l_knee": {
+          "bend": 0,
+        },
+        "l_leg": {
+          "raise": 0,
+          "straddle": 0,
+          "turn": 0,
+        },
+        "r_arm": {
+          "raise": -5,
+          "straddle": 14,
+          "turn": 0,
+        },
+        "r_elbow": {
+          "bend": 15,
+        },
+        "r_knee": {
+          "bend": 0,
+        },
+        "r_leg": {
+          "raise": 0,
+          "straddle": 0,
+          "turn": 0,
+        },
+        "torso": {
+          "bend": 2,
+          "tilt": 0,
+          "turn": 0,
+        },
+      },
+      "label": "friend",
+      "locked": false,
+      "panoramaGroundSnapEnabled": false,
+      "pose": "stand",
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0,
+      },
+      "rotation": {
+        "x": 0,
+        "y": -106.699,
+        "z": 0,
+      },
+      "scale": {
+        "x": 1.05,
+        "y": 1.05,
+        "z": 1.05,
+      },
+      "shadowEnabled": false,
+      "uniformScale": 1.2,
+      "useMannequin": false,
+      "visible": true,
+    },
+  ],
+  "emptyObjects": [],
+  "environment": {
+    "groundHeight": 0,
+    "groundOpacity": 0.4,
+    "groundVisible": true,
+    "panoramaRadius": 60,
+    "panoramaRotationY": 0,
+    "panoramaUrl": "",
+    "sceneRotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+    },
+    "sceneScale": 3,
+    "sceneTranslation": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+    },
+    "skyColor": "#060608",
+  },
+  "props": [],
+}
+`;
+
+exports[`compile: scene commands > updates each kind of entity 1`] = `
+{
+  "animation": {
+    "activeCameraTrackId": null,
+    "cameraTracks": [],
+    "characterTracks": [],
+    "duration": 10,
+    "groupTracks": [],
+    "motionPaths": [],
+    "propTracks": [],
+    "version": 1,
+  },
+  "aspectRatio": null,
+  "cameras": [
+    {
+      "cameraQuaternion": undefined,
+      "cameraRotation": {
+        "x": 5.710593137499644,
+        "y": 180,
+        "z": 0,
+      },
+      "fov": 28,
+      "id": "director-main-camera",
+      "label": "Main",
+      "locked": false,
+      "lookAt": {
+        "x": 0,
+        "y": 1.2,
+        "z": 0,
+      },
+      "lookAtTarget": "",
+      "position": {
+        "x": 0,
+        "y": 2.2,
+        "z": 10,
+      },
+      "screenshots": [],
+      "visible": true,
+      "zoom": 1,
+    },
+    {
+      "cameraQuaternion": undefined,
+      "cameraRotation": {
+        "x": 11.718704749084196,
+        "y": -11.309932474020213,
+        "z": 0,
+      },
+      "fov": 42,
+      "id": "000008ab",
+      "label": "wide",
+      "locked": false,
+      "lookAt": {
+        "x": -1,
+        "y": 1.2,
+        "z": -1,
+      },
+      "lookAtTarget": "000002ab",
+      "position": {
+        "x": -0.48,
+        "y": 1.75,
+        "z": -3.6,
+      },
+      "screenshots": [],
+      "visible": true,
+      "zoom": 1,
+    },
+  ],
+  "characterGroups": [
+    {
+      "characterIds": [
+        "000002ab",
+        "000006ab",
+      ],
+      "id": "000007ab",
+      "label": "pair",
+      "members": [
+        {
+          "id": "000002ab",
+          "kind": "character",
+        },
+        {
+          "id": "000006ab",
+          "kind": "character",
+        },
+      ],
+    },
+  ],
+  "characters": [
+    {
+      "animalType": undefined,
+      "bodyType": "child",
+      "color": "#abcdef",
+      "id": "000002ab",
+      "jointAngles": {
+        "body": {
+          "bend": -5,
+          "tilt": 0,
+          "turn": 0,
+        },
+        "head": {
+          "nod": -5,
+          "tilt": 0,
+          "turn": 0,
+        },
+        "l_arm": {
+          "raise": 0,
+          "straddle": 8,
+          "turn": 6,
+        },
+        "l_elbow": {
+          "bend": 80,
+        },
+        "l_knee": {
+          "bend": 90,
+        },
+        "l_leg": {
+          "raise": 90,
+          "straddle": 5,
+          "turn": 0,
+        },
+        "r_arm": {
+          "raise": 0,
+          "straddle": 15,
+          "turn": 16,
+        },
+        "r_elbow": {
+          "bend": 80,
+        },
+        "r_knee": {
+          "bend": 90,
+        },
+        "r_leg": {
+          "raise": 90,
+          "straddle": 5,
+          "turn": 0,
+        },
+        "torso": {
+          "bend": 5,
+          "tilt": 0,
+          "turn": 0,
+        },
+      },
+      "label": "hero",
+      "locked": false,
+      "modelName": undefined,
+      "modelUrl": undefined,
+      "panoramaGroundSnapEnabled": false,
+      "pose": "sit",
+      "poseSkeleton": undefined,
+      "position": {
+        "x": -1,
+        "y": 0,
+        "z": -1,
+      },
+      "rotation": {
+        "x": 0,
+        "y": -174.806,
+        "z": 0,
+      },
+      "samBoneAdjustments": undefined,
+      "samSkinnedMesh": undefined,
+      "scale": {
+        "x": 0.66,
+        "y": 0.66,
+        "z": 0.66,
+      },
+      "shadowEnabled": false,
+      "uniformScale": 0.9,
+      "useMannequin": false,
+      "visible": true,
+    },
+    {
+      "animalType": "wolf",
+      "bodyType": "mannequin",
+      "color": "#112233",
+      "id": "000003ab",
+      "jointAngles": {
+        "body": {
+          "bend": 0,
+          "tilt": 0,
+          "turn": 0,
+        },
+        "head": {
+          "nod": -10,
+          "tilt": 0,
+          "turn": 0,
+        },
+        "l_arm": {
+          "raise": -5,
+          "straddle": 12,
+          "turn": 0,
+        },
+        "l_elbow": {
+          "bend": 15,
+        },
+        "l_knee": {
+          "bend": 0,
+        },
+        "l_leg": {
+          "raise": 0,
+          "straddle": 0,
+          "turn": 0,
+        },
+        "r_arm": {
+          "raise": -5,
+          "straddle": 14,
+          "turn": 0,
+        },
+        "r_elbow": {
+          "bend": 15,
+        },
+        "r_knee": {
+          "bend": 0,
+        },
+        "r_leg": {
+          "raise": 0,
+          "straddle": 0,
+          "turn": 0,
+        },
+        "torso": {
+          "bend": 2,
+          "tilt": 0,
+          "turn": 0,
+        },
+      },
+      "label": "friend",
+      "locked": false,
+      "panoramaGroundSnapEnabled": false,
+      "pose": "stand",
+      "position": {
+        "x": 3,
+        "y": 0,
+        "z": 0,
+      },
+      "rotation": {
+        "x": 0,
+        "y": -106.699,
+        "z": 0,
+      },
+      "scale": {
+        "x": 1.05,
+        "y": 1.05,
+        "z": 1.05,
+      },
+      "shadowEnabled": false,
+      "uniformScale": 1.2,
+      "useMannequin": false,
+      "visible": true,
+    },
+    {
+      "bodyType": "mannequin",
+      "color": "#34C759",
+      "id": "000006ab",
+      "jointAngles": {
+        "body": {
+          "bend": 0,
+          "tilt": 0,
+          "turn": 0,
+        },
+        "head": {
+          "nod": -10,
+          "tilt": 0,
+          "turn": 0,
+        },
+        "l_arm": {
+          "raise": -5,
+          "straddle": 12,
+          "turn": 0,
+        },
+        "l_elbow": {
+          "bend": 15,
+        },
+        "l_knee": {
+          "bend": 0,
+        },
+        "l_leg": {
+          "raise": 0,
+          "straddle": 0,
+          "turn": 0,
+        },
+        "r_arm": {
+          "raise": -5,
+          "straddle": 14,
+          "turn": 0,
+        },
+        "r_elbow": {
+          "bend": 15,
+        },
+        "r_knee": {
+          "bend": 0,
+        },
+        "r_leg": {
+          "raise": 0,
+          "straddle": 0,
+          "turn": 0,
+        },
+        "torso": {
+          "bend": 2,
+          "tilt": 0,
+          "turn": 0,
+        },
+      },
+      "label": "extra",
+      "locked": false,
+      "panoramaGroundSnapEnabled": false,
+      "pose": "stand",
+      "position": {
+        "x": -3,
+        "y": 0,
+        "z": 1,
+      },
+      "rotation": {
+        "x": 0,
+        "y": 18.435,
+        "z": 0,
+      },
+      "scale": {
+        "x": 1.03,
+        "y": 1.03,
+        "z": 1.03,
+      },
+      "shadowEnabled": false,
+      "uniformScale": 1,
+      "useMannequin": false,
+      "visible": true,
+    },
+  ],
+  "emptyObjects": [
+    {
+      "id": "000005ab",
+      "label": "mark",
+      "locked": false,
+      "position": {
+        "x": 4,
+        "y": 0,
+        "z": -2,
+      },
+      "visible": true,
+    },
+  ],
+  "environment": {
+    "groundHeight": 0,
+    "groundOpacity": 0.4,
+    "groundVisible": true,
+    "panoramaRadius": 60,
+    "panoramaRotationY": 0,
+    "panoramaUrl": "",
+    "sceneRotation": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+    },
+    "sceneScale": 3,
+    "sceneTranslation": {
+      "x": 0,
+      "y": 0,
+      "z": 0,
+    },
+    "skyColor": "#060608",
+  },
+  "props": [
+    {
+      "assetId": "image_board",
+      "color": "#d7e7ff",
+      "id": "000004ab",
+      "imageUrl": "/view?filename=poster.png",
+      "label": "box",
+      "locked": false,
+      "position": {
+        "x": 0,
+        "y": 0,
+        "z": 2,
+      },
+      "rotation": {
+        "x": 0,
+        "y": 45,
+        "z": 0,
+      },
+      "scale": {
+        "x": 1,
+        "y": 1,
+        "z": 1,
+      },
+      "uniformScale": 2,
+      "visible": true,
+    },
+  ],
+}
+`;

@@ -31,6 +31,8 @@ CORE_MCP_TOOLS = [
     "pick_output",
     "director_get",
     "director_edit",
+    "director_apply",
+    "director_code",
     "scene_get",
     "scene_edit",
     "scene_capture",

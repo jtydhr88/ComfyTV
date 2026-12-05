@@ -1,0 +1,46 @@
+.d3g { position: fixed; inset: 0; z-index: 3100; pointer-events: none; }
+
+.d3g-bubble {
+  position: fixed;
+  padding: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  background: #242424;
+  color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  pointer-events: auto;
+}
+
+.d3g-bubble p { margin: 0; font-size: 12px; line-height: 19px; }
+
+.d3g-foot { display: flex; align-items: center; gap: 4px; margin-top: 12px; }
+.d3g-foot span { flex: 1; color: rgba(255, 255, 255, 0.55); font-size: 14px; }
+.d3g-foot button { height: 28px; padding: 0 12px; border-radius: 8px; color: rgba(255, 255, 255, 0.7); font-size: 13px; }
+.d3g-foot button:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+.d3g-foot button.is-primary { background: rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.85); }
+.d3g-foot button.is-primary:hover { background: rgba(255, 255, 255, 0.15); color: #fff; }
+
+.d3g-ring { position: fixed; width: 60px; height: 60px; }
+
+.d3g-ring i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  border: 1.2px solid #07b8dd;
+  border-radius: 50%;
+  opacity: 0;
+  animation: d3g-ripple 1400ms cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+@keyframes d3g-ripple {
+  0% { transform: scale(1); opacity: 0; }
+  12% { transform: scale(1.05); opacity: 0.9; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .d3g-ring i { animation: none; opacity: 0.6; }
+}

@@ -103,6 +103,11 @@ def _split_skill(text: str) -> tuple[str, str]:
     return head, rest.strip()
 
 
+def _context_lines(body: dict) -> list[str]:
+    context = str(body.get("context") or "").strip()
+    return [context] if context else []
+
+
 def _workflow_lines(body: dict) -> list[str]:
     lines = []
     target = body.get("workflow_id")
@@ -166,7 +171,7 @@ async def agent_post_message(request: web.Request) -> web.Response:
         display.append({"type": "text", "text": text})
     provider_text = bot_send.compose_provider_text(
         chat, text, skill_name=skill_name, ref_lines=ref_lines,
-        manifest_lines=manifest, extra_lines=_workflow_lines(body))
+        manifest_lines=manifest, extra_lines=_workflow_lines(body) + _context_lines(body))
     _user_msg, assistant = bot_send.queue_or_begin(
         chat, text=text, provider_text=provider_text,
         attachments=attachments, display_blocks=display)

@@ -1,0 +1,233 @@
+.d3t-menu-mask { position: fixed; inset: 0; z-index: 3000; }
+
+.d3t-menu {
+  position: fixed;
+  display: flex;
+  flex-direction: column;
+  min-width: 160px;
+  padding: var(--space-xs);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--menu-shadow);
+}
+
+.d3t-menu.is-up { transform: translateY(-100%); }
+
+.d3t-menu button {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  height: 32px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  color: var(--fg-2);
+  text-align: left;
+}
+
+.d3t-menu button:hover { background: var(--chip-hover); color: var(--fg); }
+.d3t-menu button.is-danger { color: var(--danger); }
+
+.d3t-curve { display: flex; flex-direction: column; gap: 12px; padding: 12px 16px; }
+.d3t-curve-graph { display: block; border-radius: var(--radius-sm); background: #333; touch-action: none; }
+.d3t-curve-rule { stroke: rgba(168, 168, 168, 0.32); stroke-width: 2; }
+.d3t-curve-arm { stroke: #5ddcff; stroke-width: 2; }
+.d3t-curve-line { fill: none; stroke: #5ddcff; stroke-width: 2; }
+.d3t-curve-hit { stroke: transparent; stroke-width: 12; cursor: crosshair; }
+.d3t-curve-handle { cursor: crosshair; }
+.d3t-curve-handle circle { fill: transparent; }
+.d3t-curve-handle rect { fill: #5ddcff; }
+.d3t-curve-values {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  height: 28px;
+  padding: 0 8px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.2);
+  color: var(--subtle);
+}
+
+.d3t-curve-values:focus-within { border-color: rgba(93, 220, 255, 0.7); }
+.d3t-curve-values input { flex: 1; min-width: 0; border: 0; outline: none; background: none; color: var(--fg); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+.d3t-chips button {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: var(--radius-sm);
+  background: var(--chip);
+  color: var(--fg-2);
+  font-size: 12px;
+}
+
+.d3t-chips button.is-on { background: var(--fg); color: var(--bg); }
+
+.d3t-draw-hint {
+  position: fixed;
+  top: 72px;
+  left: 50%;
+  z-index: 2500;
+  transform: translateX(-50%);
+  padding: 8px 14px;
+  border-radius: var(--radius-md);
+  background: rgba(0, 0, 0, 0.75);
+  color: var(--fg);
+  pointer-events: none;
+}
+
+
+.d3t-wide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--fg);
+  color: var(--bg);
+  font-weight: 500;
+}
+
+.d3t-move-menu { max-height: 380px; overflow: auto; }
+
+.d3t-menu-title { padding: 6px 10px 2px; color: var(--subtle); font-size: 12px; }
+
+.d3t-chips { display: flex; flex-wrap: wrap; gap: var(--space-sm); }
+
+.d3t-row-btns { display: flex; gap: var(--space-md); }
+
+.d3t-path { display: flex; flex-direction: column; gap: var(--space-2xl); scroll-margin: var(--space-2xl); }
+
+.d3t-row-btns button {
+  height: 30px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  background: var(--chip);
+  color: var(--fg-2);
+}
+
+.d3t-row-btns button.is-danger { color: var(--danger); }
+
+.d3t-composer-wrap { position: relative; width: 224px; transition: width 0.2s ease-out; }
+.d3t-composer-wrap.is-open { width: 480px; }
+
+.d3t-composer {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  width: 100%;
+  height: 52px;
+  padding: 0 6px 0 10px;
+  border: 1px solid var(--gray-2a);
+  border-radius: 28px;
+  background: rgba(18, 18, 18, 0.95);
+}
+
+.d3t-strip {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 40px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-sm);
+  height: 48px;
+  padding: 8px 16px 0;
+  border-radius: 24px 24px 0 0;
+  background: #242424;
+  color: var(--fg-2);
+  font-size: 13px;
+  text-align: left;
+}
+
+.d3t-strip:hover { color: var(--fg); }
+
+.d3t-status { display: flex; flex: 1; align-items: center; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.d3t-status.is-done { color: #5ddcff; }
+.d3t-status.is-running { animation: d3t-shimmer 1.6s ease-in-out infinite; }
+
+@keyframes d3t-shimmer { 50% { opacity: 0.45; } }
+
+.d3t-composer-busy { display: flex; flex: 1; min-width: 0; padding-left: 4px; color: var(--fg-2); font-size: 14px; text-align: left; }
+
+.d3t-history {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  height: 384px;
+  padding-bottom: 52px;
+  overflow: hidden;
+  border-radius: 24px;
+  background: #242424;
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.18);
+}
+
+.d3t-history-head { display: flex; flex-shrink: 0; align-items: center; justify-content: space-between; height: 36px; padding: 0 16px; color: var(--subtle); font-size: 13px; }
+.d3t-history-head:hover { color: var(--fg-2); }
+.d3t-history-list { flex: 1; min-height: 0; padding: 12px 16px 24px; overflow-y: auto; user-select: text; }
+
+.d3-tools-folded {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid var(--gray-2a);
+  border-radius: 26px;
+  background: rgba(18, 18, 18, 0.95);
+  color: var(--fg);
+}
+
+.d3-tools-folded svg { transform: rotate(180deg); }
+
+.d3t-composer input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--fg);
+  font-size: 14px;
+}
+
+.d3t-composer input::placeholder { color: var(--subtle); }
+
+.d3t-composer-add,
+.d3t-composer-send {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-2xl);
+  color: var(--fg-2);
+}
+
+.d3t-composer-add:hover { background: var(--chip-hover); }
+.d3t-composer-send { background: #2c2c2c; }
+.d3t-composer-send:not(:disabled), .d3t-composer-send.is-running { background: var(--fg); color: var(--bg); }
+.d3t-composer-send.is-running { cursor: wait; }
+
+.d3t-composer-ref { position: relative; flex-shrink: 0; width: 32px; height: 32px; }
+.d3t-composer-ref img { width: 100%; height: 100%; border-radius: var(--radius-sm); object-fit: cover; }
+
+.d3t-composer-ref button {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  border-radius: 7px;
+  background: var(--gray-44);
+  color: var(--fg);
+}

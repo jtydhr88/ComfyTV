@@ -1991,6 +1991,23 @@
       }
     }
   },
+  "ComfyTV_Director3DStage": {
+    "display_name": "3D Director",
+    "inputs": {
+      "panorama": {
+        "name": "panorama",
+        "tooltip": "A 360° panorama used as the scene's backdrop."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      },
+      "1": {
+        "name": "Video"
+      }
+    }
+  },
   "ComfyTV_LayerEditorStage": {
     "display_name": "Layer Editor",
     "outputs": {

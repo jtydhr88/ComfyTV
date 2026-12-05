@@ -2007,6 +2007,23 @@
       }
     }
   },
+  "ComfyTV_Director3DStage": {
+    "display_name": "3D 导演台",
+    "inputs": {
+      "panorama": {
+        "name": "全景图",
+        "tooltip": "作为场景背景的 360° 全景图。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      },
+      "1": {
+        "name": "视频"
+      }
+    }
+  },
   "ComfyTV_LayerEditorStage": {
     "display_name": "图层编辑器",
     "outputs": {

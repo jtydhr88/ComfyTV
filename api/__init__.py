@@ -10,6 +10,10 @@ from . import storyboard # noqa: F401
 from . import storyboard_editor  # noqa: F401
 from . import servers    # noqa: F401
 from . import scene3d_assets  # noqa: F401
+from . import director3d  # noqa: F401
+from . import director3d_complete  # noqa: F401
+from . import director3d_vcam  # noqa: F401
+from . import director3d_models  # noqa: F401
 from . import resources  # noqa: F401
 from . import video_fx    # noqa: F401
 from . import presets    # noqa: F401

@@ -107,6 +107,15 @@ class TestAgentRoutes:
         for key in ("created_at", "updated_at", "last_message_at", "workflow_id", "preview"):
             assert isinstance(listed["threads"][0][key], str)
 
+    async def test_post_context_reaches_the_agent_only(self, bot_client, fake_provider):
+        resp = await bot_client.post(
+            "/comfytv/agent/threads/new/messages",
+            json={"content": "two people at a table", "provider": "fake-test", "context": "[inside 3D director node 9]"})
+        ack = await resp.json()
+        rows = await _wait_done(bot_client, ack["thread_id"])
+        assert rows[0]["content"]["text"] == "two people at a table"
+        assert fake_provider.last_turn.user_text.endswith("[inside 3D director node 9]")
+
     async def test_second_message_on_busy_thread_is_rejected(self, bot_client, fake_provider):
         fake_provider.gate = asyncio.Event()
         resp = await bot_client.post(

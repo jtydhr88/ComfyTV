@@ -12,7 +12,7 @@ function readStageCards(): { file: string; src: string }[] {
     .map(f => ({ file: f, src: fs.readFileSync(path.join(STAGES_DIR, f), 'utf-8') }))
 }
 
-const NO_STAGE_CARD = new Set(['BlenderSceneStageCard.vue'])
+const NO_STAGE_CARD = new Set(['BlenderSceneStageCard.vue', 'Director3DStageCard.vue'])
 
 describe('stage cards forward `node` to <StageCard>', () => {
   const cards = readStageCards()

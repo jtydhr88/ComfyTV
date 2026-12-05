@@ -126,7 +126,7 @@ from .layer_editor import (  # noqa: F401
 )
 from ..mcp_skill_tool import SKILL_TOOL
 
-from . import _shared, info, canvas, stages, runs, bot_tools, workflows, nodes, library, media, director_scene, layer_editor
+from . import _shared, info, canvas, stages, runs, bot_tools, workflows, nodes, library, media, director_scene, director3d, layer_editor
 
 TOOLS: dict[str, dict] = {}
 TOOLS.update(info.TOOLS)
@@ -139,5 +139,6 @@ TOOLS.update(nodes.TOOLS)
 TOOLS.update(library.TOOLS)
 TOOLS.update(media.TOOLS)
 TOOLS.update(director_scene.TOOLS)
+TOOLS.update(director3d.TOOLS)
 TOOLS.update(layer_editor.TOOLS)
 TOOLS["skill"] = SKILL_TOOL
