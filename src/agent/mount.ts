@@ -67,7 +67,7 @@ function unmount(mounted: Mounted | null): null {
 }
 
 function overlayRoot(): HTMLElement | null {
-  return document.querySelector('#graph-canvas-container > div.absolute.z-999 > div.flex-1')
+  return document.querySelector('#graph-canvas-container > div.absolute.flex-col > div.flex-1')
 }
 
 function actionsBar(): HTMLElement | null {

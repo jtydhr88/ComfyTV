@@ -31,13 +31,15 @@ afterEach(() => {
 
 describe('agent panel mounting', () => {
   it.each([
-    ['explicit row direction', 'flex flex-row min-h-0 flex-1'],
-    ['implicit row direction', 'pointer-events-none flex min-h-0 flex-1'],
-  ])('opens in the canvas overlay with %s', (_name, rowClass) => {
+    ['explicit row direction', 'absolute z-999 flex flex-col', 'flex flex-row min-h-0 flex-1'],
+    ['implicit row direction', 'absolute z-999 flex flex-col', 'pointer-events-none flex min-h-0 flex-1'],
+    ['an isolated overlay', 'pointer-events-none absolute top-0 left-0 isolate flex size-full flex-col', 'pointer-events-none flex min-h-0 flex-1'],
+  ])('opens in the canvas overlay with %s', (_name, overlayClass, rowClass) => {
     document.body.innerHTML = `
       <div class="absolute z-999"><div class="flex flex-1"></div></div>
       <div id="graph-canvas-container">
-        <div class="absolute z-999 flex flex-col">
+        <div class="absolute inset-0 isolate"><div class="flex-1"></div></div>
+        <div class="${overlayClass}">
           <div data-testid="integrated-tab-bar-actions"></div>
           <div class="${rowClass}" data-testid="canvas-overlay-row"></div>
         </div>
