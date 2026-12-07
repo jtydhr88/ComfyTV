@@ -338,7 +338,7 @@ export const FLEX_FILL_STAGES = new Set([
   'ComfyTV.AudioSplitStage',
 ])
 
-export const RICH_STAGE_MIN_HEIGHTS: Record<string, number> = {
+export const RICH_STAGE_DEFAULT_HEIGHTS: Record<string, number> = {
   'ComfyTV.PosterStage':     760,
   'ComfyTV.MultiangleStage': 640,
   'ComfyTV.RelightStage':    640,
@@ -495,7 +495,7 @@ export const RICH_STAGE_MIN_HEIGHTS: Record<string, number> = {
   'ComfyTV.MuseReverbStage':          680,
 }
 
-export const RICH_STAGE_MIN_WIDTHS: Record<string, number> = {
+export const RICH_STAGE_DEFAULT_WIDTHS: Record<string, number> = {
   'ComfyTV.PosterStage': 640,
   'ComfyTV.Scene3DStage': 960,
   'ComfyTV.BlenderSceneStage': 960,

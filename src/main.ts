@@ -8,8 +8,8 @@ import StageCard from '@/components/stages/StageCard.vue'
 import {
   RICH_STAGE_CARDS,
   FLEX_FILL_STAGES,
-  RICH_STAGE_MIN_HEIGHTS,
-  RICH_STAGE_MIN_WIDTHS,
+  RICH_STAGE_DEFAULT_HEIGHTS,
+  RICH_STAGE_DEFAULT_WIDTHS,
   STAGE_CARD_PROPS,
 } from '@/composables/stages/stageRegistry'
 import ProjectCard from '@/components/stages/ProjectCard.vue'
@@ -50,6 +50,7 @@ import { installAppModeHint } from '@/composables/appModeHint'
 import { guardGhostPlacement } from '@/composables/ghostPlacementInert'
 import { installWorkflowRegistrySync } from '@/composables/stages/workflowRegistrySync'
 import { syncSelectionToolbar } from '@/v2/shellChrome'
+import { ensureMinSize } from '@/v2/shellCommon'
 import '@/v2/imageBatchShell'
 import '@/v2/poolPickersV2'
 import '@/v2/cropV2'
@@ -100,7 +101,8 @@ let mountKeySeq = 0
   guardGhostPlacement(app, host)
 })()
 
-const GENERIC_STAGE_MIN_HEIGHT = 380
+const STAGE_MIN_HEIGHT = 80
+const GENERIC_STAGE_CARD_HEIGHT = 380
 const SEEDED_HEIGHT_STAGES = new Set(['ComfyTV.LayerEditorStage'])
 const TEXT_PREVIEW_WIDGET_NAME = '$$node-text-preview'
 const TEXT_PREVIEW_MAX_HEIGHT = 120
@@ -127,12 +129,9 @@ function installTextPreviewCap(node: ComfyNode) {
 function mountStage(node: ComfyNode, kind: StageKind, variant: StageVariant = 'generator') {
   const container = document.createElement('div')
   container.className = 'comfytv-root'
-  const richMinHeight = RICH_STAGE_MIN_HEIGHTS[node.comfyClass]
-  const floor = richMinHeight ?? 80
-  const lgMinHeight = richMinHeight ?? GENERIC_STAGE_MIN_HEIGHT
   Object.assign(container.style, {
     width: '100%', height: '100%',
-    minHeight: `${floor}px`,
+    minHeight: `${STAGE_MIN_HEIGHT}px`,
     overflow: 'auto',
     background: 'var(--comfy-input-bg, #1e1e1e)',
     color: 'var(--input-text, #e0e0e0)',
@@ -146,12 +145,12 @@ function mountStage(node: ComfyNode, kind: StageKind, variant: StageVariant = 'g
   }
   if (SEEDED_HEIGHT_STAGES.has(node.comfyClass)) {
     Object.assign(container.style, {
-      flex: 'none', height: `${floor}px`, resize: 'vertical', overflow: 'hidden',
+      flex: 'none', height: `${RICH_STAGE_DEFAULT_HEIGHTS[node.comfyClass] ?? STAGE_MIN_HEIGHT}px`, resize: 'vertical', overflow: 'hidden',
     })
   }
 
   node.addDOMWidget('comfytv_stage', 'stage', container, {
-    getMinHeight: () => lgMinHeight,
+    getMinHeight: () => STAGE_MIN_HEIGHT,
     hideOnZoom: false,
     serialize: false,
   })
@@ -421,11 +420,11 @@ const extension: ComfyExtension = {
 
     mountStage(node, entry.kind, (entry.variant ?? 'generator') as StageVariant)
 
-    const richMin = RICH_STAGE_MIN_HEIGHTS[node.comfyClass]
-    const minH = richMin ?? 140
-    const minW = RICH_STAGE_MIN_WIDTHS[node.comfyClass] ?? 320
-    const [w, h] = node.size
-    node.setSize([Math.max(w, minW), Math.max(h, minH)])
+    ensureMinSize(
+      node,
+      RICH_STAGE_DEFAULT_WIDTHS[node.comfyClass] ?? 320,
+      RICH_STAGE_DEFAULT_HEIGHTS[node.comfyClass] ?? node.computeSize()[1] + GENERIC_STAGE_CARD_HEIGHT - STAGE_MIN_HEIGHT,
+    )
   },
 }
 
