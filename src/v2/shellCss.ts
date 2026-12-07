@@ -336,6 +336,7 @@ body[data-v2-slot-hover] .p-tooltip { display: none !important; }
   z-index: 40;
 }
 .lg-node[data-v2-shell][data-v2-selected] .v2-toolbar { display: flex; }
+.lg-node[data-v2-shell][data-v2-selected] > div:has(> [data-part="node-frame"]) { clip-path: none; }
 .v2-toolbar:empty { display: none !important; }
 .v2-toolbar__btn {
   display: flex;
