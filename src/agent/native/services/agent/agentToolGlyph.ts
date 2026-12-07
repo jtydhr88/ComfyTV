@@ -1,4 +1,4 @@
-import { upperFirst } from 'es-toolkit'
+import { comfyToolLabel } from '@agent/comfytv/toolNames'
 
 import type { PartState } from './agentMessageParts'
 
@@ -50,7 +50,7 @@ export function toolLabel(
     return translate(
       state === 'streaming' ? known.activeLabelKey : known.labelKey
     )
-  return upperFirst(name.replaceAll('_', ' '))
+  return comfyToolLabel(name)
 }
 
 export function toolGlyph(

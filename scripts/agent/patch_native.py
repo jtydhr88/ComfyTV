@@ -357,6 +357,13 @@ def conversation_drop_ask(s):
     return replace_once(s, "      abortActiveTurn,\n", "      abortActiveTurn,\n      dropAsk,\n")
 
 
+def tool_names(s):
+    s = replace_once(s, "import { upperFirst } from 'es-toolkit'\n",
+                     "import { comfyToolLabel } from '@/comfytv/toolNames'\n")
+    return replace_once(s, "  return upperFirst(name.replaceAll('_', ' '))\n",
+                        "  return comfyToolLabel(name)\n")
+
+
 rw("AgentPanelRoot.vue", panel_root)
 rw("components/agent/AgentPanel.vue", agent_panel)
 rw("components/agent/Composer.vue", composer)
@@ -377,6 +384,7 @@ rw("components/agent/composer/WorkflowSelectorChip.vue", workflow_chip)
 rw("composables/agent/useAgentWorkflowSelection.ts", workflow_selection)
 rw("composables/agent/useAgentSession.ts", session_answer_ask)
 rw("stores/agent/agentConversationStore.ts", conversation_drop_ask)
+rw("services/agent/agentToolGlyph.ts", tool_names)
 
 for r, _, fs in os.walk(OVERRIDES):
     for f in fs:

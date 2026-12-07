@@ -1,3 +1,4 @@
+import { comfyToolLabel } from '@/agent/host/comfytv/toolNames'
 import { api, send } from '@/director3d/host/api'
 import { t } from '@/director3d/host/i18n'
 import { fill } from '@/director3d/host/prompt'
@@ -34,7 +35,7 @@ export function stepLabel(call: ToolCall): string {
   const name = toolName(call.tool_name)
   const key = `agent.tool.${name}.${state}`
   const label = t(key)
-  return label === key ? t(`pask.tool.${state}`, name) : label
+  return label === key ? t(`pask.tool.${state}`, comfyToolLabel(name)) : label
 }
 
 export function progress(rows: Row[]): string {
