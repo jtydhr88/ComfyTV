@@ -68135,7 +68135,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-jTgl3xIQ.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-_hwTan0X.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95717,7 +95717,7 @@ const _sfc_main$4E = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-BwIk2Wr-.mjs"),
+      loader: () => import("./AgentPanelRoot-5bcS68Ft.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185470,7 +185470,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-jTgl3xIQ.mjs");
+const spark = () => import("./spark.module-_hwTan0X.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192117,7 +192117,7 @@ const _sfc_main$30 = /* @__PURE__ */ defineComponent({
 const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-umcAWJO2.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-CN5A6va4.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -254171,9 +254171,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-Mp7JIRUc.mjs")).applyDirector(cmd);
+      return (await import("./host-B7GhQoAM.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-ZBiJI4VQ.mjs")).directorCode(cmd);
+      return (await import("./plugin-MCamuPUf.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -254885,6 +254885,7 @@ function cancelMeasure(key) {
   queue.delete(key);
 }
 const RING_FADE_MS = 400;
+const CARD_MIN_WIDTH = 210;
 const I = (d, sw = 1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}">${d}</svg>`;
 const ICON_STOP = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>`;
 const RUN_BUTTON_HTML = `<span class="v2-run__up">${I(`<path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/>`, 2.4)}</span><span class="v2-run__stop">${ICON_STOP}</span>`;
@@ -254902,8 +254903,7 @@ function growNodeHeight(node, delta) {
   (_b2 = (_a2 = app$1.graph) == null ? void 0 : _a2.setDirtyCanvas) == null ? void 0 : _b2.call(_a2, true, true);
 }
 function stopNativeAutoGrow(node) {
-  const native = node.computeSize.bind(node);
-  node.computeSize = () => [native()[0], node.size[1]];
+  node.computeSize = () => [CARD_MIN_WIDTH, node.size[1]];
 }
 function bindCardHeight(node, opts) {
   const anyNode = node;
@@ -265089,11 +265089,16 @@ const extension = {
       }
     }
     mountStage(node, entry2.kind, entry2.variant ?? "generator");
-    ensureMinSize(
-      node,
-      RICH_STAGE_DEFAULT_WIDTHS[node.comfyClass] ?? 320,
-      RICH_STAGE_DEFAULT_HEIGHTS[node.comfyClass] ?? node.computeSize()[1] + GENERIC_STAGE_CARD_HEIGHT - STAGE_MIN_HEIGHT
-    );
+    const props = node.properties ?? (node.properties = {});
+    if (!props.comfytv_sized) {
+      const [w, h2] = node.size;
+      const cardH = RICH_STAGE_DEFAULT_HEIGHTS[node.comfyClass] ?? GENERIC_STAGE_CARD_HEIGHT;
+      node.setSize([
+        Math.max(w, RICH_STAGE_DEFAULT_WIDTHS[node.comfyClass] ?? 320),
+        Math.max(h2, node.computeSize()[1] - STAGE_MIN_HEIGHT + cardH)
+      ]);
+      props.comfytv_sized = true;
+    }
   }
 };
 app$1.registerExtension(extension);
@@ -265493,4 +265498,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-BhkJYkkD.mjs.map
+//# sourceMappingURL=main-Dp-IFxnM.mjs.map
