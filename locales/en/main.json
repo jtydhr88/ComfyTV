@@ -570,7 +570,7 @@
       "bot-hermes-ssh-host": {
         "label": "Hermes SSH host",
         "desc": "Run Hermes on another machine over SSH (a host alias or user@host; key login only). ComfyTV opens a reverse tunnel so Hermes can reach this canvas. Blank = run the local hermes command.",
-        "placeholder": "spark"
+        "placeholder": "user@192.168.1.20"
       },
       "bot-hermes-profile": {
         "label": "Hermes profile",

@@ -1,4 +1,4 @@
-import { cm as defineComponent, dv as onMounted, du as onBeforeUnmount, dz as openBlock, ca as createBlock, c9 as createBaseVNode, cd as createElementBlock, cb as createCommentVNode, R as Fragment, fg as withModifiers, bi as Teleport, c4 as computed } from "./main-Ca_0ouG3.mjs";
+import { cm as defineComponent, dv as onMounted, du as onBeforeUnmount, dz as openBlock, ca as createBlock, c9 as createBaseVNode, cd as createElementBlock, cb as createCommentVNode, R as Fragment, fg as withModifiers, bi as Teleport, c4 as computed } from "./main-DXKc8OEb.mjs";
 const _hoisted_1 = ["src"];
 const _hoisted_2 = ["src"];
 const _hoisted_3 = ["src", "alt"];
@@ -96,4 +96,4 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
 export {
   _sfc_main as default
 };
-//# sourceMappingURL=MediaLightbox-ren0gkux.mjs.map
+//# sourceMappingURL=MediaLightbox-BueJu6gi.mjs.map
