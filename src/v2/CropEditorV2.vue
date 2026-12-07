@@ -6,7 +6,6 @@
         :bounds="bounds"
         @update:bounds="setBounds"
       />
-      <div v-if="!sourceImageUrl" class="v2-crop__empty">{{ $t('v2.cropHint') }}</div>
     </div>
     <div class="v2-crop__status">
       <span class="v2-crop__dims">{{ dims }}</span>
@@ -56,16 +55,6 @@ const dims = computed(() => {
   background: var(--v2-media-bg);
   display: flex;
   flex-direction: column;
-}
-.v2-crop__empty {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--v2-text-faint);
-  font: 500 12px/1.5 system-ui, sans-serif;
-  pointer-events: none;
 }
 .v2-crop__status {
   flex: none;
