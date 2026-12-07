@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n'
 
 import type { Skill } from '@/api/schemas'
 import { useSkillSlash } from '@/composables/functional/useSkillSlash'
+import { builtinSkillText } from '@/utils/skillText'
 
 const props = defineProps<{ draft: string }>()
 const emit = defineEmits<{ pick: [name: string] }>()
@@ -40,7 +41,7 @@ defineExpose({ onKeydown })
       @click="emit('pick', skill.name)"
     >
       <span class="ctv:shrink-0 ctv:font-mono">/{{ skill.name }}</span>
-      <span class="ctv:min-w-0 ctv:flex-1 ctv:truncate ctv:text-muted-foreground">{{ skill.display_name || skill.description }}</span>
+      <span class="ctv:min-w-0 ctv:flex-1 ctv:truncate ctv:text-muted-foreground">{{ builtinSkillText(skill, 'description') ?? (skill.display_name || skill.description) }}</span>
     </div>
   </div>
 </template>

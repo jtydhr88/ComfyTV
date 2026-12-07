@@ -51,7 +51,7 @@
         <div class="ctv:flex-1 ctv:min-w-0">
           <div class="ctv:flex ctv:items-center ctv:gap-1.5">
             <span class="ctv:font-semibold ctv:truncate">
-              {{ skill.display_name || skill.name }}
+              {{ builtinSkillText(skill, 'title') ?? (skill.display_name || skill.name) }}
             </span>
             <span
               class="ctv:shrink-0 ctv:rounded ctv:px-1 ctv:py-0.5 ctv:text-2xs
@@ -62,9 +62,9 @@
           </div>
           <div
             class="ctv:text-muted-foreground ctv:leading-relaxed ctv:line-clamp-2"
-            :title="skill.description"
+            :title="builtinSkillText(skill, 'description') ?? skill.description"
           >
-            {{ skill.description }}
+            {{ builtinSkillText(skill, 'description') ?? skill.description }}
           </div>
         </div>
         <button
@@ -111,6 +111,7 @@ import { ref } from 'vue'
 
 import ComfyTVToggle from '@/components/widgets/ComfyTVToggle.vue'
 import { useSkillsPanel } from '@/composables/sidebar/useSkillsPanel'
+import { builtinSkillText } from '@/utils/skillText'
 
 import IconTrash2 from '~icons/lucide/trash-2'
 import IconUpload from '~icons/lucide/upload'

@@ -1202,7 +1202,21 @@
     "remove": "Delete",
     "removeTitle": "Delete skill",
     "removeConfirm": "Delete skill \"{name}\" from disk? This cannot be undone.",
-    "source": { "builtin": "built-in", "user": "user" }
+    "source": { "builtin": "built-in", "user": "user" },
+    "builtin": {
+      "brainstorm": {
+        "title": "Brainstorm",
+        "description": "Settle the idea, script, characters and storyboard direction on the canvas, one decision at a time, before generating"
+      },
+      "h3-cinematic-director": {
+        "title": "H3 Cinematic Director",
+        "description": "Turn approved scripts and storyboards into director-level shots and MiniMax H3 prompts, with continuity checks"
+      },
+      "video-editor": {
+        "title": "Video Editor",
+        "description": "Edit footage by conversation: rough cuts, dead-air removal, pacing, assembly, speed, grades and subtitles"
+      }
+    }
   },
   "presets": {
     "imageVariant": {

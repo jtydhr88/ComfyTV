@@ -1202,7 +1202,21 @@
     "remove": "删除",
     "removeTitle": "删除技能",
     "removeConfirm": "从磁盘删除技能「{name}」?此操作不可恢复。",
-    "source": { "builtin": "内置", "user": "用户" }
+    "source": { "builtin": "内置", "user": "用户" },
+    "builtin": {
+      "brainstorm": {
+        "title": "头脑风暴",
+        "description": "开拍前在画布上一步步把想法、剧本、角色和分镜方向定下来，定稿前不生成"
+      },
+      "h3-cinematic-director": {
+        "title": "H3 电影导演",
+        "description": "把定稿的剧本和分镜做成导演级镜头设计和 MiniMax H3 提示词，并检查角色与场景的连贯性"
+      },
+      "video-editor": {
+        "title": "视频剪辑",
+        "description": "用对话剪辑已有素材：粗剪、去停顿、调节奏、拼接、变速、调色和烧录字幕"
+      }
+    }
   },
   "presets": {
     "imageVariant": {
