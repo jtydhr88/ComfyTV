@@ -19,7 +19,7 @@ async def _run_stage(args: dict) -> dict:
     node = args.get("node")
     if not node:
         raise ValueError("node is required (stage uid or graph node id)")
-    declined = await _maybe_ask_run_approval(f"Run stage {node}?")
+    declined = await _maybe_ask_run_approval(f"Run stage {node}?", _stage_name(args.get("project_id"), str(node)))
     if declined is not None:
         return declined
     payload = _command_payload(args, ("project_id",))
@@ -57,6 +57,13 @@ def _mirror_stage(project_id, node_ref: str):
         f"stage {node_ref!r} not found on the mirrored canvas (the page "
         f"pushes the mirror every ~5 s, so a stage added moments ago may "
         f"not be in it yet — retry in a few seconds)")
+
+def _stage_name(project_id, node_ref: str) -> str:
+    try:
+        _, stage = _mirror_stage(project_id, node_ref)
+    except ValueError:
+        return f"#{node_ref}"
+    return f"{stage.get('title') or stage.get('stage_class')} #{stage.get('graph_node_id')}"
 
 def _reject_not_runnable(stage: dict) -> None:
     cls = str(stage.get("stage_class") or "").removeprefix("ComfyTV.")

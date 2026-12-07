@@ -41,7 +41,7 @@ def ask_payload(message_id: str, ask_id: str, spec: dict) -> dict:
     if kind:
         payload["kind"] = str(kind)
         if kind == "run_approval":
-            payload["context"] = {"workflow_name": payload["prompt"]}
+            payload["context"] = {"workflow_name": str(spec.get("workflow_name") or "")}
     return payload
 
 

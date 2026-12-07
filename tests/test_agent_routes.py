@@ -25,7 +25,7 @@ class TestAgentMessages:
 
     def test_pending_run_approval_becomes_pending_ask(self):
         blocks = [{"type": "ask", "ask_id": "a1", "status": "pending", "kind": "run_approval",
-                   "prompt": "run_stage 3", "options": [{"id": "run", "label": "Run"}],
+                   "prompt": "Run stage 3?", "workflow_name": "图像阶段 #3", "options": [{"id": "run", "label": "Run"}],
                    "min_selections": 1, "max_selections": 1, "allow_other": False}]
         row = {"id": "m1", "chat_id": "c", "parent_id": "u1", "role": "assistant",
                "status": "streaming", "content": json.dumps(blocks), "created_at": None}
@@ -33,7 +33,7 @@ class TestAgentMessages:
         assert msg["turn_id"] == "u1"
         assert msg["status"] == "streaming"
         assert msg["pending_ask"]["ask_id"] == "a1"
-        assert msg["pending_ask"]["context"] == {"workflow_name": "run_stage 3"}
+        assert msg["pending_ask"]["context"] == {"workflow_name": "图像阶段 #3"}
 
     def test_user_row_keeps_input_attachments(self):
         blocks = [{"type": "image", "url": "/api/view?filename=a.png&type=input",

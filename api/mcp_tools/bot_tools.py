@@ -95,7 +95,7 @@ async def _ask_user(args: dict) -> dict:
             "selected": outcome.get("selected") or [],
             "other_text": outcome.get("other_text") or ""}
 
-async def _maybe_ask_run_approval(action: str) -> dict | None:
+async def _maybe_ask_run_approval(action: str, name: str = "") -> dict | None:
     chat_id, state = _bot_turn_state()
     if not chat_id or state is None:
         return None
@@ -122,6 +122,7 @@ async def _maybe_ask_run_approval(action: str) -> dict | None:
             "max_selections": 1,
             "allow_other": False,
             "kind": bot_asks.RUN_APPROVAL_KIND,
+            "workflow_name": name,
         }, timeout=bot_asks.RUN_APPROVAL_WAIT_S, keep_pending_on_timeout=True)
     selected = outcome.get("selected") or []
     if outcome["status"] == "answered" and "always" in selected:

@@ -209,6 +209,29 @@ class TestRunApprovalGate:
         assert storage.get_bot_chat(
             turn_context["chat"]["id"])["run_mode"] == "ask"
 
+    async def test_ask_names_the_stage_by_its_title(self, turn_context, monkeypatch):
+        from ComfyTV import storage
+        from ComfyTV.api import mcp_tools
+        from ComfyTV.api.canvas_state import clear_canvas_state, store_canvas_state
+
+        storage.update_bot_chat(turn_context["chat"]["id"], run_mode="ask")
+        store_canvas_state("p1", [{"uid": "s1", "graph_node_id": "5", "title": "图像阶段",
+                                   "stage_class": "ComfyTV.ImageStage"}])
+
+        async def fake_submit(name, payload, timeout=60.0):
+            return {"started": True, "uid": "s1"}
+
+        monkeypatch.setattr(mcp_tools._shared, "submit_command", fake_submit)
+        try:
+            task = asyncio.ensure_future(mcp_tools._run_stage({"node": "s1"}))
+            await asyncio.sleep(0.05)
+            ask_id = next(iter(bot_asks.PENDING))
+            assert bot_asks.PENDING[ask_id].spec["workflow_name"] == "图像阶段 #5"
+            bot_asks.resolve_ask(ask_id, "answered", ["run"], "")
+            await task
+        finally:
+            clear_canvas_state()
+
     async def test_always_allow_setting_skips_gate(
             self, turn_context, monkeypatch):
         from ComfyTV import storage
