@@ -1,3 +1,4 @@
+import { useTimeoutFn } from '@vueuse/core'
 import { computed, onBeforeUnmount, ref, watch, type Ref } from 'vue'
 import { DEFAULT_VIDEO_FPS } from '@/utils/videoMetadataUtil'
 
@@ -125,9 +126,14 @@ export function useMediaTrim(opts: {
     const v = mediaEl.value
     if (v) currentTime.value = v.currentTime
   }
+  let retried = false
+  const retry = useTimeoutFn(() => mediaEl.value?.load(), 1000, { immediate: false })
   function onError() {
     isLoading.value = false
     loadError.value = true
+    if (retried) return
+    retried = true
+    retry.start()
   }
 
   function bindMedia(v: HTMLMediaElement | null, old?: HTMLMediaElement | null) {
@@ -155,6 +161,8 @@ export function useMediaTrim(opts: {
     previewing.value = false
     loadError.value = false
     isLoading.value = !!sourceUrl.value
+    retried = false
+    retry.stop()
   }, { immediate: true })
 
   function seek(t: number) {
