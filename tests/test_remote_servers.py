@@ -231,3 +231,40 @@ class TestSafePathComponent:
         from ComfyTV.runners.remote_comfy import _safe_path_component
         assert _safe_path_component("GPU rig #2 (4090)") == "GPU_rig_2_4090"
         assert _safe_path_component("") == "server"
+
+
+class TestRunJob:
+    async def test_output_lands_on_the_card_uid(self, reset_db, monkeypatch):
+        import sys
+        import types
+        from ComfyTV import storage
+        from ComfyTV.api import servers
+        from ComfyTV.nodes.stages.common import emit
+        from ComfyTV.runners.remote_comfy import RemoteJobHandle
+
+        io_mod = types.ModuleType("comfy_api.latest._io")
+        io_mod.Hidden = SimpleNamespace(unique_id="unique_id", extra_pnginfo="extra_pnginfo")
+        io_mod.HiddenHolder = SimpleNamespace(from_dict=lambda d: SimpleNamespace(**d))
+        monkeypatch.setitem(sys.modules, "comfy_api.latest._io", io_mod)
+        monkeypatch.setattr(emit, "_mirror_uid", lambda *a: "mirror-uid")
+
+        async def execute(cls, **kwargs):
+            oid = emit._persist(cls=cls, project_id="default", output_type="image",
+                                payload_url="/view?filename=remote.png")
+            return SimpleNamespace(ui={"output_id": [oid]})
+
+        class ImageStage:
+            @classmethod
+            def PREPARE_CLASS_CLONE(cls, hidden):
+                return type("ImageStageClone", (), {"EXECUTE_NORMALIZED_ASYNC": classmethod(execute)})
+
+        srv = storage.create_server(label="rig", host="h", port=8188)
+        storage.create_remote_job(job_id="j1", server_id=srv["id"], server_label="rig",
+                                  project_id="default", stage_node_id="7", stage_uid="card-uid")
+        await servers._run_job("j1", RemoteJobHandle("j1", "7"), ImageStage, {},
+                               "7", "default", "card-uid")
+
+        job = storage.get_remote_job("j1")
+        assert job["status"] == "done"
+        out = storage.latest_output_by_uid("default", "card-uid")
+        assert out is not None and out["id"] == job["output_id"]
