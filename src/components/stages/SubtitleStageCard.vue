@@ -54,12 +54,12 @@
                ctv:bg-secondary-background ctv:border-border-subtle ctv:text-base-foreground
                ctv:hover:border-primary-background"
         @click="addCue"
-      >+ Add cue</button>
+      >{{ $t('fx.addCue') }}</button>
 
       <div class="ctv:text-2xs ctv:text-muted-foreground ctv:tracking-wide">{{ cues.length }} {{ $t('fx.cues') }}</div>
 
       <details class="ctv:flex ctv:flex-col ctv:gap-1">
-        <summary class="ctv:text-2xs ctv:text-muted-foreground ctv:tracking-wide ctv:cursor-pointer">SRT source</summary>
+        <summary class="ctv:text-2xs ctv:text-muted-foreground ctv:tracking-wide ctv:cursor-pointer">{{ $t('fx.srtSource') }}</summary>
         <textarea
           v-model="subs"
           rows="6"
@@ -127,6 +127,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
@@ -150,12 +151,13 @@ const props = defineProps<{
   node: LGraphNode
 }>()
 
+const { t } = useI18n()
 const { fontOptions } = useFontLibrary()
 
-const ANCHORS = [
-  { value: 'bottom', label: 'Bottom' },
-  { value: 'top', label: 'Top' },
-]
+const ANCHORS = computed(() => [
+  { value: 'bottom', label: t('fx.anchorBottom') },
+  { value: 'top', label: t('fx.anchorTop') },
+])
 
 const sourceVideoUrl = computed(() => pickSourceImageUrl(props.state.inputs, 'video'))
 const subs = useStrWidget(props.node, 'subs', '')

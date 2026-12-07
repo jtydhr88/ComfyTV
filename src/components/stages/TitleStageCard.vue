@@ -56,11 +56,11 @@
       <div class="ctv:text-2xs ctv:text-muted-foreground">{{ $t('fx.tEndAuto') }}</div>
       <FxSlider v-model="fadeS" :label="$t('fx.fade')" :min="0" :max="10" :step="0.1" />
 
-      <div class="ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground">Typewriter</div>
+      <div class="ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground">{{ $t('fx.typewriter') }}</div>
       <FxChips v-model="typewriter" :options="TYPEWRITERS" />
-      <FxSlider v-if="typewriter !== 'off'" v-model="typeStep" label="Step" :min="0.02" :max="2" :step="0.01" :reset-to="0.1" unit="s" />
+      <FxSlider v-if="typewriter !== 'off'" v-model="typeStep" :label="$t('fx.typeStep')" :min="0.02" :max="2" :step="0.01" :reset-to="0.1" unit="s" />
       <div class="ctv:text-3xs ctv:text-muted-foreground ctv:tracking-wide">
-        Tokens: #timecode# #shorttimecode# #frame#
+        {{ $t('fx.timeTokens') }}: #timecode# #shorttimecode# #frame#
       </div>
     </div>
 
@@ -84,6 +84,7 @@
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import { fetchMediaInfo } from '@/api'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
@@ -107,6 +108,7 @@ const props = defineProps<{
   node: LGraphNode
 }>()
 
+const { t } = useI18n()
 const { fontOptions } = useFontLibrary()
 
 const ANCHORS_TOP = [
@@ -164,10 +166,10 @@ useTextOverlayPreview({
   }, t, fps.value, wrap),
 })
 
-const TYPEWRITERS = [
-  { value: 'off', label: 'Off' },
-  { value: 'char', label: 'Chars' },
-  { value: 'word', label: 'Words' },
-  { value: 'line', label: 'Lines' },
-]
+const TYPEWRITERS = computed(() => [
+  { value: 'off', label: t('fx.twOff') },
+  { value: 'char', label: t('fx.twChars') },
+  { value: 'word', label: t('fx.twWords') },
+  { value: 'line', label: t('fx.twLines') },
+])
 </script>

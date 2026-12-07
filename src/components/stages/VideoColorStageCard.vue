@@ -28,8 +28,8 @@
       <FxSlider v-model="hue" :label="$t('fx.hue')" :min="-180" :max="180" :step="1" :reset-to="0" :decimals="0" unit="°" :gradient="HUE_STOPS" />
       <FxSlider v-model="saturation" :label="$t('fx.saturation')" :min="-1" :max="1" :step="0.01" :reset-to="0" :gradient="SAT_STOPS" />
       <FxSlider v-model="vibrance" :label="$t('fx.vibrance')" :min="-2" :max="2" :step="0.01" :reset-to="0" :gradient="SAT_STOPS" />
-      <FxSlider v-model="blackpoint" label="Black point" :min="-0.5" :max="0.5" :step="0.005" :reset-to="0" :gradient="LUMA_STOPS" />
-      <FxSlider v-model="whitepoint" label="White point" :min="0.5" :max="2" :step="0.005" :reset-to="1" :gradient="LUMA_STOPS" />
+      <FxSlider v-model="blackpoint" :label="$t('fx.blackpoint')" :min="-0.5" :max="0.5" :step="0.005" :reset-to="0" :gradient="LUMA_STOPS" />
+      <FxSlider v-model="whitepoint" :label="$t('fx.whitepoint')" :min="0.5" :max="2" :step="0.005" :reset-to="1" :gradient="LUMA_STOPS" />
 
       <div class="ctv:flex ctv:items-start ctv:justify-around ctv:gap-1 ctv:pt-1">
         <ColorWheel v-model="shadows" :label="$t('fx.shadows')" />
