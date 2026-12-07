@@ -196,7 +196,7 @@ def composer(s):
         '                v-if="canAttach && (canOpenAssets || canOpenEagle)"\n')
     s = replace_once(s, "import RunModePopover from './composer/RunModePopover.vue'\n",
                      "import RunModePopover from './composer/RunModePopover.vue'\n"
-                     "import SkillSlashMenu from '@/agent/shell/SkillSlashMenu.vue'\n")
+                     "import SkillSlashMenu from '../../../shell/SkillSlashMenu.vue'\n")
     s = replace_once(
         s,
         "function onComposerKeydown(event: KeyboardEvent): void {\n"

@@ -36,7 +36,7 @@ import { cn } from '@comfyorg/tailwind-utils'
 
 import AttachmentChip from './composer/AttachmentChip.vue'
 import RunModePopover from './composer/RunModePopover.vue'
-import SkillSlashMenu from '@/agent/shell/SkillSlashMenu.vue'
+import SkillSlashMenu from '../../../shell/SkillSlashMenu.vue'
 
 const {
   streaming = false,
