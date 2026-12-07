@@ -1,3 +1,6 @@
+import hashlib
+import shutil
+
 from ._common import *  # noqa: F401, F403
 
 from .common.fx_helpers import (  # noqa: F401
@@ -184,6 +187,17 @@ def _lut_path(name):
     return resource_file('lut', name)
 
 
+def _ascii_lut(path):
+    if str(path).isascii():
+        return path
+    from ...api.resources import resource_dir
+    copy = resource_dir('lut') / 'ascii' / f"{hashlib.sha1(path.name.encode()).hexdigest()[:16]}{path.suffix}"
+    if not copy.is_file() or copy.stat().st_mtime < path.stat().st_mtime:
+        copy.parent.mkdir(exist_ok=True)
+        shutil.copyfile(path, copy)
+    return copy
+
+
 class VideoLUTStage(io.ComfyNode):
 
     @classmethod
@@ -213,6 +227,7 @@ class VideoLUTStage(io.ComfyNode):
         path = _lut_path(name)
         if path is None:
             raise RuntimeError(f"Video LUT: {name!r} not found in the LUT library.")
+        path = _ascii_lut(path)
         esc = str(path).replace('\\', '/').replace(':', r'\:')
         if path.suffix.lower() == '.png':
             raise RuntimeError("Video LUT: Hald .png LUTs need a second input — "

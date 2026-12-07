@@ -475,6 +475,17 @@ VIDEO_ELIGIBLE = [
 ]
 
 
+def test_lut_with_a_chinese_file_name_renders_through_chain(clip, lut_file):
+    import shutil
+    import folder_paths
+    from ComfyTV.nodes.stages.video_color import VideoLUTStage
+    d = Path(folder_paths.get_input_directory()) / 'comfytv/luts'
+    shutil.copyfile(d / lut_file, d / '暖色胶片.cube')
+    out = VideoLUTStage.execute(project_id='p1', video=clip, lut_file='暖色胶片.cube')
+    assert _unpack(out.values[0])[1][-1]['specs'][0][1].isascii()
+    assert _chain().execute(project_id='p1', video=out.values[0]).values[0].startswith('/view?')
+
+
 @pytest.mark.parametrize("mod_name,cls_name,kwargs", VIDEO_ELIGIBLE)
 def test_video_stage_roundtrips_through_chain(clip, lut_file, mod_name,
                                               cls_name, kwargs):
