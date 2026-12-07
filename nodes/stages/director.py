@@ -1,4 +1,5 @@
 import logging
+import time
 
 from ._common import *  # noqa: F401, F403
 
@@ -273,6 +274,7 @@ class DirectorStage(io.ComfyNode):
                       timeline_data="", custom_params="{}"):
         import comfy.model_management as mm
 
+        started = time.perf_counter()
         plan = _parse_director_timeline(timeline_data)
         settings = plan['settings']
         clips = [c for c in plan['clips'] if c.get('enabled', True)]
@@ -340,4 +342,5 @@ class DirectorStage(io.ComfyNode):
             params={'director_clips': [r['hash'] for r in clip_results]},
             parent_output_id=parent_output_id,
             extra_ui={"director_clips": [json.dumps(clip_results)]},
+            duration_ms=int((time.perf_counter() - started) * 1000),
         )

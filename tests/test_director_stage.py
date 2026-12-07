@@ -175,6 +175,24 @@ class TestDirectorExecute:
         clips_ui = json.loads(out.ui["director_clips"][0])
         assert [c["cached"] for c in clips_ui] == [False, False]
 
+    async def test_duration_covers_every_clip(self, reset_db, director_env, monkeypatch):
+        from ComfyTV.nodes.stages.common import timing
+        fake = director_env["calls"]
+
+        async def timed_invoke(**kw):
+            fake.append(kw)
+            timing.set_invoke_duration(1000)
+            return f"/view?filename=clip{len(fake)}.mp4"
+
+        clock = iter([0.0, 3.0])
+        monkeypatch.setattr(dstage, "invoke_runner", timed_invoke)
+        monkeypatch.setattr(dstage.time, "perf_counter", lambda: next(clock))
+        out = await DirectorStage.execute(
+            project_id="default", workflow="WF",
+            timeline_data=_timeline([_clip(1), _clip(2), _clip(3)]),
+        )
+        assert out.ui["duration_ms"] == [3000]
+
     async def test_single_clip_skips_concat(self, reset_db, director_env):
         out = await DirectorStage.execute(
             project_id="default", workflow="WF",
