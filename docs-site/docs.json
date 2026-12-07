@@ -108,9 +108,7 @@
                   "node-reference/video",
                   "node-reference/audio",
                   "node-reference/speech",
-                  "node-reference/model3-d",
-                  "node-reference/shot-images",
-                  "node-reference/storyboard"
+                  "node-reference/model3-d"
                 ]
               },
               {
@@ -464,9 +462,7 @@
                   "zh/node-reference/video",
                   "zh/node-reference/audio",
                   "zh/node-reference/speech",
-                  "zh/node-reference/model3-d",
-                  "zh/node-reference/shot-images",
-                  "zh/node-reference/storyboard"
+                  "zh/node-reference/model3-d"
                 ]
               },
               {

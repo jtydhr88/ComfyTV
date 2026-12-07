@@ -21,7 +21,7 @@ Text Stage can also take upstream **texts**, **images**, and **videos** as multi
 - Expand a short idea with an LLM, then feed Image / Video Stage for t2i or t2v.
 - Generate product copy, narration, character bios, or other plain text.
 - Merge multiple upstream text outputs via **texts**, appended to **main_prompt** with newlines.
-- Draft story premises (Storyboard Stage has its own main_prompt too).
+- Draft story premises.
 
 ## How ComfyTV stages work
 
@@ -76,7 +76,7 @@ UI-managed; bind Project context and output lineage.
 
 | Output | Type | Meaning | Downstream |
 | --- | --- | --- | --- |
-| **text** | `COMFYTV_TEXT` | Generated string snapshot | **texts** on Image / Video / Storyboard Stage; Bridge ← ComfyTV Text |
+| **text** | `COMFYTV_TEXT` | Generated string snapshot | **texts** on Image / Video Stage; Bridge ← ComfyTV Text |
 
 ## Step by step for beginners
 
@@ -124,6 +124,5 @@ A: Snapshots—downstream does not re-run Text Stage. Re-run Text Stage, then Im
 ## Related nodes
 
 - **Image Stage / Video Stage**—consume `COMFYTV_TEXT` as prompt context.
-- **Storyboard Stage**—LLM output as structured storyboard JSON, not plain text.
 - **Bridge → / ← ComfyTV Text**—interop with native ComfyUI text.
 - **Project**—project context.

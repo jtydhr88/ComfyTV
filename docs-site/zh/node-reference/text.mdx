@@ -22,7 +22,7 @@ Text Stage 还可以接收上游的 **texts**、**images**、**videos** 作为�
 - 用 LLM 扩写简短想法，再接到 Image / Video Stage 做文生图、文生视频。
 - 批量生成产品描述、分镜旁白、角色小传等纯文本内容。
 - 把多个上游 Text 输出合并：接到 **texts** 槽，与 **main_prompt** 换行拼接后送给 LLM。
-- 为 Storyboard Stage 预写故事前提（也可直接用 Storyboard 自己的 main_prompt）。
+- 预写故事前提。
 
 ## 工作原理（为什么 ComfyTV 这样设计）
 
@@ -79,7 +79,7 @@ Text Stage 还可以接收上游的 **texts**、**images**、**videos** 作为�
 
 | 输出 | 类型 | 含义 | 下游可接 |
 | --- | --- | --- | --- |
-| **text** | `COMFYTV_TEXT` | 本次 Run 生成的字符串快照 | Image / Video / Storyboard Stage 的 **texts**；Bridge ← ComfyTV Text |
+| **text** | `COMFYTV_TEXT` | 本次 Run 生成的字符串快照 | Image / Video Stage 的 **texts**；Bridge ← ComfyTV Text |
 
 ## 新手一步一步
 
@@ -127,6 +127,5 @@ A：快照机制——下游不会自动重跑 Text Stage。先重新 Run Text S
 ## 相关节点
 
 - **Image Stage / Video Stage**——消费 `COMFYTV_TEXT` 作为提示词上下文。
-- **Storyboard Stage**——也用 LLM，但输出结构化分镜 JSON 而非纯文本。
 - **Bridge → ComfyTV Text / ← ComfyTV Text**——与原生 ComfyUI 文本节点互通。
 - **Project**——提供项目上下文。
