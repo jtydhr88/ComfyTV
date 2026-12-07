@@ -68133,7 +68133,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-KXy38Zlt.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-CB7WXMYf.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -71024,7 +71024,7 @@ const actions$1 = { "image": { "edit": { "label": "Edit Image", "tooltip": "Edit
 const stagePresets$1 = { "custom": "Custom", "save": "Save preset", "saveTitle": "Save preset", "nameLabel": "Preset name", "delete": "Delete preset", "deleteTitle": "Delete preset", "deleteConfirm": 'Delete preset "{name}"?', "renameTitle": "Rename preset", "reset": "Reset to defaults", "builtin": "Built-in preset", "saveFailed": "Failed to save preset", "nameReserved": "This name is reserved by a built-in preset", "panel": { "title": "Stage Presets", "empty": "No presets yet. Use the save button on a stage node to create one.", "rename": "Rename preset" } };
 const stageGroups$1 = { "title": "Stage Groups", "save": "Save selected", "saveTitle": "Save as Stage Group", "nameLabel": "Group name", "empty": "Select a few stages on the canvas and click Save selected. Click a group or drag it onto the canvas to insert the whole set.", "insertHint": "Click to insert at the canvas center, or drag to a spot on the canvas", "rename": "Rename", "renameTitle": "Rename Stage Group", "delete": "Delete", "deleteTitle": "Delete Stage Group", "deleteConfirm": 'Delete Stage Group "{name}"?', "overwriteTitle": "Overwrite Stage Group", "overwriteConfirm": 'A Stage Group named "{name}" already exists. Replace it with the selected stages?' };
 const resources$1 = { "panel": { "title": "Resources", "empty": "No files yet. Upload one to use it in stages." }, "kind": { "lut": "LUTs", "font": "Fonts", "soundfont": "Soundfonts" }, "upload": "Upload file", "rename": "Rename", "renameTitle": "Rename resource", "nameLabel": "Display name", "remove": "Remove from library", "removeTitle": "Remove resource", "removeConfirm": 'Remove "{name}" from the library? The file stays on disk.', "missing": "Missing" };
-const skills$1 = { "section": "Skills", "hint": "Skills are SKILL.md instruction packs served to agents via MCP. Import a .zip containing one skill folder; files live under user/comfytv/skills.", "import": "Import skill (.zip)", "empty": "No skills installed", "remove": "Delete", "removeTitle": "Delete skill", "removeConfirm": 'Delete skill "{name}" from disk? This cannot be undone.', "source": { "builtin": "built-in", "user": "user" } };
+const skills$1 = { "section": "Skills", "hint": "Skills are SKILL.md instruction packs served to agents via MCP. Import a .zip containing one skill folder; files live under user/comfytv/skills.", "import": "Import skill (.zip)", "empty": "No skills installed", "remove": "Delete", "removeTitle": "Delete skill", "removeConfirm": 'Delete skill "{name}" from disk? This cannot be undone.', "source": { "builtin": "built-in", "user": "user" }, "builtin": { "brainstorm": { "title": "Brainstorm", "description": "Settle the idea, script, characters and storyboard direction on the canvas, one decision at a time, before generating" }, "h3-cinematic-director": { "title": "H3 Cinematic Director", "description": "Turn approved scripts and storyboards into director-level shots and MiniMax H3 prompts, with continuity checks" }, "video-editor": { "title": "Video Editor", "description": "Edit footage by conversation: rough cuts, dead-air removal, pacing, assembly, speed, grades and subtitles" } } };
 const presets$1 = { "imageVariant": { "multi-cam-9": { "label": "Multi-cam 9-grid", "tooltip": "9 camera angles arranged in a grid" }, "story-4": { "label": "Story Progression (4)", "tooltip": "4 consecutive narrative shots" }, "face-3view": { "label": "Face 3-view", "tooltip": "Face: front / side / 45°" }, "product-3view": { "label": "Product 3-view", "tooltip": "Product: front / side / back" }, "character-3view": { "label": "Character 3-view", "tooltip": "Full-body character: front / side / back" }, "storyboard-25": { "label": "25-grid Storyboard", "tooltip": "25 consecutive storyboard shots" }, "cinematic-light": { "label": "Cinematic Lighting", "tooltip": "Apply cinematic lighting and color grade" }, "frame-3s": { "label": "Project +3s", "tooltip": "Project the scene 3 seconds later" }, "frame-5s": { "label": "Project +5s", "tooltip": "Project the scene 5 seconds later" } }, "imageEdit": { "hd": { "label": "HD", "tooltip": "Upscale to a higher resolution (output is larger)" }, "outpaint": { "label": "Outpaint", "tooltip": "Extend the canvas outward (output is larger)" }, "inpaint": { "label": "Inpaint", "tooltip": "Regenerate a masked region" }, "erase": { "label": "Erase", "tooltip": "Remove a masked region" }, "cutout": { "label": "Cutout", "tooltip": "Extract the subject with a transparent background" }, "crop": { "label": "Crop", "tooltip": "Crop to a bounding box" }, "rotate": { "label": "Rotate", "tooltip": "Rotate by an angle (browser-side, no GPU)" }, "mirror": { "label": "Mirror", "tooltip": "Flip horizontally / vertically (browser-side)" }, "colorGrade": { "label": "Color Grade", "tooltip": "Real-time GLSL color grading (browser-side, GPU)" }, "grid": { "label": "Grid Split", "tooltip": "Slice into an R×C grid of tiles (browser-side) → image batch" }, "concat": { "label": "Image Concat", "tooltip": "Join several images side by side, stacked or in a grid (browser-side)" }, "ken-burns": { "label": "Ken Burns", "tooltip": "Animated zoom & pan into a video" } }, "videoChange": { "clip": { "label": "Clip", "tooltip": "Clip / trim — pick start and end times" }, "crop": { "label": "Crop", "tooltip": "Spatial crop — keep a rectangle (x, y, w, h) of every frame" }, "resize": { "label": "Resize", "tooltip": "Scale video to a target width × height (use -1 to auto-derive from aspect)" }, "extract-frame": { "label": "Extract Frame", "tooltip": "Pull a single frame out as an image (first / last / middle / custom seconds)" }, "split": { "label": "Split", "tooltip": "Cut the clip in two at a point — outputs part A and part B" }, "speed": { "label": "Speed", "tooltip": "Speed up / slow down (0.25x–4x) or reverse playback" }, "rotate": { "label": "Rotate / Flip", "tooltip": "Rotate by 90° steps and/or mirror horizontally / vertically" }, "volume": { "label": "Volume", "tooltip": "Adjust audio gain with optional fade in / fade out" }, "mux-audio": { "label": "Mux Audio", "tooltip": "Replace or mix in a new audio track (wire an audio upstream too)" }, "concat": { "label": "Concat", "tooltip": "Join multiple videos in order — wire more clips into the new node" }, "frames": { "label": "Extract Frames", "tooltip": "Mark multiple timestamps and pull them all out as an image batch" }, "hd": { "label": "HD", "tooltip": "Upscale" }, "subtitle-smart": { "label": "Auto Subtitle Erase", "tooltip": "Auto-detect and remove subtitles" }, "subtitle-select": { "label": "Region Subtitle Erase", "tooltip": "Manually box a region to erase (needs region-selector UI)" }, "audio-vocal": { "label": "Vocals Only", "tooltip": "Voice separation — vocals only" }, "audio-bg": { "label": "Background Only", "tooltip": "Voice separation — instrumental / ambient" }, "demux": { "label": "Demux A/V", "tooltip": "Split into audio track + silent video (two nodes spawned)" }, "color": { "label": "Color", "tooltip": "Grade: exposure, temperature, hue/sat and 3-way color wheels" }, "curves": { "label": "Curves", "tooltip": "Master/R/G/B tone curves" }, "lut": { "label": "LUT", "tooltip": "Apply a .cube 3D LUT" }, "blur-sharpen": { "label": "Blur / Sharpen", "tooltip": "Gaussian/box/bilateral blur or unsharp-mask sharpen" }, "denoise": { "label": "Denoise", "tooltip": "Spatio-temporal denoise / deband" }, "chroma-key": { "label": "Chroma Key", "tooltip": "Green/blue-screen key → alpha WebM or b/w matte" }, "transition": { "label": "Transition", "tooltip": "Cross-transition two clips (55 xfade patterns)" }, "stabilize": { "label": "Stabilize", "tooltip": "Remove camera shake (deshake)" }, "scene-detect": { "label": "Scene Detect", "tooltip": "Find hard cuts, one thumbnail per scene" }, "interpolate": { "label": "Interpolate", "tooltip": "Optical-flow retime to higher fps or smooth slow-mo" }, "stylize": { "label": "Stylize", "tooltip": "Vignette / grain / pixelize / sepia / old film" }, "scopes": { "label": "Scopes", "tooltip": "Waveform / vectorscope / histogram of a frame" }, "transform": { "label": "Transform", "tooltip": "Keyframable move/scale/rotate with motion blur" }, "composite": { "label": "Composite", "tooltip": "Layer another clip on top — 39 blend modes" }, "corner-pin": { "label": "Corner Pin", "tooltip": "Perspective-pin the frame by its four corners" }, "roto-mask": { "label": "Roto Mask", "tooltip": "Draw a Bezier shape → feathered matte video" }, "motion-track": { "label": "Motion Track", "tooltip": "Track a point; feed the track into Transform/Composite" }, "title": { "label": "Title", "tooltip": "Burn a styled title with fades" }, "subtitles": { "label": "Subtitles", "tooltip": "Burn SRT/VTT subtitles into the clip" }, "time-remap": { "label": "Time Remap", "tooltip": "Keyframed speed ramps (slow-mo ↔ fast) on one curve" }, "sequence": { "label": "Sequence", "tooltip": "Order clips with per-segment trim and transitions" }, "stabilize-pro": { "label": "Stabilize Pro", "tooltip": "Two-pass vid.stab-grade stabilization" }, "paint": { "label": "Paint", "tooltip": "Clone / blur / color brush repair strokes" }, "uv-remap": { "label": "UV Remap", "tooltip": "STMap/IDistort displacement via a UV map" }, "mask-propagate": { "label": "Mask Propagate", "tooltip": "Track a first-frame mask through the clip" }, "speech-to-text": { "label": "Auto Subtitles", "tooltip": "Speech-to-text workflow → SRT for the Subtitles stage" }, "hue-correct": { "label": "Hue Correct", "tooltip": "Hue-domain curves: sat/lum/RGB gains and suppression" }, "glow": { "label": "Glow", "tooltip": "Isolate highlights + multi-level bloom" }, "god-rays": { "label": "God Rays", "tooltip": "Radial transform-stack light rays" }, "motion-track-solve": { "label": "Track & Solve", "tooltip": "Multi-point track solved to Transform / Corner Pin" }, "pik-keyer": { "label": "PIK Keyer", "tooltip": "Image-based greenscreen keying with a clean plate" }, "keyer": { "label": "Keyer", "tooltip": "Luma / color / screen keyer with soft ramps" }, "despill": { "label": "Despill", "tooltip": "Remove green/blue spill from keyed footage" }, "color-suppress": { "label": "Color Suppress", "tooltip": "Suppress a color channel or its complement" }, "key-mix": { "label": "Key Mix", "tooltip": "A over B through an external mask" }, "matte-monitor": { "label": "Matte Monitor", "tooltip": "Stretch semi-transparent alpha for QC" }, "matte-morph": { "label": "Matte Morphology", "tooltip": "Erode / dilate / open / close a matte" }, "frame-blend": { "label": "Frame Blend", "tooltip": "Blend frame windows or shutter samples" }, "selective-color": { "label": "Selective Color", "tooltip": "Nine-zone secondary color correction" }, "chroma-shift": { "label": "Chroma Shift", "tooltip": "Red/blue channel offset fringing" }, "pseudocolor": { "label": "Pseudocolor", "tooltip": "False-color palette mapping" }, "posterize": { "label": "Posterize", "tooltip": "Color quantization via ELBG clustering" }, "colorspace": { "label": "Colorspace", "tooltip": "Convert between bt601/bt709/bt2020" }, "gray-world": { "label": "Auto WB", "tooltip": "Gray-world automatic white balance" }, "old-film": { "label": "Old Film", "tooltip": "Jitter, flicker and scratch lines" }, "annotate": { "label": "Annotate", "tooltip": "Boxes, grids, border fills and scrolling" }, "audio-reactive": { "label": "Audio Reactive", "tooltip": "Band energy envelope → keyframe curves" }, "audio-meter": { "label": "Audio Meter", "tooltip": "Burn a live volume meter onto the video" }, "fx-chain": { "label": "FX Chain", "tooltip": "Chain multiple FX specs into one render pass" } }, "audioChange": { "clip": { "label": "Trim", "tooltip": "Trim the audio on a waveform timeline" }, "split": { "label": "Split", "tooltip": "Cut the audio in two at a point" }, "dynamics": { "label": "Compressor", "tooltip": "Compressor / gate / limiter / de-esser" }, "loudness": { "label": "Loudness", "tooltip": "Normalize loudness (EBU R128 and friends)" }, "duck": { "label": "Ducking", "tooltip": "Duck this track under a sidechain voice" }, "eq": { "label": "EQ", "tooltip": "Parametric equalizer with an interactive curve" }, "saturate": { "label": "Saturate", "tooltip": "Warmth, drive and soft clipping" }, "modulation": { "label": "Modulation", "tooltip": "Chorus, flanger, phaser, vibrato, tremolo" }, "echo": { "label": "Echo", "tooltip": "Delay and echo presets" }, "stereo": { "label": "Stereo Field", "tooltip": "Pan, width and mid-side tools" }, "time-pitch": { "label": "Time & Pitch", "tooltip": "Change speed and pitch independently" }, "denoise": { "label": "Denoise", "tooltip": "Broadband noise removal filters" }, "noise-reduction": { "label": "Spectral Gate", "tooltip": "Spectral gating noise reduction, optional noise print" }, "repair": { "label": "Repair", "tooltip": "De-click, de-clip and hum removal" }, "convolve": { "label": "Convolve IR", "tooltip": "Convolution reverb from an impulse response" }, "deconvolve": { "label": "Deconvolve", "tooltip": "Recover an impulse response from a sweep recording" }, "muse-reverb": { "label": "Reverb", "tooltip": "Algorithmic FDN reverb" }, "mix": { "label": "Mixer", "tooltip": "Mix up to four tracks with gain and pan" }, "crossfade": { "label": "Crossfade", "tooltip": "Crossfade two tracks with curve control" }, "stem-split": { "label": "Stem Split", "tooltip": "Separate vocals, drums, bass and accompaniment" }, "analyze": { "label": "Analyze", "tooltip": "Loudness, stats and silence analysis report" }, "mir": { "label": "Music Info", "tooltip": "Detect beats, onsets and notes as labels" }, "visualize": { "label": "Visualize", "tooltip": "Render a waveform or spectrum image" }, "segment-export": { "label": "Segments", "tooltip": "Detect segments and export them as files" }, "reactive": { "label": "Reactive Keys", "tooltip": "Turn the beat into animation keyframes" } } };
 const shotCell$1 = { "pick": "Pick {tag}", "refine": "Refine {tag}" };
 const poster$1 = { "edit": "Layout", "editTooltip": "Edit layout: drag / resize elements on the canvas", "snapTooltip": "Snap: align to other elements and canvas edges/centers while dragging (hold Alt to bypass)", "addTooltip": "Add an element (text / image / shape)", "addText": "+ Text", "addImage": "+ Image", "addShape": "+ Shape", "deleteTooltip": "Delete this element", "fontToggle": "Font: title / body", "fontTitleShort": "T", "fontBodyShort": "B", "fontTitle": "Title font", "fontBody": "Body font", "alignLeft": "L", "alignCenter": "C", "alignRight": "R", "alignJustify": "J", "colorPrimary": "Pri", "colorAccent": "Acc", "colorMuted": "Mut", "colorBg": "Bg", "colorPrimaryTitle": "Primary color", "colorAccentTitle": "Accent color", "colorBgTitle": "Background color", "imgAdjustTooltip": "Adjust image: drag to pan, slider to zoom (click again to return to the box)", "imgDragHint": "✥ drag to pan the image", "slotTitle": "Image source · {label}", "slotN": "Image #{n}", "shapeTitle": "Shape / fill / stroke", "shapeRect": "Rectangle", "shapeEllipse": "Ellipse", "shapeLine": "Line", "fillAccent": "Fill: accent", "fillPrimary": "Fill: primary", "fillBg": "Fill: background", "fillNone": "Fill: none", "strokeAccent": "Stroke: accent", "strokePrimary": "Stroke: primary", "strokeNone": "Stroke: none", "sizeCustom": "Custom", "previewFailed": "Preview failed: {detail}", "alignEdgeLeft": "⇤", "alignEdgeHCenter": "⇹", "alignEdgeRight": "⇥", "alignEdgeTop": "⤒", "alignEdgeVCenter": "⇳", "alignEdgeBottom": "⤓", "distHSpread": "↔ even", "distVSpread": "↕ even", "distHGap": "↔ gaps", "distVGap": "↕ gaps", "gridTooltip": "Snap grid (12 columns) — also a snapping target", "addGuideV": "Add a vertical guide (drag to place, drag off-canvas to delete)", "addGuideH": "Add a horizontal guide (drag to place, drag off-canvas to delete)", "rotateTooltip": "Drag the round handle to rotate (Shift = 15° steps)" };
@@ -71094,7 +71094,7 @@ const optics$1 = { "needsDepth": "Wire a depth map (image or video) first" };
 const music$1 = { "scorePlaceholder": "Paste MusicXML here (score-partwise)…", "scoreFromInput": "Score comes from the wired text input.", "scoreHint": "MusicXML from an LLM, MuseScore export, or by hand. Run validates and passes it downstream.", "needsScore": "Wire a Score stage", "needsPerformance": "Wire Score Performer (or Click Track)", "swing": "Swing", "humanize": "Humanize", "downloadMidi": "Download .mid", "soundfont": "Soundfont", "builtinSynth": "Built-in synth (no soundfont)", "instrument": "Instrument", "gain": "Gain", "sfHint": "Rendering with the SF2/SF3 engine (own port, no fluidsynth).", "builtinHint": "No soundfont selected — using the additive fallback synth. Drop an .sf2/.sf3 (e.g. FluidR3Mono_GM) into the Resources panel for real instruments.", "beatsPerBar": "Beats / bar", "bars": "Bars", "clickFromLabels": "Clicks follow the wired labels (e.g. Audio Beats & Notes).", "clickHint": "Strong beat = GM woodblock high, weak = low. Wire beat labels to click along real music.", "engraving": "engraving…", "noScoreYet": "Paste or wire MusicXML to see the engraved score", "following": "following playback", "octave": "Octave", "velocity": "Velocity", "repeats": "Repeats", "chordHint": "Bars split by |, chords per bar split evenly. Slash bass (C/E), qualities: m, 7, maj7, m7, dim, aug, sus4, 6, 9, m7b5…", "channelPrograms": "Per-channel instruments", "channelProgramsHint": "Channels map to score parts in order (part 1 = ch 0). Unlisted channels use the Instrument above; drums (ch 9) are automatic.", "draw": "Draw", "select": "Select", "snap": "Snap", "tempo": "Tempo", "timeSig": "Time Sig", "part": "Part", "addPart": "Add part", "removePart": "Remove part", "importScore": "Import wired score", "importFailed": "Import failed", "clearPart": "Clear part", "undo": "Undo", "rollHint": "Draw: press and drag out a note · drag moves · right edge resizes · double-click deletes · Del removes selection · Ctrl+wheel zooms", "skippedPercussion": "Percussion parts were skipped on import", "step": "Step", "stepHint": "Step input: A-G enters a note at the cursor (nearest octave) · 7-2 picks duration · . dot · 0/space rest · Backspace steps back · Up/Down transposes (Shift = octave) · click sets the cursor", "percussion": "Drum part (GM keys)", "quantize": "Quantize selection", "renamePart": "Rename part (double-click)", "rollHint2": "Select: drag for marquee · Ctrl+A all · Ctrl+D duplicate · velocity lane below the grid", "channel": "Channel", "addChannel": "Add channel", "removeChannel": "Remove channel", "clearChannel": "Clear channel", "importMidi": "Import wired MIDI", "notMidi": "Wired input is not a MIDI payload", "solo": "Solo (mute everything else)", "muteChannel": "Mute channel", "unmuteChannel": "Unmute channel" };
 const pictorActions$1 = { "capture": "Capture", "captureHint": "Upload composite + one image per visible layer", "saveToLibraryHint": "Save layered PSD into the asset library" };
 const appMode$1 = { "hint": "This workflow contains ComfyTV stages — they only render in the Graph view, so App Mode shows nothing here.", "back": "Back to workflow" };
-const bot$1 = { "title": "ComfyTV Bot", "newChat": "New chat", "backToList": "All chats", "untitled": "New chat", "noChats": "No conversations yet. The bot can drive the canvas through the ComfyTV tools.", "startFirst": "Start a conversation", "emptyChat": "Ask anything - the bot can read and edit the canvas.", "inputPlaceholder": "Message the bot... (Enter to send, Shift+Enter for newline)", "send": "Send", "stop": "Stop", "thinking": "Working...", "aborted": "Stopped.", "turnError": "The turn failed. Check the server log for details.", "toolResult": "Tool result", "activitySteps": "Process · {n} tool calls", "noToolCalls": "0 tool calls — nothing on the canvas was touched this turn", "rename": "Rename", "pin": "Pin", "unpin": "Unpin", "delete": "Delete", "deleteConfirm": 'Delete chat "{title}"? This cannot be undone.', "multiSelect": "Select chats", "selectAll": "Select all", "selectedCount": "{count} selected", "deleteSelected": "Delete selected", "cancelSelect": "Exit selection", "batchDeleteConfirm": "Delete the {count} selected chats? This cannot be undone.", "noProviderTitle": "No local agent CLI found", "noProviderBody": "The ComfyTV bot drives your canvas through a locally installed agent CLI (Claude Code). Install it, sign in once, then come back - no API key is ever stored.", "recheck": "Check again", "attachImage": "Attach media file", "removeAttachment": "Remove", "dropHint": "Drop images, videos or audio to attach", "attachFromLibrary": "Attach from asset library", "newChatWith": "New chat with:", "removeSkill": "Remove skill", "noResult": "(no result)", "copyCode": "Copy code", "runModeAuto": "Auto", "runModeAsk": "Ask", "runModeHint": "Auto runs stages immediately; Ask pauses for your approval before each run", "askSubmit": "Submit", "askOtherPlaceholder": "Or answer in your own words...", "askExpired": "Expired without an answer", "askCancelled": "Cancelled", "insertFromCanvas": "Reference the stages selected on the canvas", "removeRef": "Remove reference", "branch": "Branch", "branchFrom": "Start a new chat that continues from this reply", "queue": "Queue", "queuedHint": "Queued — sends when the current turn finishes" };
+const bot$1 = { "title": "ComfyTV Bot", "tools": { "ToolSearch": "Find tools", "ask_user": "Ask you", "remember": "Remember a preference", "get_canvas": "Read the canvas", "canvas_command": "Canvas command", "canvas_focus": "Focus the canvas", "arrange_canvas": "Arrange the canvas", "graph_get": "Read the workflow graph", "graph_edit": "Edit the workflow graph", "graph_run": "Run the workflow", "director_get": "Read the director stage", "director_edit": "Edit the director stage", "director_apply": "Build the scene", "director_code": "Write director effects", "scene_get": "Read the 3D scene", "scene_edit": "Edit the 3D scene", "scene_capture": "Capture the 3D scene", "scene_record": "Record the 3D scene", "server_info": "Check ComfyTV", "projects": "Projects", "stage_catalog": "Look up stage types", "list_workflows": "List workflows", "jobs": "Remote jobs", "exec_errors": "Read run errors", "servers": "List servers", "resources": "Resources", "layer_get": "Read layers", "layer_edit": "Edit layers", "layer_capture": "Capture layers", "outputs": "Read results", "assets": "Browse assets", "asset_edit": "Edit assets", "entries": "Entries", "pick_output": "Pick a result", "media_probe": "Inspect media", "media_frame": "Grab a frame", "media_waveform": "Read the waveform", "media_timeline": "Read the timeline", "view_image": "Look at an image", "fx_preview": "Preview effects", "node_info": "Look up nodes", "run_stage": "Run a stage", "wait_stage": "Wait for the result", "add_stage": "Add a stage", "set_stage": "Change a stage", "connect_stages": "Connect stages", "remove_stage": "Remove a stage", "cancel_stage": "Stop a stage", "get_stage": "Read a stage", "stage_params": "Stage parameters", "workflow_get": "Read a workflow", "workflow_edit": "Edit a workflow", "workflow_create": "Create a workflow", "skill": "Read a skill" }, "newChat": "New chat", "backToList": "All chats", "untitled": "New chat", "noChats": "No conversations yet. The bot can drive the canvas through the ComfyTV tools.", "startFirst": "Start a conversation", "emptyChat": "Ask anything - the bot can read and edit the canvas.", "inputPlaceholder": "Message the bot... (Enter to send, Shift+Enter for newline)", "send": "Send", "stop": "Stop", "thinking": "Working...", "aborted": "Stopped.", "turnError": "The turn failed. Check the server log for details.", "toolResult": "Tool result", "activitySteps": "Process · {n} tool calls", "noToolCalls": "0 tool calls — nothing on the canvas was touched this turn", "rename": "Rename", "pin": "Pin", "unpin": "Unpin", "delete": "Delete", "deleteConfirm": 'Delete chat "{title}"? This cannot be undone.', "multiSelect": "Select chats", "selectAll": "Select all", "selectedCount": "{count} selected", "deleteSelected": "Delete selected", "cancelSelect": "Exit selection", "batchDeleteConfirm": "Delete the {count} selected chats? This cannot be undone.", "noProviderTitle": "No local agent CLI found", "noProviderBody": "The ComfyTV bot drives your canvas through a locally installed agent CLI (Claude Code). Install it, sign in once, then come back - no API key is ever stored.", "recheck": "Check again", "attachImage": "Attach media file", "removeAttachment": "Remove", "dropHint": "Drop images, videos or audio to attach", "attachFromLibrary": "Attach from asset library", "newChatWith": "New chat with:", "removeSkill": "Remove skill", "noResult": "(no result)", "copyCode": "Copy code", "runModeAuto": "Auto", "runModeAsk": "Ask", "runModeHint": "Auto runs stages immediately; Ask pauses for your approval before each run", "askSubmit": "Submit", "askOtherPlaceholder": "Or answer in your own words...", "askExpired": "Expired without an answer", "askCancelled": "Cancelled", "insertFromCanvas": "Reference the stages selected on the canvas", "removeRef": "Remove reference", "branch": "Branch", "branchFrom": "Start a new chat that continues from this reply", "queue": "Queue", "queuedHint": "Queued — sends when the current turn finishes" };
 const en$1 = {
   pentradoActions: pentradoActions$1,
   dialog: dialog$1,
@@ -71224,7 +71224,7 @@ const actions = { "image": { "edit": { "label": "修改图片", "tooltip": "改�
 const stagePresets = { "custom": "自定义", "save": "保存预设", "saveTitle": "保存预设", "nameLabel": "预设名称", "delete": "删除预设", "deleteTitle": "删除预设", "deleteConfirm": "删除预设“{name}”？", "renameTitle": "重命名预设", "reset": "恢复默认", "builtin": "内置预设", "saveFailed": "保存预设失败", "nameReserved": "该名称已被内置预设占用", "panel": { "title": "阶段预设", "empty": "还没有预设。使用 stage 节点上的保存按钮创建。", "rename": "重命名预设" } };
 const stageGroups = { "title": "Stage 组", "save": "保存选中", "saveTitle": "保存为 Stage 组", "nameLabel": "组名称", "empty": "在画布上选中几个 stage，点「保存选中」存成一组，之后点击或拖进画布就能整组插入。", "insertHint": "点击插入到画布中央，或拖到画布上的指定位置", "rename": "重命名", "renameTitle": "重命名 Stage 组", "delete": "删除", "deleteTitle": "删除 Stage 组", "deleteConfirm": "删除 Stage 组“{name}”？", "overwriteTitle": "覆盖 Stage 组", "overwriteConfirm": "已有名为“{name}”的 Stage 组，用当前选中的 stage 覆盖它？" };
 const resources = { "panel": { "title": "资源", "empty": "还没有文件。上传后即可在 stage 中使用。" }, "kind": { "lut": "LUT", "font": "字体", "soundfont": "音色库" }, "upload": "上传文件", "rename": "重命名", "renameTitle": "重命名资源", "nameLabel": "显示名称", "remove": "从库中移除", "removeTitle": "移除资源", "removeConfirm": "从库中移除“{name}”？文件将保留在磁盘上。", "missing": "文件缺失" };
-const skills = { "section": "技能", "hint": "技能是 SKILL.md 指令包,经 MCP 提供给 agent。导入包含单个技能文件夹的 .zip;文件存放在 user/comfytv/skills。", "import": "导入技能 (.zip)", "empty": "尚未安装技能", "remove": "删除", "removeTitle": "删除技能", "removeConfirm": "从磁盘删除技能「{name}」?此操作不可恢复。", "source": { "builtin": "内置", "user": "用户" } };
+const skills = { "section": "技能", "hint": "技能是 SKILL.md 指令包,经 MCP 提供给 agent。导入包含单个技能文件夹的 .zip;文件存放在 user/comfytv/skills。", "import": "导入技能 (.zip)", "empty": "尚未安装技能", "remove": "删除", "removeTitle": "删除技能", "removeConfirm": "从磁盘删除技能「{name}」?此操作不可恢复。", "source": { "builtin": "内置", "user": "用户" }, "builtin": { "brainstorm": { "title": "头脑风暴", "description": "开拍前在画布上一步步把想法、剧本、角色和分镜方向定下来，定稿前不生成" }, "h3-cinematic-director": { "title": "H3 电影导演", "description": "把定稿的剧本和分镜做成导演级镜头设计和 MiniMax H3 提示词，并检查角色与场景的连贯性" }, "video-editor": { "title": "视频剪辑", "description": "用对话剪辑已有素材：粗剪、去停顿、调节奏、拼接、变速、调色和烧录字幕" } } };
 const presets = { "imageVariant": { "multi-cam-9": { "label": "多机位九宫格", "tooltip": "9 个相机角度排列" }, "story-4": { "label": "剧情推演四宫格", "tooltip": "4 连贯剧情画面" }, "face-3view": { "label": "角色脸部三视图", "tooltip": "人脸正/侧/45° 视图" }, "product-3view": { "label": "产品三视图", "tooltip": "产品正/侧/背" }, "character-3view": { "label": "角色三视图", "tooltip": "全身角色正/侧/背" }, "storyboard-25": { "label": "25 宫格连贯分镜", "tooltip": "25 张连贯分镜" }, "cinematic-light": { "label": "电影级光影校正", "tooltip": "应用电影级打光与色彩" }, "frame-3s": { "label": "画面推演 +3s", "tooltip": "推演 3 秒后的画面" }, "frame-5s": { "label": "画面推演 +5s", "tooltip": "推演 5 秒后的画面" } }, "imageEdit": { "hd": { "label": "高清", "tooltip": "提升分辨率 (Upscale) — 输出尺寸大于输入" }, "outpaint": { "label": "扩图", "tooltip": "向外延伸画面 (Outpaint) — 输出比输入大" }, "inpaint": { "label": "重绘", "tooltip": "局部重新生成 (Inpaint) — 需要蒙版" }, "erase": { "label": "擦除", "tooltip": "抹除指定区域 (Erase) — 需要蒙版" }, "cutout": { "label": "抠图", "tooltip": "抠出主体，背景透明 (Cutout / matting)" }, "crop": { "label": "裁剪", "tooltip": "按框裁切 (Crop) — 需要 bbox 拖拽" }, "rotate": { "label": "旋转", "tooltip": "按角度旋转（浏览器端，不占 GPU）" }, "mirror": { "label": "镜像", "tooltip": "水平 / 垂直翻转（浏览器端）" }, "colorGrade": { "label": "调色", "tooltip": "WebGL/GLSL 实时调色（浏览器端，走 GPU）" }, "grid": { "label": "宫格切分", "tooltip": "按 R×C 切成多张（浏览器端）→ 图片批次" }, "concat": { "label": "图片拼接", "tooltip": "把多张图横排、竖排或按宫格拼成一张（浏览器端）" }, "ken-burns": { "label": "静帧推拉", "tooltip": "静态图片动画缩放平移成视频" } }, "videoChange": { "clip": { "label": "剪辑", "tooltip": "裁剪片段 — 输入起始结束时间" }, "crop": { "label": "裁剪", "tooltip": "空间裁剪 — 每帧保留 (x, y, w, h) 矩形" }, "resize": { "label": "缩放", "tooltip": "缩放视频到目标 宽×高(其中一个填 -1 按比例自动算另一个)" }, "extract-frame": { "label": "抽帧", "tooltip": "从视频抽一张图(首/末/中/任意秒数)" }, "split": { "label": "分割", "tooltip": "在切割点把视频一分为二 — 输出前段 A 和后段 B" }, "speed": { "label": "变速", "tooltip": "加速 / 减速(0.25x–4x)或倒放" }, "rotate": { "label": "旋转 / 翻转", "tooltip": "按 90° 旋转,或水平 / 垂直镜像" }, "volume": { "label": "音量", "tooltip": "调整音量,可加淡入淡出" }, "mux-audio": { "label": "合成音轨", "tooltip": "替换或混入新音轨(还需上游接一个音频)" }, "concat": { "label": "拼接", "tooltip": "按顺序拼接多段视频 — 在新节点上继续接入更多片段" }, "frames": { "label": "批量抽帧", "tooltip": "标记多个时间点,一次抽出一批图片" }, "hd": { "label": "高清", "tooltip": "提升分辨率" }, "subtitle-smart": { "label": "智能去字幕", "tooltip": "自动检测并擦除字幕" }, "subtitle-select": { "label": "扣选去字幕", "tooltip": "手动框选区域擦除（需要 region selector UI）" }, "audio-vocal": { "label": "仅保留人声", "tooltip": "人声分离 — 仅保留人声" }, "audio-bg": { "label": "仅保留背景声", "tooltip": "人声分离 — 仅保留背景声" }, "demux": { "label": "音视频分离", "tooltip": "同时产出音频轨和静默视频（双节点）" }, "color": { "label": "调色", "tooltip": "曝光、色温、色相/饱和 + 三路色轮" }, "curves": { "label": "曲线", "tooltip": "主通道/R/G/B 色调曲线" }, "lut": { "label": "LUT", "tooltip": "套用 .cube 3D LUT" }, "blur-sharpen": { "label": "模糊/锐化", "tooltip": "高斯/盒式/双边模糊或 USM 锐化" }, "denoise": { "label": "降噪", "tooltip": "时空降噪 / 去色带" }, "chroma-key": { "label": "抠像", "tooltip": "绿幕/蓝幕抠像 → 透明 WebM 或黑白遮罩" }, "transition": { "label": "转场", "tooltip": "两段视频交叉转场（55 种 xfade）" }, "stabilize": { "label": "防抖", "tooltip": "去除相机抖动（deshake）" }, "scene-detect": { "label": "场景检测", "tooltip": "找出硬切点，每个场景一张缩略图" }, "interpolate": { "label": "补帧", "tooltip": "光流升帧率或丝滑慢动作" }, "stylize": { "label": "风格化", "tooltip": "晕影 / 颗粒 / 像素化 / 老电影" }, "scopes": { "label": "示波器", "tooltip": "波形 / 矢量示波器 / 直方图" }, "transform": { "label": "变换", "tooltip": "可打关键帧的移动/缩放/旋转 + 运动模糊" }, "composite": { "label": "合成", "tooltip": "叠加另一段视频 — 39 种混合模式" }, "corner-pin": { "label": "四角定位", "tooltip": "拖四角做透视贴合" }, "roto-mask": { "label": "Roto 遮罩", "tooltip": "画 Bezier 形状 → 羽化遮罩视频" }, "motion-track": { "label": "运动跟踪", "tooltip": "跟踪一个点，喂给变换/合成节点" }, "title": { "label": "标题", "tooltip": "烧录带淡入淡出的样式标题" }, "subtitles": { "label": "字幕", "tooltip": "把 SRT/VTT 字幕烧进画面" }, "time-remap": { "label": "时间重映射", "tooltip": "一条曲线上的关键帧变速（慢放↔快进）" }, "sequence": { "label": "序列编排", "tooltip": "多段排序 + 每段修剪 + 段间转场" }, "stabilize-pro": { "label": "专业防抖", "tooltip": "vid.stab 级两阶段防抖" }, "paint": { "label": "笔刷修补", "tooltip": "克隆/模糊/涂色笔刷修补" }, "uv-remap": { "label": "UV 重映射", "tooltip": "用 UV 贴图做 STMap/IDistort 置换" }, "mask-propagate": { "label": "遮罩传播", "tooltip": "把首帧遮罩沿视频跟踪传播成遮罩视频" }, "speech-to-text": { "label": "自动字幕", "tooltip": "语音识别工作流 → SRT，接字幕烧录节点" }, "hue-correct": { "label": "色相校正", "tooltip": "hue 域曲线：饱和/亮度/RGB 增益与溢色抑制" }, "glow": { "label": "辉光", "tooltip": "亮部隔离 + 多级 bloom" }, "god-rays": { "label": "光芒", "tooltip": "径向变换叠加的体积光" }, "motion-track-solve": { "label": "跟踪求解", "tooltip": "多点跟踪解算 变换/四角定位" }, "pik-keyer": { "label": "PIK 抠像", "tooltip": "基于 clean plate 的图像抠像（IBK 思路）" }, "keyer": { "label": "通用键控", "tooltip": "亮度/颜色/屏幕三模式 + 软边包络" }, "despill": { "label": "去溢色", "tooltip": "清除绿幕/蓝幕反射溢色" }, "color-suppress": { "label": "压色", "tooltip": "按 R/G/B/C/M/Y 通道压制颜色并可出遮罩" }, "key-mix": { "label": "遮罩合成", "tooltip": "用外部遮罩把 A 合到 B 上" }, "matte-monitor": { "label": "遮罩质检", "tooltip": "把半透明 alpha 拉向 0.5 便于检查" }, "matte-morph": { "label": "遮罩形态学", "tooltip": "腐蚀/膨胀/开/闭运算收拾遮罩边缘" }, "frame-blend": { "label": "帧混合", "tooltip": "帧窗口混合或快门采样运动模糊" }, "selective-color": { "label": "可选颜色", "tooltip": "九色域二级调色" }, "chroma-shift": { "label": "色度错位", "tooltip": "红蓝通道错位色散" }, "pseudocolor": { "label": "伪彩色", "tooltip": "伪彩色调色板映射" }, "posterize": { "label": "海报化", "tooltip": "ELBG 聚类色彩量化" }, "colorspace": { "label": "色彩空间", "tooltip": "bt601/bt709/bt2020 互转" }, "gray-world": { "label": "自动白平衡", "tooltip": "灰世界自动白平衡" }, "old-film": { "label": "老电影", "tooltip": "竖移抖动 + 亮度闪烁 + 随机划痕" }, "annotate": { "label": "标注", "tooltip": "画框/网格/补边/无限滚动" }, "audio-reactive": { "label": "音频反应", "tooltip": "频段能量包络 → 关键帧曲线" }, "audio-meter": { "label": "电平表叠加", "tooltip": "把实时音量表烧录到画面上" }, "fx-chain": { "label": "特效链", "tooltip": "将多个特效串成一次渲染" } }, "audioChange": { "clip": { "label": "修剪", "tooltip": "在波形时间线上修剪音频" }, "split": { "label": "分割", "tooltip": "在指定点把音频一分为二" }, "dynamics": { "label": "压缩器", "tooltip": "压缩 / 门限 / 限幅 / 咝声消除" }, "loudness": { "label": "响度", "tooltip": "响度标准化（EBU R128 等）" }, "duck": { "label": "闪避", "tooltip": "被侧链人声压低本轨音量" }, "eq": { "label": "均衡器", "tooltip": "交互曲线的参数均衡器" }, "saturate": { "label": "饱和", "tooltip": "温暖度、过载与软削波" }, "modulation": { "label": "调制", "tooltip": "合唱、镶边、移相、颤音、震音" }, "echo": { "label": "回声", "tooltip": "延迟与回声预设" }, "stereo": { "label": "声场", "tooltip": "声像、宽度与中侧处理" }, "time-pitch": { "label": "变速变调", "tooltip": "独立调整速度与音高" }, "denoise": { "label": "降噪", "tooltip": "宽带噪声滤除" }, "noise-reduction": { "label": "谱门控", "tooltip": "谱门控降噪，可接噪声样本" }, "repair": { "label": "修复工具", "tooltip": "去咔哒、去削波、去电流声" }, "convolve": { "label": "卷积混响", "tooltip": "用脉冲响应做卷积混响" }, "deconvolve": { "label": "逆卷积", "tooltip": "从扫频录音还原脉冲响应" }, "muse-reverb": { "label": "算法混响", "tooltip": "FDN 算法混响" }, "mix": { "label": "调音台", "tooltip": "最多四轨混音，带增益与声像" }, "crossfade": { "label": "交叉淡化", "tooltip": "两轨交叉淡化，可选曲线" }, "stem-split": { "label": "分轨", "tooltip": "分离人声、鼓、贝斯与伴奏" }, "analyze": { "label": "分析", "tooltip": "响度、统计与静音分析报告" }, "mir": { "label": "乐理探测", "tooltip": "检测节拍、起音与音符生成标签" }, "visualize": { "label": "频谱图", "tooltip": "渲染波形或频谱图片" }, "segment-export": { "label": "分段导出", "tooltip": "检测分段并逐段导出文件" }, "reactive": { "label": "节奏打点", "tooltip": "把节拍转成动画关键帧" } } };
 const shotCell = { "pick": "选择 {tag}", "refine": "微调 {tag}" };
 const poster = { "edit": "布局", "editTooltip": "编辑布局：在画布上拖拽 / 缩放元素", "snapTooltip": "吸附：拖拽/拉伸时对齐其它元素与画布的边、中线（按住 Alt 临时关闭）", "addTooltip": "添加元素（文本 / 图片 / 形状）", "addText": "＋ 文本", "addImage": "＋ 图片", "addShape": "＋ 形状", "deleteTooltip": "删除此元素", "fontToggle": "字体：标题 / 正文", "fontTitleShort": "标", "fontBodyShort": "正", "fontTitle": "标题字体", "fontBody": "正文字体", "alignLeft": "左", "alignCenter": "中", "alignRight": "右", "alignJustify": "齐", "colorPrimary": "主", "colorAccent": "强", "colorMuted": "淡", "colorBg": "背", "colorPrimaryTitle": "主色", "colorAccentTitle": "强调色", "colorBgTitle": "背景色", "imgAdjustTooltip": "调整图片：拖拽移动 / 滑块缩放（再次点击回到操作框）", "imgDragHint": "✥ 拖拽移动图片", "slotTitle": "图源 · {label}", "slotN": "图 #{n}", "shapeTitle": "形状 / 填充 / 描边", "shapeRect": "矩形", "shapeEllipse": "椭圆", "shapeLine": "线条", "fillAccent": "填充：强调色", "fillPrimary": "填充：主色", "fillBg": "填充：背景色", "fillNone": "填充：无", "strokeAccent": "描边：强调色", "strokePrimary": "描边：主色", "strokeNone": "描边：无", "sizeCustom": "自定义", "previewFailed": "预览失败：{detail}", "alignEdgeLeft": "⇤", "alignEdgeHCenter": "⇹", "alignEdgeRight": "⇥", "alignEdgeTop": "⤒", "alignEdgeVCenter": "⇳", "alignEdgeBottom": "⤓", "distHSpread": "↔ 均布", "distVSpread": "↕ 均布", "distHGap": "↔ 等距", "distVGap": "↕ 等距", "gridTooltip": "吸附网格（12 列）——同时作为吸附目标", "addGuideV": "添加竖参考线（拖动摆放，拖出画布删除）", "addGuideH": "添加横参考线（拖动摆放，拖出画布删除）", "rotateTooltip": "拖动圆形手柄旋转（Shift = 15° 步进）" };
@@ -71266,7 +71266,7 @@ const promptUpstream = { "connected": "已接入 {n} 段上游文本,运行时�
 const promptTools = { "helper": "助手", "looks": "风格", "moves": "运镜", "camera": "相机", "parse": "解析引用", "save": "保存", "entries": "条目" };
 const promptMoves = { "open": "运镜库 —— 点选运镜或机位角度加入提示词", "search": "搜索运镜名称", "group": { "move": "运镜", "angle": "角度" }, "empty": "没有匹配的运镜。", "move": { "static": "固定", "pushIn": "推镜", "pullOut": "拉镜", "panLeft": "左摇", "panRight": "右摇", "tiltUp": "上摇", "tiltDown": "下摇", "orbit": "环绕", "tracking": "跟拍", "crane": "升降", "handheld": "手持", "truckLeft": "左移", "truckRight": "右移", "craneDown": "降镜", "pedestalUp": "垂直升起", "dollyZoom": "滑动变焦", "arc": "弧形运镜", "followBehind": "背后跟随", "aerial": "航拍", "fpv": "穿越机飞行" }, "angle": { "birdEye": "俯视", "level": "平视", "overShoulder": "过肩", "wormEye": "仰视" } };
 const promptLooks = { "open": "风格库 —— 点选一种影视风格加入提示词", "group": { "photo": "摄影写真", "anime": "动漫游戏", "illustration": "风格插画", "cg": "三维动画" }, "look": { "natural": "自然写实", "storybook": "童话对称", "noir": "黑色电影", "documentary": "纪实手持", "coming-of-age": "青春夏日", "wuxia-epic": "写意武侠", "palace": "宫阙华彩", "cloud-realm": "云海仙境", "neon-alley": "霓虹街巷", "shanghai-intrigue": "老上海谍影", "faded-eighties": "旧时光胶片", "glass-city": "玻璃都市", "ancestral-horror": "祠堂惊异", "dust-wasteland": "尘暴废土", "cold-scifi": "冷光科幻", "cyberpunk": "赛博朋克", "anime-cel": "日式赛璐璐", "painted-animation": "手绘动画", "ink-wash": "水墨动画", "watercolor": "清透水彩", "fantasy-3d": "3D 奇幻动画", "family-3d": "3D 合家欢", "claymation": "黏土定格" }, "desc": { "natural": "真实的肤色和色彩，窗边柔和日光，35mm 镜头平视，景深适中，细节清晰、不加风格化。", "storybook": "正面平铺调度，画面左右镜像对称；粉彩布景点缀几处饱和色；均匀柔光几乎无影；广角深焦，画面干净利落。", "noir": "高反差黑白；一盏低侧位硬光，百叶窗影子落在墙和脸上；烟雾弥漫，黑位浓重，深焦，细颗粒。", "documentary": "只用现场自然光；35mm 手持跟拍，抓取不摆拍的瞬间；色彩真实偏淡，轻微颗粒和动态模糊。", "coming-of-age": "傍晚暖色逆光、镜头光晕、发丝透光；粉暖色调；50mm 浅景深；16mm 柔和颗粒，怀旧而温柔。", "wuxia-epic": "低饱和的青绿与墨色写意色调，点一处暖色；飘动的雾气与逆光薄雾；风吹发丝衣袂；阴天散射光；变形宽银幕镜头的横向长光斑。", "palace": "浓郁的漆红、金、玉配色；带金色光晕的低位暖色现场光，暗部深沉过渡；85mm 人像镜头，画面华丽有光泽。", "cloud-realm": "月白与浅青的通透仙气色调；柔和薄雾与漂浮的光点；高调柔光、高光泛起光晕；轻盈飘渺。", "neon-alley": "湿漉漉的街面映着霓虹招牌；绿和洋红的溢光打在脸上；拖影般的动态模糊；广角手持贴近人脸；颗粒粗。", "shanghai-intrigue": "三十年代西装与旗袍；钨丝台灯照亮的烟雾室内；暗部深重；棕褐与青绿调色；40mm 变形镜头，机位克制少动。", "faded-eighties": "褪色的暖调胶片和柔和光晕；薄荷绿墙面配红色点缀；阴天光透过纱帘；35mm 胶片颗粒，老镜头略软。", "glass-city": "蓝调时刻的玻璃楼群与天际线；冷钢蓝和中性调，肤色保持暖；干净柔光；50mm 浅景深，数字画面精致锐利。", "ancestral-horror": "烛光昏暗的木构祠堂，纸符和褪色红灯笼；病态的黄绿偏色；曝光不足、暗部压死；广角贴脸，细颗粒。", "dust-wasteland": "沙尘遮天的橙色天空，漂白的沙地和锈铁；朦胧刺眼的顶光；低饱和暖调；长焦压缩热浪；粗粝质感。", "cold-scifi": "冷青白色灯带作现场光；坚硬干净的表面；空气中有薄雾；对称构图；黑位干净，大画幅般锐利。", "cyberpunk": "高耸的巨构建筑和全息广告牌；雨水浸透的街道；洋红与青色霓虹压在深蓝暗部上；体积雾；广角变形镜头。", "anime-cel": "干净有力的线稿，单层硬阴影的赛璐璐平涂，明亮饱和的色彩，手绘天空背景，大而有神的眼睛。", "painted-animation": "水粉与水彩手绘背景、满眼绿意，线条柔和，温暖自然的色彩，温馨而有童趣。", "ink-wash": "宣纸上的笔触和墨色晕染，以墨为主、淡淡的朱红和靛青，平面化调度，大片留白。", "watercolor": "透明水彩彼此渗化，纸纹可见，边缘柔和，淡淡的铅笔底稿，留白处露出纸色，整体清新粉嫩。", "fantasy-3d": "风格化角色配细致的毛发和布料，柔和的次表面皮肤，穿过薄雾的体积光，饱和的奇幻色彩，电影感浅景深。", "family-3d": "圆润讨喜的角色造型，柔和全局光与反弹光，明快饱和的色彩，光滑的次表面材质，景深温和。", "claymation": "人物和道具都是带指纹的手捏橡皮泥模型，微缩手工布景，暖色实景灯光，微距浅景深，略带不平整的手作质感。" } };
-const promptSave = { "open": "把当前提示词保存为可复用资产(条目 → Prompts)", "hint": "槽位引用({'@'}image_N …)会保留;不允许包含对其他条目的引用。", "labelPlaceholder": "资产名称", "save": "保存提示词", "entryRefsError": "保存前请移除条目引用:{tokens}" };
+const promptSave = { "open": "把当前提示词保存为可复用资产(条目 → 提示词)", "hint": "槽位引用({'@'}image_N …)会保留;不允许包含对其他条目的引用。", "labelPlaceholder": "资产名称", "save": "保存提示词", "entryRefsError": "保存前请移除条目引用:{tokens}" };
 const promptEntries = { "open": "浏览已保存的条目并插入提示词", "insert": "插入", "empty": "还没有条目——用书签按钮保存一个,或在侧边栏「条目」tab 里管理。", "searchPlaceholder": "搜索标签或内容…", "noMatch": "没有匹配的条目。" };
 const collab = { "editName": "修改显示名", "you": "我", "offline": "协作连接中…", "alone": "还没有其他人在线。", "stale": "未更新", "badgeOnline": "{count} 人在线", "badgeEditing": "共同编辑 · {count}", "badgeTooltip": "ComfyTV 协作——详见 ComfyTV 侧边栏", "toastTitle": "ComfyTV 协作", "someoneStarted": "有人开启了本项目的共同编辑，可在 ComfyTV 侧边栏加入。", "start": "开启共同编辑", "joinEdit": "加入共同编辑", "joinEditConfirm": "加入后本标签页的画布会被替换为共享的图，未保存的本地修改会丢失。继续？", "coEditing": "共同编辑", "liveSession": "共同编辑进行中", "emptyCanvas": "共享画布上还没有 stage。" };
 const menu = { "openEntryManager": "ComfyTV — 打开条目管理", "entriesTitle": "ComfyTV 条目", "entriesButtonTooltip": "ComfyTV — 条目(片段 / 角色 / …)", "configSidebarTooltip": "ComfyTV — 工作流配置与素材库", "botSidebarTooltip": "ComfyTV Bot——能直接操作画布的聊天代理" };
@@ -71294,7 +71294,7 @@ const optics = { "needsDepth": "先接入深度图(图片或视频)" };
 const music = { "scorePlaceholder": "在此粘贴 MusicXML(score-partwise)…", "scoreFromInput": "乐谱来自接入的 text 输入。", "scoreHint": "可来自 LLM、MuseScore 导出或手写。Run 校验后传给下游。", "needsScore": "请接入乐谱节点", "needsPerformance": "请接入演奏引擎(或节拍器轨)", "swing": "摇摆", "humanize": "人性化", "downloadMidi": "下载 .mid", "soundfont": "音色库", "builtinSynth": "内置合成(无音色库)", "instrument": "乐器", "gain": "增益", "sfHint": "使用自研 SF2/SF3 引擎渲染(非 fluidsynth)。", "builtinHint": "未选音色库——使用内置加法合成兜底。把 .sf2/.sf3(如 FluidR3Mono_GM)拖进资源面板即可获得真实乐器音色。", "beatsPerBar": "每小节拍数", "bars": "小节", "clickFromLabels": "打点跟随接入的 labels(如节拍分析输出)。", "clickHint": "强拍=GM 高音梆子,弱拍=低音。接节拍分析的 labels 可跟真实音乐打点。", "engraving": "刻谱中…", "noScoreYet": "粘贴或接入 MusicXML 即可看到刻谱", "following": "跟随播放中", "octave": "八度", "velocity": "力度", "repeats": "循环次数", "chordHint": "小节用 | 分隔,小节内和弦均分拍。支持转位(C/E)与 m/7/maj7/m7/dim/aug/sus4/6/9/m7b5 等。", "channelPrograms": "分轨乐器", "channelProgramsHint": "通道按声部顺序对应(第 1 声部 = ch 0);未列出的通道用上面的乐器,鼓(通道 9)自动。", "draw": "画音符", "select": "选择", "snap": "对齐", "tempo": "速度", "timeSig": "拍号", "part": "声部", "addPart": "加声部", "removePart": "删声部", "importScore": "导入上游乐谱", "importFailed": "导入失败", "clearPart": "清空声部", "undo": "撤销", "rollHint": "画音符:按下拖出时值 · 拖动移动 · 右缘拉长短 · 双击删除 · Del 删选中 · Ctrl+滚轮缩放", "skippedPercussion": "打击乐声部导入时被跳过", "step": "键入", "stepHint": "键入模式:A-G 在光标处进音(就近八度) · 7-2 选时值 · . 附点 · 0/空格 休止 · Backspace 回退 · ↑↓ 移调(Shift=八度) · 点击网格定位光标", "percussion": "鼓声部(GM 鼓组)", "quantize": "量化选中", "renamePart": "重命名声部(双击)", "rollHint2": "选择模式:拖拽框选 · Ctrl+A 全选 · Ctrl+D 复制 · 网格下方是力度条", "channel": "通道", "addChannel": "加通道", "removeChannel": "删通道", "clearChannel": "清空通道", "importMidi": "导入上游 MIDI", "notMidi": "上游输入不是 MIDI", "solo": "独奏(静音其它通道)", "muteChannel": "静音通道", "unmuteChannel": "取消静音" };
 const pictorActions = { "capture": "截取", "captureHint": "上传合成图 + 每个可见图层一张", "saveToLibraryHint": "把分层 PSD 存入资产库" };
 const appMode = { "hint": "此工作流包含 ComfyTV stage，它们只在 Graph 视图下显示，App Mode 里什么都看不到。", "back": "返回工作流" };
-const bot = { "title": "ComfyTV Bot", "newChat": "新对话", "backToList": "全部对话", "untitled": "新对话", "noChats": "还没有对话。Bot 可以通过 ComfyTV 工具直接操作画布。", "startFirst": "开始对话", "emptyChat": "随便聊聊——Bot 能读取并编辑画布。", "inputPlaceholder": "给 Bot 发消息…(Enter 发送,Shift+Enter 换行)", "send": "发送", "stop": "停止", "thinking": "工作中…", "aborted": "已停止。", "turnError": "本轮出错了,详情见服务器日志。", "toolResult": "工具结果", "activitySteps": "过程 · {n} 次工具调用", "noToolCalls": "0 次工具调用 — 本轮没有动过画布", "rename": "重命名", "pin": "置顶", "unpin": "取消置顶", "delete": "删除", "deleteConfirm": "删除对话「{title}」?此操作不可撤销。", "multiSelect": "多选", "selectAll": "全选", "selectedCount": "已选 {count} 个对话", "deleteSelected": "删除所选", "cancelSelect": "退出多选", "batchDeleteConfirm": "删除所选的 {count} 个对话?此操作不可撤销。", "noProviderTitle": "未检测到本地 agent CLI", "noProviderBody": "ComfyTV Bot 通过本机安装的 agent CLI(Claude Code)驱动画布。安装并登录一次即可,全程不存任何 API key。", "recheck": "重新检测", "attachImage": "添加媒体文件", "removeAttachment": "移除", "dropHint": "拖入图片 / 视频 / 音频作为附件", "attachFromLibrary": "从资产库选择", "newChatWith": "选择对话引擎:", "removeSkill": "移除技能", "noResult": "(无结果)", "copyCode": "复制代码", "runModeAuto": "自动", "runModeAsk": "询问", "runModeHint": "自动模式立即执行;询问模式每次运行前先经你批准", "askSubmit": "提交", "askOtherPlaceholder": "或用自己的话回答…", "askExpired": "超时未回答", "askCancelled": "已取消", "insertFromCanvas": "引用画布上选中的 stage", "removeRef": "移除引用", "branch": "分支", "branchFrom": "从这条回复分支出新对话继续", "queue": "排队", "queuedHint": "已排队 — 当前轮结束后自动发送" };
+const bot = { "title": "ComfyTV Bot", "tools": { "ToolSearch": "查找工具", "ask_user": "询问你", "remember": "记住偏好", "get_canvas": "查看画布", "canvas_command": "画布操作", "canvas_focus": "定位画布", "arrange_canvas": "整理画布", "graph_get": "查看工作流图", "graph_edit": "编辑工作流图", "graph_run": "运行工作流", "director_get": "查看导演台", "director_edit": "编辑导演台", "director_apply": "搭建场景", "director_code": "编写导演台效果", "scene_get": "查看 3D 场景", "scene_edit": "编辑 3D 场景", "scene_capture": "截取 3D 场景", "scene_record": "录制 3D 场景", "server_info": "查看 ComfyTV 状态", "projects": "项目", "stage_catalog": "查找节点类型", "list_workflows": "列出工作流", "jobs": "远程任务", "exec_errors": "查看运行错误", "servers": "列出服务器", "resources": "资源", "layer_get": "查看图层", "layer_edit": "编辑图层", "layer_capture": "截取图层", "outputs": "查看结果", "assets": "浏览资产", "asset_edit": "编辑资产", "entries": "条目", "pick_output": "选定结果", "media_probe": "查看媒体信息", "media_frame": "截取一帧", "media_waveform": "查看波形", "media_timeline": "查看时间线", "view_image": "看图", "fx_preview": "预览特效", "node_info": "查找节点", "run_stage": "运行节点", "wait_stage": "等待结果", "add_stage": "添加节点", "set_stage": "修改节点", "connect_stages": "连接节点", "remove_stage": "删除节点", "cancel_stage": "停止节点", "get_stage": "查看节点", "stage_params": "节点参数", "workflow_get": "查看工作流", "workflow_edit": "编辑工作流", "workflow_create": "新建工作流", "skill": "读取技能" }, "newChat": "新对话", "backToList": "全部对话", "untitled": "新对话", "noChats": "还没有对话。Bot 可以通过 ComfyTV 工具直接操作画布。", "startFirst": "开始对话", "emptyChat": "随便聊聊——Bot 能读取并编辑画布。", "inputPlaceholder": "给 Bot 发消息…(Enter 发送,Shift+Enter 换行)", "send": "发送", "stop": "停止", "thinking": "工作中…", "aborted": "已停止。", "turnError": "本轮出错了,详情见服务器日志。", "toolResult": "工具结果", "activitySteps": "过程 · {n} 次工具调用", "noToolCalls": "0 次工具调用 — 本轮没有动过画布", "rename": "重命名", "pin": "置顶", "unpin": "取消置顶", "delete": "删除", "deleteConfirm": "删除对话「{title}」?此操作不可撤销。", "multiSelect": "多选", "selectAll": "全选", "selectedCount": "已选 {count} 个对话", "deleteSelected": "删除所选", "cancelSelect": "退出多选", "batchDeleteConfirm": "删除所选的 {count} 个对话?此操作不可撤销。", "noProviderTitle": "未检测到本地 agent CLI", "noProviderBody": "ComfyTV Bot 通过本机安装的 agent CLI(Claude Code)驱动画布。安装并登录一次即可,全程不存任何 API key。", "recheck": "重新检测", "attachImage": "添加媒体文件", "removeAttachment": "移除", "dropHint": "拖入图片 / 视频 / 音频作为附件", "attachFromLibrary": "从资产库选择", "newChatWith": "选择对话引擎:", "removeSkill": "移除技能", "noResult": "(无结果)", "copyCode": "复制代码", "runModeAuto": "自动", "runModeAsk": "询问", "runModeHint": "自动模式立即执行;询问模式每次运行前先经你批准", "askSubmit": "提交", "askOtherPlaceholder": "或用自己的话回答…", "askExpired": "超时未回答", "askCancelled": "已取消", "insertFromCanvas": "引用画布上选中的 stage", "removeRef": "移除引用", "branch": "分支", "branchFrom": "从这条回复分支出新对话继续", "queue": "排队", "queuedHint": "已排队 — 当前轮结束后自动发送" };
 const zh$1 = {
   pentradoActions,
   dialog,
@@ -88871,6 +88871,10 @@ function useSkillsPanel(isActive2) {
     onRemove
   };
 }
+function builtinSkillText(skill, field) {
+  const key = `skills.builtin.${skill.name}.${field}`;
+  return skill.source === "builtin" && i18n.global.te(key) ? i18n.global.t(key) : null;
+}
 const _hoisted_1$6n = { class: "ctv:flex ctv:items-center ctv:gap-1" };
 const _hoisted_2$4d = ["aria-expanded"];
 const _hoisted_3$44 = { class: "ctv:truncate" };
@@ -88977,13 +88981,13 @@ const _sfc_main$4I = /* @__PURE__ */ defineComponent({
               createBaseVNode("div", _hoisted_11$1x, [
                 createBaseVNode("div", _hoisted_12$1n, [
                   createBaseVNode("div", _hoisted_13$1e, [
-                    createBaseVNode("span", _hoisted_14$16, toDisplayString$1(skill.display_name || skill.name), 1),
+                    createBaseVNode("span", _hoisted_14$16, toDisplayString$1(unref(builtinSkillText)(skill, "title") ?? (skill.display_name || skill.name)), 1),
                     createBaseVNode("span", _hoisted_15$_, toDisplayString$1(_ctx.$t(`skills.source.${skill.source}`)), 1)
                   ]),
                   createBaseVNode("div", {
                     class: "ctv:text-muted-foreground ctv:leading-relaxed ctv:line-clamp-2",
-                    title: skill.description
-                  }, toDisplayString$1(skill.description), 9, _hoisted_16$U)
+                    title: unref(builtinSkillText)(skill, "description") ?? skill.description
+                  }, toDisplayString$1(unref(builtinSkillText)(skill, "description") ?? skill.description), 9, _hoisted_16$U)
                 ]),
                 skill.source === "user" ? (openBlock(), createElementBlock("button", {
                   key: 0,
@@ -95711,7 +95715,7 @@ const _sfc_main$4E = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-y_s3VX0k.mjs"),
+      loader: () => import("./AgentPanelRoot-cHeGsrtV.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -148356,14 +148360,24 @@ function useVideoPlayback(opts) {
   function onPause() {
     playing.value = false;
   }
+  let retried = false;
+  const retry = useTimeoutFn(() => {
+    var _a2;
+    return (_a2 = videoEl.value) == null ? void 0 : _a2.load();
+  }, 1e3, { immediate: false });
   function onError() {
     loadError.value = true;
+    if (retried) return;
+    retried = true;
+    retry.start();
   }
   watch(sourceVideoUrl, () => {
     duration2.value = 0;
     currentTime.value = 0;
     playing.value = false;
     loadError.value = false;
+    retried = false;
+    retry.stop();
   });
   function togglePlay() {
     const v = videoEl.value;
@@ -185430,7 +185444,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-KXy38Zlt.mjs");
+const spark = () => import("./spark.module-CB7WXMYf.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192077,7 +192091,7 @@ const _sfc_main$30 = /* @__PURE__ */ defineComponent({
 const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-WwZOxnlJ.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-CJQp546g.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -254123,9 +254137,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-CQ3Wlj9C.mjs")).applyDirector(cmd);
+      return (await import("./host-9Kt6zo8Z.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-BOZA0tUv.mjs")).directorCode(cmd);
+      return (await import("./plugin-By17OE-u.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -254874,7 +254888,7 @@ function bindCardHeight(node, opts) {
     applied = node.size[1];
   };
   const goLive = () => {
-    if (live || !measurable()) return;
+    if (live || !laidOut()) return;
     live = true;
     sample2();
   };
@@ -265128,7 +265142,7 @@ export {
   MAIN_CAMERA_ID as ay,
   MAIN_CAMERA_TRACK_ID as az,
   ASPECTS as b,
-  cloneAngles as b$,
+  clearOfLights as b$,
   RGIntegerFormat as b0,
   RawShaderMaterial as b1,
   Raycaster as b2,
@@ -265162,10 +265176,10 @@ export {
   blendAngles as bU,
   bodyPreset as bV,
   buildTooltipConfig as bW,
-  call as bX,
-  cameraPose$1 as bY,
-  canvasBlob as bZ,
-  clearOfLights as b_,
+  builtinSkillText as bX,
+  call as bY,
+  cameraPose$1 as bZ,
+  canvasBlob as b_,
   Slice as ba,
   SliderRange_default as bb,
   SliderRoot_default as bc,
@@ -265193,220 +265207,221 @@ export {
   WebGLCubeRenderTarget as by,
   WebGLRenderTarget as bz,
   AUTO_RATIO as c,
-  isNodeLocatorId as c$,
-  closeEaglePicker as c0,
-  closeHistory as c1,
-  clsx as c2,
-  cn as c3,
-  computed as c4,
-  connectedPanorama as c5,
-  coverShot as c6,
-  create as c7,
-  createAgentRestClient as c8,
-  createBaseVNode as c9,
-  findEntity as cA,
-  focusOn as cB,
-  followAnchor as cC,
-  followOffsetFor as cD,
-  freeNear as cE,
-  freeSpot as cF,
-  gaitAngles as cG,
-  gaitSway as cH,
-  getCurrentScope as cI,
-  groundMoves as cJ,
-  groupEntities as cK,
-  guardReactiveProps as cL,
-  h as cM,
-  history as cN,
-  hostManager as cO,
-  hostStore as cP,
-  hostVersion as cQ,
-  i18n as cR,
-  icon as cS,
-  imageDims as cT,
-  inject as cU,
-  injectPopperContentContext as cV,
-  isAgentEvent as cW,
-  isComfyTVAssetDrag as cX,
-  isEagleDrag as cY,
-  isLight as cZ,
-  isMemoSame as c_,
-  createBlock as ca,
-  createCommentVNode as cb,
-  createContext as cc,
-  createElementBlock as cd,
-  createNodeLocatorId as ce,
-  createSlots as cf,
-  createTextVNode as cg,
-  createVNode as ch,
-  currentOutput as ci,
-  curveOf as cj,
-  defaultSettings as ck,
-  defineAsyncComponent as cl,
-  defineComponent as cm,
-  defineStore as cn,
-  derive as co,
-  disposeObject as cp,
-  dockHeight as cq,
-  droppedComfyTVAssets as cr,
-  droppedEagleAssets as cs,
-  duplicateEntity as ct,
-  eagleAvailable as cu,
-  ease$1 as cv,
-  entityOf as cw,
-  expandGroups as cx,
-  facingYaw as cy,
-  feedsDownstream as cz,
+  isMemoSame as c$,
+  cloneAngles as c0,
+  closeEaglePicker as c1,
+  closeHistory as c2,
+  clsx as c3,
+  cn as c4,
+  computed as c5,
+  connectedPanorama as c6,
+  coverShot as c7,
+  create as c8,
+  createAgentRestClient as c9,
+  feedsDownstream as cA,
+  findEntity as cB,
+  focusOn as cC,
+  followAnchor as cD,
+  followOffsetFor as cE,
+  freeNear as cF,
+  freeSpot as cG,
+  gaitAngles as cH,
+  gaitSway as cI,
+  getCurrentScope as cJ,
+  groundMoves as cK,
+  groupEntities as cL,
+  guardReactiveProps as cM,
+  h as cN,
+  history as cO,
+  hostManager as cP,
+  hostStore as cQ,
+  hostVersion as cR,
+  i18n as cS,
+  icon as cT,
+  imageDims as cU,
+  inject as cV,
+  injectPopperContentContext as cW,
+  isAgentEvent as cX,
+  isComfyTVAssetDrag as cY,
+  isEagleDrag as cZ,
+  isLight as c_,
+  createBaseVNode as ca,
+  createBlock as cb,
+  createCommentVNode as cc,
+  createContext as cd,
+  createElementBlock as ce,
+  createNodeLocatorId as cf,
+  createSlots as cg,
+  createTextVNode as ch,
+  createVNode as ci,
+  currentOutput as cj,
+  curveOf as ck,
+  defaultSettings as cl,
+  defineAsyncComponent as cm,
+  defineComponent as cn,
+  defineStore as co,
+  derive as cp,
+  disposeObject as cq,
+  dockHeight as cr,
+  droppedComfyTVAssets as cs,
+  droppedEagleAssets as ct,
+  duplicateEntity as cu,
+  eagleAvailable as cv,
+  ease$1 as cw,
+  entityOf as cx,
+  expandGroups as cy,
+  facingYaw as cz,
   AgentApiError as d,
-  seatPlace as d$,
-  isRef as d0,
-  isSceneEmpty as d1,
-  keymap as d2,
-  kindNode as d3,
-  leadOf as d4,
-  lineSpot as d5,
-  listSkills as d6,
-  loadImage$2 as d7,
-  loadModelPaths as d8,
-  loadNamed as d9,
-  openBlock as dA,
-  openEaglePicker as dB,
-  parseAgentWsEvent as dC,
-  parseNodeId as dD,
-  parseNodeLocatorId as dE,
-  pickSelection as dF,
-  polyline as dG,
-  provide as dH,
-  reactiveOmit as dI,
-  readonly$1 as dJ,
-  redo as dK,
-  ref as dL,
-  removeEntities as dM,
-  render$2G as dN,
-  renderList as dO,
-  renderSlot as dP,
-  reportError as dQ,
-  resolveDirective as dR,
-  resolveDynamicComponent as dS,
-  resolvedPosition as dT,
-  rotationOf as dU,
-  sameTime as dV,
-  sampleComposition as dW,
-  saveComposition as dX,
-  saveCover as dY,
-  scene as dZ,
-  sceneRevision as d_,
-  lookAtRotation as da,
-  mainCamera as db,
-  makePath as dc,
-  mergeModels as dd,
-  mergeProps as de,
-  moveHandle as df,
-  newCamera as dg,
-  newCameraTrack as dh,
-  newCharacterTrack as di,
-  newChatRequests as dj,
-  newComposition as dk,
-  newId as dl,
-  newPropTrack as dm,
-  nextTick as dn,
-  nodeById as dp,
-  normalizeClass as dq,
-  normalizeComposition as dr,
-  normalizeProps as ds,
-  normalizeStyle as dt,
-  offset$2 as du,
-  onBeforeUnmount as dv,
-  onMounted as dw,
-  onScopeDispose as dx,
-  onUnmounted as dy,
-  openAssetPicker as dz,
+  sceneRevision as d$,
+  isNodeLocatorId as d0,
+  isRef as d1,
+  isSceneEmpty as d2,
+  keymap as d3,
+  kindNode as d4,
+  leadOf as d5,
+  lineSpot as d6,
+  listSkills as d7,
+  loadImage$2 as d8,
+  loadModelPaths as d9,
+  openAssetPicker as dA,
+  openBlock as dB,
+  openEaglePicker as dC,
+  parseAgentWsEvent as dD,
+  parseNodeId as dE,
+  parseNodeLocatorId as dF,
+  pickSelection as dG,
+  polyline as dH,
+  provide as dI,
+  reactiveOmit as dJ,
+  readonly$1 as dK,
+  redo as dL,
+  ref as dM,
+  removeEntities as dN,
+  render$2G as dO,
+  renderList as dP,
+  renderSlot as dQ,
+  reportError as dR,
+  resolveDirective as dS,
+  resolveDynamicComponent as dT,
+  resolvedPosition as dU,
+  rotationOf as dV,
+  sameTime as dW,
+  sampleComposition as dX,
+  saveComposition as dY,
+  saveCover as dZ,
+  scene as d_,
+  loadNamed as da,
+  lookAtRotation as db,
+  mainCamera as dc,
+  makePath as dd,
+  mergeModels as de,
+  mergeProps as df,
+  moveHandle as dg,
+  newCamera as dh,
+  newCameraTrack as di,
+  newCharacterTrack as dj,
+  newChatRequests as dk,
+  newComposition as dl,
+  newId as dm,
+  newPropTrack as dn,
+  nextTick as dp,
+  nodeById as dq,
+  normalizeClass as dr,
+  normalizeComposition as ds,
+  normalizeProps as dt,
+  normalizeStyle as du,
+  offset$2 as dv,
+  onBeforeUnmount as dw,
+  onMounted as dx,
+  onScopeDispose as dy,
+  onUnmounted as dz,
   BODIES as e,
-  useTemplateRef as e$,
-  selectedRefs as e0,
-  send as e1,
-  sendShotToCanvas as e2,
-  setAnchorMode as e3,
-  setFollow as e4,
-  shallowRef as e5,
-  shapePoints as e6,
-  shift$1 as e7,
-  shotFov as e8,
-  shotSize as e9,
-  uploadToLibrary as eA,
-  upsertKey as eB,
-  upstream as eC,
-  useAgentPanelStore as eD,
-  useAgentRunModeStore as eE,
-  useClipboard as eF,
-  useClipboardItems as eG,
-  useDirector as eH,
-  useElementBounding as eI,
-  useEmitAsProps as eJ,
-  useEventListener as eK,
-  useFloating as eL,
-  useForwardExpose as eM,
-  useForwardPropsEmits as eN,
-  useI18n as eO,
-  useId as eP,
-  useId$1 as eQ,
-  useIntersectionObserver as eR,
-  useIntervalFn as eS,
-  useLocalStorage as eT,
-  useMediaControls as eU,
-  useModel as eV,
-  useRafFn as eW,
-  useReel as eX,
-  useResizeObserver as eY,
-  useSplat as eZ,
-  useStorage as e_,
-  showView as ea,
-  sizeFor as eb,
-  splitAt as ec,
-  storeToRefs as ed,
-  summarizeScene as ee,
-  switchView as ef,
-  t as eg,
-  timelineTimes as eh,
-  toAttachment as ei,
-  toDisplayString$1 as ej,
-  toRaw as ek,
-  toRef$1 as el,
-  toRefs as em,
-  toTurnId as en,
-  toValue$2 as eo,
-  toastError as ep,
-  toolPrompt as eq,
-  trackPath as er,
-  undo as es,
-  ungroup as et,
-  unlinkPanorama as eu,
-  unref as ev,
-  updateEntity as ew,
-  uploadFile as ex,
-  uploadPanorama as ey,
-  uploadShot as ez,
+  useStorage as e$,
+  seatPlace as e0,
+  selectedRefs as e1,
+  send as e2,
+  sendShotToCanvas as e3,
+  setAnchorMode as e4,
+  setFollow as e5,
+  shallowRef as e6,
+  shapePoints as e7,
+  shift$1 as e8,
+  shotFov as e9,
+  uploadShot as eA,
+  uploadToLibrary as eB,
+  upsertKey as eC,
+  upstream as eD,
+  useAgentPanelStore as eE,
+  useAgentRunModeStore as eF,
+  useClipboard as eG,
+  useClipboardItems as eH,
+  useDirector as eI,
+  useElementBounding as eJ,
+  useEmitAsProps as eK,
+  useEventListener as eL,
+  useFloating as eM,
+  useForwardExpose as eN,
+  useForwardPropsEmits as eO,
+  useI18n as eP,
+  useId as eQ,
+  useId$1 as eR,
+  useIntersectionObserver as eS,
+  useIntervalFn as eT,
+  useLocalStorage as eU,
+  useMediaControls as eV,
+  useModel as eW,
+  useRafFn as eX,
+  useReel as eY,
+  useResizeObserver as eZ,
+  useSplat as e_,
+  shotSize as ea,
+  showView as eb,
+  sizeFor as ec,
+  splitAt as ed,
+  storeToRefs as ee,
+  summarizeScene as ef,
+  switchView as eg,
+  t as eh,
+  timelineTimes as ei,
+  toAttachment as ej,
+  toDisplayString$1 as ek,
+  toRaw as el,
+  toRef$1 as em,
+  toRefs as en,
+  toTurnId as eo,
+  toValue$2 as ep,
+  toastError as eq,
+  toolPrompt as er,
+  trackPath as es,
+  undo as et,
+  ungroup as eu,
+  unlinkPanorama as ev,
+  unref as ew,
+  updateEntity as ex,
+  uploadFile as ey,
+  uploadPanorama as ez,
   Box3 as f,
-  useTimeline as f0,
-  useTimeoutFn as f1,
-  useTimestamp as f2,
-  useVModel as f3,
-  useWindowSize as f4,
-  useWorkflowStore as f5,
-  vModelText as f6,
-  vec as f7,
-  viewUrl as f8,
-  watch as f9,
-  watchDebounced as fa,
-  watchEffect as fb,
-  whenever as fc,
-  withCtx as fd,
-  withDirectives as fe,
-  withKeys as ff,
-  withModelPaths as fg,
-  withModifiers as fh,
-  zAgentAdmissionError as fi,
-  zDisownedWorkflowError as fj,
+  useTemplateRef as f0,
+  useTimeline as f1,
+  useTimeoutFn as f2,
+  useTimestamp as f3,
+  useVModel as f4,
+  useWindowSize as f5,
+  useWorkflowStore as f6,
+  vModelText as f7,
+  vec as f8,
+  viewUrl as f9,
+  watch as fa,
+  watchDebounced as fb,
+  watchEffect as fc,
+  whenever as fd,
+  withCtx as fe,
+  withDirectives as ff,
+  withKeys as fg,
+  withModelPaths as fh,
+  withModifiers as fi,
+  zAgentAdmissionError as fj,
+  zDisownedWorkflowError as fk,
   BufferAttribute as g,
   BufferGeometry as h,
   CHARACTER_COLORS as i,
@@ -265428,4 +265443,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-Btevw1tD.mjs.map
+//# sourceMappingURL=main-CJfb_pr3.mjs.map

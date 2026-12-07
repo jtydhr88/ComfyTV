@@ -2,7 +2,8 @@ var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 var _a;
-import { cm as defineComponent, f3 as useVModel, em as toRefs, eM as useForwardExpose, dA as openBlock, ca as createBlock, fd as withCtx, dP as renderSlot, ev as unref, aX as Primitive, cc as createContext, eP as useId, dL as ref, f9 as watch, dn as nextTick, dw as onMounted, eK as useEventListener, ch as createVNode, de as mergeProps, cb as createCommentVNode, aW as Presence_default, c4 as computed, cd as createElementBlock, cV as injectPopperContentContext, dt as normalizeStyle, eJ as useEmitAsProps, ds as normalizeProps, cL as guardReactiveProps, aH as MenuItem_default, cP as hostStore, bL as app, dE as parseNodeLocatorId, cQ as hostVersion, cO as hostManager, cn as defineStore, e_ as useStorage, eo as toValue, c2 as clsx, dq as normalizeClass, c3 as cn, eV as useModel, e$ as useTemplateRef, fe as withDirectives, f6 as vModelText, dd as mergeModels, bA as _export_sfc, bn as TooltipProvider_default, bo as TooltipRoot_default, bp as TooltipTrigger_default, c9 as createBaseVNode, fh as withModifiers, bm as TooltipPortal_default, bl as TooltipContent_default, cg as createTextVNode, ej as toDisplayString, eO as useI18n, R as Fragment, dO as renderList, H as DropdownMenuRoot_default, I as DropdownMenuTrigger_default, E as DropdownMenuPortal_default, z as DropdownMenuContent_default, cI as getCurrentScope, dx as onScopeDispose, b7 as Schema, c$ as isNodeLocatorId, cN as history, d2 as keymap, dK as redo, es as undo, bR as baseKeymap, L as EditorView, q as DOMParser$1, ba as Slice, S as Fragment$1, c1 as closeHistory, v as Decoration, w as DecorationSet, bj as TextSelection, dv as onBeforeUnmount, K as EditorState, e5 as shallowRef, ed as storeToRefs, eE as useAgentRunModeStore, eQ as useId$1, dR as resolveDirective, bW as buildTooltipConfig, F as DropdownMenuRadioGroup_default, G as DropdownMenuRadioItem_default, dQ as reportError, d6 as listSkills, cU as inject, c_ as isMemoSame, eF as useClipboard, fa as watchDebounced, bK as api, dI as reactiveOmit, eN as useForwardPropsEmits, bc as SliderRoot_default, be as SliderTrack_default, bb as SliderRange_default, bd as SliderThumb_default, eU as useMediaControls, fc as whenever, el as toRef, cl as defineAsyncComponent, eT as useLocalStorage, f5 as useWorkflowStore, ek as toRaw, eD as useAgentPanelStore, r as DOMSerializer, eG as useClipboardItems, ff as withKeys, eR as useIntersectionObserver, cf as createSlots, bi as Teleport, ce as createNodeLocatorId, eI as useElementBounding, eL as useFloating, bQ as autoUpdate, Q as FocusScope_default, du as offset, e7 as shift, f4 as useWindowSize, cR as i18n, d as AgentApiError, en as toTurnId, cW as isAgentEvent, dC as parseAgentWsEvent, fj as zDisownedWorkflowError, fi as zAgentAdmissionError, A as AGENT_WS_EVENT_TYPES, f2 as useTimestamp, dD as parseNodeId, dj as newChatRequests, bG as agentBusy, dH as provide, cu as eagleAvailable, dB as openEaglePicker, c0 as closeEaglePicker, dz as openAssetPicker, cX as isComfyTVAssetDrag, cY as isEagleDrag, cs as droppedEagleAssets, cr as droppedComfyTVAssets, eA as uploadToLibrary, ei as toAttachment, c8 as createAgentRestClient, bN as assetIdOf, dJ as readonly } from "./main-Btevw1tD.mjs";
+import { cn as defineComponent, f4 as useVModel, en as toRefs, eN as useForwardExpose, dB as openBlock, cb as createBlock, fe as withCtx, dQ as renderSlot, ew as unref, aX as Primitive, cd as createContext, eQ as useId, dM as ref, fa as watch, dp as nextTick, dx as onMounted, eL as useEventListener, ci as createVNode, df as mergeProps, cc as createCommentVNode, aW as Presence_default, c5 as computed, ce as createElementBlock, cW as injectPopperContentContext, du as normalizeStyle, eK as useEmitAsProps, dt as normalizeProps, cM as guardReactiveProps, aH as MenuItem_default, cQ as hostStore, bL as app, dF as parseNodeLocatorId, cR as hostVersion, cP as hostManager, co as defineStore, e$ as useStorage, ep as toValue, c3 as clsx, dr as normalizeClass, c4 as cn, eW as useModel, f0 as useTemplateRef, ff as withDirectives, f7 as vModelText, de as mergeModels, bA as _export_sfc, bn as TooltipProvider_default, bo as TooltipRoot_default, bp as TooltipTrigger_default, ca as createBaseVNode, fi as withModifiers, bm as TooltipPortal_default, bl as TooltipContent_default, ch as createTextVNode, ek as toDisplayString, eP as useI18n, R as Fragment, dP as renderList, H as DropdownMenuRoot_default, I as DropdownMenuTrigger_default, E as DropdownMenuPortal_default, z as DropdownMenuContent_default, cJ as getCurrentScope, dy as onScopeDispose, b7 as Schema, d0 as isNodeLocatorId, cO as history, d3 as keymap, dL as redo, et as undo, bR as baseKeymap, L as EditorView, q as DOMParser$1, ba as Slice, S as Fragment$1, c2 as closeHistory, v as Decoration, w as DecorationSet, bj as TextSelection, dw as onBeforeUnmount, K as EditorState, e6 as shallowRef, ee as storeToRefs, eF as useAgentRunModeStore, eR as useId$1, dS as resolveDirective, bW as buildTooltipConfig, F as DropdownMenuRadioGroup_default, G as DropdownMenuRadioItem_default, dR as reportError, d7 as listSkills, bX as builtinSkillText, cV as inject, c$ as isMemoSame, eG as useClipboard, fb as watchDebounced, bK as api, dJ as reactiveOmit, eO as useForwardPropsEmits, bc as SliderRoot_default, be as SliderTrack_default, bb as SliderRange_default, bd as SliderThumb_default, eV as useMediaControls, fd as whenever, em as toRef, cm as defineAsyncComponent, eU as useLocalStorage, f6 as useWorkflowStore, el as toRaw, eE as useAgentPanelStore, r as DOMSerializer, eH as useClipboardItems, fg as withKeys, eS as useIntersectionObserver, cg as createSlots, bi as Teleport, cf as createNodeLocatorId, eJ as useElementBounding, eM as useFloating, bQ as autoUpdate, Q as FocusScope_default, dv as offset, e8 as shift, f5 as useWindowSize, cS as i18n, d as AgentApiError, eo as toTurnId, cX as isAgentEvent, dD as parseAgentWsEvent, fk as zDisownedWorkflowError, fj as zAgentAdmissionError, A as AGENT_WS_EVENT_TYPES, f3 as useTimestamp, dE as parseNodeId, dk as newChatRequests, bG as agentBusy, dI as provide, cv as eagleAvailable, dC as openEaglePicker, c1 as closeEaglePicker, dA as openAssetPicker, cY as isComfyTVAssetDrag, cZ as isEagleDrag, ct as droppedEagleAssets, cs as droppedComfyTVAssets, eB as uploadToLibrary, ej as toAttachment, c9 as createAgentRestClient, bN as assetIdOf, dK as readonly } from "./main-CJfb_pr3.mjs";
+import { c as comfyToolLabel } from "./toolNames-ONFe3LMK.mjs";
 const [injectCollapsibleRootContext, provideCollapsibleRootContext] = /* @__PURE__ */ createContext("CollapsibleRoot");
 var CollapsibleRoot_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   __name: "CollapsibleRoot",
@@ -4705,7 +4706,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
             onClick: ($event) => emit("pick", skill.name)
           }, [
             createBaseVNode("span", _hoisted_4$d, "/" + toDisplayString(skill.name), 1),
-            createBaseVNode("span", _hoisted_5$b, toDisplayString(skill.display_name || skill.description), 1)
+            createBaseVNode("span", _hoisted_5$b, toDisplayString(unref(builtinSkillText)(skill, "description") ?? (skill.display_name || skill.description)), 1)
           ], 42, _hoisted_3$h);
         }), 128))
       ], 40, _hoisted_1$n)) : createCommentVNode("", true);
@@ -6633,9 +6634,6 @@ function foldActivity(parts) {
 function totalDurationMs(parts) {
   return parts.reduce((total, part) => total + (part.durationMs ?? 0), 0);
 }
-function upperFirst(str) {
-  return str.substring(0, 1).toUpperCase() + str.substring(1);
-}
 const KNOWN_TOOLS = {
   new_tab: {
     labelKey: "agent.toolOpenedNewTab",
@@ -6667,7 +6665,7 @@ function toolLabel(name, state, translate) {
     return translate(
       state === "streaming" ? known.activeLabelKey : known.labelKey
     );
-  return upperFirst(name.replaceAll("_", " "));
+  return comfyToolLabel(name);
 }
 function toolGlyph(name, state, ok) {
   var _a2;
@@ -7539,10 +7537,10 @@ const _sfc_main$g = /* @__PURE__ */ defineComponent({
       { immediate: true }
     );
     const Load3dViewerContent = defineAsyncComponent(
-      () => import("./Load3dViewerContent-DQN4Q6_F.mjs")
+      () => import("./Load3dViewerContent-C_OU9aWk.mjs")
     );
     const MediaLightbox = defineAsyncComponent(
-      () => import("./MediaLightbox-DFOpFERf.mjs")
+      () => import("./MediaLightbox-F4lVXbFh.mjs")
     );
     function refreshModelThumbnail(asset, retry = true) {
       if (!isAssetPreviewSupported() || modelThumbnails.value[asset.url]) return;
@@ -7750,7 +7748,7 @@ const _sfc_main$f = /* @__PURE__ */ defineComponent({
       return out;
     });
     const MediaLightbox = defineAsyncComponent(
-      () => import("./MediaLightbox-DFOpFERf.mjs")
+      () => import("./MediaLightbox-F4lVXbFh.mjs")
     );
     const proseItems = ref([]);
     const proseIndex = ref(-1);
@@ -12539,4 +12537,4 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
 export {
   _sfc_main as default
 };
-//# sourceMappingURL=AgentPanelRoot-y_s3VX0k.mjs.map
+//# sourceMappingURL=AgentPanelRoot-cHeGsrtV.mjs.map

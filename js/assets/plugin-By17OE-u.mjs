@@ -1,4 +1,4 @@
-import { dp as nodeById, eH as useDirector, dr as normalizeComposition, eg as t, eX as useReel, c7 as create, V as Group, bh as THREE } from "./main-Btevw1tD.mjs";
+import { dq as nodeById, eI as useDirector, ds as normalizeComposition, eh as t, eY as useReel, c8 as create, V as Group, bh as THREE } from "./main-CJfb_pr3.mjs";
 const usePlugin = create(() => ({ status: "empty", error: "", agentAt: 0 }));
 const TRUST_KEY = "comfytv.directorTrust";
 const UNTRUSTED = "saved but not run: the user has to trust this project in the director Code panel first";
@@ -138,4 +138,4 @@ export {
   syncPlugin,
   usePlugin
 };
-//# sourceMappingURL=plugin-BOZA0tUv.mjs.map
+//# sourceMappingURL=plugin-By17OE-u.mjs.map
