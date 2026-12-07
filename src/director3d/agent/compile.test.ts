@@ -64,6 +64,16 @@ describe('compile: scene commands', () => {
     expect(code(() => run([...CAST, { op: 'add_camera', ref: 'x', azimuth_deg: 200 }]))).toEqual(['invalid_command', 2])
   })
 
+  it('keeps an over-the-shoulder camera in place when it is updated again and again', () => {
+    const add = { op: 'add_camera', ref: 'ots', shot_size: 'full', angle: 'over_shoulder', azimuth_deg: 30, look_at: 'hero' }
+    const placed = (cmds: Record<string, unknown>[]) => run([...CAST, add, ...cmds]).composition.cameras.find((c) => c.label === 'ots')!.position
+    const first = placed([])
+    expect(placed([1, 2, 3, 4].map(() => ({ op: 'update', ref: 'ots', angle: 'over_shoulder' })))).toEqual(first)
+    expect(placed([1, 2, 3, 4].map(() => ({ op: 'update', ref: 'ots', shot_size: 'full' })))).toEqual(first)
+    const close = run([...CAST, { ...add, shot_size: 'close' }]).composition.cameras.find((c) => c.label === 'ots')!.position
+    expect(placed([{ op: 'update', ref: 'ots', shot_size: 'close' }])).toEqual(close)
+  })
+
   it('leaves the given composition untouched', () => {
     const base = newComposition('Main')
     const before = JSON.stringify(base)

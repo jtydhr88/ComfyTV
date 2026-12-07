@@ -94,8 +94,12 @@ export function placeCamera(scope: Scope, cmd: Pick<Command, 'shot_size' | 'angl
   const [dx, dy, dz] = [base.position.x - target.x, base.position.y - target.y, base.position.z - target.z]
   const d0 = Math.hypot(dx, dy, dz)
   const shot = cmd.shot_size ?? (d0 < 2 ? 'closeup' : d0 < 3.2 ? 'close' : d0 < 5 ? 'medium' : d0 < 7.5 ? 'full' : 'long')
-  const angle = cmd.angle ?? (dy > 3 ? 'bird_eye' : dy < -0.5 ? 'worm_eye' : 'level')
-  const deg = cmd.azimuth_deg ?? (cmd.side ? SIDE_AZIMUTH[cmd.side] : current ? (Math.atan2(dx, dz) * 180) / Math.PI : 0)
+  const wasShoulder = !!current && Math.abs(dy - 0.55) < 0.01
+  const angle = cmd.angle ?? (wasShoulder ? 'over_shoulder' : dy > 3 ? 'bird_eye' : dy < -0.5 ? 'worm_eye' : 'level')
+  const r = Math.hypot(dx, dz)
+  const along = r <= Math.sqrt(26) ? r / Math.sqrt(1.04) : Math.sqrt(r * r - 1)
+  const shoulder = wasShoulder ? Math.atan2(Math.min(1, 0.2 * along), along) : 0
+  const deg = cmd.azimuth_deg ?? (cmd.side ? SIDE_AZIMUTH[cmd.side] : current ? ((Math.atan2(dx, dz) - shoulder) * 180) / Math.PI : 0)
   const az = (deg * Math.PI) / 180
   const move = !current || !!(cmd.shot_size || cmd.angle || cmd.side || cmd.azimuth_deg !== undefined || cmd.look_at)
   let position = base.position
