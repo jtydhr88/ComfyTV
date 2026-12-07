@@ -68135,7 +68135,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-LbGkU72b.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-jTgl3xIQ.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95717,7 +95717,7 @@ const _sfc_main$4E = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-NvHj8LWu.mjs"),
+      loader: () => import("./AgentPanelRoot-BwIk2Wr-.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185470,7 +185470,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-LbGkU72b.mjs");
+const spark = () => import("./spark.module-jTgl3xIQ.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192117,7 +192117,7 @@ const _sfc_main$30 = /* @__PURE__ */ defineComponent({
 const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-BkZIjLAZ.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-umcAWJO2.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -250014,7 +250014,7 @@ const FLEX_FILL_STAGES = /* @__PURE__ */ new Set([
   "ComfyTV.AudioClipStage",
   "ComfyTV.AudioSplitStage"
 ]);
-const RICH_STAGE_MIN_HEIGHTS = {
+const RICH_STAGE_DEFAULT_HEIGHTS = {
   "ComfyTV.PosterStage": 760,
   "ComfyTV.MultiangleStage": 640,
   "ComfyTV.RelightStage": 640,
@@ -250170,7 +250170,7 @@ const RICH_STAGE_MIN_HEIGHTS = {
   "ComfyTV.ChordAccompStage": 680,
   "ComfyTV.MuseReverbStage": 680
 };
-const RICH_STAGE_MIN_WIDTHS = {
+const RICH_STAGE_DEFAULT_WIDTHS = {
   "ComfyTV.PosterStage": 640,
   "ComfyTV.Scene3DStage": 960,
   "ComfyTV.BlenderSceneStage": 960,
@@ -254171,9 +254171,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-Ch4vPHFt.mjs")).applyDirector(cmd);
+      return (await import("./host-Mp7JIRUc.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-Cty_Z9AL.mjs")).directorCode(cmd);
+      return (await import("./plugin-ZBiJI4VQ.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -254902,23 +254902,25 @@ function growNodeHeight(node, delta) {
   (_b2 = (_a2 = app$1.graph) == null ? void 0 : _a2.setDirtyCanvas) == null ? void 0 : _b2.call(_a2, true, true);
 }
 function stopNativeAutoGrow(node) {
-  node.computeSize = () => [node.size[0], node.size[1]];
+  const native = node.computeSize.bind(node);
+  node.computeSize = () => [native()[0], node.size[1]];
 }
 function bindCardHeight(node, opts) {
   const anyNode = node;
   const { card, flexible, min: min2, state: state2 } = opts;
   const laidOut = () => card.offsetHeight > 0;
-  const measurable = () => laidOut() && flexible.offsetHeight > 0;
   const chromeOf = () => card.offsetHeight - flexible.offsetHeight;
   let chrome2 = -1;
   let applied = -1;
   let wanted = 0;
   let offset2 = 0;
   let live = false;
+  let dragged = false;
+  let lastCard = -1;
   const sample2 = () => {
     chrome2 = chromeOf();
     offset2 = card.offsetHeight - node.size[1];
-    wanted = Math.max(min2, flexible.offsetHeight);
+    wanted = flexible.offsetHeight;
     applied = node.size[1];
   };
   const goLive = () => {
@@ -254948,17 +254950,27 @@ function bindCardHeight(node, opts) {
     const onResize = () => {
       if (!laidOut()) return;
       if (!live) {
+        if (chromeOf() === chrome2 && lastCard >= 0 && card.offsetHeight !== lastCard) dragged = true;
         chrome2 = chromeOf();
+        lastCard = card.offsetHeight;
         return;
       }
       if (chromeOf() !== chrome2) apply2();
-      else if (measurable() && Math.abs(node.size[1] - applied) >= 1) sample2();
+      else if (Math.abs(node.size[1] - applied) >= 1) {
+        dragged = true;
+        sample2();
+      }
     };
     useResizeObserver(card, onResize);
     useResizeObserver(flexible, onResize);
     if (state2) {
       useStageStore().$onAction(({ name, args, after }) => {
-        if (name === "applyExecutedPayload" && args[0] === state2 && !live) after(() => apply2());
+        if (name !== "applyExecutedPayload" || args[0] !== state2 || dragged) return;
+        after(() => {
+          goLive();
+          wanted = Math.max(min2, wanted);
+          apply2();
+        });
       });
     }
   });
@@ -264770,7 +264782,8 @@ let mountKeySeq = 0;
   hostApp.mount(host);
   guardGhostPlacement(app$1, host);
 })();
-const GENERIC_STAGE_MIN_HEIGHT = 380;
+const STAGE_MIN_HEIGHT = 80;
+const GENERIC_STAGE_CARD_HEIGHT = 380;
 const SEEDED_HEIGHT_STAGES = /* @__PURE__ */ new Set(["ComfyTV.LayerEditorStage"]);
 const TEXT_PREVIEW_WIDGET_NAME = "$$node-text-preview";
 const TEXT_PREVIEW_MAX_HEIGHT = 120;
@@ -264795,13 +264808,10 @@ function installTextPreviewCap(node) {
 function mountStage(node, kind, variant = "generator") {
   const container = document.createElement("div");
   container.className = "comfytv-root";
-  const richMinHeight = RICH_STAGE_MIN_HEIGHTS[node.comfyClass];
-  const floor2 = richMinHeight ?? 80;
-  const lgMinHeight = richMinHeight ?? GENERIC_STAGE_MIN_HEIGHT;
   Object.assign(container.style, {
     width: "100%",
     height: "100%",
-    minHeight: `${floor2}px`,
+    minHeight: `${STAGE_MIN_HEIGHT}px`,
     overflow: "auto",
     background: "var(--comfy-input-bg, #1e1e1e)",
     color: "var(--input-text, #e0e0e0)",
@@ -264819,13 +264829,13 @@ function mountStage(node, kind, variant = "generator") {
   if (SEEDED_HEIGHT_STAGES.has(node.comfyClass)) {
     Object.assign(container.style, {
       flex: "none",
-      height: `${floor2}px`,
+      height: `${RICH_STAGE_DEFAULT_HEIGHTS[node.comfyClass] ?? STAGE_MIN_HEIGHT}px`,
       resize: "vertical",
       overflow: "hidden"
     });
   }
   node.addDOMWidget("comfytv_stage", "stage", container, {
-    getMinHeight: () => lgMinHeight,
+    getMinHeight: () => STAGE_MIN_HEIGHT,
     hideOnZoom: false,
     serialize: false
   });
@@ -265047,8 +265057,8 @@ const extension = {
     if (!entry2) return;
     if (entry2.kind === "project") {
       mountProjectStage(node);
-      const [w2, h22] = node.size;
-      node.setSize([Math.max(w2, 280), Math.max(h22, 150)]);
+      const [w, h2] = node.size;
+      node.setSize([Math.max(w, 280), Math.max(h2, 150)]);
       return;
     }
     if (!isStageKind(entry2.kind)) {
@@ -265079,11 +265089,11 @@ const extension = {
       }
     }
     mountStage(node, entry2.kind, entry2.variant ?? "generator");
-    const richMin = RICH_STAGE_MIN_HEIGHTS[node.comfyClass];
-    const minH = richMin ?? 140;
-    const minW = RICH_STAGE_MIN_WIDTHS[node.comfyClass] ?? 320;
-    const [w, h2] = node.size;
-    node.setSize([Math.max(w, minW), Math.max(h2, minH)]);
+    ensureMinSize(
+      node,
+      RICH_STAGE_DEFAULT_WIDTHS[node.comfyClass] ?? 320,
+      RICH_STAGE_DEFAULT_HEIGHTS[node.comfyClass] ?? node.computeSize()[1] + GENERIC_STAGE_CARD_HEIGHT - STAGE_MIN_HEIGHT
+    );
   }
 };
 app$1.registerExtension(extension);
@@ -265483,4 +265493,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-CLHFHcOe.mjs.map
+//# sourceMappingURL=main-BhkJYkkD.mjs.map
