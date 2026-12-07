@@ -4,6 +4,7 @@ import { effectScope, watch, type EffectScope } from 'vue'
 import { t } from '@/i18n'
 import { app, type ComfyNode } from '@/lib/comfyApp'
 import { useServerStore } from '@/stores/serverStore'
+import { useStageStore, type StageState } from '@/stores/stageStore'
 
 const RING_FADE_MS = 400
 
@@ -42,9 +43,10 @@ export function bindCardHeight(node: ComfyNode, opts: {
   card: HTMLElement
   flexible: HTMLElement
   min: number
+  state?: StageState
 }): () => void {
   const anyNode = node as any
-  const { card, flexible, min } = opts
+  const { card, flexible, min, state } = opts
   const laidOut = () => card.offsetHeight > 0
   const measurable = () => laidOut() && flexible.offsetHeight > 0
   const chromeOf = () => card.offsetHeight - flexible.offsetHeight
@@ -102,6 +104,11 @@ export function bindCardHeight(node: ComfyNode, opts: {
     }
     useResizeObserver(card, onResize)
     useResizeObserver(flexible, onResize)
+    if (state) {
+      useStageStore().$onAction(({ name, args, after }) => {
+        if (name === 'applyExecutedPayload' && args[0] === state && !live) after(() => apply())
+      })
+    }
   })
   return apply
 }

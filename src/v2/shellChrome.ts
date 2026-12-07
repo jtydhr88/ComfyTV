@@ -40,7 +40,7 @@ export function bindShellChrome(node: ComfyNode, opts: {
   stopNativeAutoGrow(node)
   if (opts.manageHeight) {
     anyNode.__comfytvSyncHeight = bindCardHeight(node, {
-      scope, card, flexible: socketAnchor, min: opts.manageHeight.min,
+      scope, card, flexible: socketAnchor, min: opts.manageHeight.min, state: opts.state,
     })
   }
 

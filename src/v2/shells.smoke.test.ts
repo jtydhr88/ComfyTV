@@ -43,7 +43,7 @@ import ComfyTVMountHost from '@/components/ComfyTVMountHost.vue'
 import { mounts } from '@/composables/stages/widgetMounts'
 import { i18n } from '@/i18n'
 import { app } from '@/lib/comfyApp'
-import type { StageKind, StageVariant } from '@/stores/stageStore'
+import { useStageStore, type StageKind, type StageVariant } from '@/stores/stageStore'
 import CustomParamsV2 from '@/v2/CustomParamsV2.vue'
 import { V2_SHELLS } from '@/v2/registry'
 import { hasOutputToolbar } from '@/v2/outputToolbar'
@@ -497,6 +497,31 @@ describe('V2 shell smoke', () => {
     card.dispatchEvent(new Event('resize'))
     expect(node.size[1]).toBe(h0 + 300)
     node.onRemoved?.()
+  })
+
+  it('a result restores a squeezed preview to the card minimum once, then keeps a smaller drag', () => {
+    for (const squeezed of [28, 0]) {
+      const node = makeNode('ComfyTV.VideoStage')
+      const api = V2_SHELLS['ComfyTV.VideoStage'](node as any, 'video', 'generator')!
+      const card = node.widgets.find((w: any) => w.name === 'v2_shell').element as HTMLElement
+      const preview = card.querySelector('.v2-preview') as HTMLElement
+      const chrome = 220
+      let previewH = squeezed
+      Object.defineProperty(preview, 'offsetHeight', { get: () => previewH })
+      Object.defineProperty(card, 'offsetHeight', { get: () => previewH + chrome })
+      const store = useStageStore()
+      const h0 = node.size[1]
+
+      store.applyExecutedPayload(api.state, { output: ['/view?filename=a.mp4'] })
+      expect(node.size[1], `preview ${squeezed}`).toBe(h0 + 170 - squeezed)
+
+      previewH = 20
+      node.size[1] = h0 + 20 - squeezed
+      card.dispatchEvent(new Event('resize'))
+      store.applyExecutedPayload(api.state, { output: ['/view?filename=b.mp4'] })
+      expect(node.size[1], `preview ${squeezed}`).toBe(h0 + 20 - squeezed)
+      node.onRemoved?.()
+    }
   })
 
   it('a chrome change the shell never hears about still lands', () => {
