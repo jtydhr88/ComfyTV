@@ -235,6 +235,32 @@
     "loading": "加载中…",
     "routeAccount": "桌面账号",
     "routeApiKey": "API Key",
-    "entry": "ComfyTV Bot"
+    "entry": "ComfyTV Bot",
+    "errors": {
+      "cli_not_found": "这台机器上找不到 {cli} 命令。",
+      "agent_start_failed": "{agent} 无法启动：{detail}",
+      "hermes_not_found": "这台机器上找不到 Hermes。请安装 Hermes Agent，或在 ComfyTV 设置的「Agent 与 MCP」里填写 Hermes SSH 主机，使用另一台机器上的 Hermes。",
+      "hermes_bad_profile": "Hermes 配置名“{profile}”无效，只能用小写字母、数字、- 和 _。",
+      "hermes_bad_ssh_host": "Hermes SSH 主机“{host}”无效，不能以 - 开头。",
+      "ssh_not_found": "这台机器上找不到 ssh，连接 {host} 上的 Hermes 需要它。",
+      "dsh_not_found": "找不到 dsh。请在 DeepSeek Harness 应用里使用“Manage dsh Command…”，或运行 npm install -g {'@'}deepseek-ai/dsh。",
+      "dsh_profile_failed": "无法创建 {profile} 配置：{detail}",
+      "dsh_model_gone": "已保存的 DeepSeek Harness 模型不再提供，请重新选择模型。",
+      "dsh_no_account_model": "没有可用的 DeepSeek 账号模型。请登录 DeepSeek Harness 应用，或在模型菜单里选择一个 API Key 模型。",
+      "codebuddy_not_found": "这台机器上找不到 CodeBuddy Code。请用 CodeBuddy Code 文档里的安装器安装，或运行 npm install -g {'@'}tencent-ai/codebuddy-code。",
+      "codebuddy_login": "CodeBuddy 还没有登录。请在终端里运行 codebuddy，用 /login 登录。",
+      "opencode_not_found": "这台机器上找不到 OpenCode。请运行 npm install -g opencode-ai，或用 opencode.ai 的安装器安装。",
+      "opencode_login": "OpenCode 里没有可用的模型。请在终端里运行 opencode auth login 登录，或在 OpenCode 里接入一个模型服务商。",
+      "opencode_model_gone": "已保存的 OpenCode 模型不再提供，请重新选择模型。",
+      "antigravity_not_found": "这台机器上找不到 Antigravity CLI（agy）。请从 antigravity.google 安装，Windows 上也可以运行 winget install Google.AntigravityCLI。",
+      "antigravity_login": "Antigravity 还没有登录。请在终端里运行 agy acp --login，或打开 agy 登录。",
+      "antigravity_model_gone": "已保存的 Antigravity 模型不再提供，请重新选择模型。",
+      "local_llm_no_endpoint": "还没有设置本地 LLM 端点，请在 ComfyTV 设置的「Agent 与 MCP」里填写它的 URL。",
+      "local_llm_no_model": "本地 LLM 端点没有可用的模型。",
+      "local_llm_probe_no_endpoint": "还没有设置端点，请在 ComfyTV 设置的「Agent 与 MCP」里填写本地 LLM 的 URL。",
+      "local_llm_probe_no_models": "端点可以访问，但没有可用的模型。请先加载一个模型。",
+      "local_llm_unreachable": "无法连接本地 LLM 端点：{detail}",
+      "version_check_failed": "版本检查失败：{detail}"
+    }
   }
 }

@@ -38,13 +38,15 @@ interface ProviderInfo {
   label: string
   available: boolean
   detail: string
+  detail_code?: string
+  detail_params?: Record<string, unknown>
   version: string
   models: string[]
   model_options?: ModelOption[]
   model: string
 }
 
-const { t } = useI18n()
+const { t, te } = useI18n()
 const providers = ref<ProviderInfo[]>([])
 const provider = ref('')
 const model = ref('')
@@ -79,8 +81,12 @@ function routeLabel(group?: string): string {
 const statusText = computed(() => {
   const p = current.value
   if (!p) return ''
-  return p.available ? p.version || t('agentBar.ready') : p.detail
+  return p.available ? p.version || t('agentBar.ready') : detailText(p)
 })
+function detailText(p: ProviderInfo): string {
+  const key = `agentBar.errors.${p.detail_code}`
+  return p.detail_code && te(key) ? t(key, p.detail_params ?? {}) : p.detail
+}
 
 const chipClass =
   'ctv:group ctv:text-agent-fg ctv:hover:bg-agent-surface-hover ctv:inline-flex ctv:h-7 ctv:min-w-0 ctv:cursor-pointer ctv:items-center ctv:gap-2 ctv:rounded-lg ctv:px-2.5 ctv:text-xs/4 ctv:font-medium ctv:transition-colors'
@@ -193,7 +199,7 @@ watch(agentProviders, () => void load())
             <DropdownMenuRadioItem v-for="p in providers" :key="p.id" :value="p.id" :disabled="!p.available" :class="itemClass">
               <span :class="cn('ctv:size-[7px] ctv:shrink-0 ctv:rounded-full', p.available ? 'ctv:bg-agent-success' : 'ctv:bg-agent-danger')" />
               <span class="ctv:truncate">{{ p.label }}</span>
-              <span class="ctv:text-agent-fg-muted ctv:ml-1 ctv:min-w-0 ctv:truncate ctv:text-xs/4">{{ p.available ? p.version : p.detail }}</span>
+              <span class="ctv:text-agent-fg-muted ctv:ml-1 ctv:min-w-0 ctv:truncate ctv:text-xs/4">{{ p.available ? p.version : detailText(p) }}</span>
               <span class="ctv:ml-auto ctv:flex ctv:size-4 ctv:shrink-0 ctv:items-center ctv:justify-center">
                 <DropdownMenuItemIndicator>
                   <span class="ctv:icon-[lucide--check] ctv:size-4" />

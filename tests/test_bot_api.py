@@ -357,6 +357,19 @@ async def test_status_survives_a_failing_probe(client, fake_provider, monkeypatc
     assert entry["available"] is False and "probe exploded" in entry["detail"]
 
 
+async def test_status_reports_the_code_of_an_unavailable_provider(client, fake_provider, monkeypatch):
+    from ComfyTV.bot.errors import coded
+    from ComfyTV.bot.providers import ProviderStatus
+
+    async def probe(self):
+        return ProviderStatus(available=False, detail=coded("cli_not_found", cli="fake"))
+    monkeypatch.setattr(type(fake_provider), "probe", probe)
+    entry = next(p for p in (await (await client.get("/comfytv/bot/status")).json())["providers"]
+                 if p["id"] == "fake-test")
+    assert entry["detail"] == "fake executable not found"
+    assert entry["detail_code"] == "cli_not_found" and entry["detail_params"] == {"cli": "fake"}
+
+
 async def test_non_object_bodies_are_rejected(client, fake_provider):
     assert (await client.post("/comfytv/bot/chats", json=["x"])).status == 400
     chat = (await (await client.post("/comfytv/bot/chats", json={"provider": "fake-test"})).json())["chat"]

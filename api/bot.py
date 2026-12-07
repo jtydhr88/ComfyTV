@@ -7,6 +7,7 @@ from aiohttp import web
 
 from .. import storage
 from ..bot import ProviderStatus, get_provider, list_providers
+from ..bot.errors import code_of
 from . import bot_turns
 from . import bot_send as send_core
 from ._common import routes
@@ -69,6 +70,9 @@ async def bot_status(request: web.Request) -> web.Response:
         options = provider.model_options()
         if options:
             entry["model_options"] = options
+        code, params = code_of(st.detail)
+        if code:
+            entry.update(detail_code=code, detail_params=params)
         out.append(entry)
     return web.json_response({"enabled": True, "providers": out})
 
