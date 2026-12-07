@@ -68,7 +68,7 @@ export function bindCardHeight(node: ComfyNode, opts: {
   }
 
   const goLive = () => {
-    if (live || !measurable()) return
+    if (live || !laidOut()) return
     live = true
     sample()
   }
