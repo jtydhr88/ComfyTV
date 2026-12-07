@@ -1,11 +1,13 @@
 {
-  "_comment": "Shipped preset for LTX-Video 2.3 22B text-to-video (from ComfyUI's bundled video_ltx2_3_t2v template). Outer graph is just SaveVideo + the subgraph instance #267; nearly everything lives inside the subgraph. After graphToPrompt expands the subgraph, the inner prompt node gets the composite id '267:266'. Sizing (1280x720x25fps x5s) is left at the template defaults — adjust via the sidebar later.",
+  "_comment": "Shipped preset for LTX-Video 2.3 22B text-to-video (from ComfyUI's bundled video_ltx2_3_t2v template). Outer graph is just SaveVideo + the subgraph instance #267; nearly everything lives inside the subgraph. After graphToPrompt expands the subgraph, the inner prompt node gets the composite id '267:266'. The inner Width #257 / Height #258 / Duration #225 primitives take the stage's resolution, aspect ratio and duration (snap 64: the first pass runs at half size on a 32-px latent grid).",
 
   "label":       "Local LTX 2.3 T2V",
   "order":       20,
-  "description": "LTX-Video 2.3 22B text-to-video. Outputs a 5s 720p clip by default. Requires ltx-2.3-22b-dev-fp8.safetensors (+ distilled lora + Gemma3 text encoder + LTX 2.3 spatial upscaler) — see workflows/video/README.md.",
+  "description": "LTX-Video 2.3 22B text-to-video. Output size and length follow the stage's resolution, aspect ratio and duration. Requires ltx-2.3-22b-dev-fp8.safetensors (+ distilled lora + Gemma3 text encoder + LTX 2.3 spatial upscaler) — see workflows/video/README.md.",
 
   "result": { "type": "ui_save_url", "node": "75" },
+
+  "sizing": { "snap": 64 },
 
   "inputs": {
     "267:266": {
@@ -13,6 +15,9 @@
         "from": "main_prompt",
         "default": "A cinematic shot, golden hour lighting, slow camera dolly forward."
       }
-    }
+    },
+    "267:257": {"value": {"from": "computed:width",  "cast": "int"}},
+    "267:258": {"value": {"from": "computed:height", "cast": "int"}},
+    "267:225": {"value": {"from": "option:duration_s", "cast": "int"}}
   }
 }

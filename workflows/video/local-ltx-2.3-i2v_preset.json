@@ -1,11 +1,13 @@
 {
-  "_comment": "Shipped preset for LTX-Video 2.3 22B image-to-video (from ComfyUI's bundled video_ltx2_3_i2v template). Outer graph: LoadImage #269 -> subgraph instance #320 -> SaveVideo #75. After graphToPrompt the inner prompt node becomes composite '320:319'. We override the outer LoadImage (the first/source frame) with the wired upstream image; the prompt drives the subgraph's text branch.",
+  "_comment": "Shipped preset for LTX-Video 2.3 22B image-to-video (from ComfyUI's bundled video_ltx2_3_i2v template). Outer graph: LoadImage #269 -> subgraph instance #320 -> SaveVideo #75. After graphToPrompt the inner prompt node becomes composite '320:319'. We override the outer LoadImage (the first/source frame) with the wired upstream image; the prompt drives the subgraph's text branch. The inner Width #312 / Height #299 / Duration #301 primitives take the stage's resolution, aspect ratio and duration; the source frame is center-cropped to that shape.",
 
   "label":       "Local LTX 2.3 I2V",
   "order":       21,
-  "description": "LTX-Video 2.3 22B image-to-video. Takes a source frame + prompt, outputs a 5s 720p clip by default. Requires ltx-2.3-22b-dev-fp8.safetensors (+ distilled lora + Gemma3 text encoder + LTX 2.3 spatial upscaler) — see workflows/video/README.md.",
+  "description": "LTX-Video 2.3 22B image-to-video. Takes a source frame + prompt, output size and length follow the stage's resolution, aspect ratio and duration. Requires ltx-2.3-22b-dev-fp8.safetensors (+ distilled lora + Gemma3 text encoder + LTX 2.3 spatial upscaler) — see workflows/video/README.md.",
 
   "result": { "type": "ui_save_url", "node": "75" },
+
+  "sizing": { "snap": 64 },
 
   "inputs": {
     "320:319": {
@@ -20,6 +22,9 @@
         "required": true,
         "error": "LTX 2.3 I2V needs an upstream image — wire one into the stage's images slot, or pick Local LTX 2.3 T2V for pure text-to-video."
       }
-    }
+    },
+    "320:312": {"value": {"from": "computed:width",  "cast": "int"}},
+    "320:299": {"value": {"from": "computed:height", "cast": "int"}},
+    "320:301": {"value": {"from": "option:duration_s", "cast": "int"}}
   }
 }
