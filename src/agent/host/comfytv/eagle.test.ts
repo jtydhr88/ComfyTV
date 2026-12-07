@@ -3,7 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest'
 const fetchEagleStatus = vi.fn()
 const importEagleItem = vi.fn()
 
-vi.mock('@/api/eagle', () => ({
+vi.mock('../../../api/eagle', () => ({
   fetchEagleStatus: (...a: unknown[]) => fetchEagleStatus(...a),
   importEagleItem: (...a: unknown[]) => importEagleItem(...a),
 }))
