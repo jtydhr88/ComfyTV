@@ -342,10 +342,17 @@ describe('V2 shell smoke', () => {
     const anyApp = app as any
     anyApp.api.apiURL = (p: string) => p
     anyApp.extensionManager = { toast: { add: () => {} } }
+    vi.stubGlobal('ResizeObserver', class {
+      constructor(private cb: () => void) {}
+      observe(el: Element) { el.addEventListener('resize', () => this.cb()) }
+      unobserve() {}
+      disconnect() {}
+    })
     anyApp.graph.getNodeById = () => undefined
   })
 
   afterEach(() => {
+    vi.unstubAllGlobals()
     mounts.splice(0, mounts.length)
     document.body.innerHTML = ''
   })
@@ -520,6 +527,36 @@ describe('V2 shell smoke', () => {
       card.dispatchEvent(new Event('resize'))
       store.applyExecutedPayload(api.state, { output: ['/view?filename=b.mp4'] })
       expect(node.size[1], `preview ${squeezed}`).toBe(h0 + 20 - squeezed)
+      node.onRemoved?.()
+    }
+  })
+
+  it('a drag below the card minimum survives chrome changes and results', () => {
+    for (const live of [true, false]) {
+      const node = makeNode('ComfyTV.VideoStage')
+      const api = V2_SHELLS['ComfyTV.VideoStage'](node as any, 'video', 'generator')!
+      const card = node.widgets.find((w: any) => w.name === 'v2_shell').element as HTMLElement
+      const preview = card.querySelector('.v2-preview') as HTMLElement
+      let chrome = 220
+      let previewH = 300
+      Object.defineProperty(preview, 'offsetHeight', { get: () => previewH })
+      Object.defineProperty(card, 'offsetHeight', { get: () => previewH + chrome })
+      card.dispatchEvent(new Event('resize'))
+      if (live) card.dispatchEvent(new PointerEvent('pointerdown'))
+      const h0 = node.size[1]
+
+      previewH = 0
+      node.size[1] = h0 - 300
+      card.dispatchEvent(new Event('resize'))
+      expect(node.size[1], `live ${live}`).toBe(h0 - 300)
+
+      card.dispatchEvent(new PointerEvent('pointerdown'))
+      chrome += 30
+      card.dispatchEvent(new Event('resize'))
+      expect(node.size[1], `live ${live}`).toBe(h0 - 270)
+
+      useStageStore().applyExecutedPayload(api.state, { output: ['/view?filename=a.mp4'] })
+      expect(node.size[1], `live ${live}`).toBe(h0 - 270)
       node.onRemoved?.()
     }
   })

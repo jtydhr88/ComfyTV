@@ -48,7 +48,6 @@ export function bindCardHeight(node: ComfyNode, opts: {
   const anyNode = node as any
   const { card, flexible, min, state } = opts
   const laidOut = () => card.offsetHeight > 0
-  const measurable = () => laidOut() && flexible.offsetHeight > 0
   const chromeOf = () => card.offsetHeight - flexible.offsetHeight
 
   let chrome = -1
@@ -58,6 +57,8 @@ export function bindCardHeight(node: ComfyNode, opts: {
   // whenever the DOM and node.size are known to agree, and work in DOM space throughout.
   let offset = 0
   let live = false
+  let dragged = false
+  let lastCard = -1
 
   // Panels hydrate asynchronously after mount — islands, and a media strip that waits on the
   // server. Absorbing that into the preview is what flexbox would do and keeps a saved node at
@@ -65,7 +66,7 @@ export function bindCardHeight(node: ComfyNode, opts: {
   const sample = () => {
     chrome = chromeOf()
     offset = card.offsetHeight - node.size[1]
-    wanted = Math.max(min, flexible.offsetHeight)
+    wanted = flexible.offsetHeight
     applied = node.size[1]
   }
 
@@ -97,16 +98,26 @@ export function bindCardHeight(node: ComfyNode, opts: {
   opts.scope.run(() => {
     const onResize = () => {
       if (!laidOut()) return
-      if (!live) { chrome = chromeOf(); return }
+      if (!live) {
+        if (chromeOf() === chrome && lastCard >= 0 && card.offsetHeight !== lastCard) dragged = true
+        chrome = chromeOf()
+        lastCard = card.offsetHeight
+        return
+      }
       // chrome moved: we drive the node. chrome steady but the card moved: the user did.
       if (chromeOf() !== chrome) apply()
-      else if (measurable() && Math.abs(node.size[1] - applied) >= 1) sample()
+      else if (Math.abs(node.size[1] - applied) >= 1) { dragged = true; sample() }
     }
     useResizeObserver(card, onResize)
     useResizeObserver(flexible, onResize)
     if (state) {
       useStageStore().$onAction(({ name, args, after }) => {
-        if (name === 'applyExecutedPayload' && args[0] === state && !live) after(() => apply())
+        if (name !== 'applyExecutedPayload' || args[0] !== state || dragged) return
+        after(() => {
+          goLive()
+          wanted = Math.max(min, wanted)
+          apply()
+        })
       })
     }
   })
