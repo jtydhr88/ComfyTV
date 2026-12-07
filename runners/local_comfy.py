@@ -73,6 +73,20 @@ def prepare_workflow(runner_id: str, kinds, ctx: RunnerContext) -> tuple[dict, d
     return workflow, result_meta
 
 
+def _require_installed_nodes(runner_id: str, workflow: dict) -> None:
+    import nodes as comfy_nodes
+    from . import workflow_db
+    missing = sorted({n.get("class_type") for n in workflow.values()} - comfy_nodes.NODE_CLASS_MAPPINGS.keys())
+    if missing:
+        kind, label = _split_runner_id(runner_id)
+        meta = (workflow_db.get_workflow_for_invoke(kind, label) or {}).get("meta") or {}
+        requires = meta.get("requires") or "Install the custom node pack that provides them"
+        raise RuntimeError(
+            f"{label} needs nodes that are not installed: {', '.join(missing)}. "
+            f"{requires}, then restart ComfyUI."
+        )
+
+
 def _custom_multi_result(config: dict) -> dict:
     from .custom_io import normalize_custom_io, result_meta_for
     custom_io = (config.get("meta") or {}).get("custom_io")
@@ -92,6 +106,7 @@ class LocalComfyUIRunner(Runner):
 
     async def invoke(self, ctx: RunnerContext):
         workflow, result_meta = prepare_workflow(self.id, self.kinds, ctx)
+        _require_installed_nodes(self.id, workflow)
         result_node = result_meta.get("node")
 
         sub_prompt_id = str(uuid.uuid4())

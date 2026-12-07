@@ -431,3 +431,17 @@ class TestApplyTextReplacements:
         lc._apply_text_replacements(wf, self.NOW)
         assert wf["6"]["inputs"]["text"] == "%date:yyyy%"
         assert wf["9"]["inputs"]["filename_prefix"] == ["7", 0]
+
+class TestRequireInstalledNodes:
+    def test_names_missing_nodes_and_the_pack_to_install(self, comfy_nodes, monkeypatch):
+        from ComfyTV.runners import workflow_db
+        comfy_nodes.NODE_CLASS_MAPPINGS["LoadAudio"] = object
+        monkeypatch.setattr(workflow_db, "get_workflow_for_invoke",
+                            lambda k, l: {"meta": {"requires": "Install ComfyUI-Easy-Media"}})
+        wf = {"1": {"class_type": "LoadAudio"}, "3": {"class_type": "easy recognizeSubtitle"}}
+        with pytest.raises(RuntimeError, match="easy recognizeSubtitle. Install ComfyUI-Easy-Media, then restart"):
+            lc._require_installed_nodes("speech-to-text/Whisper Subtitles", wf)
+
+    def test_passes_when_every_node_is_installed(self, comfy_nodes):
+        comfy_nodes.NODE_CLASS_MAPPINGS["LoadAudio"] = object
+        lc._require_installed_nodes("speech-to-text/x", {"1": {"class_type": "LoadAudio"}})
