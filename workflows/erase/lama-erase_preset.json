@@ -3,7 +3,7 @@
 
   "label":       "LaMa Erase",
 
-  "meta":        { "requires": "comfyui-inpaint-nodes (https://github.com/Acly/comfyui-inpaint-nodes)" },
+  "meta":        { "requires": "comfyui-inpaint-nodes" },
   "order":       10,
   "description": "Erase via LaMa (big-lama.pt). Promptless — paint over what you want removed, the model fills from boundary texture statistics. ~0.5-1 s per click on a 24GB+ GPU. Requires the Acly/comfyui-inpaint-nodes plugin + big-lama.pt in models/inpaint/.",
 

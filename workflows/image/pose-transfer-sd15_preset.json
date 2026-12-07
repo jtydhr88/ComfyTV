@@ -1,6 +1,6 @@
 {
   "label":       "Pose Transfer (SD1.5 IPAdapter + OpenPose)",
-  "meta":        { "requires": "ComfyUI_IPAdapter_plus (https://github.com/cubiq/ComfyUI_IPAdapter_plus)" },
+  "meta":        { "requires": "ComfyUI_IPAdapter_plus" },
   "order":       31,
   "description": "Action/pose transfer: take the subject's appearance from image[0] (via IPAdapter) and re-pose it to image[1] (via the native SDPose parser → OpenPose ControlNet). Output size comes from the stage resolution/aspect. Tune: IPAdapter weight on the Apply IPAdapter node (higher = stronger subject identity), ControlNet strength on the Apply ControlNet node, and the prompt. Models: DreamShaper_8 (SD1.5), control_v11p_sd15_openpose_fp16, sdpose_wholebody_fp16, ip-adapter-plus_sd15, clip_vision_h (CLIP-ViT-H).",
 

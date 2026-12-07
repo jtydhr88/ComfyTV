@@ -3,7 +3,7 @@
 
   "label":       "Fooocus SDXL Inpaint",
 
-  "meta":        { "requires": "comfyui-inpaint-nodes (https://github.com/Acly/comfyui-inpaint-nodes)" },
+  "meta":        { "requires": "comfyui-inpaint-nodes" },
   "order":       20,
   "description": "Inpaint via Fooocus' SDXL inpaint head + patch (faster than Flux Fill on SDXL-class hardware). main_prompt drives the inpaint content. The painter's mask flows through InvertMask before the inpaint conditioning. Requires Acly/comfyui-inpaint-nodes plugin + Fooocus inpaint model files; see README.",
 
