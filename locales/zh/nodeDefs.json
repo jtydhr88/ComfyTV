@@ -2024,6 +2024,34 @@
       }
     }
   },
+  "ComfyTV_CustomStage": {
+    "display_name": "自定义节点",
+    "inputs": {
+      "workflow": {
+        "name": "工作流"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      },
+      "1": {
+        "name": "图像组"
+      },
+      "2": {
+        "name": "视频"
+      },
+      "3": {
+        "name": "音频"
+      },
+      "4": {
+        "name": "文本"
+      },
+      "5": {
+        "name": "模型"
+      }
+    }
+  },
   "ComfyTV_LayerEditorStage": {
     "display_name": "图层编辑器",
     "outputs": {

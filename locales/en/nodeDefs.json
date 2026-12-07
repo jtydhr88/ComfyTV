@@ -2008,6 +2008,34 @@
       }
     }
   },
+  "ComfyTV_CustomStage": {
+    "display_name": "Custom Stage",
+    "inputs": {
+      "workflow": {
+        "name": "Workflow"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      },
+      "1": {
+        "name": "Images"
+      },
+      "2": {
+        "name": "Video"
+      },
+      "3": {
+        "name": "Audio"
+      },
+      "4": {
+        "name": "Text"
+      },
+      "5": {
+        "name": "Model"
+      }
+    }
+  },
   "ComfyTV_LayerEditorStage": {
     "display_name": "Layer Editor",
     "outputs": {
