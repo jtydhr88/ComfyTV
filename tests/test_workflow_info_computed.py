@@ -59,18 +59,18 @@ def test_custom_without_text_consumes_none(reset_db, tmp_path, monkeypatch):
 
 def test_reports_missing_nodes_and_the_pack_to_install(reset_db, tmp_path, monkeypatch, comfy_nodes):
     wdir = tmp_path / "workflows"
-    make_workflow(wdir, "whisper", "speech-to-text", preset={"meta": {"requires": "ComfyUI-Easy-Media"}})
-    (wdir / "speech-to-text" / "whisper.json").write_text(json.dumps({"nodes": [
-        {"id": 1, "type": "LoadAudio"},
-        {"id": 2, "type": "easy recognizeSubtitle"},
+    make_workflow(wdir, "lama", "erase", preset={"meta": {"requires": "comfyui-inpaint-nodes"}})
+    (wdir / "erase" / "lama.json").write_text(json.dumps({"nodes": [
+        {"id": 1, "type": "LoadImage"},
+        {"id": 2, "type": "INPAINT_InpaintWithModel"},
         {"id": 3, "type": "MutedPackNode", "mode": 2},
         {"id": 4, "type": "Note"},
     ], "links": []}))
     monkeypatch.setattr(wdb.seed, "_WORKFLOWS_DIR", Path(wdir))
-    wdb.seed_workflows_from_disk(("speech-to-text",))
-    comfy_nodes.NODE_CLASS_MAPPINGS["LoadAudio"] = object
-    usage = workflow_info_payload()["speech-to-text"]["whisper"]
-    assert usage["missing_nodes"] == ["easy recognizeSubtitle"]
-    assert usage["node_pack"] == "ComfyUI-Easy-Media"
-    comfy_nodes.NODE_CLASS_MAPPINGS["easy recognizeSubtitle"] = object
-    assert workflow_info_payload()["speech-to-text"]["whisper"]["missing_nodes"] == []
+    wdb.seed_workflows_from_disk(("erase",))
+    comfy_nodes.NODE_CLASS_MAPPINGS["LoadImage"] = object
+    usage = workflow_info_payload()["erase"]["lama"]
+    assert usage["missing_nodes"] == ["INPAINT_InpaintWithModel"]
+    assert usage["node_pack"] == "comfyui-inpaint-nodes"
+    comfy_nodes.NODE_CLASS_MAPPINGS["INPAINT_InpaintWithModel"] = object
+    assert workflow_info_payload()["erase"]["lama"]["missing_nodes"] == []

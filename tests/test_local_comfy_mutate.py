@@ -435,13 +435,13 @@ class TestApplyTextReplacements:
 class TestRequireInstalledNodes:
     def test_names_missing_nodes_and_the_pack_to_install(self, comfy_nodes, monkeypatch):
         from ComfyTV.runners import workflow_db
-        comfy_nodes.NODE_CLASS_MAPPINGS["LoadAudio"] = object
+        comfy_nodes.NODE_CLASS_MAPPINGS["LoadImage"] = object
         monkeypatch.setattr(workflow_db, "get_workflow_for_invoke",
-                            lambda k, l: {"meta": {"requires": "ComfyUI-Easy-Media"}})
-        wf = {"1": {"class_type": "LoadAudio"}, "3": {"class_type": "easy recognizeSubtitle"}}
-        with pytest.raises(RuntimeError, match="easy recognizeSubtitle. Install ComfyUI-Easy-Media, then restart"):
-            lc._require_installed_nodes("speech-to-text/Whisper Subtitles", wf)
+                            lambda k, l: {"meta": {"requires": "comfyui-inpaint-nodes"}})
+        wf = {"1": {"class_type": "LoadImage"}, "3": {"class_type": "INPAINT_InpaintWithModel"}}
+        with pytest.raises(RuntimeError, match="INPAINT_InpaintWithModel. Install comfyui-inpaint-nodes, then restart"):
+            lc._require_installed_nodes("erase/LaMa Erase", wf)
 
     def test_passes_when_every_node_is_installed(self, comfy_nodes):
-        comfy_nodes.NODE_CLASS_MAPPINGS["LoadAudio"] = object
-        lc._require_installed_nodes("speech-to-text/x", {"1": {"class_type": "LoadAudio"}})
+        comfy_nodes.NODE_CLASS_MAPPINGS["LoadImage"] = object
+        lc._require_installed_nodes("erase/x", {"1": {"class_type": "LoadImage"}})

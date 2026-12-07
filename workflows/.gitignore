@@ -95,9 +95,6 @@
 !shot-images/flux-schnell_preset.json
 !shot-images/local-z-image-turbo.json
 !shot-images/local-z-image-turbo_preset.json
-!speech-to-text/whisper-subtitles.api.json
-!speech-to-text/whisper-subtitles.json
-!speech-to-text/whisper-subtitles_preset.json
 !split-part/sam3-prompt.json
 !split-part/sam3-prompt_preset.json
 !split-part/sam3-text.json
