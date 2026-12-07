@@ -41,6 +41,7 @@ const RELIGHT_CSS = `
   flex: 1 1 0%;
   min-height: 200px;
 }
+.v2-relight-host .v2-fx-embed > div > div:first-child > div:has(> canvas) { position: absolute; inset: 0; }
 `
 
 const ICON_LIGHT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5v3M4.9 4.9l2.1 2.1M2.5 12h3M19.1 4.9L17 7M21.5 12h-3"/><path d="M8.5 18a4.8 4.8 0 117 0v1.6a1 1 0 01-1 1h-5a1 1 0 01-1-1z"/></svg>`
