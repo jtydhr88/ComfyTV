@@ -1,3 +1,4 @@
+import { useTimeoutFn } from '@vueuse/core'
 import { computed, onBeforeUnmount, ref, watch, type Ref } from 'vue'
 
 export interface UseVideoPlaybackOptions {
@@ -43,13 +44,22 @@ export function useVideoPlayback(opts: UseVideoPlaybackOptions) {
 
   function onPlay() { playing.value = true }
   function onPause() { playing.value = false }
-  function onError() { loadError.value = true }
+  let retried = false
+  const retry = useTimeoutFn(() => videoEl.value?.load(), 1000, { immediate: false })
+  function onError() {
+    loadError.value = true
+    if (retried) return
+    retried = true
+    retry.start()
+  }
 
   watch(sourceVideoUrl, () => {
     duration.value = 0
     currentTime.value = 0
     playing.value = false
     loadError.value = false
+    retried = false
+    retry.stop()
   })
 
   function togglePlay() {

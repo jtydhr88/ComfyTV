@@ -97,6 +97,23 @@ describe('useVideoPlayback state', () => {
     expect(api.loadError.value).toBe(true)
   })
 
+  it('reloads the video once after a load error', () => {
+    vi.useFakeTimers()
+    const { api, videoEl } = setup()
+    const load = vi.fn()
+    videoEl.value!.load = load
+    api.onError()
+    vi.advanceTimersByTime(1000)
+    expect(load).toHaveBeenCalledTimes(1)
+    api.onError()
+    vi.advanceTimersByTime(1000)
+    expect(load).toHaveBeenCalledTimes(1)
+    expect(api.loadError.value).toBe(true)
+    api.onLoadedMetadata()
+    expect(api.loadError.value).toBe(false)
+    vi.useRealTimers()
+  })
+
   it('resets state when the source url changes', async () => {
     const { api, sourceVideoUrl } = setup()
     api.onLoadedMetadata()
