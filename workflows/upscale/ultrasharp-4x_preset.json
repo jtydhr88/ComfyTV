@@ -1,9 +1,9 @@
 {
-  "_comment": "Shipped preset for 4x-UltraSharp GAN upscaler. Pure ESRGAN-style — no diffusion pass, no prompt. Always outputs 4x the input size (model is fixed-scale). The UpscaleStage's `scale` widget is ignored by this workflow; future variants may add an ImageScaleBy to honor it. Read ONCE on first DB row creation.",
+  "_comment": "Shipped preset for 4x-UltraSharp GAN upscaler. Pure ESRGAN-style — no diffusion pass, no prompt. The GAN always upscales 4x; ImageScaleBy #5 scales the source by the stage's `scale` factor so GetImageSize #6 gives the target size, and ImageScale #7 resizes the GAN output to it.",
 
   "label":       "Ultrasharp 4x",
   "order":       10,
-  "description": "GAN-based 4x upscale via 4x-UltraSharp. No prompt, no diffusion — fast (~1-3s per 1024px image on a 24GB+ GPU). Output is always 4x the input dimensions; the `scale` widget on this stage is currently a UI hint only.",
+  "description": "GAN-based 4x upscale via 4x-UltraSharp. No prompt, no diffusion — fast (~1-3s per 1024px image on a 24GB+ GPU). Output size follows the stage's scale (2x or 4x).",
 
   "result": {
     "type": "ui_save_url",
@@ -20,6 +20,9 @@
     },
     "2": {
       "model_name": { "from": "literal:4x-UltraSharp.pth" }
+    },
+    "5": {
+      "scale_by": { "from": "option:scale_by", "cast": "float" }
     }
   }
 }

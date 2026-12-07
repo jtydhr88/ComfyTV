@@ -7,7 +7,7 @@
 ## stage 提供的输入
 
 - **源图**(必需) , 来自上游。
-- **倍数**(`2x` / `4x`) , 内置 GAN 工作流忽略这个值(模型倍数固定);diffusion-refine 变种可以接它。
+- **倍数**(`2x` / `4x`) , 以选项 `scale_by`(`2.0` / `4.0`)传给工作流。
 - **提示词**(可选) , 纯 GAN 上采样器通常不用;只有 diffusion-refine 变种才会消费。
 
 ## 工作流需要包含
@@ -16,13 +16,13 @@
 - 一个 `LoadImage` 接源图。
 - GAN 上采样:`UpscaleModelLoader` + `ImageUpscaleWithModel`。
 - (可选)diffusion refine 链:`VAEEncode + KSampler + VAEDecode`,通常用很低的 denoise(~0.2)做锐化不破坏内容。
-- (可选)缩到目标尺寸:GAN 之后接 `ImageScaleBy`,按系数打包多个变种(4x 模型后接 `scale_by=0.5` = 2x)。
+- (可选)按卡片倍数出图:原图接 `ImageScaleBy`,`scale_by` 绑定 `option:scale_by`;它的结果接 `GetImageSize`,再用 `ImageScale` 把 GAN 输出缩到这个宽高。
 
 加自己的工作流见 [docs/custom-workflows.zh.md](../../docs/custom-workflows.zh.md);具体绑定在画布上选中 stage 后通过左侧 **ComfyTV** 侧边栏配,详见 [docs/sidebar-config-editor.zh.md](../../docs/sidebar-config-editor.zh.md)。
 
 ## 当前内置
 
-- **Ultrasharp 4x**(`ultrasharp-4x.json` + `_preset.json`) , 纯 GAN 4x 上采样,用 `4x-UltraSharp.pth`。没 diffusion、没提示词。输出严格 4 倍输入尺寸。测试通过。
+- **Ultrasharp 4x**(`ultrasharp-4x.json` + `_preset.json`) , 用 `4x-UltraSharp.pth` 做 GAN 上采样,再缩到卡片选的倍数(输入的 2 倍或 4 倍)。没 diffusion、没提示词。
 
 ## 需要的模型
 

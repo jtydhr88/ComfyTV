@@ -37,7 +37,7 @@ class UpscaleStage(io.ComfyNode):
             parent_output_id=parent_output_id,
             main_prompt=main_prompt,
             upstream={'images': [image] if image else []},
-            options={'scale': scale},
+            options={'scale': scale, 'scale_by': float(scale.rstrip('x'))},
         )
 
 

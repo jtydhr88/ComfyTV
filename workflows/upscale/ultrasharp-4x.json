@@ -1,8 +1,8 @@
 {
   "id": "comfytv-ultrasharp-4x",
   "revision": 0,
-  "last_node_id": 4,
-  "last_link_id": 3,
+  "last_node_id": 7,
+  "last_link_id": 8,
   "nodes": [
     {
       "id": 1,
@@ -15,7 +15,7 @@
       "mode": 0,
       "inputs": [],
       "outputs": [
-        { "name": "IMAGE", "type": "IMAGE", "links": [1], "slot_index": 0 },
+        { "name": "IMAGE", "type": "IMAGE", "links": [1, 4], "slot_index": 0 },
         { "name": "MASK",  "type": "MASK",  "links": null }
       ],
       "properties": { "cnr_id": "comfy-core", "Node name for S&R": "LoadImage" },
@@ -57,16 +57,73 @@
       "widgets_values": []
     },
     {
-      "id": 4,
-      "type": "SaveImage",
-      "title": "Save Image",
-      "pos": [760, 200],
-      "size": [320, 270],
+      "id": 5,
+      "type": "ImageScaleBy",
+      "title": "Target Size",
+      "pos": [400, 480],
+      "size": [320, 82],
       "flags": {},
       "order": 3,
       "mode": 0,
       "inputs": [
-        { "name": "images", "type": "IMAGE", "link": 3 }
+        { "name": "image", "type": "IMAGE", "link": 4 }
+      ],
+      "outputs": [
+        { "name": "IMAGE", "type": "IMAGE", "links": [5], "slot_index": 0 }
+      ],
+      "properties": { "cnr_id": "comfy-core", "Node name for S&R": "ImageScaleBy" },
+      "widgets_values": ["lanczos", 2]
+    },
+    {
+      "id": 6,
+      "type": "GetImageSize",
+      "title": "Get Image Size",
+      "pos": [760, 480],
+      "size": [320, 100],
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [
+        { "name": "image", "type": "IMAGE", "link": 5 }
+      ],
+      "outputs": [
+        { "name": "width",  "type": "INT", "links": [6], "slot_index": 0 },
+        { "name": "height", "type": "INT", "links": [7], "slot_index": 1 }
+      ],
+      "properties": { "cnr_id": "comfy-core", "Node name for S&R": "GetImageSize" },
+      "widgets_values": []
+    },
+    {
+      "id": 7,
+      "type": "ImageScale",
+      "title": "Resize to Target",
+      "pos": [760, 200],
+      "size": [320, 130],
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [
+        { "name": "image",  "type": "IMAGE", "link": 3 },
+        { "name": "width",  "type": "INT",   "link": 6 },
+        { "name": "height", "type": "INT",   "link": 7 }
+      ],
+      "outputs": [
+        { "name": "IMAGE", "type": "IMAGE", "links": [8], "slot_index": 0 }
+      ],
+      "properties": { "cnr_id": "comfy-core", "Node name for S&R": "ImageScale" },
+      "widgets_values": ["lanczos", 512, 512, "disabled"]
+    },
+    {
+      "id": 4,
+      "type": "SaveImage",
+      "title": "Save Image",
+      "pos": [1120, 200],
+      "size": [320, 270],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [
+        { "name": "images", "type": "IMAGE", "link": 8 }
       ],
       "outputs": [],
       "properties": { "cnr_id": "comfy-core", "Node name for S&R": "SaveImage" },
@@ -76,7 +133,12 @@
   "links": [
     [1, 1, 0, 3, 1, "IMAGE"],
     [2, 2, 0, 3, 0, "UPSCALE_MODEL"],
-    [3, 3, 0, 4, 0, "IMAGE"]
+    [3, 3, 0, 7, 0, "IMAGE"],
+    [4, 1, 0, 5, 0, "IMAGE"],
+    [5, 5, 0, 6, 0, "IMAGE"],
+    [6, 6, 0, 7, 1, "INT"],
+    [7, 6, 1, 7, 2, "INT"],
+    [8, 7, 0, 4, 0, "IMAGE"]
   ],
   "groups": [],
   "config": {},
