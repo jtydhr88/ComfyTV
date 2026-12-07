@@ -80,10 +80,10 @@ def _require_installed_nodes(runner_id: str, workflow: dict) -> None:
     if missing:
         kind, label = _split_runner_id(runner_id)
         meta = (workflow_db.get_workflow_for_invoke(kind, label) or {}).get("meta") or {}
-        requires = meta.get("requires") or "Install the custom node pack that provides them"
+        requires = meta.get("requires") or "the custom node pack that provides them"
         raise RuntimeError(
             f"{label} needs nodes that are not installed: {', '.join(missing)}. "
-            f"{requires}, then restart ComfyUI."
+            f"Install {requires}, then restart ComfyUI."
         )
 
 

@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 
 from ComfyTV.api.stages import _compute_input_usage, workflow_info_payload
@@ -54,3 +55,22 @@ def test_custom_without_text_consumes_none(reset_db, tmp_path, monkeypatch):
     ])
     assert usage["uses"]["text"] is False
     assert usage["max_inputs"]["text"] == 0
+
+
+def test_reports_missing_nodes_and_the_pack_to_install(reset_db, tmp_path, monkeypatch, comfy_nodes):
+    wdir = tmp_path / "workflows"
+    make_workflow(wdir, "whisper", "speech-to-text", preset={"meta": {"requires": "ComfyUI-Easy-Media"}})
+    (wdir / "speech-to-text" / "whisper.json").write_text(json.dumps({"nodes": [
+        {"id": 1, "type": "LoadAudio"},
+        {"id": 2, "type": "easy recognizeSubtitle"},
+        {"id": 3, "type": "MutedPackNode", "mode": 2},
+        {"id": 4, "type": "Note"},
+    ], "links": []}))
+    monkeypatch.setattr(wdb.seed, "_WORKFLOWS_DIR", Path(wdir))
+    wdb.seed_workflows_from_disk(("speech-to-text",))
+    comfy_nodes.NODE_CLASS_MAPPINGS["LoadAudio"] = object
+    usage = workflow_info_payload()["speech-to-text"]["whisper"]
+    assert usage["missing_nodes"] == ["easy recognizeSubtitle"]
+    assert usage["node_pack"] == "ComfyUI-Easy-Media"
+    comfy_nodes.NODE_CLASS_MAPPINGS["easy recognizeSubtitle"] = object
+    assert workflow_info_payload()["speech-to-text"]["whisper"]["missing_nodes"] == []

@@ -102,6 +102,8 @@ def workflow_info_payload() -> dict:
             texts = sum(it["kind"] == "text" for it in custom_io["inputs"])
             usage["uses"]["text"] = texts > 0
             usage["max_inputs"]["text"] = texts
+        usage["missing_nodes"] = entry["missing_nodes"]
+        usage["node_pack"] = entry["node_pack"]
         out[kind][entry["label"]] = usage
 
     for r in RUNNER_REGISTRY.all():

@@ -4,6 +4,7 @@ import { outputHasLinks, spawnConsumingNode } from '@/composables/stages/spawnFo
 import { ensureStageUid } from '@/composables/stages/stageIdentity'
 import { buildRunPrompt } from '@/composables/stages/stagePromptBuild'
 import { useRemotePreflight } from '@/composables/stages/useRemotePreflight'
+import { missingNodesMessage } from '@/composables/stages/useWorkflowValidator'
 import { cancelPrompt, promptInQueue } from '@/composables/stages/queueControl'
 import { getStageMeta } from '@/composables/stages/stageMeta'
 import { t } from '@/i18n'
@@ -151,6 +152,13 @@ export function createStageRun(opts: {
         })
         runningJobId = resp.job_id
         executionStore.registerRemoteJob(targetId, resp.job_id)
+        return
+      }
+
+      const missing = wfWidget && await missingNodesMessage(
+        getStageMeta(node.comfyClass)?.workflow_kind ?? kind, String(wfWidget.value ?? ''))
+      if (missing) {
+        store.applyExecutionError(state, { message: missing, type: 'missing_nodes' })
         return
       }
 

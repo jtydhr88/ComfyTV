@@ -7,6 +7,7 @@ from typing import Any, Optional
 from sqlalchemy import select
 
 from ... import db
+from .convert import missing_node_types
 from .labels import _is_gui_format
 
 
@@ -322,6 +323,8 @@ def list_workflow_bindings() -> list[dict]:
                     {"from": b.from_, "required": b.required}
                     for b in bindings
                 ],
+                "missing_nodes": missing_node_types(row.file_path),
+                "node_pack": (json.loads(row.meta_json) if row.meta_json else {}).get("requires"),
             })
         return out
 

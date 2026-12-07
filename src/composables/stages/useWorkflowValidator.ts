@@ -24,6 +24,8 @@ interface UsageEntry {
   requires:   Record<Kind, boolean>
   required_slots?: Record<Kind, number[]>
   max_inputs: Record<Kind, number | null>
+  missing_nodes?: string[]
+  node_pack?: string | null
 }
 
 type WorkflowInfo = Record<string, Record<string, UsageEntry>>
@@ -50,6 +52,15 @@ export function loadWorkflowInfo(): Promise<WorkflowInfo> {
 
 export function invalidateWorkflowInfo() {
   _infoPromise = null
+}
+
+export async function missingNodesMessage(kind: string, label: string): Promise<string | null> {
+  const entry = (await loadWorkflowInfo())[kind]?.[label]
+  if (!entry?.missing_nodes?.length) return null
+  const nodes = entry.missing_nodes.join(', ')
+  return entry.node_pack
+    ? t('stage.missingNodes', { label, nodes, pack: entry.node_pack })
+    : t('stage.missingNodesAnyPack', { label, nodes })
 }
 
 const kindName = (kind: Kind) => t(`validator.kind.${kind}`)

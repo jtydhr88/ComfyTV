@@ -437,7 +437,7 @@ class TestRequireInstalledNodes:
         from ComfyTV.runners import workflow_db
         comfy_nodes.NODE_CLASS_MAPPINGS["LoadAudio"] = object
         monkeypatch.setattr(workflow_db, "get_workflow_for_invoke",
-                            lambda k, l: {"meta": {"requires": "Install ComfyUI-Easy-Media"}})
+                            lambda k, l: {"meta": {"requires": "ComfyUI-Easy-Media"}})
         wf = {"1": {"class_type": "LoadAudio"}, "3": {"class_type": "easy recognizeSubtitle"}}
         with pytest.raises(RuntimeError, match="easy recognizeSubtitle. Install ComfyUI-Easy-Media, then restart"):
             lc._require_installed_nodes("speech-to-text/Whisper Subtitles", wf)

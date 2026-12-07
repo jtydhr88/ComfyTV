@@ -303,6 +303,8 @@
     "preparingWorkflow": "准备工作流中…",
     "noWorkflowShort": "没有可用工作流 — 请上传 / 链接",
     "noWorkflowInstalled": "没有可用的 {kind} 工作流 — 用卡片上的「关联工作流」按钮导入一个，或到侧栏 ComfyTV → 阶段管理里添加。",
+    "missingNodes": "「{label}」需要的节点没有安装：{nodes}。请安装 {pack}，然后重启 ComfyUI。",
+    "missingNodesAnyPack": "「{label}」需要的节点没有安装：{nodes}。请安装提供这些节点的自定义节点包，然后重启 ComfyUI。",
     "promptNotBound": "「{label}」没有绑定阶段提示词，卡片上的提示词不会生效。到侧栏 ComfyTV → 工作流，把提示词节点的 text 绑定到「阶段提示词」。",
     "outputDurationHint": "生成耗时",
     "section": {

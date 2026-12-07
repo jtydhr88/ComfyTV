@@ -303,6 +303,8 @@
     "preparingWorkflow": "Preparing workflow…",
     "noWorkflowShort": "No workflow installed — use Upload / Link",
     "noWorkflowInstalled": "No {kind} workflow is installed — import one with the card's Upload / Link buttons, or under ComfyTV → Stages in the sidebar.",
+    "missingNodes": "{label} needs nodes that are not installed: {nodes}. Install {pack}, then restart ComfyUI.",
+    "missingNodesAnyPack": "{label} needs nodes that are not installed: {nodes}. Install the custom node pack that provides them, then restart ComfyUI.",
     "promptNotBound": "\"{label}\" has no input bound to Stage prompt, so the card's prompt is ignored. In ComfyTV → Workflow, bind your prompt node's text to \"Stage prompt\".",
     "outputDurationHint": "Generation time",
     "section": {

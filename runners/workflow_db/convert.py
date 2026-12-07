@@ -3,7 +3,12 @@ import logging
 from pathlib import Path
 from typing import Optional
 
-from ..vendor.workflow_to_api import WorkflowConversionError, convert_ui_to_api
+from ..vendor.workflow_to_api import (
+    _UI_ONLY_NODE_TYPES,
+    WorkflowConversionError,
+    convert_ui_to_api,
+    is_subgraph_uuid,
+)
 from ... import db
 
 _log = logging.getLogger(__name__)
@@ -61,6 +66,30 @@ def build_object_info() -> dict:
     else:
         _build()
     return out
+
+
+def missing_node_types(file_path: str) -> list[str]:
+    import nodes
+    from .bindings import _sidecar_api_path
+
+    sidecar = _sidecar_api_path(file_path)
+    path = sidecar if sidecar is not None and sidecar.exists() else Path(file_path)
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    if not isinstance(doc, dict):
+        return []
+    if isinstance(doc.get("nodes"), list):
+        subgraphs = (doc.get("definitions") or {}).get("subgraphs") or []
+        gui_nodes = doc["nodes"] + [n for sg in subgraphs for n in sg.get("nodes") or []]
+        types = {n.get("type") for n in gui_nodes
+                 if isinstance(n, dict) and n.get("mode", 0) not in (2, 4)}
+    else:
+        types = {n.get("class_type") for n in doc.values() if isinstance(n, dict)}
+    return sorted(t for t in types
+                  if isinstance(t, str) and t not in nodes.NODE_CLASS_MAPPINGS
+                  and t not in _UI_ONLY_NODE_TYPES and not is_subgraph_uuid(t))
 
 
 def convert_gui_to_api(gui_json: dict) -> dict:
