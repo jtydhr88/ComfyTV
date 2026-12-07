@@ -206,6 +206,18 @@ class TestInvokeAutoConvert:
         assert cfg["api_json"]["1"]["inputs"]["text"] == "hello"
         assert wdb.get_workflow_config("image", label)["has_api"] is True
 
+    def test_invoke_reconverts_after_a_node_pack_is_installed(
+            self, reset_db, tmp_path, monkeypatch, registry):
+        doc = {"nodes": [{**GUI_DOC["nodes"][0], "type": "LateGen"}, GUI_DOC["nodes"][1]],
+               "links": GUI_DOC["links"]}
+        label = _seed_gui_workflow(tmp_path, monkeypatch, doc=doc, name="late")
+        assert "text" not in wdb.get_workflow_for_invoke("image", label)["api_json"]["1"]["inputs"]
+        assert wdb.get_workflow_state("image", label)["has_api"] is True
+        registry.NODE_CLASS_MAPPINGS["LateGen"] = _Gen
+        assert wdb.get_workflow_state("image", label)["has_api"] is False
+        assert wdb.get_workflow_for_invoke("image", label)["api_json"]["1"]["inputs"]["text"] == "hello"
+        assert wdb.get_workflow_state("image", label)["has_api"] is True
+
     def test_invoke_wraps_conversion_failure(
             self, reset_db, tmp_path, monkeypatch, registry):
         label = _seed_gui_workflow(

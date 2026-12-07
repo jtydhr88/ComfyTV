@@ -68,6 +68,7 @@ class Workflow(Base):
                                                server_default="0")
     file_mtime:  Mapped[Optional[float]] = mapped_column(Float, nullable=True)
     api_json:     Mapped[Optional[str]] = mapped_column(Text, nullable=True)
+    api_nodes_hash: Mapped[Optional[str]] = mapped_column(String, nullable=True)
     order_:       Mapped[int] = mapped_column("order", Integer, default=100)
     description:  Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     result_type:  Mapped[Optional[str]] = mapped_column(String, nullable=True)

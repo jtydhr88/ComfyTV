@@ -7,7 +7,7 @@ from typing import Any, Optional
 from sqlalchemy import select
 
 from ... import db
-from .convert import missing_node_types
+from .convert import installed_nodes_hash, missing_node_types
 from .labels import _is_gui_format
 
 
@@ -412,7 +412,7 @@ def list_workflows_overview(kind: Optional[str] = None) -> list[dict]:
 
 
 def drop_stale_api(s, row) -> bool:
-    """True when the sidecar supplied api_json; otherwise wipes it if the file changed on disk."""
+    """True when the sidecar supplied api_json; otherwise wipes it if the file or the installed node set changed."""
     if _refresh_api_from_sidecar(s, row):
         return True
     path = Path(row.file_path)
@@ -421,6 +421,9 @@ def drop_stale_api(s, row) -> bool:
             and cur_mtime != row.file_mtime:
         row.api_json = None
         row.file_mtime = cur_mtime
+        s.commit()
+    elif cur_mtime is not None and row.api_json and row.api_nodes_hash != installed_nodes_hash():
+        row.api_json = None
         s.commit()
     return False
 
@@ -533,6 +536,7 @@ def set_api_json(kind: str, label: str, api_json: dict, file_mtime: float) -> bo
         if row is None:
             return False
         row.api_json = json.dumps(api_json)
+        row.api_nodes_hash = installed_nodes_hash()
         row.file_mtime = file_mtime
         _prune_orphaned_bindings(s, row, api_json)
         s.commit()

@@ -101,6 +101,12 @@ def migrate_additive_columns(engine) -> None:
                     "ALTER TABLE comfytv_workflows ADD COLUMN meta_json TEXT"
                 ))
             logging.info("[ComfyTV] migrated: comfytv_workflows + meta_json")
+        if "api_nodes_hash" not in wf_cols:
+            with engine.begin() as conn:
+                conn.execute(text(
+                    "ALTER TABLE comfytv_workflows ADD COLUMN api_nodes_hash VARCHAR"
+                ))
+            logging.info("[ComfyTV] migrated: comfytv_workflows + api_nodes_hash")
 
         asset_cols = {c["name"] for c in insp.get_columns("comfytv_assets")}
         if "is_hidden" not in asset_cols:

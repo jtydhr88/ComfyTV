@@ -1,3 +1,4 @@
+import hashlib
 import json
 import logging
 from pathlib import Path
@@ -68,6 +69,11 @@ def build_object_info() -> dict:
     return out
 
 
+def installed_nodes_hash() -> str:
+    import nodes
+    return hashlib.sha256("\n".join(sorted(nodes.NODE_CLASS_MAPPINGS)).encode()).hexdigest()
+
+
 def missing_node_types(file_path: str) -> list[str]:
     import nodes
     from .bindings import _sidecar_api_path
@@ -116,6 +122,7 @@ def convert_row(s, row) -> dict:
         )
     mtime = path.stat().st_mtime
     row.api_json = json.dumps(api_json)
+    row.api_nodes_hash = installed_nodes_hash()
     row.file_mtime = mtime
     _prune_orphaned_bindings(s, row, api_json)
     s.commit()
