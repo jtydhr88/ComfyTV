@@ -11338,7 +11338,7 @@ const _hoisted_3$4m = { class: "ctv:flex-1 ctv:truncate" };
 const _hoisted_4$3S = { class: "ctv:flex-1 ctv:truncate" };
 const _hoisted_5$3E = { class: "ctv:flex-1 ctv:truncate" };
 const _hoisted_6$3m = { class: "ctv:flex-1 ctv:truncate" };
-const _hoisted_7$2M = { class: "ctv:flex-1 ctv:truncate" };
+const _hoisted_7$2L = { class: "ctv:flex-1 ctv:truncate" };
 const _sfc_main$55 = /* @__PURE__ */ defineComponent({
   __name: "AssetContextMenu",
   props: {
@@ -11417,7 +11417,7 @@ const _sfc_main$55 = /* @__PURE__ */ defineComponent({
             onClick: _cache2[6] || (_cache2[6] = ($event) => emit2("action", "delete"))
           }, [
             createVNode(unref(IconTrash$1), { class: "ctv:size-4 ctv:shrink-0" }),
-            createBaseVNode("span", _hoisted_7$2M, toDisplayString$1(_ctx.$t("assets.card.delete")), 1)
+            createBaseVNode("span", _hoisted_7$2L, toDisplayString$1(_ctx.$t("assets.card.delete")), 1)
           ], 2)
         ], 4)
       ], 32);
@@ -18150,7 +18150,7 @@ const _hoisted_3$4l = ["src"];
 const _hoisted_4$3R = ["title"];
 const _hoisted_5$3D = ["title"];
 const _hoisted_6$3l = ["title"];
-const _hoisted_7$2L = ["title"];
+const _hoisted_7$2K = ["title"];
 const _hoisted_8$2k = {
   key: 5,
   class: "ctv:absolute ctv:bottom-1.5 ctv:left-1.5 ctv:flex ctv:items-center ctv:justify-center ctv:size-5 ctv:rounded ctv:bg-black/65 ctv:text-white/90 ctv:pointer-events-none"
@@ -18284,7 +18284,7 @@ const _sfc_main$52 = /* @__PURE__ */ defineComponent({
               ]),
               _: 1
             }, 8, ["src", "alt"])
-          ], 8, _hoisted_7$2L)) : (openBlock(), createBlock(_sfc_main$53, {
+          ], 8, _hoisted_7$2K)) : (openBlock(), createBlock(_sfc_main$53, {
             key: 4,
             src: unref(assetPreviewUrl)(__props.asset),
             "thumb-max": unref(THUMB_CELL),
@@ -18384,7 +18384,7 @@ const _hoisted_3$4k = {
 const _hoisted_4$3Q = { class: "ctv:flex ctv:min-w-0 ctv:flex-1 ctv:flex-col ctv:gap-1" };
 const _hoisted_5$3C = { class: "ctv:flex ctv:min-w-0 ctv:items-center ctv:gap-1" };
 const _hoisted_6$3k = ["title"];
-const _hoisted_7$2K = ["title"];
+const _hoisted_7$2J = ["title"];
 const _hoisted_8$2j = ["title"];
 const _hoisted_9$24 = {
   key: 1,
@@ -18485,7 +18485,7 @@ const _sfc_main$51 = /* @__PURE__ */ defineComponent({
               key: 0,
               class: "ctv:shrink-0 ctv:px-1 ctv:py-px ctv:rounded-sm ctv:text-3xs ctv:font-semibold ctv:bg-destructive-background ctv:text-white",
               title: _ctx.$t("assets.card.fileMissingHint")
-            }, toDisplayString$1(_ctx.$t("assets.card.fileMissing")), 9, _hoisted_7$2K)) : createCommentVNode("", true)
+            }, toDisplayString$1(_ctx.$t("assets.card.fileMissing")), 9, _hoisted_7$2J)) : createCommentVNode("", true)
           ]),
           secondary.value ? (openBlock(), createElementBlock("span", {
             key: 0,
@@ -18541,7 +18541,7 @@ const _hoisted_3$4j = { class: "ctv:flex-1 ctv:truncate ctv:text-xs ctv:font-sem
 const _hoisted_4$3P = ["disabled", "title"];
 const _hoisted_5$3B = ["disabled", "title"];
 const _hoisted_6$3j = ["disabled", "title"];
-const _hoisted_7$2J = ["disabled", "title"];
+const _hoisted_7$2I = ["disabled", "title"];
 const _hoisted_8$2i = ["title"];
 const _sfc_main$50 = /* @__PURE__ */ defineComponent({
   __name: "AssetSelectionBar",
@@ -18601,7 +18601,7 @@ const _sfc_main$50 = /* @__PURE__ */ defineComponent({
           onClick: _cache2[4] || (_cache2[4] = ($event) => emit2("remove"))
         }, [
           createVNode(unref(IconTrash$1), { class: "ctv:size-4" })
-        ], 10, _hoisted_7$2J),
+        ], 10, _hoisted_7$2I),
         createBaseVNode("button", {
           class: normalizeClass(unref(btnClass2)),
           title: _ctx.$t("assets.select.exit"),
@@ -68133,7 +68133,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-CiqgMUO9.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-KXy38Zlt.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -69397,7 +69397,7 @@ const _hoisted_3$4g = ["disabled", "title"];
 const _hoisted_4$3N = { class: "ctv:shrink-0 ctv:flex ctv:items-center ctv:gap-1.5 ctv:py-1.5 ctv:px-2.5 ctv:border-b ctv:border-border-subtle" };
 const _hoisted_5$3A = { class: "ctv:relative ctv:flex-1 ctv:min-w-0" };
 const _hoisted_6$3i = ["placeholder"];
-const _hoisted_7$2I = ["title"];
+const _hoisted_7$2H = ["title"];
 const _hoisted_8$2h = ["title"];
 const _hoisted_9$23 = { class: "ctv:shrink-0 ctv:flex ctv:flex-wrap ctv:items-center ctv:gap-1 ctv:py-1.5 ctv:px-2.5 ctv:border-b ctv:border-border-subtle" };
 const _hoisted_10$1R = ["onDrop", "onClick"];
@@ -69616,7 +69616,7 @@ const _sfc_main$4Y = /* @__PURE__ */ defineComponent({
             onClick: _cache2[8] || (_cache2[8] = ($event) => unref(selection).toggleSelectMode())
           }, [
             createVNode(unref(IconSquareCheck), { class: "ctv:size-4" })
-          ], 10, _hoisted_7$2I),
+          ], 10, _hoisted_7$2H),
           createBaseVNode("button", {
             class: normalizeClass(unref(iconBtnClass2)),
             title: _ctx.$t("assets.view.settings"),
@@ -70998,7 +70998,7 @@ const messages$1 = {
 };
 const pentradoActions$1 = { "capture": "Capture", "captureHint": "Composite the layers and send to the node output", "saveToLibraryHint": "Export as PSD to the asset library" };
 const dialog$1 = { "confirm": "OK", "cancel": "Cancel", "close": "Close" };
-const v2$1 = { "meta": { "fps": "{n} fps", "silent": "no audio", "mono": "mono", "stereo": "stereo", "channels": "{n} ch", "frames": "{n} frames", "genTime": "Generated in {t}" }, "genopt": { "resolution": "Resolution", "ratio": "Aspect ratio", "count": "Count" }, "panelCollapse": "Collapse the panel — keeps a one-line summary and Run", "panelExpand": "Expand the panel", "imageStageTitle": "Image · ImageStage", "pickerTitle": "Pick · Image Picker", "cropTitle": "Crop · Edit", "ed": { "rotate": "Rotate · Edit", "mirror": "Mirror · Edit", "grade": "Color Grade · Edit", "compare": "Compare · Edit", "gridSplit": "Grid Split · Edit", "imageConcat": "Image Concat · Edit", "wired": "wired", "empty": "empty" }, "stageHint": "Connect references, press ↑ to generate", "pickerHint": "Connect an upstream batch, click to pick", "pickerGridView": "Grid view", "pickerSingleView": "Single view", "cropHint": "Connect an upstream image to start cropping", "batchCount": "{n}", "batchPos": "{i}/{n}", "refsCount": "{n} refs", "poolCount": "{n} in pool", "clear": "Clear", "linkWorkflow": "Link workflow", "videoColorTitle": "Color · Video FX", "videoCurvesTitle": "Curves · Video FX", "fxChainTitle": "FX Chain · Render", "renderChain": "Render chain", "outputLabel": "Output", "livePreview": "Live", "fxChainHint": "Connect an upstream video to preview the chain", "scene3dTitle": "3D Scene · Editor", "relightTitle": "Relight · Light ball", "applying": "Applying…", "appliedLive": "Applied · live downstream", "dragToApply": "Drag the box to apply", "loaderHint": "Drop a file here, or click to upload", "loaderEmpty": "Nothing loaded", "assetLoaderHint": "Click to pick from the asset library", "assetLoaderEmpty": "No asset selected", "params": "Params", "generatorHint": "Press ↑ to generate", "livePreviewLocalOnly": "Sampling preview is only available for local runs", "change": "Change", "upload": "Upload", "renameHint": "Double-click to rename", "removeItem": "Remove", "moreActions": "More", "fx": { "lut": "LUT · Grade", "selectiveColor": "Selective Color · Grade", "cdl": "CDL · Grade", "histogramEq": "Histogram EQ · Grade", "awb": "Auto White Balance · Grade", "pseudocolor": "Pseudocolor · Grade", "hueCorrect": "Hue Correct · Grade", "select0r": "Select0r · Grade", "keyer": "Keyer · Key", "pik": "PIK · Key", "despill": "Despill · Key", "colorSuppress": "Color Suppress · Key", "matteMorph": "Matte Morph · Key", "shapeMask": "Shape Mask · Key", "lensDistort": "Lens Distort · Optics", "chromaticAberration": "Chromatic Aberration · Optics", "lensFlare": "Lens Flare · Optics", "glow": "Glow · Optics", "godRays": "God Rays · Optics", "blurSharpen": "Blur & Sharpen · Restore", "denoise": "Denoise · Restore", "deinterlace": "Deinterlace · Restore", "posterize": "Posterize · Look", "oldFilm": "Old Film · Look", "artFx": "Art FX · Look", "glitch": "Glitch · Look", "kaleidoscope": "Kaleidoscope · Look", "waveWarp": "Wave Warp · Look", "strobe": "Strobe · Look", "feedback": "Feedback · Look", "regrain": "Regrain · Look", "stylize": "Quick Looks · Look", "chromaShift": "Chroma Shift · Look", "transform": "Transform · Geo", "video360": "360 Video · Geo", "card3d": "Card 3D · Geo", "particles": "Particles · FX", "water": "Water · FX", "lightGraffiti": "Light Graffiti · FX", "trim": "Trim · Cut", "vcrop": "Crop · Cut", "vsplit": "Split · Cut", "concat": "Concat · Cut", "speed": "Speed · Cut", "rotate": "Rotate & Flip · Cut", "volume": "Volume · Cut", "muxAudio": "Mux Audio · Cut", "resize": "Resize · Cut", "frames": "Frames · Cut", "extractFrame": "Extract Frame · Cut", "timeRemap": "Time Remap · Cut", "sequence": "Sequence · Cut", "sceneDetect": "Scene Detect · Cut", "chromaKey": "Chroma Key · Comp", "composite": "Composite · Comp", "cornerPin": "Corner Pin · Comp", "rotoMask": "Roto Mask · Comp", "keyMix": "Key Mix · Comp", "matteMonitor": "Matte Monitor · Comp", "maskPropagate": "Mask Propagate · Comp", "paintStroke": "Paint Stroke · Comp", "stmap": "STMap · Comp", "stmapGen": "STMap Gen · Comp", "zDefocus": "Z Defocus · Comp", "frameBlend": "Frame Blend · Comp", "transition": "Transition · Blend", "lumaWipe": "Luma Wipe · Blend", "stabilize": "Stabilize · Restore", "stabilizePro": "Stabilize Pro · Restore", "stabilize360": "360 Stabilize · Restore", "interpolate": "Interpolate · Restore", "faceBlur": "Face Blur · Restore", "spotRemover": "Spot Remover · Restore", "scopes": "Scopes · Monitor", "contactSheet": "Contact Sheet · Monitor", "audioMeter": "Audio Meter · Monitor", "title": "Title · Text", "subtitle": "Subtitle · Text", "annotate": "Annotate · Text", "kenBurns": "Ken Burns · FX", "slitScan": "Slit Scan · FX" }, "rich": { "score": "Score · Music", "scoreEditor": "Score Editor · Music", "midiEditor": "MIDI Editor · Music", "expression": "Expression · Anim", "motionTrack": "Motion Track · Anim", "pattern": "Pattern · Gen", "panorama": "Panorama · 360", "panoView": "Current View · 360", "panoMulti": "Multi View · 360", "storyboard": "Storyboard · Story", "storyboardEditor": "Storyboard Studio · Story", "layerEditor": "Layer Editor · Image", "material": "Material · 3D", "modelLoader": "Load Model · 3D", "meshPrimitive": "Primitive · 3D", "meshOp": "Mesh Ops · 3D", "meshBake": "Bake Maps · 3D", "meshBoolean": "Boolean · 3D", "lineArt": "Line Art · Image", "poster": "Poster · Image", "splitPart": "Split Parts · Image", "erase": "Erase · Paint", "inpaint": "Inpaint · Paint", "outpaint": "Outpaint · Paint", "multiangle": "Multi-angle · Image", "director": "Director · Cut" }, "afx": { "dynamics": "Compressor · Dyn", "loudness": "Loudness · Dyn", "duck": "Ducking · Dyn", "eq": "EQ · Tone", "saturate": "Saturate · Tone", "modulation": "Modulation · Tone", "echo": "Echo · Tone", "stereo": "Stereo Field · Tone", "timePitch": "Time & Pitch · Tone", "denoise": "Denoise · Restore", "noiseReduction": "Spectral Gate · Restore", "repair": "Repair · Restore", "convolve": "Convolve IR · Space", "deconvolve": "Deconvolve · Space", "museReverb": "Reverb · Space", "mix": "Mixer · Mix", "crossfade": "Crossfade · Mix", "stemSplit": "Stem Split · Mix", "demuxAudio": "Audio Track · Mix", "demuxVideo": "Silent Video · Mix", "clip": "Trim · Cut", "split": "Split · Cut", "analyze": "Analyze · Meter", "mir": "Music Info · Meter", "visualize": "Visualize · Meter", "segmentExport": "Segments · Meter", "reactive": "Reactive Keys · Meter", "sweep": "Sweep · Synth", "sf2": "SoundFont · Synth", "clickTrack": "Click Track · Synth", "chordAccomp": "Chords · Synth", "scoreToMidi": "Score Player · Synth", "demuxAudioHint": "Extract the audio track from the video", "demuxVideoHint": "Strip the audio, keep the picture" }, "customParams": { "title": "Workflow params", "add": "Add", "addHint": "Attach a parameter exposed by the bound workflow", "remove": "Remove parameter" }, "custom": { "title": "Custom Stage", "expose": "Expose I/O", "hint": "Pick a workflow, then choose which of its inputs and outputs this card exposes", "noWorkflow": "Pick a workflow first", "inputs": "Inputs", "outputs": "Outputs", "exposed": "Exposed", "search": "Search nodes…", "noCandidates": "This workflow has no exposable {what}", "linked": "Wired", "unlinked": "Not wired", "required": "Required", "optional": "Optional", "label": "Label", "batch": "Batch", "save": "Save", "cancel": "Cancel", "saving": "Saving…", "saved": "Saved", "loadFailed": "Could not load workflow: {detail}", "saveFailed": "Save failed: {detail}", "needsOutput": "Pick at least one output", "kinds": { "image": "image", "images": "image batch", "video": "video", "audio": "audio", "model": "3D model", "text": "text", "param": "param" }, "summary": "{inputs} inputs · {outputs} outputs", "moveUp": "Move up", "asPrompt": "Feed from the card's main prompt ({'@'} references work there)", "viaRef": "From asset reference", "saveAs": "Save as…", "saveAsHint": "Save these choices as a separate configuration of the same workflow", "saveAsPrompt": "Name of the new configuration", "asRandom": "Draw a fresh random value on every run (seed)", "randomEachRun": "random on every run", "moveDown": "Move down" }, "ctl": { "duration": "Duration (s)", "generateAudio": "Generate audio", "lyrics": "Lyrics", "bpm": "BPM", "timeSignature": "Time signature", "keyScale": "Key", "language": "Language", "voice": "Voice", "speed": "Speed", "referenceText": "Reference transcript", "variantCount": "Variant count" }, "toolbar": { "hd": "HD", "expand": "Expand", "angles": "Angles", "relight": "Relight", "redraw": "Redraw", "erase": "Erase", "cutout": "Cutout", "grid": "Grid split", "panorama": "Panorama", "crop": "Crop", "download": "Download" } };
+const v2$1 = { "meta": { "fps": "{n} fps", "silent": "no audio", "mono": "mono", "stereo": "stereo", "channels": "{n} ch", "frames": "{n} frames", "genTime": "Generated in {t}" }, "genopt": { "resolution": "Resolution", "ratio": "Aspect ratio", "count": "Count" }, "panelCollapse": "Collapse the panel — keeps a one-line summary and Run", "panelExpand": "Expand the panel", "imageStageTitle": "Image · ImageStage", "pickerTitle": "Pick · Image Picker", "cropTitle": "Crop · Edit", "ed": { "rotate": "Rotate · Edit", "mirror": "Mirror · Edit", "grade": "Color Grade · Edit", "compare": "Compare · Edit", "gridSplit": "Grid Split · Edit", "imageConcat": "Image Concat · Edit", "wired": "wired", "empty": "empty" }, "stageHint": "Connect references, press ↑ to generate", "pickerHint": "Connect an upstream batch, click to pick", "pickerGridView": "Grid view", "pickerSingleView": "Single view", "batchCount": "{n}", "batchPos": "{i}/{n}", "refsCount": "{n} refs", "poolCount": "{n} in pool", "clear": "Clear", "linkWorkflow": "Link workflow", "videoColorTitle": "Color · Video FX", "videoCurvesTitle": "Curves · Video FX", "fxChainTitle": "FX Chain · Render", "renderChain": "Render chain", "outputLabel": "Output", "livePreview": "Live", "fxChainHint": "Connect an upstream video to preview the chain", "scene3dTitle": "3D Scene · Editor", "relightTitle": "Relight · Light ball", "applying": "Applying…", "appliedLive": "Applied · live downstream", "dragToApply": "Drag the box to apply", "loaderHint": "Drop a file here, or click to upload", "loaderEmpty": "Nothing loaded", "assetLoaderHint": "Click to pick from the asset library", "assetLoaderEmpty": "No asset selected", "params": "Params", "generatorHint": "Press ↑ to generate", "livePreviewLocalOnly": "Sampling preview is only available for local runs", "change": "Change", "upload": "Upload", "renameHint": "Double-click to rename", "removeItem": "Remove", "moreActions": "More", "fx": { "lut": "LUT · Grade", "selectiveColor": "Selective Color · Grade", "cdl": "CDL · Grade", "histogramEq": "Histogram EQ · Grade", "awb": "Auto White Balance · Grade", "pseudocolor": "Pseudocolor · Grade", "hueCorrect": "Hue Correct · Grade", "select0r": "Select0r · Grade", "keyer": "Keyer · Key", "pik": "PIK · Key", "despill": "Despill · Key", "colorSuppress": "Color Suppress · Key", "matteMorph": "Matte Morph · Key", "shapeMask": "Shape Mask · Key", "lensDistort": "Lens Distort · Optics", "chromaticAberration": "Chromatic Aberration · Optics", "lensFlare": "Lens Flare · Optics", "glow": "Glow · Optics", "godRays": "God Rays · Optics", "blurSharpen": "Blur & Sharpen · Restore", "denoise": "Denoise · Restore", "deinterlace": "Deinterlace · Restore", "posterize": "Posterize · Look", "oldFilm": "Old Film · Look", "artFx": "Art FX · Look", "glitch": "Glitch · Look", "kaleidoscope": "Kaleidoscope · Look", "waveWarp": "Wave Warp · Look", "strobe": "Strobe · Look", "feedback": "Feedback · Look", "regrain": "Regrain · Look", "stylize": "Quick Looks · Look", "chromaShift": "Chroma Shift · Look", "transform": "Transform · Geo", "video360": "360 Video · Geo", "card3d": "Card 3D · Geo", "particles": "Particles · FX", "water": "Water · FX", "lightGraffiti": "Light Graffiti · FX", "trim": "Trim · Cut", "vcrop": "Crop · Cut", "vsplit": "Split · Cut", "concat": "Concat · Cut", "speed": "Speed · Cut", "rotate": "Rotate & Flip · Cut", "volume": "Volume · Cut", "muxAudio": "Mux Audio · Cut", "resize": "Resize · Cut", "frames": "Frames · Cut", "extractFrame": "Extract Frame · Cut", "timeRemap": "Time Remap · Cut", "sequence": "Sequence · Cut", "sceneDetect": "Scene Detect · Cut", "chromaKey": "Chroma Key · Comp", "composite": "Composite · Comp", "cornerPin": "Corner Pin · Comp", "rotoMask": "Roto Mask · Comp", "keyMix": "Key Mix · Comp", "matteMonitor": "Matte Monitor · Comp", "maskPropagate": "Mask Propagate · Comp", "paintStroke": "Paint Stroke · Comp", "stmap": "STMap · Comp", "stmapGen": "STMap Gen · Comp", "zDefocus": "Z Defocus · Comp", "frameBlend": "Frame Blend · Comp", "transition": "Transition · Blend", "lumaWipe": "Luma Wipe · Blend", "stabilize": "Stabilize · Restore", "stabilizePro": "Stabilize Pro · Restore", "stabilize360": "360 Stabilize · Restore", "interpolate": "Interpolate · Restore", "faceBlur": "Face Blur · Restore", "spotRemover": "Spot Remover · Restore", "scopes": "Scopes · Monitor", "contactSheet": "Contact Sheet · Monitor", "audioMeter": "Audio Meter · Monitor", "title": "Title · Text", "subtitle": "Subtitle · Text", "annotate": "Annotate · Text", "kenBurns": "Ken Burns · FX", "slitScan": "Slit Scan · FX" }, "rich": { "score": "Score · Music", "scoreEditor": "Score Editor · Music", "midiEditor": "MIDI Editor · Music", "expression": "Expression · Anim", "motionTrack": "Motion Track · Anim", "pattern": "Pattern · Gen", "panorama": "Panorama · 360", "panoView": "Current View · 360", "panoMulti": "Multi View · 360", "storyboard": "Storyboard · Story", "storyboardEditor": "Storyboard Studio · Story", "layerEditor": "Layer Editor · Image", "material": "Material · 3D", "modelLoader": "Load Model · 3D", "meshPrimitive": "Primitive · 3D", "meshOp": "Mesh Ops · 3D", "meshBake": "Bake Maps · 3D", "meshBoolean": "Boolean · 3D", "lineArt": "Line Art · Image", "poster": "Poster · Image", "splitPart": "Split Parts · Image", "erase": "Erase · Paint", "inpaint": "Inpaint · Paint", "outpaint": "Outpaint · Paint", "multiangle": "Multi-angle · Image", "director": "Director · Cut" }, "afx": { "dynamics": "Compressor · Dyn", "loudness": "Loudness · Dyn", "duck": "Ducking · Dyn", "eq": "EQ · Tone", "saturate": "Saturate · Tone", "modulation": "Modulation · Tone", "echo": "Echo · Tone", "stereo": "Stereo Field · Tone", "timePitch": "Time & Pitch · Tone", "denoise": "Denoise · Restore", "noiseReduction": "Spectral Gate · Restore", "repair": "Repair · Restore", "convolve": "Convolve IR · Space", "deconvolve": "Deconvolve · Space", "museReverb": "Reverb · Space", "mix": "Mixer · Mix", "crossfade": "Crossfade · Mix", "stemSplit": "Stem Split · Mix", "demuxAudio": "Audio Track · Mix", "demuxVideo": "Silent Video · Mix", "clip": "Trim · Cut", "split": "Split · Cut", "analyze": "Analyze · Meter", "mir": "Music Info · Meter", "visualize": "Visualize · Meter", "segmentExport": "Segments · Meter", "reactive": "Reactive Keys · Meter", "sweep": "Sweep · Synth", "sf2": "SoundFont · Synth", "clickTrack": "Click Track · Synth", "chordAccomp": "Chords · Synth", "scoreToMidi": "Score Player · Synth", "demuxAudioHint": "Extract the audio track from the video", "demuxVideoHint": "Strip the audio, keep the picture" }, "customParams": { "title": "Workflow params", "add": "Add", "addHint": "Attach a parameter exposed by the bound workflow", "remove": "Remove parameter" }, "custom": { "title": "Custom Stage", "expose": "Expose I/O", "hint": "Pick a workflow, then choose which of its inputs and outputs this card exposes", "noWorkflow": "Pick a workflow first", "inputs": "Inputs", "outputs": "Outputs", "exposed": "Exposed", "search": "Search nodes…", "noCandidates": "This workflow has no exposable {what}", "linked": "Wired", "unlinked": "Not wired", "required": "Required", "optional": "Optional", "label": "Label", "batch": "Batch", "save": "Save", "cancel": "Cancel", "saving": "Saving…", "saved": "Saved", "loadFailed": "Could not load workflow: {detail}", "saveFailed": "Save failed: {detail}", "needsOutput": "Pick at least one output", "kinds": { "image": "image", "images": "image batch", "video": "video", "audio": "audio", "model": "3D model", "text": "text", "param": "param" }, "summary": "{inputs} inputs · {outputs} outputs", "moveUp": "Move up", "asPrompt": "Feed from the card's main prompt ({'@'} references work there)", "viaRef": "From asset reference", "saveAs": "Save as…", "saveAsHint": "Save these choices as a separate configuration of the same workflow", "saveAsPrompt": "Name of the new configuration", "asRandom": "Draw a fresh random value on every run (seed)", "randomEachRun": "random on every run", "moveDown": "Move down" }, "ctl": { "duration": "Duration (s)", "generateAudio": "Generate audio", "lyrics": "Lyrics", "bpm": "BPM", "timeSignature": "Time signature", "keyScale": "Key", "language": "Language", "voice": "Voice", "speed": "Speed", "referenceText": "Reference transcript", "variantCount": "Variant count" }, "toolbar": { "hd": "HD", "expand": "Expand", "angles": "Angles", "relight": "Relight", "redraw": "Redraw", "erase": "Erase", "cutout": "Cutout", "grid": "Grid split", "panorama": "Panorama", "crop": "Crop", "download": "Download" } };
 const workflow$1 = { "uploadButton": "⬆ Upload workflow", "imported": 'Imported "{label}"', "importFailed": "Workflow import failed", "notJson": "That file isn't valid JSON", "linkButton": "🔗 Link workflow" };
 const stage$2 = { "run": "Run", "rerun": "Re-run", "running": "Running…", "cancel": "Cancel", "preparingWorkflow": "Preparing workflow…", "noWorkflowShort": "No workflow installed — use Upload / Link", "noWorkflowInstalled": "No {kind} workflow is installed — import one with the card's Upload / Link buttons, or under ComfyTV → Stages in the sidebar.", "promptNotBound": `"{label}" has no input bound to Stage prompt, so the card's prompt is ignored. In ComfyTV → Workflow, bind your prompt node's text to "Stage prompt".`, "outputDurationHint": "Generation time", "section": { "context": "Context", "pool": "Pool", "output": "Output ({type})", "actions": "Actions" }, "pool": { "clear": "Clear", "clearHint": "Empty the picker pool and reset the selection", "confirmClear": "Clear pool?", "confirm": "Yes", "cancel": "No", "modeAppend": "Mode: Append", "modeReplace": "Mode: Replace", "modeHint": "How new run results enter the pool (click to switch). Append: keep existing items and add new ones on top. Replace: keep only the latest batch. Identical images are kept once — the pool dedupes by image." }, "empty": { "no_output": "no output yet", "generating": "generating…", "pending_upstream": "upstream pending", "unsupported_type": "unsupported type {type}" }, "source": { "upstream": "← upstream", "pending": "… waiting" }, "disconnect": "Disconnect", "starting": "starting…", "runByKind": { "text": "Generate Text", "image": "Generate Image", "image-batch": "Generate Images", "video": "Generate Video", "audio": "Generate Audio", "panorama": "Generate Panorama", "storyboard": "Generate Storyboard", "model": "Generate 3D Model", "material": "Generate Material" }, "action": { "viewFull": "View full size", "download": "Download", "copyText": "Copy text", "editText": "Edit text (downstream stages use it on their next run)", "restoreText": "Restore the generated text", "textEdited": "Edited", "editTextFailed": "Could not save the text", "saveTextAsset": "Save to asset library", "renderMarkdown": "Render as Markdown", "showRawText": "Show raw text", "addTag": "Save to library / tag", "removeFromPicker": "Remove from picker", "close": "Close", "loadAsset": "Load as asset node", "prev": "Previous", "next": "Next", "pick": "Select this track" }, "preparingWorkflowDetail": "Hang on — converting workflow to api JSON. Try Run again in a moment." };
 const error$1 = { "dismiss": "Dismiss", "cancelled": "Cancelled", "upstreamNotReady": "Upstream not ready", "upstreamNotReadyDetail": "Upstream not ready: {list}. Run those stage(s) first so they produce a snapshot, then Run this stage again.", "refMissing": "Reference no longer available", "refMissingDetail": "{list}: the asset was removed from the library or its file is gone. Remove it from the reference strip and add it again, then Run.", "droppedFromQueue": "Removed from the queue before it ran — the queue was cleared or the prompt was deleted.", "workerDied": "Backend stopped without sending a result. The prompt worker likely died (CUDA OOM during cleanup is the usual cause). Restart ComfyUI to recover." };
@@ -71198,7 +71198,7 @@ const en$1 = {
 };
 const pentradoActions = { "capture": "截图输出", "captureHint": "合成图层并输出到节点", "saveToLibraryHint": "导出 PSD 到资产库" };
 const dialog = { "confirm": "确定", "cancel": "取消", "close": "关闭" };
-const v2 = { "meta": { "fps": "{n} fps", "silent": "无音轨", "mono": "单声道", "stereo": "立体声", "channels": "{n} 声道", "frames": "{n} 帧", "genTime": "生成耗时 {t}" }, "genopt": { "resolution": "清晰度", "ratio": "比例", "count": "生成数量" }, "panelCollapse": "收起面板——只保留一行信息和运行按钮", "panelExpand": "展开面板", "imageStageTitle": "图像阶段 · 生成", "pickerTitle": "图片选择器 · 挑选", "cropTitle": "裁剪 · 编辑", "ed": { "rotate": "旋转 · 编辑", "mirror": "镜像 · 编辑", "grade": "调色 · 编辑", "compare": "对比 · 编辑", "gridSplit": "宫格切分 · 编辑", "imageConcat": "图片拼接 · 编辑", "wired": "已接入", "empty": "未接入" }, "stageHint": "连入参考，点 ↑ 生成", "pickerHint": "连入上游批次，点选一张", "pickerGridView": "网格查看", "pickerSingleView": "单张查看", "cropHint": "连入上游图片开始裁剪", "batchCount": "{n}张", "batchPos": "{i}/{n}张", "refsCount": "{n} 个引用", "poolCount": "池内 {n} 张", "clear": "清空", "linkWorkflow": "关联工作流", "videoColorTitle": "调色 · Video FX", "videoCurvesTitle": "曲线 · Video FX", "fxChainTitle": "FX 链 · 出片", "renderChain": "渲染整链", "outputLabel": "成片", "livePreview": "实时", "fxChainHint": "连入上游视频即可预览整链", "scene3dTitle": "3D 场景 · 编辑台", "relightTitle": "打光 · 光球", "applying": "应用中…", "appliedLive": "已应用 · 下游实时", "dragToApply": "拖框即应用", "loaderHint": "拖入文件，或点击上传", "loaderEmpty": "未加载内容", "assetLoaderHint": "点击从资产库选择", "assetLoaderEmpty": "未选择资产", "params": "参数", "generatorHint": "点 ↑ 生成", "livePreviewLocalOnly": "采样预览仅支持本地运行", "change": "更换", "upload": "上传", "renameHint": "双击重命名", "removeItem": "移除", "moreActions": "更多", "fx": { "lut": "LUT · 调色", "selectiveColor": "选择性色彩 · 调色", "cdl": "CDL · 调色", "histogramEq": "直方图均衡 · 调色", "awb": "自动白平衡 · 调色", "pseudocolor": "伪彩色 · 调色", "hueCorrect": "色相修正 · 调色", "select0r": "二级校色 · 调色", "keyer": "键控 · 抠像", "pik": "IBK 键控 · 抠像", "despill": "去溢色 · 抠像", "colorSuppress": "色彩抑制 · 抠像", "matteMorph": "遮罩形态 · 抠像", "shapeMask": "形状遮罩 · 抠像", "lensDistort": "镜头畸变 · 光学", "chromaticAberration": "镜头色差 · 光学", "lensFlare": "镜头光晕 · 光学", "glow": "辉光 · 光学", "godRays": "体积光 · 光学", "blurSharpen": "模糊与锐化 · 修复", "denoise": "降噪 · 修复", "deinterlace": "去隔行 · 修复", "posterize": "色调分离 · 风格", "oldFilm": "老电影 · 风格", "artFx": "艺术画风 · 风格", "glitch": "故障艺术 · 风格", "kaleidoscope": "万花筒 · 风格", "waveWarp": "波纹扭曲 · 风格", "strobe": "频闪 · 风格", "feedback": "拖影反馈 · 风格", "regrain": "胶片颗粒 · 风格", "stylize": "快速滤镜 · 风格", "chromaShift": "通道错位 · 风格", "transform": "变换 · 几何", "video360": "360 全景 · 几何", "card3d": "3D 卡片 · 几何", "particles": "粒子 · 特效", "water": "水面 · 特效", "lightGraffiti": "光绘 · 特效", "trim": "修剪 · 剪辑", "vcrop": "画面裁切 · 剪辑", "vsplit": "分割 · 剪辑", "concat": "拼接 · 剪辑", "speed": "变速 · 剪辑", "rotate": "旋转翻转 · 剪辑", "volume": "音量 · 剪辑", "muxAudio": "合成音轨 · 剪辑", "resize": "缩放 · 剪辑", "frames": "逐帧抽取 · 剪辑", "extractFrame": "抽帧 · 剪辑", "timeRemap": "时间重映射 · 剪辑", "sequence": "片段序列 · 剪辑", "sceneDetect": "场景检测 · 剪辑", "chromaKey": "色度抠像 · 合成", "composite": "叠加合成 · 合成", "cornerPin": "四角定位 · 合成", "rotoMask": "手绘遮罩 · 合成", "keyMix": "键混合 · 合成", "matteMonitor": "遮罩监视 · 合成", "maskPropagate": "遮罩追踪 · 合成", "paintStroke": "笔迹绘制 · 合成", "stmap": "UV 重映射 · 合成", "stmapGen": "STMap 生成 · 合成", "zDefocus": "深度散景 · 合成", "frameBlend": "帧混合 · 合成", "transition": "交叉转场 · 转场", "lumaWipe": "亮度擦除 · 转场", "stabilize": "视频稳定 · 修复", "stabilizePro": "专业稳定 · 修复", "stabilize360": "360 稳定 · 修复", "interpolate": "补帧 · 修复", "faceBlur": "人脸打码 · 修复", "spotRemover": "污点移除 · 修复", "scopes": "示波器 · 监看", "contactSheet": "审片宫格 · 监看", "audioMeter": "电平表 · 监看", "title": "标题 · 图文", "subtitle": "字幕 · 图文", "annotate": "标注 · 图文", "kenBurns": "静照运镜 · 特效", "slitScan": "狭缝扫描 · 特效" }, "rich": { "score": "乐谱 · 音乐", "scoreEditor": "打谱器 · 音乐", "midiEditor": "MIDI 编辑 · 音乐", "expression": "表达式 · 动画", "motionTrack": "运动跟踪 · 动画", "pattern": "图案发生 · 生成", "panorama": "全景 · 360", "panoView": "当前视角 · 360", "panoMulti": "多视角 · 360", "storyboard": "故事板 · 叙事", "storyboardEditor": "故事板工作台 · 叙事", "layerEditor": "图层编辑器 · 图像", "material": "材质球 · 3D", "modelLoader": "加载模型 · 3D", "meshPrimitive": "基元 · 3D", "meshOp": "网格加工 · 3D", "meshBake": "烘焙贴图 · 3D", "meshBoolean": "布尔 · 3D", "lineArt": "线稿 · 图像", "poster": "排版 · 图像", "splitPart": "部件分割 · 图像", "erase": "擦除 · 涂抹", "inpaint": "局部重绘 · 涂抹", "outpaint": "扩图 · 涂抹", "multiangle": "多角度 · 图像", "director": "导演台 · 剪辑" }, "afx": { "dynamics": "压缩器 · 动态", "loudness": "响度 · 动态", "duck": "闪避 · 动态", "eq": "均衡器 · 音色", "saturate": "饱和 · 音色", "modulation": "调制 · 音色", "echo": "回声 · 音色", "stereo": "声场 · 音色", "timePitch": "变速变调 · 音色", "denoise": "降噪 · 修复", "noiseReduction": "谱门控 · 修复", "repair": "修复工具 · 修复", "convolve": "卷积混响 · 空间", "deconvolve": "逆卷积 · 空间", "museReverb": "算法混响 · 空间", "mix": "调音台 · 混音", "crossfade": "交叉淡化 · 混音", "stemSplit": "分轨 · 混音", "demuxAudio": "抽出音轨 · 混音", "demuxVideo": "抽出画面 · 混音", "clip": "修剪 · 剪辑", "split": "分割 · 剪辑", "analyze": "分析 · 监测", "mir": "乐理探测 · 监测", "visualize": "频谱图 · 监测", "segmentExport": "分段导出 · 监测", "reactive": "节奏打点 · 监测", "sweep": "扫频 · 合成", "sf2": "音源渲染 · 合成", "clickTrack": "节拍轨 · 合成", "chordAccomp": "和弦伴奏 · 合成", "scoreToMidi": "乐谱演奏 · 合成", "demuxAudioHint": "从视频中抽出音轨", "demuxVideoHint": "去掉声音，只留画面" }, "customParams": { "title": "工作流参数", "add": "添加", "addHint": "挂载绑定工作流暴露的自定义参数", "remove": "移除参数" }, "custom": { "title": "自定义节点", "expose": "暴露输入输出", "hint": "先选工作流，再选择这张卡片要暴露的输入和输出", "noWorkflow": "请先选择工作流", "inputs": "输入", "outputs": "输出", "exposed": "已暴露", "search": "搜索节点…", "noCandidates": "这个工作流没有可暴露的{what}", "linked": "已连接", "unlinked": "未连接", "required": "必填", "optional": "可选", "label": "名称", "batch": "批量", "save": "保存", "cancel": "取消", "saving": "保存中…", "saved": "已保存", "loadFailed": "工作流加载失败：{detail}", "saveFailed": "保存失败：{detail}", "needsOutput": "至少选择一个输出", "kinds": { "image": "图像", "images": "图像批次", "video": "视频", "audio": "音频", "model": "3D 模型", "text": "文本", "param": "参数" }, "summary": "{inputs} 个输入 · {outputs} 个输出", "moveUp": "上移", "asPrompt": "由卡片主提示词驱动（支持 {'@'} 引用）", "viaRef": "来自资产引用", "saveAs": "另存为…", "saveAsHint": "把这组选择另存为同一工作流的一份新配置", "saveAsPrompt": "新配置名称", "asRandom": "每次运行随机取值（用于 seed）", "randomEachRun": "每次运行随机", "moveDown": "下移" }, "ctl": { "duration": "时长（秒）", "generateAudio": "生成伴音", "lyrics": "歌词", "bpm": "BPM", "timeSignature": "拍号", "keyScale": "调式", "language": "语言", "voice": "音色", "speed": "语速", "referenceText": "参考文本", "variantCount": "变体数量" }, "toolbar": { "hd": "高清", "expand": "扩图", "angles": "多角度", "relight": "打光", "redraw": "重绘", "erase": "擦除", "cutout": "抠图", "grid": "宫格切分", "panorama": "全景", "crop": "裁剪", "download": "下载" } };
+const v2 = { "meta": { "fps": "{n} fps", "silent": "无音轨", "mono": "单声道", "stereo": "立体声", "channels": "{n} 声道", "frames": "{n} 帧", "genTime": "生成耗时 {t}" }, "genopt": { "resolution": "清晰度", "ratio": "比例", "count": "生成数量" }, "panelCollapse": "收起面板——只保留一行信息和运行按钮", "panelExpand": "展开面板", "imageStageTitle": "图像阶段 · 生成", "pickerTitle": "图片选择器 · 挑选", "cropTitle": "裁剪 · 编辑", "ed": { "rotate": "旋转 · 编辑", "mirror": "镜像 · 编辑", "grade": "调色 · 编辑", "compare": "对比 · 编辑", "gridSplit": "宫格切分 · 编辑", "imageConcat": "图片拼接 · 编辑", "wired": "已接入", "empty": "未接入" }, "stageHint": "连入参考，点 ↑ 生成", "pickerHint": "连入上游批次，点选一张", "pickerGridView": "网格查看", "pickerSingleView": "单张查看", "batchCount": "{n}张", "batchPos": "{i}/{n}张", "refsCount": "{n} 个引用", "poolCount": "池内 {n} 张", "clear": "清空", "linkWorkflow": "关联工作流", "videoColorTitle": "调色 · Video FX", "videoCurvesTitle": "曲线 · Video FX", "fxChainTitle": "FX 链 · 出片", "renderChain": "渲染整链", "outputLabel": "成片", "livePreview": "实时", "fxChainHint": "连入上游视频即可预览整链", "scene3dTitle": "3D 场景 · 编辑台", "relightTitle": "打光 · 光球", "applying": "应用中…", "appliedLive": "已应用 · 下游实时", "dragToApply": "拖框即应用", "loaderHint": "拖入文件，或点击上传", "loaderEmpty": "未加载内容", "assetLoaderHint": "点击从资产库选择", "assetLoaderEmpty": "未选择资产", "params": "参数", "generatorHint": "点 ↑ 生成", "livePreviewLocalOnly": "采样预览仅支持本地运行", "change": "更换", "upload": "上传", "renameHint": "双击重命名", "removeItem": "移除", "moreActions": "更多", "fx": { "lut": "LUT · 调色", "selectiveColor": "选择性色彩 · 调色", "cdl": "CDL · 调色", "histogramEq": "直方图均衡 · 调色", "awb": "自动白平衡 · 调色", "pseudocolor": "伪彩色 · 调色", "hueCorrect": "色相修正 · 调色", "select0r": "二级校色 · 调色", "keyer": "键控 · 抠像", "pik": "IBK 键控 · 抠像", "despill": "去溢色 · 抠像", "colorSuppress": "色彩抑制 · 抠像", "matteMorph": "遮罩形态 · 抠像", "shapeMask": "形状遮罩 · 抠像", "lensDistort": "镜头畸变 · 光学", "chromaticAberration": "镜头色差 · 光学", "lensFlare": "镜头光晕 · 光学", "glow": "辉光 · 光学", "godRays": "体积光 · 光学", "blurSharpen": "模糊与锐化 · 修复", "denoise": "降噪 · 修复", "deinterlace": "去隔行 · 修复", "posterize": "色调分离 · 风格", "oldFilm": "老电影 · 风格", "artFx": "艺术画风 · 风格", "glitch": "故障艺术 · 风格", "kaleidoscope": "万花筒 · 风格", "waveWarp": "波纹扭曲 · 风格", "strobe": "频闪 · 风格", "feedback": "拖影反馈 · 风格", "regrain": "胶片颗粒 · 风格", "stylize": "快速滤镜 · 风格", "chromaShift": "通道错位 · 风格", "transform": "变换 · 几何", "video360": "360 全景 · 几何", "card3d": "3D 卡片 · 几何", "particles": "粒子 · 特效", "water": "水面 · 特效", "lightGraffiti": "光绘 · 特效", "trim": "修剪 · 剪辑", "vcrop": "画面裁切 · 剪辑", "vsplit": "分割 · 剪辑", "concat": "拼接 · 剪辑", "speed": "变速 · 剪辑", "rotate": "旋转翻转 · 剪辑", "volume": "音量 · 剪辑", "muxAudio": "合成音轨 · 剪辑", "resize": "缩放 · 剪辑", "frames": "逐帧抽取 · 剪辑", "extractFrame": "抽帧 · 剪辑", "timeRemap": "时间重映射 · 剪辑", "sequence": "片段序列 · 剪辑", "sceneDetect": "场景检测 · 剪辑", "chromaKey": "色度抠像 · 合成", "composite": "叠加合成 · 合成", "cornerPin": "四角定位 · 合成", "rotoMask": "手绘遮罩 · 合成", "keyMix": "键混合 · 合成", "matteMonitor": "遮罩监视 · 合成", "maskPropagate": "遮罩追踪 · 合成", "paintStroke": "笔迹绘制 · 合成", "stmap": "UV 重映射 · 合成", "stmapGen": "STMap 生成 · 合成", "zDefocus": "深度散景 · 合成", "frameBlend": "帧混合 · 合成", "transition": "交叉转场 · 转场", "lumaWipe": "亮度擦除 · 转场", "stabilize": "视频稳定 · 修复", "stabilizePro": "专业稳定 · 修复", "stabilize360": "360 稳定 · 修复", "interpolate": "补帧 · 修复", "faceBlur": "人脸打码 · 修复", "spotRemover": "污点移除 · 修复", "scopes": "示波器 · 监看", "contactSheet": "审片宫格 · 监看", "audioMeter": "电平表 · 监看", "title": "标题 · 图文", "subtitle": "字幕 · 图文", "annotate": "标注 · 图文", "kenBurns": "静照运镜 · 特效", "slitScan": "狭缝扫描 · 特效" }, "rich": { "score": "乐谱 · 音乐", "scoreEditor": "打谱器 · 音乐", "midiEditor": "MIDI 编辑 · 音乐", "expression": "表达式 · 动画", "motionTrack": "运动跟踪 · 动画", "pattern": "图案发生 · 生成", "panorama": "全景 · 360", "panoView": "当前视角 · 360", "panoMulti": "多视角 · 360", "storyboard": "故事板 · 叙事", "storyboardEditor": "故事板工作台 · 叙事", "layerEditor": "图层编辑器 · 图像", "material": "材质球 · 3D", "modelLoader": "加载模型 · 3D", "meshPrimitive": "基元 · 3D", "meshOp": "网格加工 · 3D", "meshBake": "烘焙贴图 · 3D", "meshBoolean": "布尔 · 3D", "lineArt": "线稿 · 图像", "poster": "排版 · 图像", "splitPart": "部件分割 · 图像", "erase": "擦除 · 涂抹", "inpaint": "局部重绘 · 涂抹", "outpaint": "扩图 · 涂抹", "multiangle": "多角度 · 图像", "director": "导演台 · 剪辑" }, "afx": { "dynamics": "压缩器 · 动态", "loudness": "响度 · 动态", "duck": "闪避 · 动态", "eq": "均衡器 · 音色", "saturate": "饱和 · 音色", "modulation": "调制 · 音色", "echo": "回声 · 音色", "stereo": "声场 · 音色", "timePitch": "变速变调 · 音色", "denoise": "降噪 · 修复", "noiseReduction": "谱门控 · 修复", "repair": "修复工具 · 修复", "convolve": "卷积混响 · 空间", "deconvolve": "逆卷积 · 空间", "museReverb": "算法混响 · 空间", "mix": "调音台 · 混音", "crossfade": "交叉淡化 · 混音", "stemSplit": "分轨 · 混音", "demuxAudio": "抽出音轨 · 混音", "demuxVideo": "抽出画面 · 混音", "clip": "修剪 · 剪辑", "split": "分割 · 剪辑", "analyze": "分析 · 监测", "mir": "乐理探测 · 监测", "visualize": "频谱图 · 监测", "segmentExport": "分段导出 · 监测", "reactive": "节奏打点 · 监测", "sweep": "扫频 · 合成", "sf2": "音源渲染 · 合成", "clickTrack": "节拍轨 · 合成", "chordAccomp": "和弦伴奏 · 合成", "scoreToMidi": "乐谱演奏 · 合成", "demuxAudioHint": "从视频中抽出音轨", "demuxVideoHint": "去掉声音，只留画面" }, "customParams": { "title": "工作流参数", "add": "添加", "addHint": "挂载绑定工作流暴露的自定义参数", "remove": "移除参数" }, "custom": { "title": "自定义节点", "expose": "暴露输入输出", "hint": "先选工作流，再选择这张卡片要暴露的输入和输出", "noWorkflow": "请先选择工作流", "inputs": "输入", "outputs": "输出", "exposed": "已暴露", "search": "搜索节点…", "noCandidates": "这个工作流没有可暴露的{what}", "linked": "已连接", "unlinked": "未连接", "required": "必填", "optional": "可选", "label": "名称", "batch": "批量", "save": "保存", "cancel": "取消", "saving": "保存中…", "saved": "已保存", "loadFailed": "工作流加载失败：{detail}", "saveFailed": "保存失败：{detail}", "needsOutput": "至少选择一个输出", "kinds": { "image": "图像", "images": "图像批次", "video": "视频", "audio": "音频", "model": "3D 模型", "text": "文本", "param": "参数" }, "summary": "{inputs} 个输入 · {outputs} 个输出", "moveUp": "上移", "asPrompt": "由卡片主提示词驱动（支持 {'@'} 引用）", "viaRef": "来自资产引用", "saveAs": "另存为…", "saveAsHint": "把这组选择另存为同一工作流的一份新配置", "saveAsPrompt": "新配置名称", "asRandom": "每次运行随机取值（用于 seed）", "randomEachRun": "每次运行随机", "moveDown": "下移" }, "ctl": { "duration": "时长（秒）", "generateAudio": "生成伴音", "lyrics": "歌词", "bpm": "BPM", "timeSignature": "拍号", "keyScale": "调式", "language": "语言", "voice": "音色", "speed": "语速", "referenceText": "参考文本", "variantCount": "变体数量" }, "toolbar": { "hd": "高清", "expand": "扩图", "angles": "多角度", "relight": "打光", "redraw": "重绘", "erase": "擦除", "cutout": "抠图", "grid": "宫格切分", "panorama": "全景", "crop": "裁剪", "download": "下载" } };
 const workflow = { "uploadButton": "⬆ 上传工作流", "imported": "已导入「{label}」", "importFailed": "工作流导入失败", "notJson": "该文件不是合法 JSON", "linkButton": "🔗 链接工作流" };
 const stage$1 = { "run": "运行", "rerun": "重新运行", "running": "运行中…", "cancel": "取消", "preparingWorkflow": "准备工作流中…", "noWorkflowShort": "没有可用工作流 — 请上传 / 链接", "noWorkflowInstalled": "没有可用的 {kind} 工作流 — 用卡片上的「关联工作流」按钮导入一个，或到侧栏 ComfyTV → 阶段管理里添加。", "promptNotBound": "「{label}」没有绑定阶段提示词，卡片上的提示词不会生效。到侧栏 ComfyTV → 工作流，把提示词节点的 text 绑定到「阶段提示词」。", "outputDurationHint": "生成耗时", "section": { "context": "上游输入", "pool": "图片池", "output": "输出 ({type})", "actions": "动作" }, "pool": { "clear": "清除", "clearHint": "清空图片池并重置选择", "confirmClear": "确认清空？", "confirm": "是", "cancel": "否", "modeAppend": "模式:追加", "modeReplace": "模式:覆盖", "modeHint": "新结果进池方式(点击切换)。追加:保留已有并把新结果放到最前;覆盖:每次运行只保留最新一批。相同图片只保留一份(按图片去重)。" }, "empty": { "no_output": "暂无输出", "generating": "生成中…", "pending_upstream": "上游待运行", "unsupported_type": "不支持的类型 {type}" }, "source": { "upstream": "← 上游", "pending": "… 等待中" }, "disconnect": "断开此连接", "starting": "启动中…", "runByKind": { "text": "生成文本", "image": "生成图片", "image-batch": "生成图片", "video": "生成视频", "audio": "生成音频", "panorama": "生成全景图", "storyboard": "生成分镜", "model": "生成3D模型", "material": "生成材质" }, "action": { "viewFull": "查看大图", "download": "下载", "copyText": "复制文本", "editText": "编辑文本（下游下次运行时使用改后的内容）", "restoreText": "还原为生成的原文", "textEdited": "已编辑", "editTextFailed": "保存文本失败", "saveTextAsset": "存入资产库", "renderMarkdown": "渲染 Markdown", "showRawText": "显示原文", "addTag": "存入资产库 / 打标签", "removeFromPicker": "从选择器移除", "close": "关闭", "loadAsset": "作为资产节点加载", "prev": "上一张", "next": "下一张", "pick": "选用这条" }, "preparingWorkflowDetail": "稍等 — 正在把工作流转换成 api JSON。稍后再点运行。" };
 const error = { "dismiss": "清除", "cancelled": "已取消", "upstreamNotReady": "上游未就绪", "upstreamNotReadyDetail": "上游未就绪:{list}。请先运行这些阶段生成快照,然后再运行此阶段。", "refMissing": "参考素材已失效", "refMissingDetail": "{list} 对应的资产已从资产库移除，或文件已丢失。从参考区移除后重新添加，再运行。", "droppedFromQueue": "尚未运行就被移出队列 — 队列被清空或该任务被删除。", "workerDied": "后端未返回结果就停止了。prompt worker 可能已崩溃(通常是清理阶段 CUDA OOM)。重启 ComfyUI 后恢复。" };
@@ -72892,7 +72892,7 @@ const _hoisted_3$4f = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_4$3M = ["title"];
 const _hoisted_5$3z = { class: "ctv:font-medium" };
 const _hoisted_6$3h = { class: "ctv:opacity-60" };
-const _hoisted_7$2H = {
+const _hoisted_7$2G = {
   key: 2,
   class: "ctv:ml-auto ctv:py-px ctv:px-1.5 ctv:rounded-lg ctv:bg-success-background/25 ctv:text-2xs ctv:font-semibold"
 };
@@ -73019,7 +73019,7 @@ const _sfc_main$4X = /* @__PURE__ */ defineComponent({
               createBaseVNode("span", _hoisted_5$3z, toDisplayString$1(unref(store2).selfName), 1),
               createBaseVNode("span", _hoisted_6$3h, "(" + toDisplayString$1(_ctx.$t("collab.you")) + ")", 1)
             ], 8, _hoisted_4$3M)),
-            unref(store2).coEditing ? (openBlock(), createElementBlock("span", _hoisted_7$2H, toDisplayString$1(_ctx.$t("collab.coEditing")), 1)) : createCommentVNode("", true)
+            unref(store2).coEditing ? (openBlock(), createElementBlock("span", _hoisted_7$2G, toDisplayString$1(_ctx.$t("collab.coEditing")), 1)) : createCommentVNode("", true)
           ]),
           unref(store2).peerList.length ? (openBlock(), createElementBlock("div", _hoisted_8$2g, [
             (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(store2).peerList, (p2) => {
@@ -73340,7 +73340,7 @@ const _hoisted_6$3g = {
   key: 0,
   class: "ctv:flex-1 ctv:min-h-0 ctv:overflow-y-auto ctv:p-3"
 };
-const _hoisted_7$2G = { class: "ctv:py-5 ctv:px-1.5 ctv:text-center ctv:italic ctv:text-muted-foreground/60 ctv:leading-relaxed" };
+const _hoisted_7$2F = { class: "ctv:py-5 ctv:px-1.5 ctv:text-center ctv:italic ctv:text-muted-foreground/60 ctv:leading-relaxed" };
 const _hoisted_8$2f = {
   key: 0,
   class: "ctv:shrink-0 ctv:flex ctv:items-center ctv:gap-2 ctv:my-1.5 ctv:mx-2.5 ctv:py-1.5 ctv:px-2 ctv:rounded ctv:bg-amber-500/10 ctv:border ctv:border-amber-500/40 ctv:text-amber-500"
@@ -73531,7 +73531,7 @@ const _sfc_main$4W = /* @__PURE__ */ defineComponent({
           ], 10, _hoisted_5$3y)
         ]),
         !unref(enabled2) ? (openBlock(), createElementBlock("div", _hoisted_6$3g, [
-          createBaseVNode("div", _hoisted_7$2G, toDisplayString$1(_ctx.$t("eagle.disabledHint")), 1)
+          createBaseVNode("div", _hoisted_7$2F, toDisplayString$1(_ctx.$t("eagle.disabledHint")), 1)
         ])) : (openBlock(), createElementBlock(Fragment$1, { key: 1 }, [
           unref(pendingCount) > 0 ? (openBlock(), createElementBlock("div", _hoisted_8$2f, [
             createBaseVNode("span", _hoisted_9$21, toDisplayString$1(_ctx.$t("eagle.pendingBanner", { n: unref(pendingCount) })), 1),
@@ -73709,7 +73709,7 @@ const _hoisted_3$4d = {
 const _hoisted_4$3K = ["onClick"];
 const _hoisted_5$3x = { class: "ctv:w-3 ctv:inline-flex ctv:text-primary-background" };
 const _hoisted_6$3f = { class: "ctv:flex-1 ctv:truncate" };
-const _hoisted_7$2F = { class: "ctv:w-3 ctv:inline-flex" };
+const _hoisted_7$2E = { class: "ctv:w-3 ctv:inline-flex" };
 const _hoisted_8$2e = { class: "ctv:flex-1 ctv:truncate" };
 const TAG_MENU_MAX_HEIGHT = 256;
 const triggerClass = "ctv:inline-flex ctv:items-center ctv:gap-1 ctv:cursor-pointer ctv:shrink-0 ctv:[font-family:inherit] ctv:rounded-md ctv:border-none ctv:bg-transparent ctv:p-1 ctv:hover:bg-secondary-background-hover";
@@ -73793,7 +73793,7 @@ const _sfc_main$4V = /* @__PURE__ */ defineComponent({
                 class: normalizeClass([rowClass$1, "ctv:text-primary-background"]),
                 onClick: onCreate2
               }, [
-                createBaseVNode("span", _hoisted_7$2F, [
+                createBaseVNode("span", _hoisted_7$2E, [
                   createVNode(unref(IconPlus$1), { class: "ctv:size-3" })
                 ]),
                 createBaseVNode("span", _hoisted_8$2e, toDisplayString$1(_ctx.$t("assets.tagPopover.create")), 1)
@@ -74688,7 +74688,7 @@ const _hoisted_6$3e = {
   key: 0,
   class: "ctv:shrink-0 ctv:flex ctv:items-center ctv:gap-2 ctv:my-1.5 ctv:mx-2.5 ctv:py-1.5 ctv:px-2 ctv:text-xs ctv:rounded ctv:bg-secondary-background ctv:border ctv:border-border-subtle"
 };
-const _hoisted_7$2E = { class: "ctv:flex-1" };
+const _hoisted_7$2D = { class: "ctv:flex-1" };
 const _hoisted_8$2d = {
   key: 1,
   class: "ctv:shrink-0 ctv:m-0 ctv:py-1.5 ctv:px-2.5 ctv:text-[11px] ctv:text-muted-foreground ctv:border-b ctv:border-border-subtle"
@@ -74843,7 +74843,7 @@ const _sfc_main$4T = /* @__PURE__ */ defineComponent({
           }, null, 544)
         ]),
         unref(ioStatus) ? (openBlock(), createElementBlock("div", _hoisted_6$3e, [
-          createBaseVNode("span", _hoisted_7$2E, toDisplayString$1(unref(ioStatus)), 1),
+          createBaseVNode("span", _hoisted_7$2D, toDisplayString$1(unref(ioStatus)), 1),
           createBaseVNode("button", {
             class: "ctv:inline-flex ctv:bg-transparent ctv:border-none ctv:cursor-pointer ctv:text-inherit ctv:opacity-70 ctv:hover:opacity-100",
             onClick: _cache2[2] || (_cache2[2] = ($event) => ioStatus.value = "")
@@ -76346,7 +76346,7 @@ const _hoisted_5$3v = {
   class: "ctv:py-2 ctv:px-1.5 ctv:italic ctv:text-muted-foreground/60"
 };
 const _hoisted_6$3d = { class: "ctv:grid ctv:grid-cols-[repeat(auto-fill,minmax(150px,1fr))] ctv:gap-2" };
-const _hoisted_7$2D = ["title", "onClick", "onDragstart"];
+const _hoisted_7$2C = ["title", "onClick", "onDragstart"];
 const _hoisted_8$2c = { class: "ctv:aspect-[8/5] ctv:flex ctv:items-center ctv:justify-center ctv:bg-base-background" };
 const _hoisted_9$1$ = ["src", "alt"];
 const _hoisted_10$1N = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:py-1.5 ctv:px-2" };
@@ -76435,7 +76435,7 @@ const _sfc_main$4S = /* @__PURE__ */ defineComponent({
                   createVNode(unref(IconTrash$1), { class: "ctv:size-3.5" })
                 ], 10, _hoisted_15$11)
               ])
-            ], 40, _hoisted_7$2D);
+            ], 40, _hoisted_7$2C);
           }), 128))
         ])
       ]);
@@ -76478,7 +76478,7 @@ const _hoisted_5$3u = {
   class: "ctv:py-5 ctv:px-1.5 ctv:text-center ctv:italic ctv:text-muted-foreground/60"
 };
 const _hoisted_6$3c = ["aria-expanded", "onClick"];
-const _hoisted_7$2C = { class: "ctv:flex-1 ctv:text-left ctv:truncate" };
+const _hoisted_7$2B = { class: "ctv:flex-1 ctv:text-left ctv:truncate" };
 const _hoisted_8$2b = { class: "ctv:text-2xs ctv:tabular-nums ctv:text-muted-foreground" };
 const _hoisted_9$1_ = { class: "ctv:mt-1.5 ctv:flex ctv:flex-col ctv:gap-1" };
 const _hoisted_10$1M = { class: "ctv:flex-1 ctv:min-w-0 ctv:truncate ctv:font-semibold" };
@@ -76523,7 +76523,7 @@ const _sfc_main$4R = /* @__PURE__ */ defineComponent({
                 createBaseVNode("i", {
                   class: normalizeClass(["pi", unref(isCollapsed)(group.kind) ? "pi-chevron-right" : "pi-chevron-down", "ctv:w-2.5 ctv:text-2xs ctv:text-muted-foreground"])
                 }, null, 2),
-                createBaseVNode("span", _hoisted_7$2C, toDisplayString$1(group.label), 1),
+                createBaseVNode("span", _hoisted_7$2B, toDisplayString$1(group.label), 1),
                 createBaseVNode("span", _hoisted_8$2b, toDisplayString$1(group.presets.length), 1)
               ], 8, _hoisted_6$3c),
               withDirectives(createBaseVNode("div", _hoisted_9$1_, [
@@ -76731,7 +76731,7 @@ const _hoisted_3$49 = { class: "ctv:flex-1 ctv:font-semibold ctv:text-sm" };
 const _hoisted_4$3G = { class: "ctv:flex-1 ctv:min-h-0 ctv:overflow-y-auto ctv:p-2.5 ctv:flex ctv:flex-col ctv:gap-2.5" };
 const _hoisted_5$3t = { class: "ctv:flex ctv:items-center ctv:gap-1" };
 const _hoisted_6$3b = ["aria-expanded", "onClick"];
-const _hoisted_7$2B = { class: "ctv:flex-1 ctv:text-left ctv:truncate" };
+const _hoisted_7$2A = { class: "ctv:flex-1 ctv:text-left ctv:truncate" };
 const _hoisted_8$2a = { class: "ctv:text-2xs ctv:tabular-nums ctv:text-muted-foreground" };
 const _hoisted_9$1Z = ["title", "onClick"];
 const _hoisted_10$1L = ["accept", "onChange"];
@@ -76792,7 +76792,7 @@ const _sfc_main$4Q = /* @__PURE__ */ defineComponent({
                   createBaseVNode("i", {
                     class: normalizeClass(["pi", unref(isCollapsed)(group.kind) ? "pi-chevron-right" : "pi-chevron-down", "ctv:w-2.5 ctv:text-2xs ctv:text-muted-foreground"])
                   }, null, 2),
-                  createBaseVNode("span", _hoisted_7$2B, toDisplayString$1(group.label), 1),
+                  createBaseVNode("span", _hoisted_7$2A, toDisplayString$1(group.label), 1),
                   createBaseVNode("span", _hoisted_8$2a, toDisplayString$1(group.resources.filter(unref(matches2)).length), 1)
                 ], 8, _hoisted_6$3b),
                 createBaseVNode("button", {
@@ -77392,7 +77392,7 @@ const _hoisted_6$3a = {
   key: 0,
   class: "ctv:flex ctv:flex-col ctv:gap-1.5 ctv:p-2 ctv:rounded-lg ctv:bg-secondary-background ctv:border ctv:border-border-default"
 };
-const _hoisted_7$2A = { class: "ctv:flex ctv:flex-col ctv:gap-0.5" };
+const _hoisted_7$2z = { class: "ctv:flex ctv:flex-col ctv:gap-0.5" };
 const _hoisted_8$29 = { class: "ctv:text-muted-foreground" };
 const _hoisted_9$1Y = { class: "ctv:flex ctv:gap-1.5" };
 const _hoisted_10$1K = { class: "ctv:flex-1 ctv:flex ctv:flex-col ctv:gap-0.5 ctv:min-w-0" };
@@ -77487,7 +77487,7 @@ const _sfc_main$4O = /* @__PURE__ */ defineComponent({
         ]),
         createBaseVNode("div", _hoisted_5$3s, [
           unref(form) ? (openBlock(), createElementBlock("div", _hoisted_6$3a, [
-            createBaseVNode("label", _hoisted_7$2A, [
+            createBaseVNode("label", _hoisted_7$2z, [
               createBaseVNode("span", _hoisted_8$29, toDisplayString$1(_ctx.$t("servers.form.label")), 1),
               createVNode(_sfc_main$4P, {
                 modelValue: unref(form).label,
@@ -88573,7 +88573,7 @@ const _hoisted_5$3q = {
   class: "ctv:flex ctv:flex-wrap ctv:gap-1"
 };
 const _hoisted_6$38 = ["title", "onClick"];
-const _hoisted_7$2z = { class: "ctv:font-sans" };
+const _hoisted_7$2y = { class: "ctv:font-sans" };
 const _hoisted_8$28 = {
   key: 0,
   class: "ctv:ml-1 ctv:font-sans ctv:text-muted-foreground/70"
@@ -88703,7 +88703,7 @@ const _sfc_main$4K = /* @__PURE__ */ defineComponent({
               title: m.value,
               onClick: ($event) => emit2("update", m.value)
             }, [
-              createBaseVNode("span", _hoisted_7$2z, toDisplayString$1(m.label), 1),
+              createBaseVNode("span", _hoisted_7$2y, toDisplayString$1(m.label), 1),
               routeHint(m.group) ? (openBlock(), createElementBlock("span", _hoisted_8$28, toDisplayString$1(routeHint(m.group)), 1)) : createCommentVNode("", true)
             ], 10, _hoisted_6$38);
           }), 128))
@@ -88724,7 +88724,7 @@ const _hoisted_6$37 = {
   key: 0,
   class: "ctv:shrink-0 ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:normal-case ctv:tracking-normal ctv:text-muted-foreground"
 };
-const _hoisted_7$2y = { class: "ctv:shrink-0 ctv:text-2xs ctv:text-muted-foreground" };
+const _hoisted_7$2x = { class: "ctv:shrink-0 ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_8$27 = { class: "ctv:border-t ctv:border-border-subtle ctv:flex ctv:flex-col ctv:divide-y ctv:divide-border-subtle" };
 const headBtnClass$1 = "ctv:flex-1 ctv:min-w-0 ctv:flex ctv:items-center ctv:gap-1.5 ctv:py-0 ctv:px-0 ctv:cursor-pointer ctv:[font-family:inherit] ctv:bg-transparent ctv:border-none ctv:text-inherit ctv:text-left ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:font-semibold ctv:text-muted-foreground ctv:hover:text-base-foreground";
 const chipClass$2 = "ctv:shrink-0 ctv:rounded ctv:px-1 ctv:py-px ctv:text-3xs ctv:tracking-wide ctv:bg-amber-400/15 ctv:text-amber-400";
@@ -88769,7 +88769,7 @@ const _sfc_main$4J = /* @__PURE__ */ defineComponent({
             createTextVNode(" " + toDisplayString$1(_ctx.$t(`settings.status.${__props.section.probe}`)), 1)
           ])) : createCommentVNode("", true),
           __props.section.master ? (openBlock(), createElementBlock(Fragment$1, { key: 1 }, [
-            createBaseVNode("span", _hoisted_7$2y, toDisplayString$1(__props.masterOn ? _ctx.$t("settings.on") : _ctx.$t("settings.off")), 1),
+            createBaseVNode("span", _hoisted_7$2x, toDisplayString$1(__props.masterOn ? _ctx.$t("settings.on") : _ctx.$t("settings.off")), 1),
             createVNode(_sfc_main$4L, {
               "model-value": __props.masterOn,
               "onUpdate:modelValue": _cache2[1] || (_cache2[1] = (v) => emit2("master", v))
@@ -88883,7 +88883,7 @@ const _hoisted_6$36 = {
   key: 0,
   class: "pi pi-spin pi-spinner ctv:text-xs"
 };
-const _hoisted_7$2x = { class: "ctv:mt-1 ctv:flex ctv:flex-col ctv:gap-1" };
+const _hoisted_7$2w = { class: "ctv:mt-1 ctv:flex ctv:flex-col ctv:gap-1" };
 const _hoisted_8$26 = { class: "ctv:px-1 ctv:text-2xs ctv:text-muted-foreground ctv:leading-relaxed" };
 const _hoisted_9$1X = {
   key: 0,
@@ -88965,7 +88965,7 @@ const _sfc_main$4I = /* @__PURE__ */ defineComponent({
             (...args) => unref(onImport) && unref(onImport)(...args))
           }, null, 544)
         ]),
-        withDirectives(createBaseVNode("div", _hoisted_7$2x, [
+        withDirectives(createBaseVNode("div", _hoisted_7$2w, [
           createBaseVNode("div", _hoisted_8$26, toDisplayString$1(_ctx.$t("skills.hint")), 1),
           unref(error2) ? (openBlock(), createElementBlock("div", _hoisted_9$1X, toDisplayString$1(unref(error2)), 1)) : createCommentVNode("", true),
           !unref(loading2) && unref(validSkills).length === 0 && unref(invalidSkills).length === 0 ? (openBlock(), createElementBlock("div", _hoisted_10$1J, toDisplayString$1(_ctx.$t("skills.empty")), 1)) : createCommentVNode("", true),
@@ -89701,7 +89701,7 @@ const _hoisted_4$3A = {
 };
 const _hoisted_5$3n = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:py-0.5" };
 const _hoisted_6$35 = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground ctv:truncate" };
-const _hoisted_7$2w = { class: "ctv:text-3xs ctv:font-mono ctv:text-muted-foreground/60" };
+const _hoisted_7$2v = { class: "ctv:text-3xs ctv:font-mono ctv:text-muted-foreground/60" };
 const _hoisted_8$25 = ["title", "onClick"];
 const _hoisted_9$1W = ["title", "onClick"];
 const _hoisted_10$1I = { class: "ctv:grid ctv:grid-cols-[repeat(auto-fill,minmax(64px,1fr))] ctv:gap-1" };
@@ -89882,7 +89882,7 @@ const _sfc_main$4G = /* @__PURE__ */ defineComponent({
               createBaseVNode("div", _hoisted_5$3n, [
                 _cache2[15] || (_cache2[15] = createBaseVNode("i", { class: "pi pi-thumbtack ctv:text-3xs ctv:text-muted-foreground" }, null, -1)),
                 createBaseVNode("span", _hoisted_6$35, toDisplayString$1(group.label), 1),
-                createBaseVNode("span", _hoisted_7$2w, toDisplayString$1(group.urls.length), 1),
+                createBaseVNode("span", _hoisted_7$2v, toDisplayString$1(group.urls.length), 1),
                 _cache2[16] || (_cache2[16] = createBaseVNode("span", { class: "ctv:flex-1" }, null, -1)),
                 group.canRefresh ? (openBlock(), createElementBlock("button", {
                   key: 0,
@@ -90092,7 +90092,7 @@ const _hoisted_3$42 = ["title"];
 const _hoisted_4$3z = { value: "" };
 const _hoisted_5$3m = ["value"];
 const _hoisted_6$34 = ["title"];
-const _hoisted_7$2v = { class: "ctv:flex ctv:flex-wrap ctv:items-center ctv:gap-1" };
+const _hoisted_7$2u = { class: "ctv:flex ctv:flex-wrap ctv:items-center ctv:gap-1" };
 const _hoisted_8$24 = ["onClick"];
 const _hoisted_9$1V = ["title"];
 const _hoisted_10$1H = {
@@ -90263,7 +90263,7 @@ const _sfc_main$4F = /* @__PURE__ */ defineComponent({
             createBaseVNode("i", { class: "pi pi-times" }, null, -1)
           ])], 10, _hoisted_6$34)
         ]),
-        createBaseVNode("div", _hoisted_7$2v, [
+        createBaseVNode("div", _hoisted_7$2u, [
           (openBlock(true), createElementBlock(Fragment$1, null, renderList(mediaFilters.value, (m) => {
             return openBlock(), createElementBlock("button", {
               key: m || "all",
@@ -95711,7 +95711,7 @@ const _sfc_main$4E = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-DFjYrNby.mjs"),
+      loader: () => import("./AgentPanelRoot-y_s3VX0k.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -95800,7 +95800,7 @@ const _hoisted_3$41 = { class: "ctv:min-w-0 ctv:truncate" };
 const _hoisted_4$3y = { class: "ctv:flex ctv:size-3.5 ctv:shrink-0 ctv:items-center ctv:justify-center" };
 const _hoisted_5$3l = { class: "ctv:truncate" };
 const _hoisted_6$33 = { class: "ctv:text-agent-fg-muted ctv:ml-1 ctv:min-w-0 ctv:truncate ctv:text-xs/4" };
-const _hoisted_7$2u = { class: "ctv:ml-auto ctv:flex ctv:size-4 ctv:shrink-0 ctv:items-center ctv:justify-center" };
+const _hoisted_7$2t = { class: "ctv:ml-auto ctv:flex ctv:size-4 ctv:shrink-0 ctv:items-center ctv:justify-center" };
 const _hoisted_8$23 = { class: "ctv:min-w-0 ctv:truncate" };
 const _hoisted_9$1U = { class: "ctv:truncate" };
 const _hoisted_10$1G = { class: "ctv:ml-auto ctv:flex ctv:size-4 ctv:shrink-0 ctv:items-center ctv:justify-center" };
@@ -96035,7 +96035,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
                               }, null, 2),
                               createBaseVNode("span", _hoisted_5$3l, toDisplayString$1(p2.label), 1),
                               createBaseVNode("span", _hoisted_6$33, toDisplayString$1(p2.available ? p2.version : detailText(p2)), 1),
-                              createBaseVNode("span", _hoisted_7$2u, [
+                              createBaseVNode("span", _hoisted_7$2t, [
                                 createVNode(unref(DropdownMenuItemIndicator_default), null, {
                                   default: withCtx(() => [..._cache2[5] || (_cache2[5] = [
                                     createBaseVNode("span", { class: "ctv:icon-[lucide--check] ctv:size-4" }, null, -1)
@@ -96365,7 +96365,7 @@ function unmount(mounted2) {
   return null;
 }
 function overlayRoot() {
-  return document.querySelector("#graph-canvas-container > div.absolute.z-999 > div.flex-1");
+  return document.querySelector("#graph-canvas-container > div.absolute.flex-col > div.flex-1");
 }
 function actionsBar() {
   return document.querySelector('[data-testid="integrated-tab-bar-actions"]');
@@ -96693,7 +96693,7 @@ const _hoisted_3$3$ = { class: "ctv:flex-1 ctv:font-semibold ctv:text-sm" };
 const _hoisted_4$3x = ["disabled"];
 const _hoisted_5$3k = { key: 0 };
 const _hoisted_6$32 = { class: "ctv:shrink-0 ctv:flex ctv:items-center ctv:gap-1.5 ctv:px-1.5 ctv:pt-1.5" };
-const _hoisted_7$2t = { class: "ctv:flex-1 ctv:min-h-0 ctv:overflow-y-auto ctv:p-1.5 ctv:flex ctv:flex-col ctv:gap-1.5" };
+const _hoisted_7$2s = { class: "ctv:flex-1 ctv:min-h-0 ctv:overflow-y-auto ctv:p-1.5 ctv:flex ctv:flex-col ctv:gap-1.5" };
 const _hoisted_8$22 = {
   key: 0,
   class: "ctv:py-1 ctv:px-1.5 ctv:rounded ctv:bg-destructive-background/15 ctv:text-destructive-background"
@@ -96774,7 +96774,7 @@ const _sfc_main$4A = /* @__PURE__ */ defineComponent({
                 "onUpdate:modelValue": _cache2[1] || (_cache2[1] = (v) => query.value = v)
               }, null, 8, ["model-value", "placeholder"])
             ]),
-            createBaseVNode("div", _hoisted_7$2t, [
+            createBaseVNode("div", _hoisted_7$2s, [
               unref(error2) ? (openBlock(), createElementBlock("div", _hoisted_8$22, toDisplayString$1(unref(error2)), 1)) : createCommentVNode("", true),
               unref(loading2) && unref(rows).length === 0 ? (openBlock(), createElementBlock("div", _hoisted_9$1T, toDisplayString$1(_ctx.$t("settings.loading")), 1)) : (openBlock(), createElementBlock(Fragment$1, { key: 2 }, [
                 (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(sections), (s2) => {
@@ -97491,7 +97491,7 @@ const _hoisted_5$3j = {
   class: "ctv:flex ctv:flex-wrap ctv:items-center ctv:gap-1"
 };
 const _hoisted_6$31 = ["onClick"];
-const _hoisted_7$2s = {
+const _hoisted_7$2r = {
   key: 1,
   class: "ctv:py-5 ctv:px-1.5 ctv:text-center ctv:italic ctv:text-xs ctv:text-muted-foreground/60"
 };
@@ -97624,7 +97624,7 @@ const _sfc_main$4x = /* @__PURE__ */ defineComponent({
             }), 128))
           ])) : createCommentVNode("", true)
         ])) : createCommentVNode("", true),
-        !unref(visibleGroups).length ? (openBlock(), createElementBlock("div", _hoisted_7$2s, toDisplayString$1(_ctx.$t("configSidebar.noMatchingNodes")), 1)) : createCommentVNode("", true),
+        !unref(visibleGroups).length ? (openBlock(), createElementBlock("div", _hoisted_7$2r, toDisplayString$1(_ctx.$t("configSidebar.noMatchingNodes")), 1)) : createCommentVNode("", true),
         (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(visibleGroups), (grp, gi) => {
           return openBlock(), createElementBlock("div", {
             key: gi,
@@ -98519,7 +98519,7 @@ const _hoisted_5$3i = {
   class: "ctv:flex ctv:flex-col ctv:gap-3"
 };
 const _hoisted_6$30 = { class: "ctv:flex ctv:flex-col ctv:gap-0.5 ctv:pt-1 ctv:pb-2 ctv:border-b ctv:border-border-subtle" };
-const _hoisted_7$2r = { class: "ctv:flex ctv:items-start ctv:gap-2" };
+const _hoisted_7$2q = { class: "ctv:flex ctv:items-start ctv:gap-2" };
 const _hoisted_8$20 = { class: "ctv:flex ctv:flex-col ctv:gap-0.5 ctv:flex-1 ctv:min-w-0" };
 const _hoisted_9$1R = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_10$1D = { class: "ctv:text-xs ctv:font-semibold ctv:break-all" };
@@ -98695,7 +98695,7 @@ const _sfc_main$4w = /* @__PURE__ */ defineComponent({
           class: normalizeClass(emptyClass$1)
         }, toDisplayString$1(_ctx.$t("configSidebar.noWorkflowPicked")), 1)) : unref(loadError) ? (openBlock(), createElementBlock("div", _hoisted_4$3v, toDisplayString$1(unref(loadError)), 1)) : unref(config2) ? (openBlock(), createElementBlock("div", _hoisted_5$3i, [
           createBaseVNode("div", _hoisted_6$30, [
-            createBaseVNode("div", _hoisted_7$2r, [
+            createBaseVNode("div", _hoisted_7$2q, [
               createBaseVNode("div", _hoisted_8$20, [
                 createBaseVNode("span", _hoisted_9$1R, toDisplayString$1(unref(config2).kind), 1),
                 createBaseVNode("span", _hoisted_10$1D, toDisplayString$1(unref(config2).label), 1)
@@ -99106,7 +99106,7 @@ const _hoisted_3$3X = { class: "ctv:text-3xs ctv:font-mono ctv:py-px ctv:px-1.5 
 const _hoisted_4$3u = ["title", "disabled"];
 const _hoisted_5$3h = ["title", "disabled"];
 const _hoisted_6$2$ = ["disabled"];
-const _hoisted_7$2q = {
+const _hoisted_7$2p = {
   key: 0,
   class: "ctv:py-1.5 ctv:px-2 ctv:text-xs ctv:rounded ctv:bg-destructive-background/15 ctv:border ctv:border-destructive-background/50 ctv:text-destructive-background"
 };
@@ -99209,7 +99209,7 @@ const _sfc_main$4v = /* @__PURE__ */ defineComponent({
             createTextVNode(" " + toDisplayString$1(_ctx.$t("stageManager.import")), 1)
           ], 8, _hoisted_6$2$)
         ]),
-        unref(loadError) ? (openBlock(), createElementBlock("div", _hoisted_7$2q, toDisplayString$1(unref(loadError)), 1)) : !unref(loading2) && unref(rows).length === 0 ? (openBlock(), createElementBlock("div", _hoisted_8$1$, toDisplayString$1(_ctx.$t("stageManager.emptyWorkflows")), 1)) : createCommentVNode("", true),
+        unref(loadError) ? (openBlock(), createElementBlock("div", _hoisted_7$2p, toDisplayString$1(unref(loadError)), 1)) : !unref(loading2) && unref(rows).length === 0 ? (openBlock(), createElementBlock("div", _hoisted_8$1$, toDisplayString$1(_ctx.$t("stageManager.emptyWorkflows")), 1)) : createCommentVNode("", true),
         (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(rows), (w) => {
           return openBlock(), createElementBlock("div", {
             key: w.id,
@@ -99618,7 +99618,7 @@ const _hoisted_3$3W = { class: "ctv:flex-1 ctv:font-semibold ctv:text-sm" };
 const _hoisted_4$3t = { class: "ctv:w-28" };
 const _hoisted_5$3g = { class: "ctv:flex-1 ctv:min-h-0 ctv:overflow-y-auto ctv:p-2.5 ctv:flex ctv:flex-col ctv:gap-2.5" };
 const _hoisted_6$2_ = ["aria-expanded"];
-const _hoisted_7$2p = { class: "ctv:flex-1 ctv:text-left" };
+const _hoisted_7$2o = { class: "ctv:flex-1 ctv:text-left" };
 const _hoisted_8$1_ = ["aria-expanded"];
 const _hoisted_9$1P = { class: "ctv:flex-1 ctv:text-left" };
 const _hoisted_10$1B = {
@@ -99706,7 +99706,7 @@ const _sfc_main$4u = /* @__PURE__ */ defineComponent({
               createBaseVNode("i", {
                 class: normalizeClass(["pi", unref(wfCollapsed) ? "pi-chevron-right" : "pi-chevron-down", "ctv:w-2.5 ctv:text-2xs ctv:text-muted-foreground"])
               }, null, 2),
-              createBaseVNode("span", _hoisted_7$2p, toDisplayString$1(_ctx.$t("stageManager.section.workflows")), 1)
+              createBaseVNode("span", _hoisted_7$2o, toDisplayString$1(_ctx.$t("stageManager.section.workflows")), 1)
             ], 8, _hoisted_6$2_),
             withDirectives(createVNode(_sfc_main$4v, {
               kind: unref(activeKind),
@@ -99922,7 +99922,7 @@ const _hoisted_3$3V = ["aria-selected", "aria-label", "title", "onClick"];
 const _hoisted_4$3s = ["aria-selected", "aria-label", "title"];
 const _hoisted_5$3f = { class: "ctv:flex ctv:flex-col ctv:flex-1 ctv:min-h-0 ctv:overflow-hidden" };
 const _hoisted_6$2Z = { class: "ctv:flex ctv:flex-col ctv:flex-1 ctv:min-h-0 ctv:overflow-hidden" };
-const _hoisted_7$2o = { class: "ctv:flex ctv:flex-col ctv:flex-1 ctv:min-h-0 ctv:overflow-hidden" };
+const _hoisted_7$2n = { class: "ctv:flex ctv:flex-col ctv:flex-1 ctv:min-h-0 ctv:overflow-hidden" };
 const _hoisted_8$1Z = { class: "ctv:flex ctv:flex-col ctv:flex-1 ctv:min-h-0 ctv:overflow-hidden" };
 const _hoisted_9$1O = { class: "ctv:flex ctv:flex-col ctv:flex-1 ctv:min-h-0 ctv:overflow-hidden" };
 const _hoisted_10$1A = { class: "ctv:flex ctv:flex-col ctv:flex-1 ctv:min-h-0 ctv:overflow-hidden" };
@@ -100037,7 +100037,7 @@ const _sfc_main$4t = /* @__PURE__ */ defineComponent({
         ], 512), [
           [vShow, unref(activeTab) === "assets"]
         ]),
-        withDirectives(createBaseVNode("div", _hoisted_7$2o, [
+        withDirectives(createBaseVNode("div", _hoisted_7$2n, [
           createVNode(_sfc_main$4W, {
             active: unref(activeTab) === "eagle"
           }, null, 8, ["active"])
@@ -101109,7 +101109,7 @@ const _hoisted_5$3e = {
   class: "ctv:flex ctv:flex-wrap ctv:gap-1.5"
 };
 const _hoisted_6$2Y = ["title"];
-const _hoisted_7$2n = ["src"];
+const _hoisted_7$2m = ["src"];
 const _hoisted_8$1Y = {
   key: 1,
   class: "ctv:flex ctv:items-center ctv:justify-center ctv:size-full ctv:text-muted-foreground"
@@ -101234,7 +101234,7 @@ const _sfc_main$4s = /* @__PURE__ */ defineComponent({
                   playsinline: "",
                   preload: "metadata",
                   class: "ctv:block ctv:size-full ctv:object-cover ctv:bg-black ctv:pointer-events-none"
-                }, null, 8, _hoisted_7$2n)) : it2.type === "audio" ? (openBlock(), createElementBlock("div", _hoisted_8$1Y, [..._cache2[6] || (_cache2[6] = [
+                }, null, 8, _hoisted_7$2m)) : it2.type === "audio" ? (openBlock(), createElementBlock("div", _hoisted_8$1Y, [..._cache2[6] || (_cache2[6] = [
                   createBaseVNode("i", { class: "pi pi-volume-up ctv:text-lg" }, null, -1)
                 ])])) : (openBlock(), createBlock(_sfc_main$53, {
                   key: 2,
@@ -125334,7 +125334,7 @@ const _hoisted_5$3c = {
   class: "ctv:py-2 ctv:text-center ctv:italic ctv:text-muted-foreground"
 };
 const _hoisted_6$2W = { class: "ctv-scroll-thin ctv:min-h-0 ctv:max-h-[360px] ctv:overflow-y-auto ctv:grid ctv:grid-cols-2 ctv:gap-2 ctv:pr-1" };
-const _hoisted_7$2m = ["title", "onClick"];
+const _hoisted_7$2l = ["title", "onClick"];
 const _hoisted_8$1X = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:min-w-0" };
 const _hoisted_9$1M = { class: "ctv:font-mono ctv:text-xs ctv:overflow-hidden ctv:text-ellipsis ctv:whitespace-nowrap" };
 const _hoisted_10$1y = {
@@ -125404,7 +125404,7 @@ const _sfc_main$4o = /* @__PURE__ */ defineComponent({
                 entry2.kind === "prompt" ? (openBlock(), createElementBlock("span", _hoisted_11$1m, toDisplayString$1(_ctx.$t("mention.promptBadge")), 1)) : createCommentVNode("", true)
               ]),
               createBaseVNode("span", _hoisted_12$1c, toDisplayString$1(entry2.content), 1)
-            ], 8, _hoisted_7$2m);
+            ], 8, _hoisted_7$2l);
           }), 128))
         ])
       ]);
@@ -125550,7 +125550,7 @@ const _hoisted_6$2V = {
   key: 0,
   class: "pi pi-file-import ctv:text-2xs ctv:mr-1 ctv:text-primary-background"
 };
-const _hoisted_7$2l = {
+const _hoisted_7$2k = {
   key: 0,
   class: "ctv:shrink-0 ctv:py-0 ctv:px-1 ctv:rounded ctv:text-3xs ctv:bg-primary-background/15 ctv:text-primary-background"
 };
@@ -125696,7 +125696,7 @@ const _sfc_main$4n = /* @__PURE__ */ defineComponent({
                 item.module.entryKind === "prompt" ? (openBlock(), createElementBlock("i", _hoisted_6$2V)) : createCommentVNode("", true),
                 createTextVNode("@" + toDisplayString$1(item.module.label), 1)
               ]),
-              item.module.entryKind === "prompt" ? (openBlock(), createElementBlock("span", _hoisted_7$2l, toDisplayString$1(_ctx.$t("mention.promptBadge")), 1)) : createCommentVNode("", true),
+              item.module.entryKind === "prompt" ? (openBlock(), createElementBlock("span", _hoisted_7$2k, toDisplayString$1(_ctx.$t("mention.promptBadge")), 1)) : createCommentVNode("", true),
               createBaseVNode("span", _hoisted_8$1W, toDisplayString$1(item.module.body), 1)
             ], 42, _hoisted_4$3n);
           }), 128)),
@@ -125774,7 +125774,7 @@ const _hoisted_4$3m = {
 };
 const _hoisted_5$3a = ["onClick"];
 const _hoisted_6$2U = { class: "ctv-scroll-thin ctv:min-h-24 ctv:max-h-[420px] ctv:overflow-y-auto ctv:flex ctv:flex-col ctv:gap-3 ctv:pr-1" };
-const _hoisted_7$2k = {
+const _hoisted_7$2j = {
   key: 0,
   class: "ctv:text-xs ctv:text-muted-foreground"
 };
@@ -125859,7 +125859,7 @@ const _sfc_main$4m = /* @__PURE__ */ defineComponent({
               key: g2.key,
               class: "ctv:flex ctv:flex-col ctv:shrink-0 ctv:gap-1.5"
             }, [
-              __props.sections ? (openBlock(), createElementBlock("span", _hoisted_7$2k, toDisplayString$1(_ctx.$t(g2.key)), 1)) : createCommentVNode("", true),
+              __props.sections ? (openBlock(), createElementBlock("span", _hoisted_7$2j, toDisplayString$1(_ctx.$t(g2.key)), 1)) : createCommentVNode("", true),
               createBaseVNode("div", {
                 class: "ctv:grid ctv:gap-2",
                 style: normalizeStyle({ gridTemplateColumns: `repeat(${__props.columns}, minmax(0, 1fr))` })
@@ -125972,7 +125972,7 @@ const _hoisted_3$3N = { class: "ctv:text-muted-foreground ctv:whitespace-pre-wra
 const _hoisted_4$3k = { class: "ctv:flex ctv:flex-wrap ctv:gap-1.5 ctv:mt-1.5" };
 const _hoisted_5$39 = { class: "ctv:p-3 ctv:flex ctv:flex-col ctv:gap-2 ctv:bg-interface-menu-surface ctv:border ctv:border-border-default ctv:rounded-lg" };
 const _hoisted_6$2T = { class: "ctv:text-xs ctv:leading-snug ctv:text-muted-foreground" };
-const _hoisted_7$2j = ["placeholder", "onKeydown"];
+const _hoisted_7$2i = ["placeholder", "onKeydown"];
 const _hoisted_8$1U = {
   key: 0,
   class: "ctv:text-xs ctv:text-destructive-background"
@@ -126201,7 +126201,7 @@ const _sfc_main$4j = /* @__PURE__ */ defineComponent({
                     withKeys(withModifiers(onSavePrompt, ["prevent"]), ["enter"]),
                     _cache2[6] || (_cache2[6] = withKeys(($event) => saveOpen.value = false, ["escape"]))
                   ]
-                }, null, 40, _hoisted_7$2j), [
+                }, null, 40, _hoisted_7$2i), [
                   [vModelText, saveLabel.value]
                 ]),
                 saveError.value ? (openBlock(), createElementBlock("span", _hoisted_8$1U, toDisplayString$1(saveError.value), 1)) : createCommentVNode("", true),
@@ -126542,7 +126542,7 @@ const _hoisted_3$3L = { class: "ctv:relative ctv:ml-auto" };
 const _hoisted_4$3j = ["disabled", "title"];
 const _hoisted_5$38 = ["onClick"];
 const _hoisted_6$2S = { class: "ctv:flex-1 ctv:truncate" };
-const _hoisted_7$2i = { class: "ctv:text-3xs ctv:opacity-50" };
+const _hoisted_7$2h = { class: "ctv:text-3xs ctv:opacity-50" };
 const _hoisted_8$1T = ["title"];
 const _hoisted_9$1I = { class: "ctv:flex-1 ctv:min-w-0" };
 const _hoisted_10$1u = ["title", "onClick"];
@@ -126602,7 +126602,7 @@ const _sfc_main$4g = /* @__PURE__ */ defineComponent({
                   onClick: ($event) => unref(attach2)(d)
                 }, [
                   createBaseVNode("span", _hoisted_6$2S, toDisplayString$1(d.label), 1),
-                  createBaseVNode("span", _hoisted_7$2i, toDisplayString$1(d.type), 1)
+                  createBaseVNode("span", _hoisted_7$2h, toDisplayString$1(d.type), 1)
                 ], 8, _hoisted_5$38);
               }), 128))
             ], 32)) : createCommentVNode("", true)
@@ -135194,7 +135194,7 @@ const _hoisted_6$2R = {
   key: 0,
   class: "pi pi-check"
 };
-const _hoisted_7$2h = { class: "ctv:flex-1 ctv:truncate" };
+const _hoisted_7$2g = { class: "ctv:flex-1 ctv:truncate" };
 const _hoisted_8$1S = {
   key: 0,
   class: "ctv:my-1 ctv:border-t ctv:border-border-subtle"
@@ -135256,7 +135256,7 @@ const _sfc_main$4c = /* @__PURE__ */ defineComponent({
                 createBaseVNode("span", _hoisted_5$36, [
                   __props.tagging.tagMenuHas(cat2.id) ? (openBlock(), createElementBlock("i", _hoisted_6$2R)) : createCommentVNode("", true)
                 ]),
-                createBaseVNode("span", _hoisted_7$2h, toDisplayString$1(cat2.name), 1)
+                createBaseVNode("span", _hoisted_7$2g, toDisplayString$1(cat2.name), 1)
               ], 8, _hoisted_4$3h);
             }), 128)),
             __props.tagging.categories.value.length ? (openBlock(), createElementBlock("div", _hoisted_8$1S)) : createCommentVNode("", true),
@@ -135489,7 +135489,7 @@ const _hoisted_6$2Q = {
   key: 1,
   class: "ctv:absolute ctv:top-0.5 ctv:right-0.5 ctv:flex ctv:items-center ctv:justify-center ctv:size-4 ctv:rounded-full ctv:text-3xs ctv:leading-none ctv:bg-primary-background ctv:text-white ctv:shadow-[0_1px_3px_rgb(0_0_0/0.5)]"
 };
-const _hoisted_7$2g = {
+const _hoisted_7$2f = {
   key: 2,
   class: "ctv:absolute ctv:top-0.5 ctv:right-0.5 ctv:py-px ctv:px-1 ctv:text-2xs ctv:rounded-sm ctv:bg-black/55 ctv:opacity-0 ctv:transition-opacity ctv:duration-150 ctv:group-hover:opacity-100"
 };
@@ -135609,7 +135609,7 @@ const _sfc_main$4a = /* @__PURE__ */ defineComponent({
               ])], 8, _hoisted_5$35)) : createCommentVNode("", true),
               pick2.value && isItemSelected(img, i) ? (openBlock(), createElementBlock("span", _hoisted_6$2Q, [..._cache2[3] || (_cache2[3] = [
                 createBaseVNode("i", { class: "pi pi-check" }, null, -1)
-              ])])) : pick2.value ? (openBlock(), createElementBlock("span", _hoisted_7$2g, [
+              ])])) : pick2.value ? (openBlock(), createElementBlock("span", _hoisted_7$2f, [
                 createBaseVNode("i", {
                   class: normalizeClass(clickHintIcon.value)
                 }, null, 2)
@@ -135729,7 +135729,7 @@ const _hoisted_4$3f = {
 };
 const _hoisted_5$34 = { class: "ctv:list-none ctv:m-0 ctv:p-0 ctv:flex ctv:flex-col ctv:gap-px ctv:flex-auto ctv:min-h-0" };
 const _hoisted_6$2P = { class: "ctv:shrink-0 ctv:font-semibold ctv:text-[#d8b0ff] ctv:min-w-2" };
-const _hoisted_7$2f = { class: "ctv:flex-auto ctv:overflow-hidden ctv:text-ellipsis ctv:text-base-foreground/80" };
+const _hoisted_7$2e = { class: "ctv:flex-auto ctv:overflow-hidden ctv:text-ellipsis ctv:text-base-foreground/80" };
 const _hoisted_8$1Q = {
   key: 0,
   class: "vp-sb-more ctv:text-[8px] ctv:text-right ctv:italic ctv:text-muted-foreground/60"
@@ -135762,7 +135762,7 @@ const _sfc_main$49 = /* @__PURE__ */ defineComponent({
                 class: "vp-sb-item ctv:flex ctv:items-baseline ctv:gap-[3px] ctv:text-3xs ctv:leading-tight ctv:whitespace-nowrap ctv:overflow-hidden"
               }, [
                 createBaseVNode("span", _hoisted_6$2P, toDisplayString$1(shot2.shot_no ?? i + 1), 1),
-                createBaseVNode("span", _hoisted_7$2f, toDisplayString$1(unref(shotSummary)(shot2)), 1)
+                createBaseVNode("span", _hoisted_7$2e, toDisplayString$1(unref(shotSummary)(shot2)), 1)
               ]);
             }), 128))
           ]),
@@ -140023,7 +140023,7 @@ const _hoisted_6$2O = {
   key: 6,
   class: "vp-img-host ctv:group ctv:relative ctv:w-full"
 };
-const _hoisted_7$2e = {
+const _hoisted_7$2d = {
   key: 7,
   class: "ctv:relative ctv:size-full"
 };
@@ -140295,7 +140295,7 @@ const _sfc_main$48 = /* @__PURE__ */ defineComponent({
               onLoadAsset: onLoadAssetFromBar
             }, null, 8, ["url", "label", "media-type", "saved"])
           ], 2)
-        ])) : __props.type === "COMFYTV_VIDEO" ? (openBlock(), createElementBlock("div", _hoisted_7$2e, [
+        ])) : __props.type === "COMFYTV_VIDEO" ? (openBlock(), createElementBlock("div", _hoisted_7$2d, [
           createVNode(_sfc_main$53, {
             src: String(__props.content),
             "thumb-max": unref(THUMB_CELL),
@@ -140976,7 +140976,7 @@ const _hoisted_4$3d = {
 };
 const _hoisted_5$32 = ["title"];
 const _hoisted_6$2N = ["title"];
-const _hoisted_7$2d = { class: "ctv:ml-auto ctv:text-3xs ctv:text-destructive-background ctv:font-semibold" };
+const _hoisted_7$2c = { class: "ctv:ml-auto ctv:text-3xs ctv:text-destructive-background ctv:font-semibold" };
 const _hoisted_8$1O = ["title"];
 const _hoisted_9$1D = {
   key: 4,
@@ -141298,7 +141298,7 @@ const _sfc_main$47 = /* @__PURE__ */ defineComponent({
                 title: _ctx.$t("stage.pool.clearHint"),
                 onClick: _cache2[1] || (_cache2[1] = ($event) => confirmingClear.value = true)
               }, toDisplayString$1(_ctx.$t("stage.pool.clear")), 11, _hoisted_6$2N)) : (openBlock(), createElementBlock(Fragment$1, { key: 1 }, [
-                createBaseVNode("span", _hoisted_7$2d, toDisplayString$1(_ctx.$t("stage.pool.confirmClear")), 1),
+                createBaseVNode("span", _hoisted_7$2c, toDisplayString$1(_ctx.$t("stage.pool.confirmClear")), 1),
                 createBaseVNode("button", {
                   class: normalizeClass(clearConfirmBtn),
                   onClick: _cache2[2] || (_cache2[2] = //@ts-ignore
@@ -141700,7 +141700,7 @@ const _hoisted_3$3D = { class: "ctv:flex ctv:items-center ctv:gap-1" };
 const _hoisted_4$3c = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:whitespace-nowrap ctv:text-[#E93D82]" };
 const _hoisted_5$31 = ["value"];
 const _hoisted_6$2M = ["value"];
-const _hoisted_7$2c = { class: "ctv:flex ctv:items-center ctv:gap-1" };
+const _hoisted_7$2b = { class: "ctv:flex ctv:items-center ctv:gap-1" };
 const _hoisted_8$1N = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:whitespace-nowrap ctv:text-[#00FFD0]" };
 const _hoisted_9$1C = ["value"];
 const _hoisted_10$1q = ["value"];
@@ -141766,7 +141766,7 @@ const _sfc_main$45 = /* @__PURE__ */ defineComponent({
               }), 128))
             ], 42, _hoisted_5$31)
           ]),
-          createBaseVNode("div", _hoisted_7$2c, [
+          createBaseVNode("div", _hoisted_7$2b, [
             createBaseVNode("span", _hoisted_8$1N, toDisplayString$1(_ctx.$t("camera.vertical")), 1),
             createBaseVNode("select", {
               class: normalizeClass(dropdownClass("elevation")),
@@ -143443,7 +143443,7 @@ const _hoisted_3$3B = { class: "ctv:flex ctv:flex-col ctv:gap-1" };
 const _hoisted_4$3b = { class: "ctv:col-span-2 ctv:flex ctv:gap-0.5 ctv:p-0.5 ctv:rounded ctv:bg-secondary-background" };
 const _hoisted_5$30 = ["title", "onClick"];
 const _hoisted_6$2L = ["value"];
-const _hoisted_7$2b = ["value"];
+const _hoisted_7$2a = ["value"];
 const _hoisted_8$1M = ["value"];
 const _hoisted_9$1B = ["value"];
 const SHELL_MAX_HEIGHT_PX = 360;
@@ -143625,7 +143625,7 @@ const _sfc_main$43 = /* @__PURE__ */ defineComponent({
                 class: "ctv:w-7 ctv:h-[18px] ctv:p-0 ctv:border-0 ctv:bg-transparent ctv:cursor-pointer",
                 value: unref(brushColorDisplay),
                 onInput: _cache2[7] || (_cache2[7] = (e) => brushColorDisplay.value = e.target.value)
-              }, null, 40, _hoisted_7$2b),
+              }, null, 40, _hoisted_7$2a),
               createBaseVNode("span", {
                 class: normalizeClass(`${valueClass} ctv:font-mono`)
               }, toDisplayString$1(unref(brushColorDisplay)), 3)
@@ -145910,7 +145910,7 @@ const _hoisted_3$3A = ["title"];
 const _hoisted_4$3a = ["disabled", "title", "onClick"];
 const _hoisted_5$2$ = ["title"];
 const _hoisted_6$2K = ["title"];
-const _hoisted_7$2a = { class: "ctv:flex ctv:h-8 ctv:items-center ctv:gap-1 ctv:overflow-x-auto ctv:px-1" };
+const _hoisted_7$29 = { class: "ctv:flex ctv:h-8 ctv:items-center ctv:gap-1 ctv:overflow-x-auto ctv:px-1" };
 const _hoisted_8$1L = ["title", "onClick"];
 const _hoisted_9$1A = ["title"];
 const _hoisted_10$1p = ["title"];
@@ -146025,7 +146025,7 @@ const _sfc_main$41 = /* @__PURE__ */ defineComponent({
             onClick: _cache2[2] || (_cache2[2] = ($event) => _ctx.$emit("toggle-lock"))
           }, toDisplayString$1(__props.cameraLocked ? "🔒" : "🔓"), 11, _hoisted_6$2K)
         ]),
-        createBaseVNode("div", _hoisted_7$2a, [
+        createBaseVNode("div", _hoisted_7$29, [
           (openBlock(true), createElementBlock(Fragment$1, null, renderList(__props.lights, (light, index2) => {
             return openBlock(), createElementBlock("button", {
               key: index2,
@@ -147031,7 +147031,7 @@ const _hoisted_4$38 = {
 };
 const _hoisted_5$2_ = ["onPointerdown"];
 const _hoisted_6$2J = { class: "ctv:flex ctv:flex-col ctv:gap-1" };
-const _hoisted_7$29 = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:text-[11px]" };
+const _hoisted_7$28 = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:text-[11px]" };
 const _hoisted_8$1K = { class: "ctv:min-w-9 ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_9$1z = { class: "ctv-crop-select ctv:w-24 ctv:shrink-0" };
 const _hoisted_10$1o = ["title"];
@@ -147174,7 +147174,7 @@ const _sfc_main$3$ = /* @__PURE__ */ defineComponent({
           ], 64))
         ], 512),
         createBaseVNode("div", _hoisted_6$2J, [
-          createBaseVNode("div", _hoisted_7$29, [
+          createBaseVNode("div", _hoisted_7$28, [
             createBaseVNode("span", _hoisted_8$1K, toDisplayString$1(_ctx.$t("imageCrop.ratio")), 1),
             createBaseVNode("div", _hoisted_9$1z, [
               createVNode(_sfc_main$4M, {
@@ -147934,7 +147934,7 @@ const _hoisted_5$2Y = {
   class: "ctv-mt-overlay ctv-mt-overlay--error"
 };
 const _hoisted_6$2H = { class: "ctv-mt-transport" };
-const _hoisted_7$28 = ["disabled", "title"];
+const _hoisted_7$27 = ["disabled", "title"];
 const _hoisted_8$1J = {
   key: 0,
   viewBox: "0 0 24 24",
@@ -148101,7 +148101,7 @@ const _sfc_main$3Z = /* @__PURE__ */ defineComponent({
             ])])) : (openBlock(), createElementBlock("svg", _hoisted_9$1y, [..._cache2[23] || (_cache2[23] = [
               createBaseVNode("path", { d: "M8 5.5v13l11-6.5z" }, null, -1)
             ])]))
-          ], 8, _hoisted_7$28),
+          ], 8, _hoisted_7$27),
           createBaseVNode("button", {
             type: "button",
             class: "ctv-mt-btn ctv-mt-btn--icon",
@@ -148441,7 +148441,7 @@ const _hoisted_5$2W = {
   class: "ctv:absolute ctv:inset-0 ctv:z-10 ctv:flex ctv:items-center ctv:justify-center ctv:text-xs ctv:bg-black/90 ctv:text-destructive-background"
 };
 const _hoisted_6$2F = ["onPointerdown"];
-const _hoisted_7$27 = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:text-[11px]" };
+const _hoisted_7$26 = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:text-[11px]" };
 const _hoisted_8$1I = ["disabled", "title"];
 const _hoisted_9$1x = ["title"];
 const _hoisted_10$1m = { class: "ctv:shrink-0 ctv:font-mono ctv:text-muted-foreground" };
@@ -148606,7 +148606,7 @@ const _sfc_main$3X = /* @__PURE__ */ defineComponent({
             }), 128))
           ], 64))
         ], 512),
-        createBaseVNode("div", _hoisted_7$27, [
+        createBaseVNode("div", _hoisted_7$26, [
           createBaseVNode("button", {
             type: "button",
             class: "ctv:flex ctv:items-center ctv:justify-center ctv:w-7 ctv:h-6 ctv:text-xs ctv:rounded ctv:cursor-pointer ctv:bg-secondary-background ctv:border ctv:border-border-subtle ctv:text-base-foreground ctv:hover:border-primary-background ctv:disabled:opacity-40 ctv:disabled:cursor-default",
@@ -148917,7 +148917,7 @@ const _hoisted_6$2D = {
   key: 2,
   class: "ctv:text-3xs ctv:text-center ctv:text-muted-foreground ctv:tracking-wide"
 };
-const _hoisted_7$26 = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_7$25 = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_8$1H = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -149015,7 +149015,7 @@ const _sfc_main$3V = /* @__PURE__ */ defineComponent({
           ], 512)),
           clips.value.length > 1 ? (openBlock(), createElementBlock("div", _hoisted_6$2D, toDisplayString$1(_ctx.$t("videoConcat.dragToReorder")), 1)) : createCommentVNode("", true)
         ], 32),
-        createBaseVNode("div", _hoisted_7$26, [
+        createBaseVNode("div", _hoisted_7$25, [
           clips.value.length < 2 ? (openBlock(), createElementBlock("span", _hoisted_8$1H, toDisplayString$1(_ctx.$t("videoConcat.needTwo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_9$1w, toDisplayString$1(_ctx.$t("videoConcat.concatenating")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_10$1l, toDisplayString$1(_ctx.$t("videoConcat.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_11$1b, toDisplayString$1(_ctx.$t("videoConcat.readyToRun", { n: clips.value.length })), 1))
         ]),
         createVNode(StageCard, {
@@ -149622,7 +149622,7 @@ const _hoisted_3$3q = {
 const _hoisted_4$30 = ["min", "max", "step", "value", "disabled"];
 const _hoisted_5$2S = ["min", "max", "step", "value", "disabled"];
 const _hoisted_6$2B = ["min", "max", "step", "value", "disabled"];
-const _hoisted_7$25 = {
+const _hoisted_7$24 = {
   key: 2,
   class: "ctv:shrink-0 ctv:w-4 ctv:text-2xs ctv:text-muted-foreground"
 };
@@ -149715,7 +149715,7 @@ const _sfc_main$3S = /* @__PURE__ */ defineComponent({
           disabled: __props.disabled,
           onChange: onNum
         }, null, 40, _hoisted_6$2B),
-        __props.unit ? (openBlock(), createElementBlock("span", _hoisted_7$25, toDisplayString$1(__props.unit), 1)) : createCommentVNode("", true)
+        __props.unit ? (openBlock(), createElementBlock("span", _hoisted_7$24, toDisplayString$1(__props.unit), 1)) : createCommentVNode("", true)
       ]);
     };
   }
@@ -150152,7 +150152,7 @@ const _hoisted_5$2R = {
   class: "ctv:absolute ctv:top-1 ctv:left-1 ctv:z-10 ctv:px-1 ctv:py-px ctv:rounded-sm ctv:text-3xs ctv:font-semibold ctv:tracking-wide ctv:bg-black/60 ctv:text-muted-foreground ctv:pointer-events-none"
 };
 const _hoisted_6$2A = ["title"];
-const _hoisted_7$24 = {
+const _hoisted_7$23 = {
   key: 4,
   class: "ctv:absolute ctv:inset-0 ctv:flex ctv:items-center ctv:justify-center ctv:text-white/40 ctv:pointer-events-none"
 };
@@ -150358,7 +150358,7 @@ const _sfc_main$3R = /* @__PURE__ */ defineComponent({
               class: "ctv:absolute ctv:inset-y-0 ctv:w-px ctv:bg-white/70 ctv:pointer-events-none",
               style: normalizeStyle({ left: `${playheadPct.value}%` })
             }, null, 4)) : createCommentVNode("", true),
-            audioOnly.value && !unref(wave).ready.value && !showRoll.value ? (openBlock(), createElementBlock("div", _hoisted_7$24, [..._cache2[15] || (_cache2[15] = [
+            audioOnly.value && !unref(wave).ready.value && !showRoll.value ? (openBlock(), createElementBlock("div", _hoisted_7$23, [..._cache2[15] || (_cache2[15] = [
               createBaseVNode("i", { class: "pi pi-volume-up ctv:text-[28px]" }, null, -1)
             ])])) : createCommentVNode("", true),
             renderSlot(_ctx.$slots, "overlay", {}, void 0, true),
@@ -150476,7 +150476,7 @@ const _hoisted_6$2z = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$23 = {
+const _hoisted_7$22 = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
@@ -150573,7 +150573,7 @@ const _sfc_main$3Q = /* @__PURE__ */ defineComponent({
             ])
           ], 32),
           createBaseVNode("div", _hoisted_5$2Q, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$2z, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$23, toDisplayString$1(_ctx.$t("videoSpeed.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$1F, toDisplayString$1(_ctx.$t("videoSpeed.done")), 1)) : unref(reverse) ? (openBlock(), createElementBlock("span", _hoisted_9$1u, toDisplayString$1(_ctx.$t("videoSpeed.reverseNote")), 1)) : (openBlock(), createElementBlock("span", _hoisted_10$1j, toDisplayString$1(_ctx.$t("videoSpeed.adjustThenRun")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$2z, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$22, toDisplayString$1(_ctx.$t("videoSpeed.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$1F, toDisplayString$1(_ctx.$t("videoSpeed.done")), 1)) : unref(reverse) ? (openBlock(), createElementBlock("span", _hoisted_9$1u, toDisplayString$1(_ctx.$t("videoSpeed.reverseNote")), 1)) : (openBlock(), createElementBlock("span", _hoisted_10$1j, toDisplayString$1(_ctx.$t("videoSpeed.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -150645,7 +150645,7 @@ const _hoisted_3$3n = ["title"];
 const _hoisted_4$2Z = ["title"];
 const _hoisted_5$2P = { class: "ctv:ml-auto ctv:text-[11px] ctv:font-mono ctv:font-bold ctv:text-primary-background" };
 const _hoisted_6$2y = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
-const _hoisted_7$22 = {
+const _hoisted_7$21 = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
@@ -150747,7 +150747,7 @@ const _sfc_main$3P = /* @__PURE__ */ defineComponent({
             createBaseVNode("span", _hoisted_5$2P, toDisplayString$1(unref(rotateDeg)) + "°", 1)
           ], 32),
           createBaseVNode("div", _hoisted_6$2y, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_7$22, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_8$1E, toDisplayString$1(_ctx.$t("videoRotate.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_9$1t, toDisplayString$1(_ctx.$t("videoRotate.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_10$1i, toDisplayString$1(_ctx.$t("videoRotate.adjustThenRun")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_7$21, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_8$1E, toDisplayString$1(_ctx.$t("videoRotate.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_9$1t, toDisplayString$1(_ctx.$t("videoRotate.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_10$1i, toDisplayString$1(_ctx.$t("videoRotate.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -150836,7 +150836,7 @@ const _hoisted_3$3l = ["value"];
 const _hoisted_4$2X = ["value"];
 const _hoisted_5$2N = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-[11px]" };
 const _hoisted_6$2w = { class: "ctv:flex-1 ctv:flex ctv:items-center ctv:gap-1 ctv:py-0.5 ctv:px-1 ctv:rounded ctv:bg-secondary-background ctv:border ctv:border-border-subtle" };
-const _hoisted_7$21 = { class: "ctv:shrink-0 ctv:text-2xs ctv:text-muted-foreground" };
+const _hoisted_7$20 = { class: "ctv:shrink-0 ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_8$1D = ["value"];
 const _hoisted_9$1s = { class: "ctv:flex-1 ctv:flex ctv:items-center ctv:gap-1 ctv:py-0.5 ctv:px-1 ctv:rounded ctv:bg-secondary-background ctv:border ctv:border-border-subtle" };
 const _hoisted_10$1h = { class: "ctv:shrink-0 ctv:text-2xs ctv:text-muted-foreground" };
@@ -150951,7 +150951,7 @@ const _sfc_main$3N = /* @__PURE__ */ defineComponent({
             ]),
             createBaseVNode("div", _hoisted_5$2N, [
               createBaseVNode("label", _hoisted_6$2w, [
-                createBaseVNode("span", _hoisted_7$21, toDisplayString$1(_ctx.$t("videoVolume.fadeIn")), 1),
+                createBaseVNode("span", _hoisted_7$20, toDisplayString$1(_ctx.$t("videoVolume.fadeIn")), 1),
                 createBaseVNode("input", {
                   type: "number",
                   min: "0",
@@ -151005,7 +151005,7 @@ const _hoisted_4$2W = {
 };
 const _hoisted_5$2M = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-[11px]" };
 const _hoisted_6$2v = ["onClick"];
-const _hoisted_7$20 = { class: "ctv:flex-1 ctv:flex ctv:items-center ctv:gap-1 ctv:py-0.5 ctv:px-1 ctv:rounded ctv:bg-secondary-background ctv:border ctv:border-border-subtle" };
+const _hoisted_7$1$ = { class: "ctv:flex-1 ctv:flex ctv:items-center ctv:gap-1 ctv:py-0.5 ctv:px-1 ctv:rounded ctv:bg-secondary-background ctv:border ctv:border-border-subtle" };
 const _hoisted_8$1C = { class: "ctv:shrink-0 ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_9$1r = ["value"];
 const _hoisted_10$1g = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
@@ -151100,7 +151100,7 @@ const _sfc_main$3M = /* @__PURE__ */ defineComponent({
                   onClick: ($event) => setMode(m)
                 }, toDisplayString$1(_ctx.$t(`videoMux.${m}`)), 11, _hoisted_6$2v);
               }), 64)),
-              createBaseVNode("label", _hoisted_7$20, [
+              createBaseVNode("label", _hoisted_7$1$, [
                 createBaseVNode("span", _hoisted_8$1C, toDisplayString$1(_ctx.$t("videoMux.offset")), 1),
                 createBaseVNode("input", {
                   type: "number",
@@ -151211,7 +151211,7 @@ const _hoisted_5$2L = {
   class: "ctv-mt-overlay"
 };
 const _hoisted_6$2u = { class: "ctv-mt-transport" };
-const _hoisted_7$1$ = ["disabled", "title"];
+const _hoisted_7$1_ = ["disabled", "title"];
 const _hoisted_8$1B = {
   key: 0,
   viewBox: "0 0 24 24",
@@ -151343,7 +151343,7 @@ const _sfc_main$3L = /* @__PURE__ */ defineComponent({
               ])])) : (openBlock(), createElementBlock("svg", _hoisted_9$1q, [..._cache2[17] || (_cache2[17] = [
                 createBaseVNode("path", { d: "M8 5.5v13l11-6.5z" }, null, -1)
               ])]))
-            ], 8, _hoisted_7$1$),
+            ], 8, _hoisted_7$1_),
             createBaseVNode("span", _hoisted_10$1f, toDisplayString$1(unref(formatTime)(unref(currentTime))) + " / " + toDisplayString$1(unref(formatTime)(unref(duration2))), 1),
             _cache2[18] || (_cache2[18] = createBaseVNode("div", { class: "ctv-mt-spacer" }, null, -1)),
             createBaseVNode("span", _hoisted_11$17, toDisplayString$1(_ctx.$t("videoFrames.marks", { n: unref(marks).length })), 1)
@@ -151530,7 +151530,7 @@ const _hoisted_3$3i = ["value"];
 const _hoisted_4$2U = { class: "ctv:flex-1 ctv:flex ctv:items-center ctv:gap-1 ctv:py-0.5 ctv:px-1 ctv:rounded ctv:bg-secondary-background ctv:border ctv:border-border-subtle" };
 const _hoisted_5$2K = ["value"];
 const _hoisted_6$2t = ["title"];
-const _hoisted_7$1_ = { class: "ctv:flex ctv:items-center ctv:gap-1" };
+const _hoisted_7$1Z = { class: "ctv:flex ctv:items-center ctv:gap-1" };
 const _hoisted_8$1A = ["disabled", "onClick"];
 const _hoisted_9$1p = ["disabled"];
 const _hoisted_10$1e = {
@@ -151639,7 +151639,7 @@ const _sfc_main$3K = /* @__PURE__ */ defineComponent({
                 }, null, 2)
               ], 10, _hoisted_6$2t)
             ]),
-            createBaseVNode("div", _hoisted_7$1_, [
+            createBaseVNode("div", _hoisted_7$1Z, [
               (openBlock(), createElementBlock(Fragment$1, null, renderList(PRESETS2, (p2) => {
                 return createBaseVNode("button", {
                   key: p2.label,
@@ -151736,7 +151736,7 @@ const _hoisted_4$2T = {
 };
 const _hoisted_5$2J = { class: "ctv:text-xs" };
 const _hoisted_6$2s = ["src"];
-const _hoisted_7$1Z = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_7$1Y = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_8$1z = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -151805,7 +151805,7 @@ const _sfc_main$3J = /* @__PURE__ */ defineComponent({
             }, null, 44, _hoisted_6$2s))
           ])
         ]),
-        createBaseVNode("div", _hoisted_7$1Z, [
+        createBaseVNode("div", _hoisted_7$1Y, [
           !sourceImageUrl.value ? (openBlock(), createElementBlock("span", _hoisted_8$1z, toDisplayString$1(_ctx.$t("imageCrop.noInputImage")), 1)) : unref(computing) ? (openBlock(), createElementBlock("span", _hoisted_9$1o, toDisplayString$1(_ctx.$t("rotate.applying")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_10$1d, toDisplayString$1(_ctx.$t("rotate.applied")), 1)) : (openBlock(), createElementBlock("span", _hoisted_11$15, toDisplayString$1(_ctx.$t("rotate.adjustToApply")), 1))
         ]),
         createBaseVNode("div", _hoisted_12$X, [
@@ -151852,7 +151852,7 @@ const _hoisted_4$2S = {
 };
 const _hoisted_5$2I = { class: "ctv:text-xs" };
 const _hoisted_6$2r = ["src"];
-const _hoisted_7$1Y = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5" };
+const _hoisted_7$1X = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5" };
 const _hoisted_8$1y = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -151919,7 +151919,7 @@ const _sfc_main$3I = /* @__PURE__ */ defineComponent({
             }, null, 44, _hoisted_6$2r))
           ])
         ]),
-        createBaseVNode("div", _hoisted_7$1Y, [
+        createBaseVNode("div", _hoisted_7$1X, [
           !sourceImageUrl.value ? (openBlock(), createElementBlock("span", _hoisted_8$1y, toDisplayString$1(_ctx.$t("imageCrop.noInputImage")), 1)) : unref(computing) ? (openBlock(), createElementBlock("span", _hoisted_9$1n, toDisplayString$1(_ctx.$t("mirror.applying")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_10$1c, toDisplayString$1(_ctx.$t("mirror.applied")), 1)) : (openBlock(), createElementBlock("span", _hoisted_11$14, toDisplayString$1(_ctx.$t("mirror.adjustToApply")), 1))
         ]),
         createBaseVNode("div", _hoisted_12$W, [
@@ -152764,7 +152764,7 @@ const _hoisted_5$2H = {
   class: "ctv:flex ctv:flex-col ctv:items-center ctv:justify-center ctv:gap-1.5 ctv:text-white/50"
 };
 const _hoisted_6$2q = { class: "ctv:text-xs" };
-const _hoisted_7$1X = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_7$1W = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_8$1x = {
   key: 0,
   class: "ctv:text-error-background"
@@ -152890,7 +152890,7 @@ const _sfc_main$3F = /* @__PURE__ */ defineComponent({
             ])
           ])
         ]),
-        createBaseVNode("div", _hoisted_7$1X, [
+        createBaseVNode("div", _hoisted_7$1W, [
           unref(renderError) ? (openBlock(), createElementBlock("span", _hoisted_8$1x, toDisplayString$1(unref(renderError)), 1)) : !sourceImageUrl.value ? (openBlock(), createElementBlock("span", _hoisted_9$1m, toDisplayString$1(_ctx.$t("colorGrade.noInputImage")), 1)) : unref(computing) ? (openBlock(), createElementBlock("span", _hoisted_10$1b, toDisplayString$1(_ctx.$t("colorGrade.applying")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_11$13, toDisplayString$1(_ctx.$t("colorGrade.applied")), 1)) : (openBlock(), createElementBlock("span", _hoisted_12$V, toDisplayString$1(_ctx.$t("colorGrade.adjustToApply")), 1))
         ]),
         unref(curveUniforms).length ? (openBlock(), createElementBlock("div", _hoisted_13$Q, [
@@ -155458,7 +155458,7 @@ const _hoisted_4$2P = {
 };
 const _hoisted_5$2G = { class: "ctv:flex ctv:flex-wrap ctv:gap-1.5 ctv:items-center" };
 const _hoisted_6$2p = ["disabled"];
-const _hoisted_7$1W = { key: 0 };
+const _hoisted_7$1V = { key: 0 };
 const _hoisted_8$1w = { key: 1 };
 const _hoisted_9$1l = ["title"];
 const _hoisted_10$1a = {
@@ -155555,7 +155555,7 @@ const _sfc_main$3E = /* @__PURE__ */ defineComponent({
               return (_a2 = fileInputEl.value) == null ? void 0 : _a2.click();
             })
           }, [
-            uploading.value ? (openBlock(), createElementBlock("span", _hoisted_7$1W, toDisplayString$1(_ctx.$t("panorama.uploading")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$1w, [
+            uploading.value ? (openBlock(), createElementBlock("span", _hoisted_7$1V, toDisplayString$1(_ctx.$t("panorama.uploading")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$1w, [
               _cache2[2] || (_cache2[2] = createBaseVNode("i", { class: "pi pi-upload" }, null, -1)),
               createTextVNode(" " + toDisplayString$1(_ctx.$t("panorama.upload")), 1)
             ]))
@@ -155813,7 +155813,7 @@ const _hoisted_3$3c = {
 const _hoisted_4$2O = { class: "ctv:text-xs ctv:text-center ctv:px-3" };
 const _hoisted_5$2F = { class: "ctv:flex ctv:items-center ctv:gap-2 ctv:flex-wrap" };
 const _hoisted_6$2o = { class: "ctv:flex ctv:items-center ctv:gap-1" };
-const _hoisted_7$1V = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_7$1U = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_8$1v = { class: "ctv-pano-select-wrap" };
 const _hoisted_9$1k = ["value"];
 const _hoisted_10$19 = { class: "ctv:flex ctv:items-center ctv:gap-1" };
@@ -155885,7 +155885,7 @@ const _sfc_main$3C = /* @__PURE__ */ defineComponent({
         ]),
         createBaseVNode("div", _hoisted_5$2F, [
           createBaseVNode("div", _hoisted_6$2o, [
-            createBaseVNode("span", _hoisted_7$1V, toDisplayString$1(_ctx.$t("panoramaView.aspect")), 1),
+            createBaseVNode("span", _hoisted_7$1U, toDisplayString$1(_ctx.$t("panoramaView.aspect")), 1),
             createBaseVNode("span", _hoisted_8$1v, [
               withDirectives(createBaseVNode("select", {
                 "onUpdate:modelValue": _cache2[0] || (_cache2[0] = ($event) => aspectRatio.value = $event),
@@ -156058,7 +156058,7 @@ const _hoisted_6$2n = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$1U = { class: "ctv:flex ctv:items-center ctv:gap-2 ctv:flex-wrap" };
+const _hoisted_7$1T = { class: "ctv:flex ctv:items-center ctv:gap-2 ctv:flex-wrap" };
 const _hoisted_8$1u = { class: "ctv:flex ctv:items-center ctv:gap-1" };
 const _hoisted_9$1j = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_10$18 = { class: "ctv-pano-select-wrap" };
@@ -156107,7 +156107,7 @@ const _sfc_main$3B = /* @__PURE__ */ defineComponent({
         createBaseVNode("div", _hoisted_2$3g, [
           !unref(panoramaUrl) ? (openBlock(), createElementBlock("span", _hoisted_3$3b, toDisplayString$1(_ctx.$t("panoramaView.connectPanorama")), 1)) : unref(capturing) ? (openBlock(), createElementBlock("span", _hoisted_4$2N, toDisplayString$1(_ctx.$t("panoramaView.capturingCount", { i: unref(captureProgress), n: viewCount2.value })), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_5$2E, toDisplayString$1(_ctx.$t("panoramaView.capturedN", { n: viewCount2.value })), 1)) : (openBlock(), createElementBlock("span", _hoisted_6$2n, toDisplayString$1(_ctx.$t("panoramaView.adjustCountToCapture")), 1))
         ]),
-        createBaseVNode("div", _hoisted_7$1U, [
+        createBaseVNode("div", _hoisted_7$1T, [
           createBaseVNode("div", _hoisted_8$1u, [
             createBaseVNode("span", _hoisted_9$1j, toDisplayString$1(_ctx.$t("panoramaView.aspect")), 1),
             createBaseVNode("span", _hoisted_10$18, [
@@ -156432,7 +156432,7 @@ const _hoisted_5$2C = {
   class: "ctv:py-5 ctv:px-1.5 ctv:text-center ctv:italic ctv:text-muted-foreground/60"
 };
 const _hoisted_6$2m = ["data-asset-id", "title", "onClick"];
-const _hoisted_7$1T = {
+const _hoisted_7$1S = {
   key: 0,
   class: "ctv:relative ctv:w-full ctv:aspect-square ctv:bg-black"
 };
@@ -156632,7 +156632,7 @@ const _sfc_main$3y = /* @__PURE__ */ defineComponent({
                   title: unref(assetTooltipOf)(item.asset),
                   onClick: ($event) => unref(toggleAsset)(item.asset)
                 }, [
-                  unref(mediaType) === "video" ? (openBlock(), createElementBlock("div", _hoisted_7$1T, [
+                  unref(mediaType) === "video" ? (openBlock(), createElementBlock("div", _hoisted_7$1S, [
                     createVNode(_sfc_main$53, {
                       src: item.asset.payload_url,
                       "thumb-max": unref(THUMB_CELL),
@@ -159023,7 +159023,7 @@ const _hoisted_4$2K = {
 };
 const _hoisted_5$2B = { class: "ctv:text-xs" };
 const _hoisted_6$2l = ["title"];
-const _hoisted_7$1S = ["title"];
+const _hoisted_7$1R = ["title"];
 const _hoisted_8$1s = { class: "ctv:flex ctv:flex-wrap ctv:items-center ctv:gap-1 ctv:text-2xs" };
 const _hoisted_9$1h = { class: "ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_10$16 = ["title", "onClick"];
@@ -159283,7 +159283,7 @@ const _sfc_main$3x = /* @__PURE__ */ defineComponent({
               onClick: _cache2[0] || (_cache2[0] = withModifiers(($event) => unref(openTagMenu)(unref(modelSrc), unref(nameFromUrl)(unref(modelSrc)), $event, "model"), ["stop"]))
             }, [..._cache2[20] || (_cache2[20] = [
               createBaseVNode("i", { class: "pi pi-tag" }, null, -1)
-            ])], 10, _hoisted_7$1S)
+            ])], 10, _hoisted_7$1R)
           ])) : createCommentVNode("", true)
         ]),
         unref(modelSrc) && unref(materialSlots).length ? (openBlock(), createElementBlock("div", {
@@ -159541,7 +159541,7 @@ const _hoisted_6$2k = {
   key: 0,
   class: "pi pi-check"
 };
-const _hoisted_7$1R = { class: "ctv:flex-1 ctv:truncate" };
+const _hoisted_7$1Q = { class: "ctv:flex-1 ctv:truncate" };
 const _hoisted_8$1r = {
   key: 0,
   class: "ctv:my-1 ctv:border-t ctv:border-border-subtle"
@@ -159624,7 +159624,7 @@ const _sfc_main$3w = /* @__PURE__ */ defineComponent({
                 createBaseVNode("span", _hoisted_5$2A, [
                   unref(tagMenuHas)(cat2.id) ? (openBlock(), createElementBlock("i", _hoisted_6$2k)) : createCommentVNode("", true)
                 ]),
-                createBaseVNode("span", _hoisted_7$1R, toDisplayString$1(cat2.name), 1)
+                createBaseVNode("span", _hoisted_7$1Q, toDisplayString$1(cat2.name), 1)
               ], 8, _hoisted_4$2J);
             }), 128)),
             unref(categories).length ? (openBlock(), createElementBlock("div", _hoisted_8$1r)) : createCommentVNode("", true),
@@ -159754,7 +159754,7 @@ const _hoisted_6$2j = {
   key: 4,
   class: "ctv-hover-reveal ctv:absolute ctv:top-1 ctv:right-1 ctv:z-10 ctv:flex ctv:gap-1"
 };
-const _hoisted_7$1Q = ["title"];
+const _hoisted_7$1P = ["title"];
 const _hoisted_8$1q = ["title"];
 const _hoisted_9$1f = ["title"];
 const _hoisted_10$15 = {
@@ -159875,7 +159875,7 @@ const _sfc_main$3v = /* @__PURE__ */ defineComponent({
               onClick: _cache2[2] || (_cache2[2] = withModifiers(($event) => unref(openLightbox)([{ url: unref(assetUrl2)(unref(resultUrl)) }]), ["stop"]))
             }, [..._cache2[9] || (_cache2[9] = [
               createBaseVNode("i", { class: "pi pi-window-maximize" }, null, -1)
-            ])], 8, _hoisted_7$1Q),
+            ])], 8, _hoisted_7$1P),
             createBaseVNode("button", {
               type: "button",
               class: normalizeClass(downloadBtnClass),
@@ -160228,7 +160228,7 @@ const _hoisted_5$2y = {
   class: "ctv-hover-reveal ctv:absolute ctv:top-1 ctv:right-1 ctv:z-10 ctv:flex ctv:gap-1"
 };
 const _hoisted_6$2i = ["title"];
-const _hoisted_7$1P = ["title"];
+const _hoisted_7$1O = ["title"];
 const _hoisted_8$1p = {
   key: 4,
   class: "ctv:absolute ctv:bottom-1 ctv:left-1 ctv:z-10 ctv:px-1.5 ctv:py-0.5 ctv:rounded-sm ctv:bg-black/60 ctv:text-3xs ctv:font-mono ctv:text-white/80 ctv:pointer-events-none"
@@ -160385,7 +160385,7 @@ const _sfc_main$3u = /* @__PURE__ */ defineComponent({
               }, ["stop"]))
             }, [..._cache2[9] || (_cache2[9] = [
               createBaseVNode("i", { class: "pi pi-tag" }, null, -1)
-            ])], 10, _hoisted_7$1P)
+            ])], 10, _hoisted_7$1O)
           ])) : createCommentVNode("", true),
           unref(statsLine) ? (openBlock(), createElementBlock("div", _hoisted_8$1p, toDisplayString$1(unref(statsLine)), 1)) : createCommentVNode("", true),
           unref(previewSrc) ? (openBlock(), createElementBlock("div", _hoisted_9$1e, [
@@ -160778,7 +160778,7 @@ const _hoisted_3$34 = { class: "ctv:absolute ctv:bottom-1 ctv:right-1 ctv:z-10 c
 const _hoisted_4$2G = ["onClick"];
 const _hoisted_5$2x = ["title"];
 const _hoisted_6$2h = ["checked", "onChange"];
-const _hoisted_7$1O = ["min", "max", "step", "value", "onInput"];
+const _hoisted_7$1N = ["min", "max", "step", "value", "onInput"];
 const _hoisted_8$1o = ["min", "max", "step", "value", "onChange"];
 const _hoisted_9$1d = { class: "ctv:shrink-0" };
 const _sfc_main$3s = /* @__PURE__ */ defineComponent({
@@ -160896,7 +160896,7 @@ const _sfc_main$3s = /* @__PURE__ */ defineComponent({
                   step: def2.step,
                   value: Number(unref(params2)[def2.key]),
                   onInput: ($event) => unref(setParam)(def2, Number($event.target.value))
-                }, null, 40, _hoisted_7$1O),
+                }, null, 40, _hoisted_7$1N),
                 createBaseVNode("input", {
                   type: "number",
                   class: "ctv-num-input ctv:w-12 ctv:shrink-0 ctv:py-0.5 ctv:px-1 ctv:text-right ctv:text-2xs ctv:tabular-nums ctv:rounded ctv:bg-secondary-background ctv:border ctv:border-border-subtle ctv:text-base-foreground",
@@ -161041,7 +161041,7 @@ const _hoisted_5$2w = {
   class: "ctv:flex ctv:items-center ctv:gap-1"
 };
 const _hoisted_6$2g = { class: "ctv:px-1.5 ctv:py-0.5 ctv:rounded-sm ctv:bg-black/60 ctv:text-3xs ctv:text-white/80" };
-const _hoisted_7$1N = ["disabled", "onClick"];
+const _hoisted_7$1M = ["disabled", "onClick"];
 const _hoisted_8$1n = {
   key: 2,
   class: "ctv:flex ctv:items-center ctv:gap-1"
@@ -161432,7 +161432,7 @@ const _sfc_main$3r = /* @__PURE__ */ defineComponent({
                   class: normalizeClass(chipClass2(activeTarget.value === tgt, !targetUrl(tgt))),
                   disabled: !targetUrl(tgt),
                   onClick: withModifiers(($event) => setTarget(tgt), ["stop"])
-                }, toDisplayString$1(_ctx.$t(`meshOps.target.${tgt}`)), 11, _hoisted_7$1N);
+                }, toDisplayString$1(_ctx.$t(`meshOps.target.${tgt}`)), 11, _hoisted_7$1M);
               }), 128))
             ])) : createCommentVNode("", true),
             !unref(viewingResult) ? (openBlock(), createElementBlock("div", _hoisted_8$1n, [
@@ -161856,7 +161856,7 @@ const _hoisted_3$32 = {
 const _hoisted_4$2E = { class: "ctv:text-xs" };
 const _hoisted_5$2v = ["src"];
 const _hoisted_6$2f = { class: "ctv:absolute ctv:inset-0 ctv:pointer-events-none" };
-const _hoisted_7$1M = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5" };
+const _hoisted_7$1L = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5" };
 const _hoisted_8$1m = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -161996,7 +161996,7 @@ const _sfc_main$3q = /* @__PURE__ */ defineComponent({
             ], 64))
           ])
         ], 512),
-        createBaseVNode("div", _hoisted_7$1M, [
+        createBaseVNode("div", _hoisted_7$1L, [
           !unref(sourceImageUrl) ? (openBlock(), createElementBlock("span", _hoisted_8$1m, toDisplayString$1(_ctx.$t("gridSplit.connectImage")), 1)) : unref(splitting) ? (openBlock(), createElementBlock("span", _hoisted_9$1b, toDisplayString$1(_ctx.$t("gridSplit.splitting", { n: unref(rows) * unref(cols) })), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_10$12, toDisplayString$1(_ctx.$t("gridSplit.done", { n: unref(rows) * unref(cols) })), 1)) : (openBlock(), createElementBlock("span", _hoisted_11$X, toDisplayString$1(_ctx.$t("gridSplit.pickGrid")), 1))
         ]),
         createBaseVNode("div", _hoisted_12$N, [
@@ -162372,7 +162372,7 @@ const _hoisted_5$2t = {
   class: "ctv:text-success-background"
 };
 const _hoisted_6$2d = { class: "ctv:flex ctv:gap-1" };
-const _hoisted_7$1L = ["onClick"];
+const _hoisted_7$1K = ["onClick"];
 const _hoisted_8$1l = { class: "ctv:flex ctv:gap-2" };
 const _hoisted_9$1a = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_10$11 = ["onClick"];
@@ -162435,7 +162435,7 @@ const _sfc_main$3o = /* @__PURE__ */ defineComponent({
               type: "button",
               class: normalizeClass(["ctv:flex-1 ctv:py-1 ctv:px-1.5 ctv:rounded ctv:text-xs ctv:cursor-pointer ctv:border", unref(layout) === l ? CHIP_ON : CHIP_OFF]),
               onClick: ($event) => layout.value = l
-            }, toDisplayString$1(_ctx.$t(`imageConcat.layout.${l}`)), 11, _hoisted_7$1L);
+            }, toDisplayString$1(_ctx.$t(`imageConcat.layout.${l}`)), 11, _hoisted_7$1K);
           }), 128))
         ]),
         createBaseVNode("div", _hoisted_8$1l, [
@@ -162795,7 +162795,7 @@ const _hoisted_4$2B = {
 };
 const _hoisted_5$2s = ["title", "onClick"];
 const _hoisted_6$2c = ["src", "alt"];
-const _hoisted_7$1K = { class: "ctv:absolute ctv:bottom-px ctv:left-0.5 ctv:text-3xs ctv:py-0 ctv:px-0.5 ctv:rounded-sm ctv:bg-black/70 ctv:text-white/90" };
+const _hoisted_7$1J = { class: "ctv:absolute ctv:bottom-px ctv:left-0.5 ctv:text-3xs ctv:py-0 ctv:px-0.5 ctv:rounded-sm ctv:bg-black/70 ctv:text-white/90" };
 const _hoisted_8$1k = { class: "ctv:shrink-0 ctv:overflow-x-auto ctv:overflow-y-hidden ctv:rounded-md ctv:border ctv:border-border-subtle ctv:bg-black" };
 const _hoisted_9$19 = { class: "ctv:relative ctv:h-4 ctv:border-b ctv:border-white/10" };
 const _hoisted_10$10 = { class: "ctv:text-[8px] ctv:text-white/40 ctv:ml-0.5" };
@@ -162890,7 +162890,7 @@ const _sfc_main$3n = /* @__PURE__ */ defineComponent({
                   alt: `#${i + 1}`,
                   class: "ctv:w-full ctv:h-full ctv:object-cover"
                 }, null, 8, _hoisted_6$2c),
-                createBaseVNode("span", _hoisted_7$1K, toDisplayString$1(i + 1), 1)
+                createBaseVNode("span", _hoisted_7$1J, toDisplayString$1(i + 1), 1)
               ], 8, _hoisted_5$2s);
             }), 128))
           ]))
@@ -163114,7 +163114,7 @@ const _hoisted_3$2Z = {
 const _hoisted_4$2A = ["onClick"];
 const _hoisted_5$2r = { class: "ctv:shrink-0 ctv:font-mono ctv:text-muted-foreground" };
 const _hoisted_6$2b = { class: "ctv:flex-1 ctv:truncate ctv:text-left" };
-const _hoisted_7$1J = {
+const _hoisted_7$1I = {
   key: 0,
   class: "ctv:py-1.5 ctv:px-2 ctv:italic ctv:text-muted-foreground ctv:whitespace-normal"
 };
@@ -163171,7 +163171,7 @@ const _sfc_main$3l = /* @__PURE__ */ defineComponent({
               }, toDisplayString$1(_ctx.$t("promptAssets.slotClaimed")), 1)) : createCommentVNode("", true)
             ], 10, _hoisted_4$2A);
           }), 128)),
-          __props.options.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_7$1J, toDisplayString$1(_ctx.$t("promptAssets.slotEmpty")), 1)) : createCommentVNode("", true)
+          __props.options.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_7$1I, toDisplayString$1(_ctx.$t("promptAssets.slotEmpty")), 1)) : createCommentVNode("", true)
         ], 64))
       ], 36);
     };
@@ -163793,7 +163793,7 @@ const _hoisted_5$2q = {
   class: "ctv:flex ctv:flex-wrap ctv:gap-1.5"
 };
 const _hoisted_6$2a = ["title", "onClick"];
-const _hoisted_7$1I = ["src"];
+const _hoisted_7$1H = ["src"];
 const _hoisted_8$1j = {
   key: 1,
   class: "ctv:flex ctv:items-center ctv:justify-center ctv:size-full ctv:text-muted-foreground"
@@ -164041,7 +164041,7 @@ const _sfc_main$3k = /* @__PURE__ */ defineComponent({
                 playsinline: "",
                 preload: "metadata",
                 class: "ctv:block ctv:size-full ctv:object-cover ctv:bg-black ctv:pointer-events-none"
-              }, null, 8, _hoisted_7$1I)) : entry2.kind === "audio" ? (openBlock(), createElementBlock("div", _hoisted_8$1j, [..._cache2[3] || (_cache2[3] = [
+              }, null, 8, _hoisted_7$1H)) : entry2.kind === "audio" ? (openBlock(), createElementBlock("div", _hoisted_8$1j, [..._cache2[3] || (_cache2[3] = [
                 createBaseVNode("i", { class: "pi pi-volume-up ctv:text-lg" }, null, -1)
               ])])) : (openBlock(), createElementBlock("img", {
                 key: 2,
@@ -164105,7 +164105,7 @@ const _hoisted_3$2X = ["onPointerdown"];
 const _hoisted_4$2y = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:pointer-events-none" };
 const _hoisted_5$2p = ["title"];
 const _hoisted_6$29 = { class: "ctv:text-3xs ctv:font-mono ctv:text-white/50" };
-const _hoisted_7$1H = { class: "ctv:text-3xs ctv:truncate ctv:text-white/80" };
+const _hoisted_7$1G = { class: "ctv:text-3xs ctv:truncate ctv:text-white/80" };
 const _hoisted_8$1i = { class: "ctv:text-2xs ctv:truncate ctv:text-white/60 ctv:pointer-events-none" };
 const _hoisted_9$17 = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:pointer-events-none" };
 const _hoisted_10$_ = { class: "ctv:text-3xs ctv:font-mono ctv:py-0 ctv:px-0.5 ctv:rounded-sm ctv:bg-black/60 ctv:text-white/90" };
@@ -164192,7 +164192,7 @@ const _sfc_main$3j = /* @__PURE__ */ defineComponent({
                     title: clip.transition
                   }, null, 8, _hoisted_5$2p)) : createCommentVNode("", true),
                   createBaseVNode("span", _hoisted_6$29, "#" + toDisplayString$1(idx + 1), 1),
-                  createBaseVNode("span", _hoisted_7$1H, toDisplayString$1(clip.workflow || _ctx.$t("director.workflowDefault")), 1)
+                  createBaseVNode("span", _hoisted_7$1G, toDisplayString$1(clip.workflow || _ctx.$t("director.workflowDefault")), 1)
                 ]),
                 createBaseVNode("div", _hoisted_8$1i, toDisplayString$1(clip.prompt || _ctx.$t("director.promptPlaceholder")), 1),
                 createBaseVNode("div", _hoisted_9$17, [
@@ -164506,7 +164506,7 @@ const _hoisted_3$2W = { class: "ctv:flex ctv:items-center ctv:gap-2" };
 const _hoisted_4$2x = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_5$2o = { class: "ctv:text-2xs ctv:font-mono ctv:text-muted-foreground" };
 const _hoisted_6$28 = ["disabled", "title"];
-const _hoisted_7$1G = ["title"];
+const _hoisted_7$1F = ["title"];
 const _hoisted_8$1h = ["value"];
 const _hoisted_9$16 = ["value"];
 const _hoisted_10$Z = {
@@ -164760,7 +164760,7 @@ const _sfc_main$3i = /* @__PURE__ */ defineComponent({
                 }, toDisplayString$1(_ctx.$t(`director.chainMode.${m}`)), 9, _hoisted_9$16);
               }), 128))
             ], 40, _hoisted_8$1h)
-          ], 8, _hoisted_7$1G)
+          ], 8, _hoisted_7$1F)
         ]),
         createVNode(DirectorTrack, {
           clips: unref(clips),
@@ -165132,7 +165132,7 @@ const _hoisted_3$2V = ["src"];
 const _hoisted_4$2w = ["onPointerdown"];
 const _hoisted_5$2n = { class: "ctv:flex ctv:flex-col ctv:gap-1" };
 const _hoisted_6$27 = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:flex-wrap" };
-const _hoisted_7$1F = { class: "ctv:text-3xs ctv:min-w-8 ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_7$1E = { class: "ctv:text-3xs ctv:min-w-8 ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_8$1g = ["value", "disabled", "onChange"];
 const _hoisted_9$15 = ["disabled"];
 const _hoisted_10$Y = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:flex-wrap" };
@@ -165223,7 +165223,7 @@ const _sfc_main$3h = /* @__PURE__ */ defineComponent({
                 key: `in-${side}`,
                 class: "ctv:flex ctv:items-center ctv:gap-[3px] ctv:py-0.5 ctv:px-1 ctv:rounded-sm ctv:bg-secondary-background ctv:border ctv:border-border-subtle"
               }, [
-                createBaseVNode("span", _hoisted_7$1F, toDisplayString$1(_ctx.$t(`outpaint.${side}`)), 1),
+                createBaseVNode("span", _hoisted_7$1E, toDisplayString$1(_ctx.$t(`outpaint.${side}`)), 1),
                 createBaseVNode("input", {
                   type: "number",
                   min: "0",
@@ -165520,7 +165520,7 @@ const _hoisted_5$2m = {
   class: "ctv:flex ctv:flex-col ctv:gap-1.5"
 };
 const _hoisted_6$26 = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:flex-wrap" };
-const _hoisted_7$1E = { class: "ctv:text-[13px] ctv:font-bold ctv:text-base-foreground" };
+const _hoisted_7$1D = { class: "ctv:text-[13px] ctv:font-bold ctv:text-base-foreground" };
 const _hoisted_8$1f = { class: "ctv:flex ctv:items-center ctv:gap-0.5 ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_9$14 = ["value", "onChange"];
 const _hoisted_10$X = {
@@ -165634,7 +165634,7 @@ const _sfc_main$3g = /* @__PURE__ */ defineComponent({
               class: "ctv:flex ctv:flex-col ctv:gap-1.5 ctv:p-2 ctv:rounded-md ctv:border ctv:border-border-subtle ctv:bg-base-foreground/5"
             }, [
               createBaseVNode("header", _hoisted_6$26, [
-                createBaseVNode("span", _hoisted_7$1E, "#" + toDisplayString$1(idx + 1), 1),
+                createBaseVNode("span", _hoisted_7$1D, "#" + toDisplayString$1(idx + 1), 1),
                 createBaseVNode("label", _hoisted_8$1f, [
                   createBaseVNode("input", {
                     type: "number",
@@ -166525,7 +166525,7 @@ const _hoisted_3$2S = { class: "ctv:shrink-0 ctv:text-3xs ctv:uppercase ctv:trac
 const _hoisted_4$2t = ["aria-pressed", "title"];
 const _hoisted_5$2k = { class: "ctv:w-20 ctv:shrink-0 ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_6$24 = { class: "ctv:flex ctv:items-center ctv:gap-2" };
-const _hoisted_7$1D = { class: "ctv:w-20 ctv:shrink-0 ctv:text-2xs ctv:text-muted-foreground" };
+const _hoisted_7$1C = { class: "ctv:w-20 ctv:shrink-0 ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_8$1e = { class: "ctv:text-2xs ctv:uppercase ctv:text-muted-foreground" };
 const _hoisted_9$13 = ["value", "onChange"];
 const _hoisted_10$W = { class: "ctv:flex ctv:items-center ctv:gap-2" };
@@ -166612,7 +166612,7 @@ const _sfc_main$3e = /* @__PURE__ */ defineComponent({
             ]);
           }), 128)),
           createBaseVNode("div", _hoisted_6$24, [
-            createBaseVNode("span", _hoisted_7$1D, toDisplayString$1(_ctx.$t("scene3d.presetOffset")), 1),
+            createBaseVNode("span", _hoisted_7$1C, toDisplayString$1(_ctx.$t("scene3d.presetOffset")), 1),
             (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(OFFSET_AXES), (axis2) => {
               return openBlock(), createElementBlock("label", {
                 key: axis2,
@@ -166722,7 +166722,7 @@ const _hoisted_3$2R = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
 const _hoisted_4$2s = { class: "ctv:flex ctv:flex-wrap ctv:items-center ctv:gap-x-3 ctv:gap-y-1.5" };
 const _hoisted_5$2j = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_6$23 = { class: "ctv:text-muted-foreground" };
-const _hoisted_7$1C = ["value"];
+const _hoisted_7$1B = ["value"];
 const _hoisted_8$1d = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_9$12 = { class: "ctv:text-muted-foreground" };
 const _hoisted_10$V = ["value"];
@@ -166785,7 +166785,7 @@ const _sfc_main$3d = /* @__PURE__ */ defineComponent({
               value: __props.character.animation.speed,
               class: normalizeClass(narrowFieldClass$1),
               onChange: _cache2[1] || (_cache2[1] = ($event) => onAnimationNumber("speed", $event))
-            }, null, 40, _hoisted_7$1C)
+            }, null, 40, _hoisted_7$1B)
           ]),
           createBaseVNode("label", _hoisted_8$1d, [
             createBaseVNode("span", _hoisted_9$12, toDisplayString$1(_ctx.$t("scene3d.startOffset")), 1),
@@ -166908,7 +166908,7 @@ const _hoisted_3$2Q = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
 const _hoisted_4$2r = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_5$2i = { class: "ctv:text-muted-foreground" };
 const _hoisted_6$22 = ["value"];
-const _hoisted_7$1B = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
+const _hoisted_7$1A = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_8$1c = { class: "ctv:text-muted-foreground" };
 const _hoisted_9$11 = ["value"];
 const _hoisted_10$U = {
@@ -166977,7 +166977,7 @@ const _sfc_main$3c = /* @__PURE__ */ defineComponent({
               (...args) => unref(onColorInput) && unref(onColorInput)(...args))
             }, null, 40, _hoisted_6$22)
           ]),
-          createBaseVNode("label", _hoisted_7$1B, [
+          createBaseVNode("label", _hoisted_7$1A, [
             createBaseVNode("span", _hoisted_8$1c, toDisplayString$1(_ctx.$t("scene3d.intensity")), 1),
             createBaseVNode("input", {
               type: "number",
@@ -167498,7 +167498,7 @@ const _hoisted_3$2P = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-1.5
 const _hoisted_4$2q = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
 const _hoisted_5$2h = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-1.5" };
 const _hoisted_6$21 = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
-const _hoisted_7$1A = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
+const _hoisted_7$1z = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_8$1b = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
 const _hoisted_9$10 = {
   key: 0,
@@ -167561,7 +167561,7 @@ const _sfc_main$3b = /* @__PURE__ */ defineComponent({
             }, null, 8, ["model-value"])
           ])
         ]),
-        createBaseVNode("label", _hoisted_7$1A, [
+        createBaseVNode("label", _hoisted_7$1z, [
           createBaseVNode("span", _hoisted_8$1b, toDisplayString$1(_ctx.$t("scene3d.channel")), 1),
           createVNode(_sfc_main$4M, {
             class: "ctv:flex-1 ctv:min-w-0",
@@ -167656,7 +167656,7 @@ const _hoisted_3$2N = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-1.5
 const _hoisted_4$2o = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
 const _hoisted_5$2f = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-1.5" };
 const _hoisted_6$1$ = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
-const _hoisted_7$1z = ["value", "placeholder"];
+const _hoisted_7$1y = ["value", "placeholder"];
 const _sfc_main$39 = /* @__PURE__ */ defineComponent({
   __name: "Scene3DPromptPanel",
   props: {
@@ -167704,7 +167704,7 @@ const _sfc_main$39 = /* @__PURE__ */ defineComponent({
           rows: "4",
           class: "ctv:w-full ctv:resize-y ctv:rounded-lg ctv:border-0 ctv:bg-secondary-background ctv:px-2 ctv:py-1.5 ctv:text-xs ctv:text-base-foreground ctv:outline-none ctv:[font-family:inherit]",
           onChange: onTextChange
-        }, null, 40, _hoisted_7$1z)
+        }, null, 40, _hoisted_7$1y)
       ]);
     };
   }
@@ -167751,7 +167751,7 @@ const _hoisted_3$2M = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
 const _hoisted_4$2n = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_5$2e = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
 const _hoisted_6$1_ = { class: "ctv:flex ctv:items-center ctv:gap-2" };
-const _hoisted_7$1y = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-1.5" };
+const _hoisted_7$1x = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-1.5" };
 const _hoisted_8$1a = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
 const _hoisted_9$$ = { class: "ctv:flex ctv:shrink-0 ctv:gap-1" };
 const _hoisted_10$S = ["disabled", "aria-label", "title"];
@@ -167796,7 +167796,7 @@ const _sfc_main$38 = /* @__PURE__ */ defineComponent({
           }, null, 8, ["model-value", "options"])
         ]),
         createBaseVNode("div", _hoisted_6$1_, [
-          createBaseVNode("label", _hoisted_7$1y, [
+          createBaseVNode("label", _hoisted_7$1x, [
             createBaseVNode("span", _hoisted_8$1a, toDisplayString$1(_ctx.$t("scene3d.shotDuration")), 1),
             createVNode(_sfc_main$4N, {
               class: "ctv:flex-1 ctv:min-w-0",
@@ -170025,7 +170025,7 @@ const _hoisted_3$2L = { class: "ctv:flex ctv:cursor-pointer ctv:items-center ctv
 const _hoisted_4$2m = { class: "ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_5$2d = { class: "ctv:flex ctv:cursor-pointer ctv:items-center ctv:gap-1.5" };
 const _hoisted_6$1Z = { class: "ctv:text-2xs ctv:text-muted-foreground" };
-const _hoisted_7$1x = {
+const _hoisted_7$1w = {
   key: 0,
   class: "ctv:flex ctv:cursor-pointer ctv:items-center ctv:gap-1.5"
 };
@@ -170181,7 +170181,7 @@ const _sfc_main$37 = /* @__PURE__ */ defineComponent({
               "onUpdate:modelValue": _cache2[12] || (_cache2[12] = (v) => unref(updateEnvironment)({ showRoom: v }))
             }, null, 8, ["model-value"])
           ]),
-          unref(state2).environment.showRoom ? (openBlock(), createElementBlock("label", _hoisted_7$1x, [
+          unref(state2).environment.showRoom ? (openBlock(), createElementBlock("label", _hoisted_7$1w, [
             createBaseVNode("span", _hoisted_8$19, toDisplayString$1(_ctx.$t("scene3d.floorOnly")), 1),
             createVNode(_sfc_main$4L, {
               "model-value": !!unref(state2).environment.floorOnly,
@@ -170502,7 +170502,7 @@ const _hoisted_3$2J = ["value"];
 const _hoisted_4$2k = { class: "ctv:flex-1" };
 const _hoisted_5$2c = ["aria-label"];
 const _hoisted_6$1Y = ["value"];
-const _hoisted_7$1w = { class: "ctv:flex-1" };
+const _hoisted_7$1v = { class: "ctv:flex-1" };
 const _hoisted_8$18 = ["aria-label"];
 const _hoisted_9$Z = ["value"];
 const _hoisted_10$Q = { class: "ctv:flex-1" };
@@ -170655,7 +170655,7 @@ const _sfc_main$35 = /* @__PURE__ */ defineComponent({
           createBaseVNode("div", {
             class: normalizeClass(groupHeaderClass)
           }, [
-            createBaseVNode("span", _hoisted_7$1w, toDisplayString$1(_ctx.$t("scene3d.addModel")), 1),
+            createBaseVNode("span", _hoisted_7$1v, toDisplayString$1(_ctx.$t("scene3d.addModel")), 1),
             unref(modelAssets).length > 0 ? (openBlock(), createElementBlock("select", {
               key: 0,
               value: "",
@@ -170954,7 +170954,7 @@ const _hoisted_3$2I = ["aria-label"];
 const _hoisted_4$2j = ["aria-label", "title"];
 const _hoisted_5$2b = { class: "ctv:min-w-14 ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_6$1X = { class: "ctv:flex ctv:w-full" };
-const _hoisted_7$1v = ["title", "onClick"];
+const _hoisted_7$1u = ["title", "onClick"];
 const _hoisted_8$17 = { class: "ctv:truncate" };
 const MAX_VISIBLE_ROWS = 4;
 const HEADER_HEIGHT = 22;
@@ -171109,7 +171109,7 @@ const _sfc_main$34 = /* @__PURE__ */ defineComponent({
                     style: normalizeStyle({ backgroundColor: entry2.color })
                   }, null, 4),
                   createBaseVNode("span", _hoisted_8$17, toDisplayString$1(entry2.label), 1)
-                ], 14, _hoisted_7$1v);
+                ], 14, _hoisted_7$1u);
               }), 128))
             ], 512)
           ], 4),
@@ -183144,7 +183144,7 @@ const _hoisted_3$2H = ["aria-pressed", "title", "disabled", "onClick"];
 const _hoisted_4$2i = ["disabled", "title"];
 const _hoisted_5$2a = ["disabled", "title"];
 const _hoisted_6$1W = ["disabled"];
-const _hoisted_7$1u = ["disabled", "title"];
+const _hoisted_7$1t = ["disabled", "title"];
 const _hoisted_8$16 = ["title", "aria-pressed"];
 const _hoisted_9$Y = ["title"];
 const _hoisted_10$P = { class: "ctv:flex ctv:min-h-0 ctv:flex-1 ctv:gap-1" };
@@ -183331,7 +183331,7 @@ const _sfc_main$33 = /* @__PURE__ */ defineComponent({
                 class: "ctv:size-3.5"
               })),
               createTextVNode(" " + toDisplayString$1(unref(recording) ? unref(recordingLabel) : _ctx.$t("scene3d.record")), 1)
-            ], 8, _hoisted_7$1u),
+            ], 8, _hoisted_7$1t),
             _cache2[17] || (_cache2[17] = createBaseVNode("div", { class: "ctv:flex-1" }, null, -1)),
             createBaseVNode("button", {
               type: "button",
@@ -185430,7 +185430,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-CiqgMUO9.mjs");
+const spark = () => import("./spark.module-KXy38Zlt.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192077,7 +192077,7 @@ const _sfc_main$30 = /* @__PURE__ */ defineComponent({
 const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-CWEt3bai.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-WwZOxnlJ.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -192732,7 +192732,7 @@ const _hoisted_6$1U = {
   key: 0,
   class: "ctv-mt ctv-mt-status ctv:opacity-70"
 };
-const _hoisted_7$1t = {
+const _hoisted_7$1s = {
   key: 1,
   class: "ctv-mt ctv-mt-status"
 };
@@ -192825,7 +192825,7 @@ const _sfc_main$2W = /* @__PURE__ */ defineComponent({
             createTextVNode(" · frames " + toDisplayString$1(scene2.value.frame_start) + "–" + toDisplayString$1(scene2.value.frame_end) + " @ " + toDisplayString$1(scene2.value.fps) + "fps ", 1)
           ], 64)) : createCommentVNode("", true),
           _cache2[4] || (_cache2[4] = createTextVNode(" · set in Blender ", -1))
-        ])) : !online.value ? (openBlock(), createElementBlock("div", _hoisted_7$1t, " Blender offline — launch blender-for-comfytv.bat ")) : createCommentVNode("", true),
+        ])) : !online.value ? (openBlock(), createElementBlock("div", _hoisted_7$1s, " Blender offline — launch blender-for-comfytv.bat ")) : createCommentVNode("", true),
         createVNode(StageCard, {
           state: __props.state,
           node: __props.node,
@@ -215637,7 +215637,7 @@ const _hoisted_3$2C = ["aria-pressed"];
 const _hoisted_4$2e = ["aria-pressed"];
 const _hoisted_5$26 = { class: "ctv:w-5 ctv:text-right ctv:font-mono" };
 const _hoisted_6$1T = { class: "ctv:w-7 ctv:text-right ctv:font-mono" };
-const _hoisted_7$1s = { class: "ctv:w-5 ctv:text-right ctv:font-mono" };
+const _hoisted_7$1r = { class: "ctv:w-5 ctv:text-right ctv:font-mono" };
 const _hoisted_8$15 = ["disabled"];
 const _hoisted_9$X = ["disabled"];
 const _hoisted_10$O = ["disabled"];
@@ -215763,7 +215763,7 @@ const _sfc_main$2Q = /* @__PURE__ */ defineComponent({
               { number: true }
             ]
           ]),
-          createBaseVNode("span", _hoisted_7$1s, toDisplayString$1(unref(editor).shapeTurns.value), 1)
+          createBaseVNode("span", _hoisted_7$1r, toDisplayString$1(unref(editor).shapeTurns.value), 1)
         ], 2)) : createCommentVNode("", true),
         !strokeOnlyShape.value ? (openBlock(), createElementBlock("label", {
           key: 6,
@@ -215839,7 +215839,7 @@ const _hoisted_3$2B = ["aria-pressed", "onClick"];
 const _hoisted_4$2d = { class: "ctv:whitespace-nowrap ctv:text-[10px] ctv:text-[#7a7a7a]" };
 const _hoisted_5$25 = ["disabled"];
 const _hoisted_6$1S = ["disabled"];
-const _hoisted_7$1r = ["disabled"];
+const _hoisted_7$1q = ["disabled"];
 const _hoisted_8$14 = ["disabled"];
 const _hoisted_9$W = ["title"];
 const _hoisted_10$N = ["value"];
@@ -216028,7 +216028,7 @@ const _sfc_main$2P = /* @__PURE__ */ defineComponent({
           }, [
             createVNode(unref(IconCheck$1), { class: "ctv:size-3.5" }),
             createTextVNode(" " + toDisplayString$1(_ctx.$t("pentrado.transformApply")), 1)
-          ], 10, _hoisted_7$1r),
+          ], 10, _hoisted_7$1q),
           createBaseVNode("button", {
             type: "button",
             class: normalizeClass(unref(actionBtnClass)),
@@ -216223,7 +216223,7 @@ const _hoisted_3$2A = { class: "ctv:relative ctv:size-7" };
 const _hoisted_4$2c = ["title"];
 const _hoisted_5$24 = ["title"];
 const _hoisted_6$1R = { class: "ctv:flex ctv:gap-0.5" };
-const _hoisted_7$1q = ["title"];
+const _hoisted_7$1p = ["title"];
 const _hoisted_8$13 = ["title"];
 const swatchClass = "ctv:size-4.5 ctv:cursor-pointer ctv:rounded-xs ctv:border ctv:border-[#161616] ctv:bg-transparent ctv:p-0";
 const miniColorBtnClass = "ctv:inline-flex ctv:size-4 ctv:items-center ctv:justify-center ctv:rounded ctv:border-0 ctv:bg-transparent ctv:text-[#9b9b9b] ctv:cursor-pointer ctv:hover:text-[#d6d6d6]";
@@ -216313,7 +216313,7 @@ const _sfc_main$2O = /* @__PURE__ */ defineComponent({
               onClick: _cache2[2] || (_cache2[2] = ($event) => unref(editor).swapColors())
             }, [
               createVNode(unref(IconArrowLeftRight), { class: "ctv:size-3" })
-            ], 8, _hoisted_7$1q),
+            ], 8, _hoisted_7$1p),
             createBaseVNode("button", {
               type: "button",
               class: normalizeClass(miniColorBtnClass),
@@ -216898,7 +216898,7 @@ const _hoisted_3$2x = {
 const _hoisted_4$2a = ["min", "max", "step", "value"];
 const _hoisted_5$22 = ["min", "max", "step", "value"];
 const _hoisted_6$1P = ["min", "max", "step", "value"];
-const _hoisted_7$1p = {
+const _hoisted_7$1o = {
   key: 2,
   class: "ctv:shrink-0 ctv:w-4 ctv:text-2xs ctv:text-muted-foreground"
 };
@@ -216987,7 +216987,7 @@ const _sfc_main$2K = /* @__PURE__ */ defineComponent({
           value: display.value,
           onChange: onNum
         }, null, 40, _hoisted_6$1P),
-        __props.unit ? (openBlock(), createElementBlock("span", _hoisted_7$1p, toDisplayString$1(__props.unit), 1)) : createCommentVNode("", true)
+        __props.unit ? (openBlock(), createElementBlock("span", _hoisted_7$1o, toDisplayString$1(__props.unit), 1)) : createCommentVNode("", true)
       ]);
     };
   }
@@ -217010,7 +217010,7 @@ const _hoisted_3$2w = {
 const _hoisted_4$29 = ["value", "onInput"];
 const _hoisted_5$21 = { class: "ctv:flex ctv:items-center ctv:gap-0.5 ctv:px-2 ctv:pt-1" };
 const _hoisted_6$1O = ["onClick"];
-const _hoisted_7$1o = { class: "ctv:px-2 ctv:pt-1" };
+const _hoisted_7$1n = { class: "ctv:px-2 ctv:pt-1" };
 const _sfc_main$2J = /* @__PURE__ */ defineComponent({
   __name: "AdjustmentPropsPanel",
   props: {
@@ -217140,7 +217140,7 @@ const _sfc_main$2J = /* @__PURE__ */ defineComponent({
               }, toDisplayString$1(_ctx.$t(`pentrado.curveCh_${ch.id}`)), 15, _hoisted_6$1O);
             }), 64))
           ]),
-          createBaseVNode("div", _hoisted_7$1o, [
+          createBaseVNode("div", _hoisted_7$1n, [
             createVNode(_sfc_main$2L, {
               "model-value": curvePoints.value,
               color: curveColor.value,
@@ -217161,7 +217161,7 @@ const _hoisted_6$1N = {
   value: "",
   selected: ""
 };
-const _hoisted_7$1n = ["label"];
+const _hoisted_7$1m = ["label"];
 const _hoisted_8$12 = ["value"];
 const _sfc_main$2I = /* @__PURE__ */ defineComponent({
   __name: "CanvasSizePanel",
@@ -217214,7 +217214,7 @@ const _sfc_main$2I = /* @__PURE__ */ defineComponent({
                     value: p2.id
                   }, toDisplayString$1(p2.label), 9, _hoisted_8$12);
                 }), 128))
-              ], 8, _hoisted_7$1n);
+              ], 8, _hoisted_7$1m);
             }), 128))
           ], 42, _hoisted_5$20)
         ])
@@ -217228,7 +217228,7 @@ const _hoisted_3$2u = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:px-2 c
 const _hoisted_4$27 = ["value"];
 const _hoisted_5$1$ = ["value"];
 const _hoisted_6$1M = ["value"];
-const _hoisted_7$1m = {
+const _hoisted_7$1l = {
   key: 0,
   class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:px-2 ctv:pt-1"
 };
@@ -217285,7 +217285,7 @@ const _sfc_main$2H = /* @__PURE__ */ defineComponent({
             }, null, 42, _hoisted_6$1M)
           ], 64))
         ]),
-        __props.active.fill.type === "linear" ? (openBlock(), createElementBlock("div", _hoisted_7$1m, [
+        __props.active.fill.type === "linear" ? (openBlock(), createElementBlock("div", _hoisted_7$1l, [
           createBaseVNode("span", {
             class: normalizeClass(unref(paramLabelClass$1))
           }, toDisplayString$1(_ctx.$t("pentrado.fillAngle")), 3),
@@ -217620,7 +217620,7 @@ const _hoisted_3$2s = ["title"];
 const _hoisted_4$25 = ["title"];
 const _hoisted_5$1Z = ["title"];
 const _hoisted_6$1K = ["title"];
-const _hoisted_7$1l = ["title"];
+const _hoisted_7$1k = ["title"];
 const _hoisted_8$10 = ["title"];
 const _hoisted_9$U = ["title"];
 const _hoisted_10$L = ["title"];
@@ -217693,7 +217693,7 @@ const _sfc_main$2F = /* @__PURE__ */ defineComponent({
           onClick: _cache2[5] || (_cache2[5] = ($event) => unref(editor).ungroupActiveLayer())
         }, [
           createVNode(unref(IconFolderMinus), { class: "ctv:size-3.5" })
-        ], 10, _hoisted_7$1l)) : createCommentVNode("", true),
+        ], 10, _hoisted_7$1k)) : createCommentVNode("", true),
         createBaseVNode("button", {
           type: "button",
           class: normalizeClass(unref(miniBtnClass$1)),
@@ -217870,7 +217870,7 @@ const _hoisted_3$2r = ["disabled", "title"];
 const _hoisted_4$24 = ["title"];
 const _hoisted_5$1Y = ["disabled"];
 const _hoisted_6$1J = { class: "ctv:relative" };
-const _hoisted_7$1k = ["disabled", "title"];
+const _hoisted_7$1j = ["disabled", "title"];
 const _hoisted_8$$ = ["onClick"];
 const _hoisted_9$T = ["title"];
 const _hoisted_10$K = ["title"];
@@ -217971,7 +217971,7 @@ const _sfc_main$2E = /* @__PURE__ */ defineComponent({
             }, ["stop"]))
           }, [
             createVNode(unref(IconWand), { class: "ctv:size-3.5" })
-          ], 42, _hoisted_7$1k),
+          ], 42, _hoisted_7$1j),
           filterMenuOpen.value ? (openBlock(), createElementBlock("div", {
             key: 0,
             class: normalizeClass(unref(menuPopupClass)),
@@ -218049,7 +218049,7 @@ const _hoisted_6$1I = {
   key: 1,
   class: "ctv:size-3"
 };
-const _hoisted_7$1j = ["disabled", "onClick"];
+const _hoisted_7$1i = ["disabled", "onClick"];
 const _hoisted_8$_ = ["disabled", "onClick"];
 const _hoisted_9$S = ["onClick"];
 const _hoisted_10$J = {
@@ -218146,7 +218146,7 @@ const _sfc_main$2D = /* @__PURE__ */ defineComponent({
                 onClick: ($event) => moveFxRow(fi, -1)
               }, [
                 createVNode(unref(IconChevronUp), { class: "ctv:size-3" })
-              ], 10, _hoisted_7$1j),
+              ], 10, _hoisted_7$1i),
               createBaseVNode("button", {
                 type: "button",
                 class: normalizeClass(unref(miniBtnClass$1)),
@@ -218438,7 +218438,7 @@ const _hoisted_3$2o = ["disabled", "value"];
 const _hoisted_4$21 = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:px-2 ctv:pt-1" };
 const _hoisted_5$1V = ["checked"];
 const _hoisted_6$1G = ["disabled", "value"];
-const _hoisted_7$1i = ["disabled", "value"];
+const _hoisted_7$1h = ["disabled", "value"];
 const _sfc_main$2A = /* @__PURE__ */ defineComponent({
   __name: "VectorPropsPanel",
   props: {
@@ -218496,7 +218496,7 @@ const _sfc_main$2A = /* @__PURE__ */ defineComponent({
             class: "ctv:flex-1 ctv:accent-[#1473e6] ctv:cursor-pointer ctv:disabled:opacity-30",
             value: ((_c = __props.active.stroke) == null ? void 0 : _c.width) ?? 4,
             onInput: _cache2[4] || (_cache2[4] = (e) => __props.panel.onVectorStrokeWidth(Number(e.target.value)))
-          }, null, 40, _hoisted_7$1i),
+          }, null, 40, _hoisted_7$1h),
           createBaseVNode("span", {
             class: normalizeClass(unref(paramValueClass))
           }, toDisplayString$1(((_d = __props.active.stroke) == null ? void 0 : _d.width) ?? 4), 3)
@@ -218511,7 +218511,7 @@ const _hoisted_3$2n = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:px-2 c
 const _hoisted_4$20 = ["value"];
 const _hoisted_5$1U = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:px-2 ctv:py-1 ctv:text-[10px] ctv:text-[#9b9b9b]" };
 const _hoisted_6$1F = ["disabled", "title"];
-const _hoisted_7$1h = ["disabled", "title"];
+const _hoisted_7$1g = ["disabled", "title"];
 const _hoisted_8$Z = ["disabled", "title"];
 const _hoisted_9$R = ["disabled", "title"];
 const _hoisted_10$I = {
@@ -218743,7 +218743,7 @@ const _sfc_main$2z = /* @__PURE__ */ defineComponent({
                   onClick: _cache2[8] || (_cache2[8] = ($event) => unref(active2) && unref(editor).toggleLock(unref(active2).id))
                 }, [
                   createVNode(unref(IconBrush), { class: "ctv:size-3.5" })
-                ], 10, _hoisted_7$1h),
+                ], 10, _hoisted_7$1g),
                 createBaseVNode("button", {
                   type: "button",
                   class: normalizeClass([unref(miniBtnClass$1), ((_f = unref(active2)) == null ? void 0 : _f.locks.position) ? "ctv:text-[#1473e6]" : ""]),
@@ -218924,7 +218924,7 @@ const _hoisted_3$2m = ["title"];
 const _hoisted_4$1$ = ["value", "placeholder"];
 const _hoisted_5$1T = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_6$1E = { class: "ctv:min-w-0 ctv:flex-1" };
-const _hoisted_7$1g = {
+const _hoisted_7$1f = {
   key: 0,
   class: "ctv:text-2xs ctv:text-red-400"
 };
@@ -219021,7 +219021,7 @@ const _sfc_main$2y = /* @__PURE__ */ defineComponent({
             }, null, 8, ["model-value", "options", "onUpdate:modelValue"])
           ])
         ]),
-        unref(fontFailed) ? (openBlock(), createElementBlock("div", _hoisted_7$1g, toDisplayString$1(_ctx.$t("pentrado.loadFontFailed")), 1)) : createCommentVNode("", true),
+        unref(fontFailed) ? (openBlock(), createElementBlock("div", _hoisted_7$1f, toDisplayString$1(_ctx.$t("pentrado.loadFontFailed")), 1)) : createCommentVNode("", true),
         createBaseVNode("div", _hoisted_8$Y, [
           createBaseVNode("span", {
             class: normalizeClass(labelClass)
@@ -221012,7 +221012,7 @@ const _hoisted_3$2k = ["title"];
 const _hoisted_4$1_ = ["value", "onInput"];
 const _hoisted_5$1S = ["title"];
 const _hoisted_6$1D = ["title"];
-const _hoisted_7$1f = ["title"];
+const _hoisted_7$1e = ["title"];
 const _hoisted_8$X = ["title"];
 const _hoisted_9$P = ["title"];
 const _hoisted_10$G = ["title"];
@@ -221352,7 +221352,7 @@ const _sfc_main$2v = /* @__PURE__ */ defineComponent({
             class: normalizeClass(unref(btn$5)(false)),
             title: _ctx.$t("poster.addTooltip"),
             onClick: _cache2[4] || (_cache2[4] = ($event) => addMenuOpen.value = !addMenuOpen.value)
-          }, "➕", 10, _hoisted_7$1f)) : createCommentVNode("", true),
+          }, "➕", 10, _hoisted_7$1e)) : createCommentVNode("", true),
           unref(ps).hasElements.value ? (openBlock(), createElementBlock("button", {
             key: 1,
             class: normalizeClass(unref(btn$5)(unref(ps).gridOn.value)),
@@ -221774,7 +221774,7 @@ const _hoisted_3$2j = { class: "ctv:text-sm ctv:font-bold ctv:font-mono ctv:text
 const _hoisted_4$1Z = { class: "ctv:text-muted-foreground" };
 const _hoisted_5$1R = { class: "ctv:ml-auto ctv:flex ctv:items-center ctv:gap-1 ctv:cursor-pointer ctv:text-muted-foreground" };
 const _hoisted_6$1C = ["checked", "disabled"];
-const _hoisted_7$1e = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:text-muted-foreground" };
+const _hoisted_7$1d = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:text-muted-foreground" };
 const _hoisted_8$W = ["value", "placeholder"];
 const _hoisted_9$O = ["title"];
 const _hoisted_10$F = { class: "ctv:opacity-60" };
@@ -221854,7 +221854,7 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
             createTextVNode(" " + toDisplayString$1(_ctx.$t("storyboardEditor.newShot")), 1)
           ])
         ]),
-        createBaseVNode("label", _hoisted_7$1e, [
+        createBaseVNode("label", _hoisted_7$1d, [
           createTextVNode(toDisplayString$1(_ctx.$t("storyboardEditor.duration")) + " ", 1),
           createBaseVNode("input", {
             type: "number",
@@ -221945,7 +221945,7 @@ const _hoisted_3$2i = { class: "ctv:font-semibold" };
 const _hoisted_4$1Y = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:ml-1" };
 const _hoisted_5$1Q = ["value"];
 const _hoisted_6$1B = ["disabled"];
-const _hoisted_7$1d = { key: 0 };
+const _hoisted_7$1c = { key: 0 };
 const _hoisted_8$V = ["disabled"];
 const _hoisted_9$N = { key: 0 };
 const _hoisted_10$E = ["disabled"];
@@ -222085,7 +222085,7 @@ const _sfc_main$2t = /* @__PURE__ */ defineComponent({
               return (_a2 = imagesInputEl.value) == null ? void 0 : _a2.click();
             })
           }, [
-            __props.sb.importingImages.value ? (openBlock(), createElementBlock("span", _hoisted_7$1d, "…")) : (openBlock(), createElementBlock(Fragment$1, { key: 1 }, [
+            __props.sb.importingImages.value ? (openBlock(), createElementBlock("span", _hoisted_7$1c, "…")) : (openBlock(), createElementBlock(Fragment$1, { key: 1 }, [
               createTextVNode(toDisplayString$1(_ctx.$t("storyboardEditor.importImages")), 1)
             ], 64))
           ], 8, _hoisted_6$1B),
@@ -223362,7 +223362,7 @@ const _hoisted_3$2h = ["title"];
 const _hoisted_4$1X = ["title"];
 const _hoisted_5$1P = ["title"];
 const _hoisted_6$1A = ["title"];
-const _hoisted_7$1c = ["title"];
+const _hoisted_7$1b = ["title"];
 const _hoisted_8$U = ["title"];
 const _hoisted_9$M = ["title"];
 const _hoisted_10$D = ["title"];
@@ -223635,7 +223635,7 @@ const _sfc_main$2s = /* @__PURE__ */ defineComponent({
                 onClick: _cache2[6] || (_cache2[6] = ($event) => unref(sb).onionNext.value = !unref(sb).onionNext.value)
               }, [..._cache2[26] || (_cache2[26] = [
                 createBaseVNode("i", { class: "pi pi-step-forward ctv:text-[11px]" }, null, -1)
-              ])], 10, _hoisted_7$1c),
+              ])], 10, _hoisted_7$1b),
               createBaseVNode("button", {
                 type: "button",
                 class: normalizeClass([toggleBtnClass, unref(sb).captions.value ? activeToggleClass : ""]),
@@ -224149,7 +224149,7 @@ const _hoisted_3$2g = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv
 const _hoisted_4$1W = ["onClick"];
 const _hoisted_5$1O = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:text-[11px]" };
 const _hoisted_6$1z = ["value"];
-const _hoisted_7$1b = ["value"];
+const _hoisted_7$1a = ["value"];
 const paramLabelClass = "ctv:w-20 ctv:shrink-0 ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground";
 const presetChipClass = "ctv:inline-flex ctv:items-center ctv:cursor-pointer ctv:[font-family:inherit] ctv:rounded-lg ctv:border ctv:border-border-subtle ctv:bg-secondary-background ctv:px-2 ctv:py-0.5 ctv:text-2xs ctv:text-muted-foreground ctv:transition-colors ctv:hover:bg-secondary-background-hover ctv:hover:text-base-foreground";
 const _sfc_main$2q = /* @__PURE__ */ defineComponent({
@@ -224236,7 +224236,7 @@ const _sfc_main$2q = /* @__PURE__ */ defineComponent({
               class: "ctv-num-input ctv:w-20 ctv:py-0.5 ctv:px-1 ctv:text-[11px] ctv:font-mono ctv:rounded ctv:bg-secondary-background ctv:border ctv:border-border-subtle ctv:text-base-foreground",
               value: unref(params2).color,
               onChange: _cache2[1] || (_cache2[1] = (e) => unref(setColor)(e.target.value))
-            }, null, 40, _hoisted_7$1b)
+            }, null, 40, _hoisted_7$1a)
           ]),
           (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(MATERIAL_SLIDERS), (s2) => {
             return openBlock(), createBlock(FxSlider$1, {
@@ -224976,7 +224976,7 @@ const _hoisted_6$1y = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$1a = {
+const _hoisted_7$19 = {
   key: 2,
   class: "ctv:text-success-background"
 };
@@ -225221,7 +225221,7 @@ const _sfc_main$2m = /* @__PURE__ */ defineComponent({
             ])
           ], 32),
           createBaseVNode("div", _hoisted_4$1T, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$1M, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_6$1y, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_7$1a, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$T, toDisplayString$1(_ctx.$t("fx.previewNote")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$1M, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_6$1y, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_7$19, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$T, toDisplayString$1(_ctx.$t("fx.previewNote")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -225549,7 +225549,7 @@ const _hoisted_6$1x = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$19 = {
+const _hoisted_7$18 = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -225656,7 +225656,7 @@ const _sfc_main$2j = /* @__PURE__ */ defineComponent({
             ])
           ], 32),
           createBaseVNode("div", _hoisted_3$2a, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1R, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1L, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1x, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$19, toDisplayString$1(_ctx.$t("fx.chainMode")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1R, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1L, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1x, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$18, toDisplayString$1(_ctx.$t("fx.chainMode")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -225712,7 +225712,7 @@ const _hoisted_3$29 = { class: "ctv:flex ctv:items-center ctv:gap-1" };
 const _hoisted_4$1Q = ["title"];
 const _hoisted_5$1K = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_6$1w = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
-const _hoisted_7$18 = {
+const _hoisted_7$17 = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
@@ -225862,7 +225862,7 @@ const _sfc_main$2i = /* @__PURE__ */ defineComponent({
             }, null, 8, ["modelValue"])
           ], 32),
           createBaseVNode("div", _hoisted_6$1w, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_7$18, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_8$S, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_9$L, toDisplayString$1(_ctx.$t("fx.done")), 1)) : lutUnsupported.value ? (openBlock(), createElementBlock("span", _hoisted_10$C, toDisplayString$1(_ctx.$t("fx.lutPreviewUnavailable")), 1)) : (openBlock(), createElementBlock("span", _hoisted_11$w, toDisplayString$1(_ctx.$t("fx.chainMode")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_7$17, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_8$S, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_9$L, toDisplayString$1(_ctx.$t("fx.done")), 1)) : lutUnsupported.value ? (openBlock(), createElementBlock("span", _hoisted_10$C, toDisplayString$1(_ctx.$t("fx.lutPreviewUnavailable")), 1)) : (openBlock(), createElementBlock("span", _hoisted_11$w, toDisplayString$1(_ctx.$t("fx.chainMode")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -226050,7 +226050,7 @@ const _hoisted_6$1v = {
   key: 1,
   class: "clip-preview-note is-stale"
 };
-const _hoisted_7$17 = {
+const _hoisted_7$16 = {
   key: 2,
   class: "clip-preview-note"
 };
@@ -226086,7 +226086,7 @@ const _sfc_main$2g = /* @__PURE__ */ defineComponent({
             ])])),
             createTextVNode(" " + toDisplayString$1(_ctx.$t("fxPreview.run")), 1)
           ], 8, _hoisted_2$29),
-          __props.preview.state.error ? (openBlock(), createElementBlock("span", _hoisted_5$1I, toDisplayString$1(_ctx.$t("fxPreview.failed")), 1)) : __props.preview.state.stale ? (openBlock(), createElementBlock("span", _hoisted_6$1v, toDisplayString$1(_ctx.$t("fxPreview.stale")), 1)) : __props.preview.state.url ? (openBlock(), createElementBlock("span", _hoisted_7$17, toDisplayString$1(_ctx.$t("fxPreview.window", { s: windowLabel.value })), 1)) : createCommentVNode("", true)
+          __props.preview.state.error ? (openBlock(), createElementBlock("span", _hoisted_5$1I, toDisplayString$1(_ctx.$t("fxPreview.failed")), 1)) : __props.preview.state.stale ? (openBlock(), createElementBlock("span", _hoisted_6$1v, toDisplayString$1(_ctx.$t("fxPreview.stale")), 1)) : __props.preview.state.url ? (openBlock(), createElementBlock("span", _hoisted_7$16, toDisplayString$1(_ctx.$t("fxPreview.window", { s: windowLabel.value })), 1)) : createCommentVNode("", true)
         ]),
         __props.preview.state.url ? (openBlock(), createElementBlock("div", _hoisted_8$R, [
           createVNode(VideoPlayerLite, {
@@ -226414,7 +226414,7 @@ const _hoisted_6$1u = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$16 = {
+const _hoisted_7$15 = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
@@ -226566,7 +226566,7 @@ const _sfc_main$2e = /* @__PURE__ */ defineComponent({
             }, null, 8, ["modelValue", "options"])
           ], 32),
           createBaseVNode("div", _hoisted_5$1G, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$1u, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$16, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$Q, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$K, toDisplayString$1(_ctx.$t("fx.previewNote")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$1u, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$15, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$Q, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$K, toDisplayString$1(_ctx.$t("fx.previewNote")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -227806,7 +227806,7 @@ const _hoisted_3$24 = ["src"];
 const _hoisted_4$1L = { class: "ctv:flex ctv:shrink-0 ctv:items-center ctv:gap-1.5 ctv:text-[11px]" };
 const _hoisted_5$1F = ["disabled", "title"];
 const _hoisted_6$1t = { class: "ctv:shrink-0 ctv:font-mono ctv:text-muted-foreground" };
-const _hoisted_7$15 = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_7$14 = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_8$P = ["onClick"];
 const _hoisted_9$J = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_10$B = { class: "ctv:text-3xs ctv:font-mono ctv:text-muted-foreground" };
@@ -228022,7 +228022,7 @@ const _sfc_main$2d = /* @__PURE__ */ defineComponent({
           onPointerup: _cache2[13] || (_cache2[13] = withModifiers(() => {
           }, ["stop"]))
         }, [
-          createBaseVNode("span", _hoisted_7$15, toDisplayString$1(_ctx.$t("fx.transition")), 1),
+          createBaseVNode("span", _hoisted_7$14, toDisplayString$1(_ctx.$t("fx.transition")), 1),
           createBaseVNode("div", {
             class: "ctv-scroll-thin ctv:h-56 ctv:shrink-0 ctv:overflow-y-auto ctv:flex ctv:flex-col ctv:gap-0.5",
             onWheel: _cache2[8] || (_cache2[8] = withModifiers(() => {
@@ -228107,7 +228107,7 @@ const _hoisted_3$23 = ["src"];
 const _hoisted_4$1K = ["src"];
 const _hoisted_5$1E = { class: "ctv:flex ctv:shrink-0 ctv:items-center ctv:gap-1.5 ctv:text-[11px]" };
 const _hoisted_6$1s = ["disabled", "title"];
-const _hoisted_7$14 = { class: "ctv:shrink-0 ctv:font-mono ctv:text-muted-foreground" };
+const _hoisted_7$13 = { class: "ctv:shrink-0 ctv:font-mono ctv:text-muted-foreground" };
 const _hoisted_8$O = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_9$I = {
   key: 1,
@@ -228309,7 +228309,7 @@ const _sfc_main$2c = /* @__PURE__ */ defineComponent({
                 style: normalizeStyle({ left: `${bandLeftPct.value}%`, width: `${bandWidthPct.value}%` })
               }, null, 4)
             ], 34),
-            createBaseVNode("span", _hoisted_7$14, toDisplayString$1(timelineTime.value) + " / " + toDisplayString$1(timelineTotal.value), 1)
+            createBaseVNode("span", _hoisted_7$13, toDisplayString$1(timelineTime.value) + " / " + toDisplayString$1(timelineTotal.value), 1)
           ])
         ], 32)) : (openBlock(), createElementBlock(Fragment$1, { key: 1 }, [
           createBaseVNode("div", {
@@ -228507,7 +228507,7 @@ const _hoisted_3$21 = ["src"];
 const _hoisted_4$1I = { class: "ctv:text-2xs ctv:text-center ctv:text-muted-foreground" };
 const _hoisted_5$1C = { class: "ctv:shrink-0 ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:opacity-60" };
 const _hoisted_6$1q = { class: "ctv:text-2xs ctv:text-muted-foreground" };
-const _hoisted_7$13 = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_7$12 = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_8$N = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -228670,7 +228670,7 @@ const _sfc_main$2a = /* @__PURE__ */ defineComponent({
             ], 32),
             createBaseVNode("div", _hoisted_6$1q, toDisplayString$1(_ctx.$t("fx.sceneClipPickHint")), 1)
           ], 32)) : createCommentVNode("", true),
-          createBaseVNode("div", _hoisted_7$13, [
+          createBaseVNode("div", _hoisted_7$12, [
             !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_8$N, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_9$H, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_10$z, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_11$t, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
@@ -228703,7 +228703,7 @@ const _hoisted_6$1p = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$12 = {
+const _hoisted_7$11 = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -228781,7 +228781,7 @@ const _sfc_main$29 = /* @__PURE__ */ defineComponent({
             }, null, 8, ["modelValue"])
           ], 32),
           createBaseVNode("div", _hoisted_3$20, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1H, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1B, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1p, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$12, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1H, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1B, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1p, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$11, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -229060,7 +229060,7 @@ const _hoisted_6$1o = {
   key: 4,
   class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide"
 };
-const _hoisted_7$11 = {
+const _hoisted_7$10 = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
@@ -229167,7 +229167,7 @@ const _sfc_main$26 = /* @__PURE__ */ defineComponent({
           class: "ctv:w-full ctv:rounded ctv:border ctv:border-border-subtle"
         }, null, 8, _hoisted_5$1y)) : createCommentVNode("", true),
         !unref(live) ? (openBlock(), createElementBlock("div", _hoisted_6$1o, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_7$11, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_8$M, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_9$G, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_10$y, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_7$10, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_8$M, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_9$G, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_10$y, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ])) : createCommentVNode("", true),
         createVNode(StageCard, {
           state: __props.state,
@@ -229788,7 +229788,7 @@ const _hoisted_3$1X = ["onClick"];
 const _hoisted_4$1C = { class: "ctv:w-14" };
 const _hoisted_5$1w = { class: "ctv:w-12 ctv:text-right" };
 const _hoisted_6$1m = { class: "ctv:w-12 ctv:text-right" };
-const _hoisted_7$10 = { class: "ctv:w-10 ctv:text-right" };
+const _hoisted_7$$ = { class: "ctv:w-10 ctv:text-right" };
 const _hoisted_8$L = ["onClick"];
 const _hoisted_9$F = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_10$x = {
@@ -229876,7 +229876,7 @@ const _sfc_main$22 = /* @__PURE__ */ defineComponent({
                 createBaseVNode("span", _hoisted_4$1C, toDisplayString$1(b.type), 1),
                 createBaseVNode("span", _hoisted_5$1w, toDisplayString$1(b.f >= 1e3 ? (b.f / 1e3).toFixed(1) + "k" : b.f) + "Hz", 1),
                 createBaseVNode("span", _hoisted_6$1m, toDisplayString$1(b.g >= 0 ? "+" : "") + toDisplayString$1(b.g.toFixed(1)) + "dB", 1),
-                createBaseVNode("span", _hoisted_7$10, "Q" + toDisplayString$1(b.q.toFixed(1)), 1),
+                createBaseVNode("span", _hoisted_7$$, "Q" + toDisplayString$1(b.q.toFixed(1)), 1),
                 createBaseVNode("button", {
                   type: "button",
                   class: "ctv:ml-auto ctv:cursor-pointer ctv:hover:text-destructive-background",
@@ -229909,7 +229909,7 @@ const _hoisted_3$1W = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs
 const _hoisted_4$1B = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer" };
 const _hoisted_5$1v = { class: "ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_6$1l = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
-const _hoisted_7$$ = {
+const _hoisted_7$_ = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
@@ -230089,7 +230089,7 @@ const _sfc_main$21 = /* @__PURE__ */ defineComponent({
           ], 64)) : createCommentVNode("", true)
         ], 32),
         createBaseVNode("div", _hoisted_6$1l, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_7$$, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_8$K, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_9$E, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_10$w, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_7$_, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_8$K, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_9$E, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_10$w, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -230118,7 +230118,7 @@ const _hoisted_6$1k = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$_ = {
+const _hoisted_7$Z = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -230209,7 +230209,7 @@ const _sfc_main$20 = /* @__PURE__ */ defineComponent({
           ], 64)) : createCommentVNode("", true)
         ], 32),
         createBaseVNode("div", _hoisted_3$1V, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1A, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1u, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1k, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$_, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1A, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1u, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1k, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$Z, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -230238,7 +230238,7 @@ const _hoisted_6$1j = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$Z = {
+const _hoisted_7$Y = {
   key: 2,
   class: "ctv:text-success-background"
 };
@@ -230337,7 +230337,7 @@ const _sfc_main$1$ = /* @__PURE__ */ defineComponent({
           ], 64)) : createCommentVNode("", true)
         ], 32),
         createBaseVNode("div", _hoisted_4$1z, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$1t, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_6$1j, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_7$Z, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$J, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$1t, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_6$1j, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_7$Y, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$J, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -230366,7 +230366,7 @@ const _hoisted_6$1i = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$Y = {
+const _hoisted_7$X = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -230588,7 +230588,7 @@ const _sfc_main$1_ = /* @__PURE__ */ defineComponent({
           ], 64)) : createCommentVNode("", true)
         ], 32),
         createBaseVNode("div", _hoisted_3$1T, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1y, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1s, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1i, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$Y, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1y, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1s, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1i, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$X, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -230617,7 +230617,7 @@ const _hoisted_6$1h = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$X = {
+const _hoisted_7$W = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -230784,7 +230784,7 @@ const _sfc_main$1Z = /* @__PURE__ */ defineComponent({
           }, null, 8, ["modelValue", "label"])) : createCommentVNode("", true)
         ], 32),
         createBaseVNode("div", _hoisted_3$1S, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1x, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1r, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1h, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$X, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1x, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1r, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1h, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$W, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -230813,7 +230813,7 @@ const _hoisted_5$1q = {
   class: "ctv:text-2xs ctv:text-muted-foreground"
 };
 const _hoisted_6$1g = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
-const _hoisted_7$W = {
+const _hoisted_7$V = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
@@ -230898,7 +230898,7 @@ const _sfc_main$1Y = /* @__PURE__ */ defineComponent({
           unref(mode) === "pitch_hq" || unref(mode) === "stretch_hq" ? (openBlock(), createElementBlock("div", _hoisted_5$1q, toDisplayString$1(_ctx.$t("afx.hqNote")), 1)) : createCommentVNode("", true)
         ], 32),
         createBaseVNode("div", _hoisted_6$1g, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_7$W, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_8$I, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_9$D, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_10$v, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_7$V, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_8$I, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_9$D, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_10$v, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -230927,7 +230927,7 @@ const _hoisted_6$1f = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$V = {
+const _hoisted_7$U = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -231127,7 +231127,7 @@ const _sfc_main$1X = /* @__PURE__ */ defineComponent({
           ], 64)) : createCommentVNode("", true)
         ], 32),
         createBaseVNode("div", _hoisted_3$1Q, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1v, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1p, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1f, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$V, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1v, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1p, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1f, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$U, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -231156,7 +231156,7 @@ const _hoisted_6$1e = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$U = {
+const _hoisted_7$T = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -231332,7 +231332,7 @@ const _sfc_main$1W = /* @__PURE__ */ defineComponent({
           }, null, 8, ["modelValue", "label"])) : createCommentVNode("", true)
         ], 32),
         createBaseVNode("div", _hoisted_3$1P, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1u, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1o, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1e, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$U, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1u, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1o, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$1e, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$T, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -231355,7 +231355,7 @@ const _hoisted_6$1d = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$T = {
+const _hoisted_7$S = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
@@ -231487,7 +231487,7 @@ const _sfc_main$1V = /* @__PURE__ */ defineComponent({
           ])
         ], 32),
         createBaseVNode("div", _hoisted_5$1n, [
-          !srcA.value || !srcB.value ? (openBlock(), createElementBlock("span", _hoisted_6$1d, toDisplayString$1(_ctx.$t("afx.needsTwoAudio")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$T, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$H, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$C, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !srcA.value || !srcB.value ? (openBlock(), createElementBlock("span", _hoisted_6$1d, toDisplayString$1(_ctx.$t("afx.needsTwoAudio")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$S, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$H, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$C, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -231567,7 +231567,7 @@ const _hoisted_3$1N = { class: "ctv:text-muted-foreground" };
 const _hoisted_4$1s = { class: "ctv:font-mono" };
 const _hoisted_5$1m = { class: "ctv:mt-1 ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_6$1c = { class: "ctv:text-muted-foreground" };
-const _hoisted_7$S = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_7$R = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_8$G = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -231685,7 +231685,7 @@ const _sfc_main$1U = /* @__PURE__ */ defineComponent({
             }), 128))
           ], 64)) : createCommentVNode("", true)
         ], 32)) : createCommentVNode("", true),
-        createBaseVNode("div", _hoisted_7$S, [
+        createBaseVNode("div", _hoisted_7$R, [
           !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_8$G, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_9$B, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_10$u, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_11$r, toDisplayString$1(_ctx.$t("afx.analyzeHint")), 1))
         ]),
         createVNode(StageCard, {
@@ -231709,7 +231709,7 @@ const _hoisted_3$1M = {
 const _hoisted_4$1r = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer" };
 const _hoisted_5$1l = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer" };
 const _hoisted_6$1b = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer" };
-const _hoisted_7$R = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer" };
+const _hoisted_7$Q = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer" };
 const _hoisted_8$F = {
   key: 0,
   class: "ctv-hover-host ctv:relative"
@@ -231852,7 +231852,7 @@ const _sfc_main$1T = /* @__PURE__ */ defineComponent({
               ]),
               createTextVNode(" " + toDisplayString$1(_ctx.$t("afx.clipMarks")), 1)
             ]),
-            createBaseVNode("label", _hoisted_7$R, [
+            createBaseVNode("label", _hoisted_7$Q, [
               withDirectives(createBaseVNode("input", {
                 type: "checkbox",
                 "onUpdate:modelValue": _cache2[7] || (_cache2[7] = ($event) => /* @__PURE__ */ isRef(dbAxis) ? dbAxis.value = $event : null),
@@ -231947,7 +231947,7 @@ const _hoisted_6$1a = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$Q = {
+const _hoisted_7$P = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
@@ -232061,7 +232061,7 @@ const _sfc_main$1S = /* @__PURE__ */ defineComponent({
           }, null, 8, ["modelValue"])
         ], 32),
         createBaseVNode("div", _hoisted_5$1k, [
-          !connected.value.length ? (openBlock(), createElementBlock("span", _hoisted_6$1a, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$Q, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$E, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$z, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !connected.value.length ? (openBlock(), createElementBlock("span", _hoisted_6$1a, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$P, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$E, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$z, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -232081,7 +232081,7 @@ const _hoisted_3$1K = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv
 const _hoisted_4$1p = ["placeholder"];
 const _hoisted_5$1j = { class: "ctv:text-muted-foreground ctv:truncate" };
 const _hoisted_6$19 = { class: "ctv:font-mono ctv:shrink-0" };
-const _hoisted_7$P = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_7$O = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_8$D = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -232232,7 +232232,7 @@ const _sfc_main$1R = /* @__PURE__ */ defineComponent({
             ]);
           }), 128))
         ], 32)) : createCommentVNode("", true),
-        createBaseVNode("div", _hoisted_7$P, [
+        createBaseVNode("div", _hoisted_7$O, [
           !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_8$D, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_9$y, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : files.value.length ? (openBlock(), createElementBlock("span", _hoisted_10$s, toDisplayString$1(files.value.length) + " " + toDisplayString$1(_ctx.$t("afx.filesOut")), 1)) : (openBlock(), createElementBlock("span", _hoisted_11$p, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
@@ -232261,7 +232261,7 @@ const _hoisted_5$1i = {
   fill: "currentColor"
 };
 const _hoisted_6$18 = { class: "ctv-mt-time" };
-const _hoisted_7$O = {
+const _hoisted_7$N = {
   key: 0,
   class: "ctv-mt-time ctv-mt-time--strong"
 };
@@ -232396,7 +232396,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
           ], 8, _hoisted_3$1J),
           createBaseVNode("span", _hoisted_6$18, toDisplayString$1(unref(formatTime)(unref(currentTime))) + " / " + toDisplayString$1(unref(formatTime)(unref(duration2))), 1),
           _cache2[23] || (_cache2[23] = createBaseVNode("div", { class: "ctv-mt-spacer" }, null, -1)),
-          isSplit.value ? (openBlock(), createElementBlock("span", _hoisted_7$O, [
+          isSplit.value ? (openBlock(), createElementBlock("span", _hoisted_7$N, [
             _cache2[21] || (_cache2[21] = createBaseVNode("span", { class: "ctv-mt-accent" }, "A", -1)),
             createTextVNode(" " + toDisplayString$1(unref(selStart).toFixed(1)) + "s · ", 1),
             _cache2[22] || (_cache2[22] = createBaseVNode("span", { class: "ctv-mt-amber" }, "B", -1)),
@@ -232689,7 +232689,7 @@ const _hoisted_6$15 = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$N = {
+const _hoisted_7$M = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -232774,7 +232774,7 @@ const _sfc_main$1N = /* @__PURE__ */ defineComponent({
           ])
         ], 32),
         createBaseVNode("div", _hoisted_3$1G, [
-          !srcUrl.value || !irUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1l, toDisplayString$1(_ctx.$t("afx.needsSrcAndIr")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1f, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$15, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$N, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !srcUrl.value || !irUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1l, toDisplayString$1(_ctx.$t("afx.needsSrcAndIr")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1f, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$15, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$M, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -232914,7 +232914,7 @@ const _hoisted_6$13 = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$M = {
+const _hoisted_7$L = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -233005,7 +233005,7 @@ const _sfc_main$1L = /* @__PURE__ */ defineComponent({
           }, null, 8, ["modelValue", "label"])
         ], 32),
         createBaseVNode("div", _hoisted_3$1E, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1j, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1d, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$13, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$M, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1j, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1d, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$13, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$L, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -233305,7 +233305,7 @@ const _hoisted_3$1C = ["src"];
 const _hoisted_4$1h = { class: "ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_5$1b = { class: "ctv:flex ctv:items-center ctv:gap-1" };
 const _hoisted_6$12 = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
-const _hoisted_7$L = ["label"];
+const _hoisted_7$K = ["label"];
 const _hoisted_8$B = ["value"];
 const _hoisted_9$w = {
   key: 0,
@@ -233475,7 +233475,7 @@ const _sfc_main$1J = /* @__PURE__ */ defineComponent({
                       value: op
                     }, toDisplayString$1(op), 9, _hoisted_8$B);
                   }), 128))
-                ], 8, _hoisted_7$L);
+                ], 8, _hoisted_7$K);
               }), 64))
             ], 512), [
               [vModelSelect, unref(operator)]
@@ -233573,7 +233573,7 @@ const _hoisted_6$11 = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$K = {
+const _hoisted_7$J = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -233796,7 +233796,7 @@ const _sfc_main$1I = /* @__PURE__ */ defineComponent({
             ])) : createCommentVNode("", true)
           ], 32),
           createBaseVNode("div", _hoisted_3$1B, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1g, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1a, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$11, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$K, toDisplayString$1(_ctx.$t(hasSideInputs.value ? "fx.adjustThenRun" : "fx.chainMode")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1g, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$1a, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$11, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$J, toDisplayString$1(_ctx.$t(hasSideInputs.value ? "fx.adjustThenRun" : "fx.chainMode")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -233938,7 +233938,7 @@ const _hoisted_6$10 = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$J = {
+const _hoisted_7$I = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
@@ -234031,7 +234031,7 @@ const _sfc_main$1H = /* @__PURE__ */ defineComponent({
           }, toDisplayString$1(_ctx.$t("fx.clearKeys")), 1)
         ], 32),
         createBaseVNode("div", _hoisted_5$19, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$10, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$J, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$A, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$v, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$10, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$I, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$A, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$v, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -234216,7 +234216,7 @@ const _hoisted_3$1z = ["src"];
 const _hoisted_4$1e = { class: "ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_5$18 = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_6$$ = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer" };
-const _hoisted_7$I = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer" };
+const _hoisted_7$H = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer" };
 const _hoisted_8$z = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_9$u = {
   key: 0,
@@ -234330,7 +234330,7 @@ const _sfc_main$1G = /* @__PURE__ */ defineComponent({
               ]),
               createTextVNode(" " + toDisplayString$1(_ctx.$t("fx.invert")), 1)
             ]),
-            createBaseVNode("label", _hoisted_7$I, [
+            createBaseVNode("label", _hoisted_7$H, [
               withDirectives(createBaseVNode("input", {
                 type: "checkbox",
                 "onUpdate:modelValue": _cache2[11] || (_cache2[11] = ($event) => /* @__PURE__ */ isRef(smooth) ? smooth.value = $event : null),
@@ -234494,7 +234494,7 @@ const _hoisted_6$_ = {
   key: 0,
   class: "ctv:text-2xs ctv:text-muted-foreground"
 };
-const _hoisted_7$H = { class: "ctv:text-2xs ctv:text-muted-foreground" };
+const _hoisted_7$G = { class: "ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_8$y = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_9$t = {
   key: 0,
@@ -234620,7 +234620,7 @@ const _sfc_main$1F = /* @__PURE__ */ defineComponent({
             max: tMax.value,
             step: 0.05
           }, null, 8, ["modelValue", "label", "max"]),
-          createBaseVNode("div", _hoisted_7$H, toDisplayString$1(_ctx.$t("fx.tEndAuto")), 1),
+          createBaseVNode("div", _hoisted_7$G, toDisplayString$1(_ctx.$t("fx.tEndAuto")), 1),
           createVNode(FxSlider$1, {
             modelValue: unref(pattern),
             "onUpdate:modelValue": _cache2[7] || (_cache2[7] = ($event) => /* @__PURE__ */ isRef(pattern) ? pattern.value = $event : null),
@@ -234968,7 +234968,7 @@ const _hoisted_3$1x = { class: "ctv:flex ctv:items-center ctv:gap-3 ctv:text-[11
 const _hoisted_4$1c = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_5$16 = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_6$Z = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
-const _hoisted_7$G = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_7$F = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_8$x = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_9$s = { class: "ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_10$n = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
@@ -235135,7 +235135,7 @@ const _sfc_main$1E = /* @__PURE__ */ defineComponent({
                 ])
               ]),
               createBaseVNode("label", _hoisted_6$Z, [
-                createBaseVNode("span", _hoisted_7$G, toDisplayString$1(_ctx.$t("fx.strokeLbl")), 1),
+                createBaseVNode("span", _hoisted_7$F, toDisplayString$1(_ctx.$t("fx.strokeLbl")), 1),
                 withDirectives(createBaseVNode("input", {
                   "onUpdate:modelValue": _cache2[4] || (_cache2[4] = ($event) => /* @__PURE__ */ isRef(strokeColor) ? strokeColor.value = $event : null),
                   type: "color",
@@ -235299,7 +235299,7 @@ const _hoisted_3$1w = ["value", "onChange"];
 const _hoisted_4$1b = ["onClick"];
 const _hoisted_5$15 = { class: "ctv:text-2xs ctv:text-muted-foreground ctv:tracking-wide" };
 const _hoisted_6$Y = { class: "ctv:flex ctv:flex-col ctv:gap-1" };
-const _hoisted_7$F = { class: "ctv:text-2xs ctv:text-muted-foreground ctv:tracking-wide ctv:cursor-pointer" };
+const _hoisted_7$E = { class: "ctv:text-2xs ctv:text-muted-foreground ctv:tracking-wide ctv:cursor-pointer" };
 const _hoisted_8$w = ["placeholder"];
 const _hoisted_9$r = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_10$m = { class: "ctv:flex ctv:items-center ctv:gap-3 ctv:text-[11px]" };
@@ -235456,7 +235456,7 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
             }, toDisplayString$1(_ctx.$t("fx.addCue")), 1),
             createBaseVNode("div", _hoisted_5$15, toDisplayString$1(unref(cues).length) + " " + toDisplayString$1(_ctx.$t("fx.cues")), 1),
             createBaseVNode("details", _hoisted_6$Y, [
-              createBaseVNode("summary", _hoisted_7$F, toDisplayString$1(_ctx.$t("fx.srtSource")), 1),
+              createBaseVNode("summary", _hoisted_7$E, toDisplayString$1(_ctx.$t("fx.srtSource")), 1),
               withDirectives(createBaseVNode("textarea", {
                 "onUpdate:modelValue": _cache2[2] || (_cache2[2] = ($event) => /* @__PURE__ */ isRef(subs2) ? subs2.value = $event : null),
                 rows: "6",
@@ -235585,7 +235585,7 @@ const _hoisted_6$X = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$E = {
+const _hoisted_7$D = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -235728,7 +235728,7 @@ const _sfc_main$1C = /* @__PURE__ */ defineComponent({
             unref(mode) === "speed" ? (openBlock(), createElementBlock("div", _hoisted_2$1x, " 0 = off · >0 = optical-flow pre-interpolation (slow) ")) : createCommentVNode("", true)
           ], 32),
           createBaseVNode("div", _hoisted_3$1v, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1a, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$14, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$X, toDisplayString$1(_ctx.$t("fx.done")), 1)) : unref(mode) === "speed" && unref(keys2).length === 0 ? (openBlock(), createElementBlock("span", _hoisted_7$E, "Add speed keyframes on the timeline")) : (openBlock(), createElementBlock("span", _hoisted_8$v, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$1a, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$14, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$X, toDisplayString$1(_ctx.$t("fx.done")), 1)) : unref(mode) === "speed" && unref(keys2).length === 0 ? (openBlock(), createElementBlock("span", _hoisted_7$D, "Add speed keyframes on the timeline")) : (openBlock(), createElementBlock("span", _hoisted_8$v, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -235825,7 +235825,7 @@ const _hoisted_3$1u = {
 const _hoisted_4$19 = ["src"];
 const _hoisted_5$13 = { class: "ctv:flex ctv:flex-col ctv:gap-0.5 ctv:shrink-0" };
 const _hoisted_6$W = ["disabled", "onClick"];
-const _hoisted_7$D = ["disabled", "onClick"];
+const _hoisted_7$C = ["disabled", "onClick"];
 const _hoisted_8$u = { class: "ctv:flex ctv:flex-col ctv:gap-0.5 ctv:flex-1 ctv:min-w-0" };
 const _hoisted_9$q = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-3xs ctv:text-muted-foreground" };
 const _hoisted_10$l = { class: "ctv:shrink-0" };
@@ -235930,7 +235930,7 @@ const _sfc_main$1B = /* @__PURE__ */ defineComponent({
                     onClick: ($event) => unref(moveRow)(idx, 1)
                   }, [..._cache2[5] || (_cache2[5] = [
                     createBaseVNode("i", { class: "pi pi-chevron-down ctv:text-[9px]" }, null, -1)
-                  ])], 8, _hoisted_7$D)
+                  ])], 8, _hoisted_7$C)
                 ]),
                 createBaseVNode("div", _hoisted_8$u, [
                   createBaseVNode("div", _hoisted_9$q, [
@@ -236296,7 +236296,7 @@ const _hoisted_5$11 = {
   class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:text-[11px]"
 };
 const _hoisted_6$U = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
-const _hoisted_7$C = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground" };
+const _hoisted_7$B = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_8$t = ["disabled"];
 const _hoisted_9$p = ["disabled"];
 const _hoisted_10$k = { class: "ctv:flex ctv:gap-1" };
@@ -236482,7 +236482,7 @@ const _sfc_main$1z = /* @__PURE__ */ defineComponent({
               [vModelText, unref(color)]
             ])
           ])) : createCommentVNode("", true),
-          createBaseVNode("div", _hoisted_7$C, [
+          createBaseVNode("div", _hoisted_7$B, [
             createBaseVNode("span", null, toDisplayString$1(unref(strokes).length) + " strokes", 1),
             createBaseVNode("button", {
               type: "button",
@@ -236557,7 +236557,7 @@ const _hoisted_6$T = {
   key: 3,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$B = {
+const _hoisted_7$A = {
   key: 4,
   class: "ctv:text-muted-foreground"
 };
@@ -236676,7 +236676,7 @@ const _sfc_main$1y = /* @__PURE__ */ defineComponent({
             }, null, 8, ["modelValue"])
           ], 32),
           createBaseVNode("div", _hoisted_2$1t, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_3$1r, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : !uvUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$16, "Wire a UV map (video or image)")) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$10, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$T, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$B, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_3$1r, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : !uvUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$16, "Wire a UV map (video or image)")) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$10, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$T, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$A, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -236707,7 +236707,7 @@ const _hoisted_6$S = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$A = {
+const _hoisted_7$z = {
   key: 2,
   class: "ctv:text-muted-foreground"
 };
@@ -236813,7 +236813,7 @@ const _sfc_main$1x = /* @__PURE__ */ defineComponent({
             ])
           ], 32),
           createBaseVNode("div", _hoisted_4$15, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$$, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : !maskUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$S, "Wire a first-frame mask (Split Part / SAM output works)")) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$A, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$s, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$o, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$$, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : !maskUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$S, "Wire a first-frame mask (Split Part / SAM output works)")) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$z, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$s, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$o, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -237414,7 +237414,7 @@ const _hoisted_6$P = {
   key: 1,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$z = {
+const _hoisted_7$y = {
   key: 2,
   class: "ctv:text-muted-foreground"
 };
@@ -237742,7 +237742,7 @@ const _sfc_main$1t = /* @__PURE__ */ defineComponent({
           ], 64)) : createCommentVNode("", true)
         ], 32),
         createBaseVNode("div", _hoisted_4$11, [
-          __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$X, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$P, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$z, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$X, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$P, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$y, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -237771,7 +237771,7 @@ const _hoisted_6$O = {
   key: 2,
   class: "ctv:flex ctv:items-center ctv:gap-2 ctv:text-2xs ctv:text-muted-foreground"
 };
-const _hoisted_7$y = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_7$x = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_8$r = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -238004,7 +238004,7 @@ const _sfc_main$1s = /* @__PURE__ */ defineComponent({
               options: OUTPUTS
             }, null, 8, ["modelValue"])
           ], 32),
-          createBaseVNode("div", _hoisted_7$y, [
+          createBaseVNode("div", _hoisted_7$x, [
             !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_8$r, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_9$n, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_10$j, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_11$g, toDisplayString$1(_ctx.$t(hasSideInputs.value ? "fx.adjustThenRun" : "fx.chainMode")), 1))
           ]),
           createVNode(StageCard, {
@@ -238639,7 +238639,7 @@ const _hoisted_6$K = {
   key: 3,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$x = {
+const _hoisted_7$w = {
   key: 4,
   class: "ctv:text-muted-foreground"
 };
@@ -238709,7 +238709,7 @@ const _sfc_main$1o = /* @__PURE__ */ defineComponent({
             ])
           ], 32),
           createBaseVNode("div", _hoisted_2$1j, [
-            !sourceAUrl.value || !sourceBUrl.value ? (openBlock(), createElementBlock("span", _hoisted_3$1h, "Wire video A and video B")) : !maskWired.value ? (openBlock(), createElementBlock("span", _hoisted_4$Y, "Wire a mask (matte video or image)")) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$S, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$K, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$x, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+            !sourceAUrl.value || !sourceBUrl.value ? (openBlock(), createElementBlock("span", _hoisted_3$1h, "Wire video A and video B")) : !maskWired.value ? (openBlock(), createElementBlock("span", _hoisted_4$Y, "Wire a mask (matte video or image)")) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$S, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$K, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$w, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -240852,7 +240852,7 @@ const _hoisted_6$J = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$w = {
+const _hoisted_7$v = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
@@ -241440,7 +241440,7 @@ const _sfc_main$18 = /* @__PURE__ */ defineComponent({
             }, null, 8, ["modelValue"])
           ], 32),
           createBaseVNode("div", _hoisted_5$N, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$J, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : hasMask.value ? (openBlock(), createElementBlock("span", _hoisted_7$w, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$q, toDisplayString$1(_ctx.$t("fx.chainMode")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$J, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : hasMask.value ? (openBlock(), createElementBlock("span", _hoisted_7$v, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$q, toDisplayString$1(_ctx.$t("fx.chainMode")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -241857,7 +241857,7 @@ const _hoisted_6$H = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$v = {
+const _hoisted_7$u = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -241968,7 +241968,7 @@ const _sfc_main$14 = /* @__PURE__ */ defineComponent({
           ])
         ], 32),
         createBaseVNode("div", _hoisted_3$Z, [
-          !srcMain.value || !srcSide.value ? (openBlock(), createElementBlock("span", _hoisted_4$P, toDisplayString$1(_ctx.$t("afx.needsTwoAudio")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$L, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$H, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$v, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !srcMain.value || !srcSide.value ? (openBlock(), createElementBlock("span", _hoisted_4$P, toDisplayString$1(_ctx.$t("afx.needsTwoAudio")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$L, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$H, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$u, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -241994,7 +241994,7 @@ const _hoisted_6$G = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$u = {
+const _hoisted_7$t = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
@@ -242150,7 +242150,7 @@ const _sfc_main$13 = /* @__PURE__ */ defineComponent({
           }, null, 8, ["modelValue", "options"])
         ], 32),
         createBaseVNode("div", _hoisted_5$K, [
-          !sourceImageUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$G, "Wire an image input")) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$u, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$p, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$m, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceImageUrl.value ? (openBlock(), createElementBlock("span", _hoisted_6$G, "Wire an image input")) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_7$t, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_8$p, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$m, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -242864,7 +242864,7 @@ const _hoisted_6$C = {
   key: 0,
   class: "ctv:shrink-0 ctv:py-px ctv:px-1.5 ctv:text-3xs ctv:tracking-wide ctv:rounded-sm ctv:bg-base-foreground/10 ctv:text-muted-foreground"
 };
-const _hoisted_7$t = ["title"];
+const _hoisted_7$s = ["title"];
 const sectionLabel = "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:opacity-60";
 const rowLabel = "ctv:text-3xs ctv:tracking-wide ctv:opacity-50";
 const _sfc_main$_ = /* @__PURE__ */ defineComponent({
@@ -242976,7 +242976,7 @@ const _sfc_main$_ = /* @__PURE__ */ defineComponent({
               key: 2,
               class: "ctv:text-3xs ctv:text-center ctv:text-muted-foreground ctv:tracking-wide ctv:truncate",
               title: unref(summary)
-            }, toDisplayString$1(unref(summary)), 9, _hoisted_7$t)) : createCommentVNode("", true),
+            }, toDisplayString$1(unref(summary)), 9, _hoisted_7$s)) : createCommentVNode("", true),
             createBaseVNode("div", {
               class: normalizeClass(sectionLabel)
             }, toDisplayString$1(_ctx.$t("fxChain.delivery")), 1),
@@ -243644,7 +243644,7 @@ const _hoisted_3$O = ["value"];
 const _hoisted_4$E = { class: "ctv:font-mono ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_5$C = { class: "ctv:flex ctv:items-center ctv:gap-3" };
 const _hoisted_6$z = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer" };
-const _hoisted_7$s = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_7$r = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_8$o = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -243831,7 +243831,7 @@ const _sfc_main$V = /* @__PURE__ */ defineComponent({
               enabled: !!sourceVideoUrl.value
             }, null, 8, ["preview", "enabled"])
           ], 32),
-          createBaseVNode("div", _hoisted_7$s, [
+          createBaseVNode("div", _hoisted_7$r, [
             !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_8$o, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : (openBlock(), createElementBlock("span", _hoisted_9$l, toDisplayString$1(_ctx.$t("fx.chainMode")), 1))
           ]),
           createVNode(StageCard, {
@@ -245234,7 +245234,7 @@ const _hoisted_6$x = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$r = {
+const _hoisted_7$q = {
   key: 2,
   class: "ctv:text-success-background"
 };
@@ -245330,7 +245330,7 @@ const _sfc_main$L = /* @__PURE__ */ defineComponent({
           ])
         ], 32),
         createBaseVNode("div", _hoisted_4$A, [
-          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$z, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_6$x, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_7$r, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$n, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$z, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_6$x, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_7$q, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$n, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -245359,7 +245359,7 @@ const _hoisted_6$w = {
   key: 1,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$q = {
+const _hoisted_7$p = {
   key: 2,
   class: "ctv:text-muted-foreground"
 };
@@ -245534,7 +245534,7 @@ const _sfc_main$K = /* @__PURE__ */ defineComponent({
           createBaseVNode("div", _hoisted_3$D, toDisplayString$1(_ctx.$t("fx.stmapGenHint")), 1)
         ], 32),
         createBaseVNode("div", _hoisted_4$z, [
-          __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$y, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$w, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$q, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$y, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$w, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$p, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -245560,7 +245560,7 @@ const _hoisted_6$v = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$p = {
+const _hoisted_7$o = {
   key: 2,
   class: "ctv:text-success-background"
 };
@@ -245608,7 +245608,7 @@ const _sfc_main$J = /* @__PURE__ */ defineComponent({
           ])
         ], 32),
         createBaseVNode("div", _hoisted_4$y, [
-          !sourceUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$x, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_6$v, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_7$p, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$m, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$x, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_6$v, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_7$o, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$m, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -245637,7 +245637,7 @@ const _hoisted_6$u = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$o = {
+const _hoisted_7$n = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -245705,7 +245705,7 @@ const _sfc_main$I = /* @__PURE__ */ defineComponent({
           createBaseVNode("div", _hoisted_2$D, toDisplayString$1(hasNoiseSample.value ? _ctx.$t("afx.nrProfileWired") : _ctx.$t("afx.nrProfileAuto")), 1)
         ], 32),
         createBaseVNode("div", _hoisted_3$B, [
-          !sourceUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$x, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$w, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$u, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$o, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceUrl.value ? (openBlock(), createElementBlock("span", _hoisted_4$x, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$w, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$u, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$n, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -245734,7 +245734,7 @@ const _hoisted_6$t = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_7$n = {
+const _hoisted_7$m = {
   key: 2,
   class: "ctv:text-success-background"
 };
@@ -245825,7 +245825,7 @@ const _sfc_main$H = /* @__PURE__ */ defineComponent({
           labelCount.value ? (openBlock(), createElementBlock("div", _hoisted_3$A, toDisplayString$1(labelCount.value) + " " + toDisplayString$1(unref(mode)), 1)) : createCommentVNode("", true)
         ], 32),
         createBaseVNode("div", _hoisted_4$w, [
-          !sourceUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$v, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_6$t, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_7$n, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$l, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !sourceUrl.value ? (openBlock(), createElementBlock("span", _hoisted_5$v, toDisplayString$1(_ctx.$t("fx.needsAudioOrVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_6$t, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_7$m, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_8$l, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -246078,7 +246078,7 @@ const _hoisted_5$u = {
   class: "ctv:absolute ctv:inset-x-0 ctv:bottom-0 ctv:bg-black/70 ctv:px-2 ctv:py-1 ctv:text-2xs ctv:text-red-300"
 };
 const _hoisted_6$s = ["placeholder", "disabled"];
-const _hoisted_7$m = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_7$l = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_8$k = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -246197,7 +246197,7 @@ const _sfc_main$G = /* @__PURE__ */ defineComponent({
           onPointerdown: _cache2[15] || (_cache2[15] = withModifiers(() => {
           }, ["stop"]))
         }, toDisplayString$1(hasTextInput.value ? _ctx.$t("music.scoreFromInput") : _ctx.$t("music.scoreHint")), 33),
-        createBaseVNode("div", _hoisted_7$m, [
+        createBaseVNode("div", _hoisted_7$l, [
           __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_8$k, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_9$k, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_10$i, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
@@ -246504,7 +246504,7 @@ const _hoisted_5$s = {
   class: "ctv:absolute ctv:inset-x-0 ctv:bottom-0 ctv:bg-black/70 ctv:px-2 ctv:py-1 ctv:text-2xs ctv:text-red-300"
 };
 const _hoisted_6$q = { class: "ctv:flex ctv:items-center ctv:gap-2" };
-const _hoisted_7$l = { value: "" };
+const _hoisted_7$k = { value: "" };
 const _hoisted_8$j = ["value"];
 const _hoisted_9$j = ["value"];
 const _hoisted_10$h = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
@@ -246702,7 +246702,7 @@ const _sfc_main$E = /* @__PURE__ */ defineComponent({
               "onUpdate:modelValue": _cache2[9] || (_cache2[9] = ($event) => /* @__PURE__ */ isRef(soundfont) ? soundfont.value = $event : null),
               class: "ctv:flex-1 ctv:rounded ctv:border ctv:border-border-subtle ctv:bg-secondary-background ctv:px-1.5 ctv:py-1 ctv:text-2xs ctv:text-base-foreground"
             }, [
-              createBaseVNode("option", _hoisted_7$l, toDisplayString$1(_ctx.$t("music.builtinSynth")), 1),
+              createBaseVNode("option", _hoisted_7$k, toDisplayString$1(_ctx.$t("music.builtinSynth")), 1),
               (openBlock(true), createElementBlock(Fragment$1, null, renderList(soundfonts.value, (f2) => {
                 return openBlock(), createElementBlock("option", {
                   key: f2,
@@ -247327,7 +247327,7 @@ const _hoisted_3$w = { class: "ctv:text-muted-foreground" };
 const _hoisted_4$s = { class: "ctv:text-muted-foreground" };
 const _hoisted_5$r = { class: "ctv:text-muted-foreground" };
 const _hoisted_6$p = ["value"];
-const _hoisted_7$k = ["value"];
+const _hoisted_7$j = ["value"];
 const _hoisted_8$i = { class: "ctv:text-muted-foreground" };
 const _hoisted_9$i = ["title"];
 const _hoisted_10$g = ["disabled"];
@@ -247939,7 +247939,7 @@ const _sfc_main$D = /* @__PURE__ */ defineComponent({
               return createBaseVNode("option", {
                 key: n,
                 value: n
-              }, toDisplayString$1(n), 9, _hoisted_7$k);
+              }, toDisplayString$1(n), 9, _hoisted_7$j);
             }), 64))
           ], 512), [
             [
@@ -248525,7 +248525,7 @@ const _hoisted_5$q = {
   class: "ctv:text-destructive-background"
 };
 const _hoisted_6$o = { class: "ctv:text-muted-foreground" };
-const _hoisted_7$j = ["onMouseenter"];
+const _hoisted_7$i = ["onMouseenter"];
 const _hoisted_8$h = ["onClick"];
 const _hoisted_9$h = ["title", "onClick"];
 const _hoisted_10$f = ["title", "onClick"];
@@ -249152,7 +249152,7 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
                   class: normalizeClass(["pi", "ctv:text-3xs", mutedCh.value.has(c2.ch) ? "pi-volume-off" : "pi-volume-up"])
                 }, null, 2)
               ], 10, _hoisted_10$f)
-            ], 42, _hoisted_7$j);
+            ], 42, _hoisted_7$i);
           }), 128)),
           createBaseVNode("button", {
             type: "button",
@@ -249453,7 +249453,7 @@ const _hoisted_6$m = {
   key: 1,
   class: "ctv:text-success-background"
 };
-const _hoisted_7$i = {
+const _hoisted_7$h = {
   key: 2,
   class: "ctv:text-muted-foreground"
 };
@@ -249590,7 +249590,7 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
           createBaseVNode("div", _hoisted_3$t, toDisplayString$1(_ctx.$t("music.chordHint")), 1)
         ], 32),
         createBaseVNode("div", _hoisted_4$p, [
-          __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$o, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$m, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$i, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_5$o, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$m, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$h, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -250149,7 +250149,7 @@ const _hoisted_6$k = {
   key: 0,
   value: "default"
 };
-const _hoisted_7$h = ["title"];
+const _hoisted_7$g = ["title"];
 const _hoisted_8$g = ["title"];
 const _hoisted_9$g = { class: "ctv:flex ctv:items-center ctv:justify-between ctv:text-2xs ctv:text-muted-foreground/60" };
 const _hoisted_10$e = { class: "ctv:font-mono ctv:break-all" };
@@ -250255,7 +250255,7 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
             onClick: onRefresh
           }, [..._cache2[1] || (_cache2[1] = [
             createBaseVNode("i", { class: "pi pi-refresh" }, null, -1)
-          ])], 10, _hoisted_7$h),
+          ])], 10, _hoisted_7$g),
           createBaseVNode("button", {
             class: normalizeClass(iconBtn2("primary")),
             type: "button",
@@ -250289,7 +250289,7 @@ const _hoisted_6$j = {
   key: 2,
   class: "ctv:absolute ctv:bottom-4 ctv:left-1/2 ctv:-translate-x-1/2 ctv:flex ctv:items-center ctv:gap-2 ctv:max-w-[70vw] ctv:py-1 ctv:px-3 ctv:rounded-full ctv:text-xs ctv:leading-none ctv:bg-black/55 ctv:text-white ctv:border ctv:border-white/20"
 };
-const _hoisted_7$g = {
+const _hoisted_7$f = {
   key: 0,
   class: "ctv:tabular-nums ctv:shrink-0"
 };
@@ -250423,7 +250423,7 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
             createBaseVNode("i", { class: "pi pi-chevron-right" }, null, -1)
           ])], 8, _hoisted_5$l)) : createCommentVNode("", true),
           unref(count2) > 1 || unref(current).label ? (openBlock(), createElementBlock("div", _hoisted_6$j, [
-            unref(count2) > 1 ? (openBlock(), createElementBlock("span", _hoisted_7$g, toDisplayString$1(unref(index2) + 1) + " / " + toDisplayString$1(unref(count2)), 1)) : createCommentVNode("", true),
+            unref(count2) > 1 ? (openBlock(), createElementBlock("span", _hoisted_7$f, toDisplayString$1(unref(index2) + 1) + " / " + toDisplayString$1(unref(count2)), 1)) : createCommentVNode("", true),
             unref(current).label ? (openBlock(), createElementBlock("span", _hoisted_8$f, toDisplayString$1(unref(current).label), 1)) : createCommentVNode("", true)
           ])) : createCommentVNode("", true),
           createBaseVNode("button", {
@@ -251333,7 +251333,7 @@ const _hoisted_3$n = {
 const _hoisted_4$l = ["value"];
 const _hoisted_5$k = ["value"];
 const _hoisted_6$i = ["placeholder"];
-const _hoisted_7$f = { class: "ctv:flex-1 ctv:min-h-0 ctv:max-h-[46vh] ctv:overflow-y-auto ctv:-mx-1 ctv:px-1" };
+const _hoisted_7$e = { class: "ctv:flex-1 ctv:min-h-0 ctv:max-h-[46vh] ctv:overflow-y-auto ctv:-mx-1 ctv:px-1" };
 const _hoisted_8$e = {
   key: 0,
   class: "ctv:text-xs ctv:text-muted-foreground ctv:py-6 ctv:text-center"
@@ -251434,7 +251434,7 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
         }, null, 8, _hoisted_6$i), [
           [vModelText, unref(filter)]
         ]),
-        createBaseVNode("div", _hoisted_7$f, [
+        createBaseVNode("div", _hoisted_7$e, [
           unref(loading2) ? (openBlock(), createElementBlock("p", _hoisted_8$e, toDisplayString$1(_ctx.$t("workflowLink.loading")), 1)) : unref(error2) ? (openBlock(), createElementBlock("p", _hoisted_9$e, toDisplayString$1(unref(error2)), 1)) : !unref(rows).length ? (openBlock(), createElementBlock("p", _hoisted_10$d, toDisplayString$1(_ctx.$t("workflowLink.empty")), 1)) : (openBlock(), createElementBlock("ul", _hoisted_11$b, [
             (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(rows), (row) => {
               return openBlock(), createElementBlock("li", {
@@ -254123,9 +254123,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-BMdw3o2c.mjs")).applyDirector(cmd);
+      return (await import("./host-CQ3Wlj9C.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-C-qaSq4x.mjs")).directorCode(cmd);
+      return (await import("./plugin-BOZA0tUv.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -254322,264 +254322,6 @@ function installWorkflowRegistrySync(app2) {
   });
   return true;
 }
-const RING_FADE_MS = 400;
-const I = (d, sw = 1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}">${d}</svg>`;
-const ICON_STOP = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>`;
-const RUN_BUTTON_HTML = `<span class="v2-run__up">${I(`<path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/>`, 2.4)}</span><span class="v2-run__stop">${ICON_STOP}</span>`;
-const ICON_GRIP = `<svg class="v2-grip" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="1.7"/><circle cx="16" cy="5" r="1.7"/><circle cx="8" cy="12" r="1.7"/><circle cx="16" cy="12" r="1.7"/><circle cx="8" cy="19" r="1.7"/><circle cx="16" cy="19" r="1.7"/></svg>`;
-function el$9(tag, cls, html) {
-  const e = document.createElement(tag);
-  e.className = cls;
-  if (html != null) e.innerHTML = html;
-  return e;
-}
-function growNodeHeight(node, delta) {
-  var _a2, _b2;
-  if (Math.abs(delta) <= 1) return;
-  node.setSize([node.size[0], node.size[1] + delta]);
-  (_b2 = (_a2 = app$1.graph) == null ? void 0 : _a2.setDirtyCanvas) == null ? void 0 : _b2.call(_a2, true, true);
-}
-function stopNativeAutoGrow(node) {
-  node.computeSize = () => [node.size[0], node.size[1]];
-}
-function bindCardHeight(node, opts) {
-  const anyNode = node;
-  const { card, flexible, min: min2 } = opts;
-  const laidOut = () => card.offsetHeight > 0;
-  const measurable = () => laidOut() && flexible.offsetHeight > 0;
-  const chromeOf = () => card.offsetHeight - flexible.offsetHeight;
-  let chrome2 = -1;
-  let applied = -1;
-  let wanted = 0;
-  let offset2 = 0;
-  let live = false;
-  const sample2 = () => {
-    chrome2 = chromeOf();
-    offset2 = card.offsetHeight - node.size[1];
-    wanted = Math.max(min2, flexible.offsetHeight);
-    applied = node.size[1];
-  };
-  const goLive = () => {
-    if (live || !measurable()) return;
-    live = true;
-    sample2();
-  };
-  const apply2 = () => {
-    var _a2, _b2;
-    goLive();
-    if (!live || !laidOut()) return;
-    chrome2 = chromeOf();
-    const h2 = chrome2 + wanted - offset2;
-    applied = h2;
-    if (Math.abs(h2 - node.size[1]) < 1) return;
-    node.setSize([node.size[0], h2]);
-    (_b2 = (_a2 = app$1.graph) == null ? void 0 : _a2.setDirtyCanvas) == null ? void 0 : _b2.call(_a2, true, true);
-  };
-  card.dataset.v2Height = "1";
-  card.addEventListener("pointerdown", goLive, { capture: true });
-  const prevConn = anyNode.onConnectionsChange;
-  anyNode.onConnectionsChange = function(...args) {
-    if (!anyNode.__comfytvRelinking) goLive();
-    return prevConn == null ? void 0 : prevConn.apply(this, args);
-  };
-  opts.scope.run(() => {
-    const onResize = () => {
-      if (!laidOut()) return;
-      if (!live) {
-        chrome2 = chromeOf();
-        return;
-      }
-      if (chromeOf() !== chrome2) apply2();
-      else if (measurable() && Math.abs(node.size[1] - applied) >= 1) sample2();
-    };
-    useResizeObserver(card, onResize);
-    useResizeObserver(flexible, onResize);
-  });
-  return apply2;
-}
-function bindPromptResize(node, promptAnchor, scope2) {
-  scope2.run(() => {
-    let last = -1;
-    useResizeObserver(promptAnchor, (entries2) => {
-      var _a2;
-      const h2 = ((_a2 = entries2[0]) == null ? void 0 : _a2.contentRect.height) ?? 0;
-      if (h2 <= 0) return;
-      if (last >= 0) {
-        const delta = h2 - last;
-        growNodeHeight(node, delta);
-      }
-      last = h2;
-    });
-  });
-}
-function hideNativeWidgets(node) {
-  for (const w of node.widgets ?? []) {
-    if (w.type === "v2") continue;
-    (w.options ?? (w.options = {})).hidden = true;
-    w.hidden = true;
-  }
-}
-function ensureMinSize(node, minW, minH) {
-  if (node.__comfytvConfigured) return;
-  const [w0, h0] = node.size;
-  node.setSize([Math.max(w0, minW), Math.max(h0, minH)]);
-}
-function createNodeScope(node) {
-  const scope2 = effectScope(true);
-  const anyNode = node;
-  const prev = anyNode.onRemoved;
-  anyNode.onRemoved = function(...args) {
-    scope2.stop();
-    prev == null ? void 0 : prev.apply(this, args);
-  };
-  return scope2;
-}
-function bindLivePreview(node, busy, state2) {
-  const img = el$9("img", "v2-preview__live");
-  img.alt = "";
-  busy.before(img);
-  const note = el$9("div", "v2-preview__note", t$1("v2.livePreviewLocalOnly"));
-  busy.append(note);
-  const servers2 = useServerStore();
-  watch(
-    () => [state2.livePreview, state2.running],
-    ([url, running]) => {
-      var _a2;
-      if (url) img.src = url;
-      else img.removeAttribute("src");
-      img.dataset.on = url ? "1" : "";
-      busy.dataset.live = url ? "1" : "";
-      note.hidden = !running || servers2.resolveSelection((_a2 = node.properties) == null ? void 0 : _a2.comfytv_server) == null;
-    },
-    { immediate: true }
-  );
-}
-function bindProgressRing(card, state2) {
-  let ring = null;
-  const remove2 = useTimeoutFn(() => {
-    ring == null ? void 0 : ring.remove();
-    ring = null;
-    delete card.dataset.v2Running;
-  }, RING_FADE_MS, { immediate: false });
-  watch(
-    () => {
-      var _a2, _b2;
-      return [state2.running, (_a2 = state2.progress) == null ? void 0 : _a2.value, (_b2 = state2.progress) == null ? void 0 : _b2.max];
-    },
-    ([running, v, m]) => {
-      if (!running) {
-        if (ring) {
-          ring.dataset.on = "";
-          remove2.start();
-        }
-        return;
-      }
-      remove2.stop();
-      if (!ring) {
-        ring = document.createElement("div");
-        ring.className = "v2-ring";
-        card.appendChild(ring);
-      }
-      card.dataset.v2Running = "1";
-      const value = Number(v) || 0;
-      const max2 = Number(m) || 0;
-      const p2 = max2 > 0 ? Math.min(1, Math.max(0, value / max2)) : 0;
-      ring.style.setProperty("--v2-p", p2.toFixed(4));
-      ring.dataset.on = "1";
-      ring.dataset.indeterminate = p2 <= 0 ? "1" : "";
-    },
-    { immediate: true }
-  );
-}
-const ICON_HD = I(`<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M7 9v6M7 12h3.4M10.4 9v6M14 9v6h1.8a3 3 0 000-6z"/>`);
-const ICON_EXPAND = I(`<path d="M9 4H5.5A1.5 1.5 0 004 5.5V9M15 4h3.5A1.5 1.5 0 0120 5.5V9M9 20H5.5A1.5 1.5 0 014 18.5V15M15 20h3.5a1.5 1.5 0 001.5-1.5V15"/><rect x="9" y="9" width="6" height="6" rx="1"/>`);
-const ICON_ANGLES = I(`<path d="M12 3a9 9 0 109 9"/><path d="M21 3l-4.5.5L21 8z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="3.4"/>`);
-const ICON_LIGHT$1 = I(`<path d="M12 2.5v3M4.9 4.9l2.1 2.1M2.5 12h3M19.1 4.9L17 7M21.5 12h-3"/><path d="M8.5 18a4.8 4.8 0 117 0v1.6a1 1 0 01-1 1h-5a1 1 0 01-1-1z"/>`);
-const ICON_REDRAW = I(`<path d="M4 20h4.5L20 8.5a2.1 2.1 0 00-3-3L5.5 17z"/><path d="M13.5 6.5l3 3"/>`);
-const ICON_ERASE$1 = I(`<path d="M7.5 20l-4-4a1.5 1.5 0 010-2.1l8.6-8.6a1.5 1.5 0 012.1 0l5.3 5.3a1.5 1.5 0 010 2.1L12.4 20z"/><path d="M7.5 20H20M6.2 10.6l7.2 7.2"/>`);
-const ICON_CUTOUT = I(`<circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.3L20 19M8.6 15.7L20 5M13.3 12.1l2.2 2"/>`);
-const ICON_GRID$1 = I(`<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>`);
-const ICON_PANORAMA = I(`<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 000 18M12 3a13.5 13.5 0 010 18"/>`);
-const ICON_CROP$1 = I(`<path d="M6 2.5V16a2 2 0 002 2h13.5M2.5 6H16a2 2 0 012 2v13.5"/>`);
-const ICON_DOWNLOAD = I(`<path d="M12 3.5V15M7 10.5l5 5 5-5M4 19.5h16"/>`);
-function isImageOutputKind(kind) {
-  return kind === "image" || kind === "image-batch" || kind === "image-picker";
-}
-function outputImageUrl(state2) {
-  var _a2;
-  const raw = String(state2.output ?? "");
-  if (!raw.trim().startsWith("{")) return raw;
-  let images = [];
-  try {
-    const parsed = JSON.parse(raw);
-    if (Array.isArray(parsed == null ? void 0 : parsed.images)) images = parsed.images;
-  } catch {
-  }
-  if (images.length === 0) return "";
-  const idx = Number(state2.pickedIndex);
-  const i = Number.isFinite(idx) && idx >= 1 ? Math.min(idx, images.length) : 1;
-  return String(((_a2 = images[i - 1]) == null ? void 0 : _a2.image_url) ?? "");
-}
-function downloadUrl(url) {
-  var _a2;
-  if (!url) return;
-  const a2 = document.createElement("a");
-  a2.href = app$1.api.apiURL(url.replace(/^\/api/, ""));
-  a2.download = decodeURIComponent(((_a2 = url.split("filename=")[1]) == null ? void 0 : _a2.split("&")[0]) || url.split("/").pop() || "output");
-  a2.click();
-}
-function buildToolbar(dispatch) {
-  const bar = el$9("div", "v2-toolbar");
-  const items = [
-    [ICON_HD, t$1("v2.toolbar.hd"), "edit:hd"],
-    [ICON_EXPAND, t$1("v2.toolbar.expand"), "edit:outpaint"],
-    [ICON_ANGLES, t$1("v2.toolbar.angles"), "multiangle"],
-    [ICON_LIGHT$1, t$1("v2.toolbar.relight"), "relight"],
-    [ICON_REDRAW, t$1("v2.toolbar.redraw"), "edit:inpaint"],
-    [ICON_ERASE$1, t$1("v2.toolbar.erase"), "edit:erase"],
-    [ICON_CUTOUT, t$1("v2.toolbar.cutout"), "edit:cutout"],
-    null,
-    [ICON_GRID$1, "", "edit:grid"],
-    [ICON_PANORAMA, "", "panorama"],
-    [ICON_CROP$1, "", "edit:crop"],
-    [ICON_DOWNLOAD, "", "download"]
-  ];
-  const titleKeyOf = {
-    "edit:grid": "v2.toolbar.grid",
-    "panorama": "v2.toolbar.panorama",
-    "edit:crop": "v2.toolbar.crop",
-    "download": "v2.toolbar.download"
-  };
-  for (const item of items) {
-    if (!item) {
-      bar.appendChild(el$9("div", "v2-toolbar__sep"));
-      continue;
-    }
-    const [icon2, text, actionId] = item;
-    const btn2 = el$9(
-      "div",
-      text ? "v2-toolbar__btn" : "v2-toolbar__btn v2-toolbar__btn--icononly",
-      text ? `${icon2}<span>${text}</span>` : icon2
-    );
-    if (!text && titleKeyOf[actionId]) btn2.title = t$1(titleKeyOf[actionId]);
-    btn2.addEventListener("pointerdown", (e) => e.stopPropagation());
-    btn2.addEventListener("click", (e) => {
-      e.stopPropagation();
-      dispatch(actionId);
-    });
-    bar.appendChild(btn2);
-  }
-  return bar;
-}
-function attachImageToolbar(card, kind, state2, onAction) {
-  if (!isImageOutputKind(kind)) return null;
-  const bar = buildToolbar((actionId) => {
-    if (actionId === "download") downloadUrl(outputImageUrl(state2));
-    else onAction(actionId);
-  });
-  card.appendChild(bar);
-  return bar;
-}
 let seq = 0;
 const pendingByCard = /* @__PURE__ */ new Map();
 const VISIBLE_MARGIN = "256px";
@@ -254643,1350 +254385,195 @@ function createIslandGroup() {
   };
   return group;
 }
-const _hoisted_1$o = ["title", "onClick"];
-const _hoisted_2$n = ["title", "onClick"];
-const _hoisted_3$l = ["title"];
-const _hoisted_4$k = ["title"];
-const _hoisted_5$j = { class: "v2-vtb__menu" };
-const _hoisted_6$h = ["title", "onClick"];
-const _sfc_main$r = /* @__PURE__ */ defineComponent({
-  __name: "MediaToolbarV2",
-  props: {
-    state: {},
-    flavor: {},
-    onAction: { type: Function }
-  },
-  setup(__props) {
-    const { t: t2 } = useI18n();
-    const props = __props;
-    const SETS = {
-      video: {
-        category: "videoChange",
-        presets: VIDEO_CHANGE_PRESETS,
-        text: ["extend", "clip", "split", "speed", "interpolate", "stabilize", "fx-chain"],
-        icons: ["extract-frame", "concat", "demux"]
-      },
-      vfx: {
-        category: "videoChange",
-        presets: VIDEO_CHANGE_PRESETS,
-        text: ["color", "curves", "lut", "keyer", "glow", "blur-sharpen", "fx-chain"],
-        icons: ["scopes", "matte-monitor", "extract-frame"]
-      },
-      audio: {
-        category: "audioChange",
-        presets: AUDIO_CHANGE_PRESETS,
-        text: ["clip", "split", "dynamics", "eq", "denoise", "muse-reverb", "stem-split"],
-        icons: ["mix", "visualize", "analyze"]
-      }
-    };
-    const set = computed(() => SETS[props.flavor]);
-    function item(id) {
-      if (id === "extend") {
-        return {
-          action: "extend",
-          icon: "pi pi-arrow-right",
-          label: t2(actionLabelKey("video", "extend")),
-          tooltip: t2(actionTooltipKey("video", "extend"))
-        };
-      }
-      const p2 = set.value.presets.find((x) => x.id === id);
-      if (!p2) return null;
-      return {
-        action: `change:${p2.id}`,
-        icon: p2.icon,
-        label: t2(presetLabelKey(set.value.category, p2.id)),
-        tooltip: t2(presetTooltipKey(set.value.category, p2.id))
-      };
-    }
-    const textItems = computed(() => set.value.text.map(item).filter((x) => !!x));
-    const iconItems = computed(() => set.value.icons.map(item).filter((x) => !!x));
-    const moreOpen = /* @__PURE__ */ ref(false);
-    function fire(id) {
-      props.onAction(id);
-    }
-    function fireFromMenu(id) {
-      moreOpen.value = false;
-      props.onAction(id);
-    }
-    return (_ctx, _cache2) => {
-      return openBlock(), createElementBlock(Fragment$1, null, [
-        (openBlock(true), createElementBlock(Fragment$1, null, renderList(textItems.value, (item2) => {
-          return openBlock(), createElementBlock("button", {
-            key: item2.action,
-            type: "button",
-            class: "v2-toolbar__btn",
-            title: item2.tooltip,
-            onPointerdown: _cache2[0] || (_cache2[0] = withModifiers(() => {
-            }, ["stop"])),
-            onClick: withModifiers(($event) => fire(item2.action), ["stop"])
-          }, [
-            createVNode(_sfc_main$4i, {
-              name: item2.icon,
-              class: "v2-vtb__icon"
-            }, null, 8, ["name"]),
-            createBaseVNode("span", null, toDisplayString$1(item2.label), 1)
-          ], 40, _hoisted_1$o);
-        }), 128)),
-        _cache2[8] || (_cache2[8] = createBaseVNode("div", { class: "v2-toolbar__sep" }, null, -1)),
-        (openBlock(true), createElementBlock(Fragment$1, null, renderList(iconItems.value, (item2) => {
-          return openBlock(), createElementBlock("button", {
-            key: item2.action,
-            type: "button",
-            class: "v2-toolbar__btn v2-toolbar__btn--icononly",
-            title: item2.tooltip,
-            onPointerdown: _cache2[1] || (_cache2[1] = withModifiers(() => {
-            }, ["stop"])),
-            onClick: withModifiers(($event) => fire(item2.action), ["stop"])
-          }, [
-            createVNode(_sfc_main$4i, {
-              name: item2.icon,
-              class: "v2-vtb__icon"
-            }, null, 8, ["name"])
-          ], 40, _hoisted_2$n);
-        }), 128)),
-        createBaseVNode("button", {
-          type: "button",
-          class: "v2-toolbar__btn v2-toolbar__btn--icononly",
-          title: unref(t2)("stage.action.download"),
-          onPointerdown: _cache2[2] || (_cache2[2] = withModifiers(() => {
-          }, ["stop"])),
-          onClick: _cache2[3] || (_cache2[3] = withModifiers(($event) => unref(downloadUrl)(String(__props.state.output ?? "")), ["stop"]))
-        }, [..._cache2[6] || (_cache2[6] = [
-          createBaseVNode("svg", {
-            viewBox: "0 0 24 24",
-            fill: "none",
-            stroke: "currentColor",
-            "stroke-width": "1.7"
-          }, [
-            createBaseVNode("path", { d: "M12 3.5V15M7 10.5l5 5 5-5M4 19.5h16" })
-          ], -1)
-        ])], 40, _hoisted_3$l),
-        createVNode(_sfc_main$4r, {
-          open: moreOpen.value,
-          "onUpdate:open": _cache2[5] || (_cache2[5] = ($event) => moreOpen.value = $event),
-          align: "end",
-          width: "420px"
-        }, {
-          trigger: withCtx(() => [
-            createBaseVNode("button", {
-              type: "button",
-              class: "v2-toolbar__btn v2-toolbar__btn--icononly",
-              title: unref(t2)("v2.moreActions"),
-              onPointerdown: _cache2[4] || (_cache2[4] = withModifiers(() => {
-              }, ["stop"]))
-            }, [..._cache2[7] || (_cache2[7] = [
-              createBaseVNode("i", { class: "pi pi-chevron-down v2-vtb__chev" }, null, -1)
-            ])], 40, _hoisted_4$k)
-          ]),
-          default: withCtx(() => [
-            createBaseVNode("div", _hoisted_5$j, [
-              (openBlock(true), createElementBlock(Fragment$1, null, renderList(set.value.presets, (p2) => {
-                return openBlock(), createElementBlock("button", {
-                  key: p2.id,
-                  type: "button",
-                  class: "v2-vtb__item",
-                  title: unref(t2)(unref(presetTooltipKey)(set.value.category, p2.id)),
-                  onClick: withModifiers(($event) => fireFromMenu(`change:${p2.id}`), ["stop"])
-                }, [
-                  createVNode(_sfc_main$4i, {
-                    name: p2.icon,
-                    class: "v2-vtb__icon"
-                  }, null, 8, ["name"]),
-                  createBaseVNode("span", null, toDisplayString$1(unref(t2)(unref(presetLabelKey)(set.value.category, p2.id))), 1)
-                ], 8, _hoisted_6$h);
-              }), 128))
-            ])
-          ]),
-          _: 1
-        }, 8, ["open"])
-      ], 64);
-    };
-  }
-});
-const MediaToolbarV2 = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["__scopeId", "data-v-2ab1ef28"]]);
-function isVideoOutputKind(kind) {
-  return kind === "video" || kind === "video-picker";
+const CACHE_MAX = 400;
+const BATCH_MS = 20;
+const BATCH_MAX = 100;
+const cache = /* @__PURE__ */ new Map();
+const inflight = /* @__PURE__ */ new Map();
+const pending = /* @__PURE__ */ new Map();
+const scope$3 = effectScope(true);
+const flushTimer = scope$3.run(() => useTimeoutFn(() => {
+  void flush();
+}, BATCH_MS, { immediate: false }));
+function remember(url, info) {
+  cache.set(url, info);
+  if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
 }
-function isAudioOutputKind(kind) {
-  return kind === "audio" || kind === "audio-picker";
-}
-function attachOutputToolbar(node, card, kind, state2, onAction, opts = {}) {
-  if (isImageOutputKind(kind)) return attachImageToolbar(card, kind, state2, onAction);
-  const flavor = isVideoOutputKind(kind) ? opts.video ?? "video" : isAudioOutputKind(kind) ? "audio" : null;
-  if (!flavor) return null;
-  const bar = el$9("div", "v2-toolbar");
-  card.appendChild(bar);
-  const islands = createIslandGroup();
-  islands.mount(bar, MediaToolbarV2, { state: state2, flavor, onAction });
-  const anyNode = node;
-  const prevRemoved = anyNode.onRemoved;
-  anyNode.onRemoved = function(...args) {
-    islands.unmountAll();
-    prevRemoved == null ? void 0 : prevRemoved.apply(this, args);
-  };
-  return bar;
-}
-const V2_SHELLS = {};
-const _hoisted_1$n = { class: "v2-cparams__head" };
-const _hoisted_2$m = { class: "v2-cparams__title" };
-const _hoisted_3$k = ["disabled", "title"];
-const _hoisted_4$j = { class: "v2-cparams__menu" };
-const _hoisted_5$i = ["onClick"];
-const _hoisted_6$g = { class: "v2-cparams__menulabel" };
-const _hoisted_7$e = { class: "v2-cparams__menutype" };
-const _hoisted_8$d = ["title"];
-const _hoisted_9$d = { class: "v2-cparams__control" };
-const _hoisted_10$c = ["title", "onClick"];
-const _sfc_main$q = /* @__PURE__ */ defineComponent({
-  __name: "CustomParamsV2",
-  props: {
-    node: {},
-    state: {}
-  },
-  setup(__props) {
-    const { t: t2 } = useI18n();
-    const props = __props;
-    const {
-      menuOpen,
-      hasWidget,
-      attached,
-      available,
-      defLabel,
-      defType,
-      cfg,
-      cfgNum,
-      cfgStr,
-      numVal,
-      useSlider,
-      comboOptions,
-      attach: attach2,
-      detach,
-      setVal
-    } = useCustomParams(props.node, () => props.state);
-    return (_ctx, _cache2) => {
-      return unref(hasWidget) && (unref(attached).length || unref(available).length) ? (openBlock(), createElementBlock("div", {
-        key: 0,
-        class: "v2-cparams",
-        onPointerdown: _cache2[2] || (_cache2[2] = withModifiers(() => {
-        }, ["stop"]))
-      }, [
-        createBaseVNode("div", _hoisted_1$n, [
-          createBaseVNode("span", _hoisted_2$m, toDisplayString$1(unref(t2)("v2.customParams.title")), 1),
-          createVNode(_sfc_main$4r, {
-            open: unref(menuOpen),
-            "onUpdate:open": _cache2[1] || (_cache2[1] = ($event) => /* @__PURE__ */ isRef(menuOpen) ? menuOpen.value = $event : null),
-            align: "end",
-            width: "190px"
-          }, {
-            trigger: withCtx(() => [
-              createBaseVNode("button", {
-                type: "button",
-                class: "v2-cparams__add",
-                disabled: !unref(available).length,
-                title: unref(t2)("v2.customParams.addHint"),
-                onClick: _cache2[0] || (_cache2[0] = withModifiers(() => {
-                }, ["stop"]))
-              }, "+ " + toDisplayString$1(unref(t2)("v2.customParams.add")), 9, _hoisted_3$k)
-            ]),
-            default: withCtx(() => [
-              createBaseVNode("div", _hoisted_4$j, [
-                (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(available), (d) => {
-                  return openBlock(), createElementBlock("button", {
-                    key: d.key,
-                    type: "button",
-                    class: "v2-cparams__menuitem",
-                    onClick: ($event) => unref(attach2)(d)
-                  }, [
-                    createBaseVNode("span", _hoisted_6$g, toDisplayString$1(d.label), 1),
-                    createBaseVNode("span", _hoisted_7$e, toDisplayString$1(d.type), 1)
-                  ], 8, _hoisted_5$i);
-                }), 128))
-              ])
-            ]),
-            _: 1
-          }, 8, ["open"])
-        ]),
-        (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(attached), (item) => {
-          var _a2;
-          return openBlock(), createElementBlock("div", {
-            key: item.key,
-            class: "v2-cparams__row"
-          }, [
-            createBaseVNode("span", {
-              class: "v2-cparams__label",
-              title: unref(defLabel)(item.key)
-            }, toDisplayString$1(unref(defLabel)(item.key)), 9, _hoisted_8$d),
-            createBaseVNode("div", _hoisted_9$d, [
-              unref(defType)(item.key) === "boolean" ? (openBlock(), createBlock(_sfc_main$4L, {
-                key: 0,
-                "model-value": Boolean(item.value),
-                "onUpdate:modelValue": ($event) => unref(setVal)(item.key, $event)
-              }, null, 8, ["model-value", "onUpdate:modelValue"])) : unref(useSlider)(item.key) ? (openBlock(), createBlock(_sfc_main$4h, {
-                key: 1,
-                "model-value": unref(numVal)(item.value),
-                min: unref(cfgNum)(item.key, "min"),
-                max: unref(cfgNum)(item.key, "max"),
-                step: unref(cfgNum)(item.key, "step") ?? (unref(defType)(item.key) === "int" ? 1 : 0.1),
-                precision: unref(defType)(item.key) === "int" ? 0 : void 0,
-                "onUpdate:modelValue": ($event) => unref(setVal)(item.key, $event)
-              }, null, 8, ["model-value", "min", "max", "step", "precision", "onUpdate:modelValue"])) : unref(defType)(item.key) === "int" || unref(defType)(item.key) === "float" ? (openBlock(), createBlock(_sfc_main$4N, {
-                key: 2,
-                "model-value": unref(numVal)(item.value),
-                min: unref(cfgNum)(item.key, "min"),
-                max: unref(cfgNum)(item.key, "max"),
-                step: unref(cfgNum)(item.key, "step") ?? (unref(defType)(item.key) === "int" ? 1 : 0.1),
-                precision: unref(defType)(item.key) === "int" ? 0 : void 0,
-                "onUpdate:modelValue": ($event) => unref(setVal)(item.key, $event)
-              }, null, 8, ["model-value", "min", "max", "step", "precision", "onUpdate:modelValue"])) : unref(defType)(item.key) === "combo" ? (openBlock(), createBlock(_sfc_main$4M, {
-                key: 3,
-                "model-value": item.value,
-                options: unref(comboOptions)(item.key),
-                "onUpdate:modelValue": ($event) => unref(setVal)(item.key, $event)
-              }, null, 8, ["model-value", "options", "onUpdate:modelValue"])) : (openBlock(), createBlock(_sfc_main$4P, {
-                key: 4,
-                "model-value": item.value == null ? "" : String(item.value),
-                multiline: Boolean((_a2 = unref(cfg)(item.key)) == null ? void 0 : _a2.multiline),
-                placeholder: unref(cfgStr)(item.key, "placeholder"),
-                "onUpdate:modelValue": ($event) => unref(setVal)(item.key, $event)
-              }, null, 8, ["model-value", "multiline", "placeholder", "onUpdate:modelValue"]))
-            ]),
-            createBaseVNode("button", {
-              type: "button",
-              class: "v2-cparams__remove",
-              title: unref(t2)("v2.customParams.remove"),
-              onClick: ($event) => unref(detach)(item.key)
-            }, "−", 8, _hoisted_10$c)
-          ]);
-        }), 128))
-      ], 32)) : createCommentVNode("", true);
-    };
-  }
-});
-const CustomParamsV2 = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["__scopeId", "data-v-e04ad207"]]);
-const _hoisted_1$m = ["aria-expanded"];
-const _hoisted_2$l = {
-  key: 0,
-  class: "v2-genopt__icon"
-};
-const _hoisted_3$j = { class: "v2-genopt__label" };
-const _hoisted_4$i = { class: "v2-genopt__title" };
-const _hoisted_5$h = { class: "v2-genopt__row" };
-const _hoisted_6$f = ["onClick"];
-const _hoisted_7$d = { class: "v2-genopt__title" };
-const _hoisted_8$c = { class: "v2-genopt__grid" };
-const _hoisted_9$c = ["onClick"];
-const _hoisted_10$b = { class: "v2-genopt__icon v2-genopt__icon--cell" };
-const _hoisted_11$a = { class: "v2-genopt__title" };
-const _hoisted_12$a = { class: "v2-genopt__row" };
-const _hoisted_13$a = ["onClick"];
-const _sfc_main$p = /* @__PURE__ */ defineComponent({
-  __name: "GenOptionsV2",
-  props: {
-    ratio: { default: null },
-    ratioOptions: { default: () => [] },
-    resolution: { default: null },
-    resolutionOptions: { default: () => [] },
-    batch: { default: null }
-  },
-  emits: ["update"],
-  setup(__props, { emit: __emit }) {
-    const props = __props;
-    const emit2 = __emit;
-    const { t: t2 } = useI18n();
-    const open = /* @__PURE__ */ ref(false);
-    const batchOptions = Array.from({ length: 8 }, (_, i) => String(i + 1));
-    const chipLabel = computed(() => [
-      props.ratio,
-      props.resolution,
-      props.batch != null ? t2("v2.batchCount", { n: props.batch }) : null
-    ].filter(Boolean).join(" · "));
-    function ratioBoxStyle(r2) {
-      const [a2, b] = String(r2).split(":").map(Number);
-      if (!a2 || !b) return { width: "11px", height: "11px" };
-      const long = 12;
-      const short = Math.max(5, Math.round(long * Math.min(a2, b) / Math.max(a2, b)));
-      return a2 >= b ? { width: `${long}px`, height: `${short}px` } : { width: `${short}px`, height: `${long}px` };
-    }
-    function pick2(name, value) {
-      emit2("update", name, value);
-    }
-    return (_ctx, _cache2) => {
-      return openBlock(), createBlock(_sfc_main$4r, {
-        open: open.value,
-        "onUpdate:open": _cache2[2] || (_cache2[2] = ($event) => open.value = $event),
-        side: "top",
-        width: "292px"
-      }, {
-        trigger: withCtx(() => [
-          createBaseVNode("button", {
-            type: "button",
-            class: "v2-genopt__chip",
-            "aria-expanded": open.value,
-            onPointerdown: _cache2[0] || (_cache2[0] = withModifiers(() => {
-            }, ["stop"]))
-          }, [
-            __props.ratio ? (openBlock(), createElementBlock("span", _hoisted_2$l, [
-              createBaseVNode("span", {
-                style: normalizeStyle(ratioBoxStyle(__props.ratio))
-              }, null, 4)
-            ])) : createCommentVNode("", true),
-            createBaseVNode("span", _hoisted_3$j, toDisplayString$1(chipLabel.value), 1),
-            (openBlock(), createElementBlock("svg", {
-              viewBox: "0 0 10 6",
-              fill: "none",
-              class: normalizeClass(["v2-genopt__chev", open.value && "v2-genopt__chev--open"])
-            }, [..._cache2[3] || (_cache2[3] = [
-              createBaseVNode("path", {
-                d: "M1 1l4 4 4-4",
-                stroke: "currentColor",
-                "stroke-width": "1.4"
-              }, null, -1)
-            ])], 2))
-          ], 40, _hoisted_1$m)
-        ]),
-        default: withCtx(() => [
-          createBaseVNode("div", {
-            class: "v2-genopt__pop",
-            onPointerdown: _cache2[1] || (_cache2[1] = withModifiers(() => {
-            }, ["stop"]))
-          }, [
-            __props.resolution != null ? (openBlock(), createElementBlock(Fragment$1, { key: 0 }, [
-              createBaseVNode("div", _hoisted_4$i, toDisplayString$1(unref(t2)("v2.genopt.resolution")), 1),
-              createBaseVNode("div", _hoisted_5$h, [
-                (openBlock(true), createElementBlock(Fragment$1, null, renderList(__props.resolutionOptions, (r2) => {
-                  return openBlock(), createElementBlock("button", {
-                    key: r2,
-                    type: "button",
-                    class: normalizeClass(["v2-genopt__opt", r2 === __props.resolution && "v2-genopt__opt--on"]),
-                    onClick: ($event) => pick2("resolution", r2)
-                  }, toDisplayString$1(r2), 11, _hoisted_6$f);
-                }), 128))
-              ])
-            ], 64)) : createCommentVNode("", true),
-            __props.ratio != null ? (openBlock(), createElementBlock(Fragment$1, { key: 1 }, [
-              createBaseVNode("div", _hoisted_7$d, toDisplayString$1(unref(t2)("v2.genopt.ratio")), 1),
-              createBaseVNode("div", _hoisted_8$c, [
-                (openBlock(true), createElementBlock(Fragment$1, null, renderList(__props.ratioOptions, (r2) => {
-                  return openBlock(), createElementBlock("button", {
-                    key: r2,
-                    type: "button",
-                    class: normalizeClass(["v2-genopt__cell", r2 === __props.ratio && "v2-genopt__opt--on"]),
-                    onClick: ($event) => pick2("aspect_ratio", r2)
-                  }, [
-                    createBaseVNode("span", _hoisted_10$b, [
-                      createBaseVNode("span", {
-                        style: normalizeStyle(ratioBoxStyle(r2))
-                      }, null, 4)
-                    ]),
-                    createBaseVNode("span", null, toDisplayString$1(r2), 1)
-                  ], 10, _hoisted_9$c);
-                }), 128))
-              ])
-            ], 64)) : createCommentVNode("", true),
-            __props.batch != null ? (openBlock(), createElementBlock(Fragment$1, { key: 2 }, [
-              createBaseVNode("div", _hoisted_11$a, toDisplayString$1(unref(t2)("v2.genopt.count")), 1),
-              createBaseVNode("div", _hoisted_12$a, [
-                (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(batchOptions), (n) => {
-                  return openBlock(), createElementBlock("button", {
-                    key: n,
-                    type: "button",
-                    class: normalizeClass(["v2-genopt__opt", n === __props.batch && "v2-genopt__opt--on"]),
-                    onClick: ($event) => pick2("batch_size", n)
-                  }, toDisplayString$1(unref(t2)("v2.batchCount", { n })), 11, _hoisted_13$a);
-                }), 128))
-              ])
-            ], 64)) : createCommentVNode("", true)
-          ], 32)
-        ]),
-        _: 1
-      }, 8, ["open"]);
-    };
-  }
-});
-const REGISTRY = Symbol("v2PropObservers");
-function findDescriptor(obj, key) {
-  let cur = obj;
-  while (cur) {
-    const d = Object.getOwnPropertyDescriptor(cur, key);
-    if (d) return d;
-    cur = Object.getPrototypeOf(cur);
-  }
-  return void 0;
-}
-function observeProperty(obj, key, listener) {
-  const registry2 = obj[REGISTRY] ?? (obj[REGISTRY] = /* @__PURE__ */ new Map());
-  let entry2 = registry2.get(key);
-  if (!entry2) {
-    const listeners2 = /* @__PURE__ */ new Set();
-    const notify = () => {
-      for (const fn3 of [...listeners2]) fn3();
-    };
-    const desc = findDescriptor(obj, key);
-    if (desc && desc.configurable === false) {
-      throw new Error(`observeProperty: '${key}' is non-configurable`);
-    }
-    if (desc && (desc.get || desc.set)) {
-      Object.defineProperty(obj, key, {
-        configurable: true,
-        enumerable: desc.enumerable ?? true,
-        get: desc.get ? () => desc.get.call(obj) : void 0,
-        set: (v) => {
-          var _a2;
-          (_a2 = desc.set) == null ? void 0 : _a2.call(obj, v);
-          notify();
-        }
-      });
-    } else {
-      let backing = obj[key];
-      Object.defineProperty(obj, key, {
-        configurable: true,
-        enumerable: (desc == null ? void 0 : desc.enumerable) ?? true,
-        get: () => backing,
-        set: (v) => {
-          backing = v;
-          notify();
-        }
-      });
-    }
-    entry2 = { listeners: listeners2 };
-    registry2.set(key, entry2);
-  }
-  entry2.listeners.add(listener);
-  return () => {
-    entry2.listeners.delete(listener);
-  };
-}
-function useWidgetValues(getNode2, names) {
-  const values = /* @__PURE__ */ reactive({});
-  const disposers = [];
-  const widgetOf2 = (name) => {
-    var _a2, _b2;
-    return (_b2 = (_a2 = getNode2()) == null ? void 0 : _a2.widgets) == null ? void 0 : _b2.find((w) => w.name === name);
-  };
-  for (const name of names) {
-    const w = widgetOf2(name);
-    if (!w) continue;
-    values[name] = w.value;
+async function flush() {
+  const batch2 = [...pending.entries()];
+  pending.clear();
+  for (let i = 0; i < batch2.length; i += BATCH_MAX) {
+    const chunk = batch2.slice(i, i + BATCH_MAX);
+    let infos = {};
     try {
-      disposers.push(observeProperty(w, "value", () => {
-        values[name] = w.value;
-      }));
-    } catch {
-      const orig = w.callback;
-      w.callback = (v) => {
-        orig == null ? void 0 : orig.call(w, v);
-        values[name] = w.value;
-      };
-    }
-  }
-  onBeforeUnmount(() => {
-    for (const d of disposers) d();
-    disposers.length = 0;
-  });
-  function write2(name, v) {
-    var _a2;
-    const w = widgetOf2(name);
-    if (!w) return;
-    w.value = v;
-    (_a2 = w.callback) == null ? void 0 : _a2.call(w, v);
-  }
-  return { values, widgetOf: widgetOf2, write: write2 };
-}
-const _hoisted_1$l = {
-  key: 0,
-  class: "v2-fsel__item v2-fsel__item--grow"
-};
-const _hoisted_2$k = ["title"];
-const _hoisted_3$i = ["data-on", "title", "onClick", "innerHTML"];
-const _hoisted_4$h = {
-  key: 2,
-  class: "v2-fsel__item"
-};
-const _hoisted_5$g = {
-  key: 0,
-  class: "v2-fsel__item"
-};
-const _hoisted_6$e = ["value", "min", "max", "step", "title", "onChange"];
-const _sfc_main$o = /* @__PURE__ */ defineComponent({
-  __name: "FooterSelectsV2",
-  props: {
-    getNode: { type: Function },
-    linkKind: {},
-    extra: {},
-    actions: {}
-  },
-  setup(__props) {
-    const AUTO_NAMES = ["workflow", "aspect_ratio", "resolution", "batch_size"];
-    const props = __props;
-    const { values, widgetOf: widgetOf2, write: write2 } = useWidgetValues(
-      props.getNode,
-      [...AUTO_NAMES, ...(props.extra ?? []).map((x) => x.name)]
-    );
-    function sv(name) {
-      const v = values[name];
-      return v == null ? "" : String(v);
-    }
-    function optionsOf(name) {
-      var _a2, _b2;
-      void comboOptionsVersion.value;
-      const vals = (_b2 = (_a2 = widgetOf2(name)) == null ? void 0 : _a2.options) == null ? void 0 : _b2.values;
-      return Array.isArray(vals) ? vals.map(String) : [];
-    }
-    function lastFavorite() {
-      var _a2, _b2;
-      const comfyClass = (_a2 = props.getNode()) == null ? void 0 : _a2.comfyClass;
-      const kind = comfyClass ? (_b2 = getStageMeta(comfyClass)) == null ? void 0 : _b2.workflow_kind : void 0;
-      return kind ? lastFavoriteOption(kind, optionsOf("workflow")) : void 0;
-    }
-    function optNum(name, key) {
-      var _a2, _b2;
-      const v = (_b2 = (_a2 = widgetOf2(name)) == null ? void 0 : _a2.options) == null ? void 0 : _b2[key];
-      return typeof v === "number" ? v : void 0;
-    }
-    function has(name) {
-      return !!widgetOf2(name);
-    }
-    const { t: t2 } = useI18n();
-    function isNumberWidget(name) {
-      var _a2;
-      const type = String(((_a2 = widgetOf2(name)) == null ? void 0 : _a2.type) ?? "");
-      return type === "number" || type === "slider" || type === "int" || type === "float";
-    }
-    function writeVal(name, v) {
-      write2(name, name === "batch_size" || isNumberWidget(name) ? Number(v) : v);
-    }
-    function onLinkWorkflow() {
-      openLinkWorkflow(props.linkKind ?? "image", {
-        onLinked: ({ label }) => {
-          var _a2;
-          const w = widgetOf2("workflow");
-          const vals = (_a2 = w == null ? void 0 : w.options) == null ? void 0 : _a2.values;
-          if (Array.isArray(vals) && !vals.includes(label)) vals.push(label);
-          writeVal("workflow", label);
-        }
-      });
-    }
-    return (_ctx, _cache2) => {
-      return openBlock(), createElementBlock("div", {
-        class: "v2-fsel",
-        onPointerdown: _cache2[4] || (_cache2[4] = withModifiers(() => {
-        }, ["stop"]))
-      }, [
-        has("workflow") || __props.linkKind ? (openBlock(), createElementBlock("div", _hoisted_1$l, [
-          createVNode(_sfc_main$4M, {
-            "model-value": sv("workflow"),
-            options: optionsOf("workflow"),
-            disabled: optionsOf("workflow").length === 0,
-            placeholder: optionsOf("workflow").length === 0 ? _ctx.$t("stage.noWorkflowShort") : void 0,
-            "separator-after": lastFavorite(),
-            "onUpdate:modelValue": _cache2[0] || (_cache2[0] = (v) => writeVal("workflow", v))
-          }, null, 8, ["model-value", "options", "disabled", "placeholder", "separator-after"])
-        ])) : createCommentVNode("", true),
-        __props.linkKind ? (openBlock(), createElementBlock("button", {
-          key: 1,
-          type: "button",
-          class: "v2-fsel__link",
-          title: unref(t2)("v2.linkWorkflow"),
-          onPointerdown: _cache2[1] || (_cache2[1] = withModifiers(() => {
-          }, ["stop"])),
-          onClick: withModifiers(onLinkWorkflow, ["stop"])
-        }, [..._cache2[5] || (_cache2[5] = [
-          createBaseVNode("svg", {
-            viewBox: "0 0 24 24",
-            fill: "none",
-            stroke: "currentColor",
-            "stroke-width": "1.9"
-          }, [
-            createBaseVNode("path", { d: "M10.5 13.5a4 4 0 005.7 0l3.3-3.3a4 4 0 10-5.7-5.7l-1.6 1.6" }),
-            createBaseVNode("path", { d: "M13.5 10.5a4 4 0 00-5.7 0l-3.3 3.3a4 4 0 105.7 5.7l1.6-1.6" })
-          ], -1)
-        ])], 40, _hoisted_2$k)) : createCommentVNode("", true),
-        (openBlock(true), createElementBlock(Fragment$1, null, renderList(__props.actions ?? [], (a2) => {
-          var _a2;
-          return openBlock(), createElementBlock("button", {
-            key: a2.id,
-            type: "button",
-            class: "v2-fsel__link",
-            "data-on": ((_a2 = a2.active) == null ? void 0 : _a2.call(a2)) ? "1" : "",
-            title: a2.title,
-            onPointerdown: _cache2[2] || (_cache2[2] = withModifiers(() => {
-            }, ["stop"])),
-            onClick: withModifiers(($event) => a2.onClick(), ["stop"]),
-            innerHTML: a2.icon
-          }, null, 40, _hoisted_3$i);
-        }), 128)),
-        has("aspect_ratio") || has("resolution") || has("batch_size") ? (openBlock(), createElementBlock("div", _hoisted_4$h, [
-          createVNode(_sfc_main$p, {
-            ratio: has("aspect_ratio") ? sv("aspect_ratio") : null,
-            "ratio-options": optionsOf("aspect_ratio"),
-            resolution: has("resolution") ? sv("resolution") : null,
-            "resolution-options": optionsOf("resolution"),
-            batch: has("batch_size") ? sv("batch_size") || "1" : null,
-            onUpdate: _cache2[3] || (_cache2[3] = (name, v) => writeVal(name, v))
-          }, null, 8, ["ratio", "ratio-options", "resolution", "resolution-options", "batch"])
-        ])) : createCommentVNode("", true),
-        (openBlock(true), createElementBlock(Fragment$1, null, renderList(__props.extra ?? [], (x) => {
-          return openBlock(), createElementBlock(Fragment$1, {
-            key: x.name
-          }, [
-            has(x.name) && (x.type ?? "combo") === "combo" ? (openBlock(), createElementBlock("div", _hoisted_5$g, [
-              createVNode(_sfc_main$4M, {
-                "model-value": sv(x.name),
-                options: optionsOf(x.name),
-                filterable: false,
-                "onUpdate:modelValue": (v) => writeVal(x.name, v)
-              }, null, 8, ["model-value", "options", "onUpdate:modelValue"])
-            ])) : has(x.name) ? (openBlock(), createElementBlock("input", {
-              key: 1,
-              type: "number",
-              class: "v2-fsel__num",
-              value: sv(x.name),
-              min: optNum(x.name, "min"),
-              max: optNum(x.name, "max"),
-              step: optNum(x.name, "step2") ?? optNum(x.name, "step") ?? 1,
-              title: x.titleKey ? unref(t2)(x.titleKey) : x.name,
-              onChange: (e) => writeVal(x.name, e.target.value)
-            }, null, 40, _hoisted_6$e)) : createCommentVNode("", true)
-          ], 64);
-        }), 128))
-      ], 32);
-    };
-  }
-});
-const FooterSelectsV2 = /* @__PURE__ */ _export_sfc(_sfc_main$o, [["__scopeId", "data-v-aff7a906"]]);
-const _hoisted_1$k = ["title"];
-const _hoisted_2$j = ["data-done", "title"];
-const _hoisted_3$h = ["fill"];
-const _hoisted_4$g = ["title"];
-const _hoisted_5$f = { class: "ctv:w-3 ctv:inline-block ctv:text-primary-background" };
-const _hoisted_6$d = {
-  key: 0,
-  class: "pi pi-check"
-};
-const _hoisted_7$c = { class: "ctv:flex-1 ctv:truncate ctv:italic ctv:text-muted-foreground" };
-const _hoisted_8$b = ["onClick"];
-const _hoisted_9$b = { class: "ctv:w-3 ctv:inline-block ctv:text-primary-background" };
-const _hoisted_10$a = {
-  key: 0,
-  class: "pi pi-check"
-};
-const _hoisted_11$9 = { class: "ctv:flex-1 ctv:truncate" };
-const _hoisted_12$9 = {
-  key: 0,
-  class: "ctv:my-1 ctv:border-t ctv:border-border-subtle"
-};
-const _hoisted_13$9 = { class: "ctv:flex-1 ctv:truncate" };
-const menuItemClass = "ctv:flex ctv:items-center ctv:gap-1.5 ctv:w-full ctv:px-1.5 ctv:py-1 ctv:rounded-sm ctv:cursor-pointer ctv:text-left ctv:text-2xs ctv:bg-transparent ctv:border-none ctv:text-base-foreground ctv:hover:bg-secondary-background-hover";
-const _sfc_main$n = /* @__PURE__ */ defineComponent({
-  __name: "MediaCornerV2",
-  props: {
-    state: {},
-    source: {},
-    onAction: { type: Function },
-    mediaType: {}
-  },
-  setup(__props) {
-    const { t: t2 } = useI18n();
-    const props = __props;
-    const mt2 = computed(() => props.mediaType ?? "image");
-    const {
-      tagMenu,
-      categories,
-      tagMenuStyle,
-      nameFromUrl,
-      isSaved,
-      openTagMenu,
-      closeTagMenu,
-      tagMenuHas,
-      tagMenuIsUncategorized,
-      setUncategorized,
-      toggleOutputTag,
-      createCategoryAndTag
-    } = useOutputAssetTagging();
-    const items = computed(() => mediaItems(props.state, props.source));
-    const idx = computed(() => pickedMediaIndex(props.state, items.value.length));
-    const current = computed(() => items.value[idx.value - 1] ?? null);
-    const savedNow = computed(() => current.value ? isSaved(current.value.url) : false);
-    function onView() {
-      if (!items.value.length) return;
-      openLightbox(
-        items.value.map((it2) => ({ url: it2.url, label: it2.label || nameFromUrl(it2.url) })),
-        idx.value - 1
-      );
-    }
-    const done = /* @__PURE__ */ ref(false);
-    const doneFlash = useTimeoutFn(() => {
-      done.value = false;
-    }, 1200, { immediate: false });
-    function onSave() {
-      const c2 = current.value;
-      if (!c2) return;
-      props.onAction("load-asset", {
-        imageUrl: c2.url,
-        label: c2.label || nameFromUrl(c2.url),
-        mediaType: mt2.value
-      });
-      done.value = true;
-      doneFlash.stop();
-      doneFlash.start();
-    }
-    function onTag(e) {
-      const c2 = current.value;
-      if (!c2) return;
-      openTagMenu(c2.url, c2.label || nameFromUrl(c2.url), e, mt2.value);
-    }
-    async function onCreateCategory() {
-      var _a2;
-      const name = (_a2 = await askText({
-        title: t2("assets.category.new"),
-        label: t2("assets.category.newPrompt")
-      })) == null ? void 0 : _a2.trim();
-      if (!name) return;
-      await createCategoryAndTag(name);
-    }
-    return (_ctx, _cache2) => {
-      return openBlock(), createElementBlock(Fragment$1, null, [
-        items.value.length ? (openBlock(), createElementBlock("div", {
-          key: 0,
-          class: "v2-corner",
-          onPointerdown: _cache2[1] || (_cache2[1] = withModifiers(() => {
-          }, ["stop"]))
-        }, [
-          mt2.value === "image" ? (openBlock(), createElementBlock("button", {
-            key: 0,
-            type: "button",
-            class: "v2-corner__btn",
-            title: unref(t2)("stage.action.viewFull"),
-            onClick: withModifiers(onView, ["stop"])
-          }, [..._cache2[6] || (_cache2[6] = [
-            createBaseVNode("svg", {
-              viewBox: "0 0 24 24",
-              fill: "none",
-              stroke: "currentColor",
-              "stroke-width": "2"
-            }, [
-              createBaseVNode("path", { d: "M9 4H5.5A1.5 1.5 0 004 5.5V9M15 4h3.5A1.5 1.5 0 0120 5.5V9M9 20H5.5A1.5 1.5 0 014 18.5V15M15 20h3.5a1.5 1.5 0 001.5-1.5V15" })
-            ], -1)
-          ])], 8, _hoisted_1$k)) : createCommentVNode("", true),
-          createBaseVNode("button", {
-            type: "button",
-            class: normalizeClass(["v2-corner__btn", { "v2-corner__btn--saved": savedNow.value }]),
-            "data-done": done.value ? "1" : "",
-            title: unref(t2)("stage.action.loadAsset"),
-            onClick: withModifiers(onSave, ["stop"])
-          }, [
-            (openBlock(), createElementBlock("svg", {
-              viewBox: "0 0 24 24",
-              fill: savedNow.value ? "currentColor" : "none",
-              stroke: "currentColor",
-              "stroke-width": "2"
-            }, [..._cache2[7] || (_cache2[7] = [
-              createBaseVNode("path", { d: "M6.5 3.5h11a1 1 0 011 1V21l-6.5-4-6.5 4V4.5a1 1 0 011-1z" }, null, -1)
-            ])], 8, _hoisted_3$h))
-          ], 10, _hoisted_2$j),
-          createBaseVNode("button", {
-            type: "button",
-            class: "v2-corner__btn",
-            title: unref(t2)("stage.action.addTag"),
-            onClick: _cache2[0] || (_cache2[0] = withModifiers(($event) => onTag($event), ["stop"]))
-          }, [..._cache2[8] || (_cache2[8] = [
-            createBaseVNode("svg", {
-              viewBox: "0 0 24 24",
-              fill: "none",
-              stroke: "currentColor",
-              "stroke-width": "2"
-            }, [
-              createBaseVNode("path", { d: "M3.5 11.2V5a1.5 1.5 0 011.5-1.5h6.2a2 2 0 011.4.6l7.4 7.4a2 2 0 010 2.8l-5.7 5.7a2 2 0 01-2.8 0l-7.4-7.4a2 2 0 01-.6-1.4z" }),
-              createBaseVNode("circle", {
-                cx: "8.3",
-                cy: "8.3",
-                r: "1.3",
-                fill: "currentColor",
-                stroke: "none"
-              })
-            ], -1)
-          ])], 8, _hoisted_4$g)
-        ], 32)) : createCommentVNode("", true),
-        (openBlock(), createBlock(Teleport, { to: "body" }, [
-          unref(tagMenu) ? (openBlock(), createElementBlock("div", {
-            key: 0,
-            class: "ctv:fixed ctv:inset-0 ctv:z-[9999]",
-            onClick: _cache2[4] || (_cache2[4] = //@ts-ignore
-            (...args) => unref(closeTagMenu) && unref(closeTagMenu)(...args)),
-            onWheel: _cache2[5] || (_cache2[5] = withModifiers(() => {
-            }, ["prevent", "stop"]))
-          }, [
-            createBaseVNode("div", {
-              class: "ctv:absolute ctv:w-44 ctv:max-h-64 ctv:overflow-y-auto ctv:p-1 ctv:rounded ctv:shadow-md ctv:text-xs ctv:bg-interface-menu-surface ctv:border ctv:border-border-default",
-              style: normalizeStyle(unref(tagMenuStyle)),
-              onClick: _cache2[3] || (_cache2[3] = withModifiers(() => {
-              }, ["stop"]))
-            }, [
-              createBaseVNode("button", {
-                type: "button",
-                class: normalizeClass(menuItemClass),
-                onClick: _cache2[2] || (_cache2[2] = withModifiers(
-                  //@ts-ignore
-                  (...args) => unref(setUncategorized) && unref(setUncategorized)(...args),
-                  ["stop"]
-                ))
-              }, [
-                createBaseVNode("span", _hoisted_5$f, [
-                  unref(tagMenuIsUncategorized)() ? (openBlock(), createElementBlock("i", _hoisted_6$d)) : createCommentVNode("", true)
-                ]),
-                createBaseVNode("span", _hoisted_7$c, toDisplayString$1(unref(t2)("assets.category.none")), 1)
-              ]),
-              _cache2[10] || (_cache2[10] = createBaseVNode("div", { class: "ctv:my-1 ctv:border-t ctv:border-border-subtle" }, null, -1)),
-              (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(categories), (cat2) => {
-                return openBlock(), createElementBlock("button", {
-                  key: cat2.id,
-                  type: "button",
-                  class: normalizeClass(menuItemClass),
-                  onClick: withModifiers(($event) => unref(toggleOutputTag)(cat2.id), ["stop"])
-                }, [
-                  createBaseVNode("span", _hoisted_9$b, [
-                    unref(tagMenuHas)(cat2.id) ? (openBlock(), createElementBlock("i", _hoisted_10$a)) : createCommentVNode("", true)
-                  ]),
-                  createBaseVNode("span", _hoisted_11$9, toDisplayString$1(cat2.name), 1)
-                ], 8, _hoisted_8$b);
-              }), 128)),
-              unref(categories).length ? (openBlock(), createElementBlock("div", _hoisted_12$9)) : createCommentVNode("", true),
-              createBaseVNode("button", {
-                type: "button",
-                class: normalizeClass([menuItemClass, "ctv:text-primary-background"]),
-                onClick: withModifiers(onCreateCategory, ["stop"])
-              }, [
-                _cache2[9] || (_cache2[9] = createBaseVNode("span", { class: "ctv:w-3 ctv:inline-block" }, [
-                  createBaseVNode("i", { class: "pi pi-plus" })
-                ], -1)),
-                createBaseVNode("span", _hoisted_13$9, toDisplayString$1(unref(t2)("assets.tagPopover.create")), 1)
-              ], 2)
-            ], 4)
-          ], 32)) : createCommentVNode("", true)
-        ]))
-      ], 64);
-    };
-  }
-});
-const MediaCornerV2 = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["__scopeId", "data-v-57424a1e"]]);
-function useNodeUiFlag(getNode2, key, fallback = false) {
-  const tick = /* @__PURE__ */ ref(0);
-  return computed({
-    get() {
-      var _a2, _b2;
-      void tick.value;
-      const raw = (_b2 = (_a2 = getNode2()) == null ? void 0 : _a2.properties) == null ? void 0 : _b2[key];
-      return typeof raw === "boolean" ? raw : fallback;
-    },
-    set(value) {
-      const node = getNode2();
-      if (!node) return;
-      (node.properties ?? (node.properties = {}))[key] = value;
-      tick.value++;
-    }
-  });
-}
-const _hoisted_1$j = { class: "v2-params__count" };
-const _hoisted_2$i = {
-  key: 0,
-  class: "v2-params__grid"
-};
-const _hoisted_3$g = ["data-wide"];
-const _hoisted_4$f = { class: "v2-params__label" };
-const _hoisted_5$e = {
-  key: 0,
-  class: "v2-params__select"
-};
-const _hoisted_6$c = ["value", "min", "max", "step", "onChange"];
-const _hoisted_7$b = ["data-on", "onClick"];
-const _hoisted_8$a = ["value", "onChange"];
-const _hoisted_9$a = ["value", "onChange"];
-const _sfc_main$m = /* @__PURE__ */ defineComponent({
-  __name: "ParamsPanelV2",
-  props: {
-    getNode: { type: Function },
-    exclude: {}
-  },
-  setup(__props) {
-    const { t: t2 } = useI18n();
-    const props = __props;
-    const ALWAYS_SKIP = /* @__PURE__ */ new Set([
-      "force_run_token",
-      "project_id",
-      "parent_output_id",
-      "workflow",
-      "main_prompt",
-      "custom_params",
-      "selected_index",
-      "pool",
-      "v2_shell",
-      "comfytv_stage",
-      "$$node-text-preview",
-      "captured_image",
-      "meta_json"
-    ]);
-    function widgetsOf() {
-      var _a2;
-      return ((_a2 = props.getNode()) == null ? void 0 : _a2.widgets) ?? [];
-    }
-    const rows = computed(() => {
-      var _a2, _b2, _c, _d, _e2;
-      const skip = /* @__PURE__ */ new Set([...ALWAYS_SKIP, ...props.exclude ?? []]);
-      const out = [];
-      for (const w of widgetsOf()) {
-        const name = String((w == null ? void 0 : w.name) ?? "");
-        if (!name || skip.has(name) || name.startsWith("$$")) continue;
-        const type = String((w == null ? void 0 : w.type) ?? "");
-        if (type === "button" || type === "v2" || type === "stage" || type === "project") continue;
-        if (type === "combo") {
-          const vals = Array.isArray((_a2 = w == null ? void 0 : w.options) == null ? void 0 : _a2.values) ? w.options.values.map(String) : [];
-          out.push({ name, type: "combo", options: vals });
-        } else if (type === "number" || type === "slider" || type === "int" || type === "float") {
-          out.push({
-            name,
-            type: "number",
-            min: (_b2 = w == null ? void 0 : w.options) == null ? void 0 : _b2.min,
-            max: (_c = w == null ? void 0 : w.options) == null ? void 0 : _c.max,
-            step: ((_d = w == null ? void 0 : w.options) == null ? void 0 : _d.step2) ?? ((_e2 = w == null ? void 0 : w.options) == null ? void 0 : _e2.step)
-          });
-        } else if (type === "toggle" || type === "boolean") {
-          out.push({ name, type: "boolean" });
-        } else if (type === "customtext") {
-          out.push({ name, type: "textarea" });
-        } else if (type === "text" || type === "string") {
-          out.push({ name, type: "text" });
-        }
+      infos = await fetchMediaInfoBatch(chunk.map(([u]) => u));
+    } catch (e) {
+      if (e instanceof ApiError && (e.status === 404 || e.status === 405)) {
+        await Promise.all(chunk.map(async ([u]) => {
+          infos[u] = await fetchMediaInfo(u).catch(() => null);
+        }));
       }
-      return out;
+    }
+    for (const [url, resolve2] of chunk) {
+      const info = infos[url] ?? null;
+      inflight.delete(url);
+      remember(url, info);
+      resolve2(info);
+    }
+  }
+}
+function loadMediaInfo(url) {
+  const hit = cache.get(url);
+  if (hit !== void 0) return Promise.resolve(hit);
+  let p2 = inflight.get(url);
+  if (!p2) {
+    p2 = new Promise((resolve2) => {
+      pending.set(url, resolve2);
     });
-    const open = useNodeUiFlag(props.getNode, "v2_params_open");
-    const { values, write: writeRaw } = useWidgetValues(
-      props.getNode,
-      rows.value.map((r2) => r2.name)
-    );
-    function write2(row, v) {
-      let val = v;
-      if (row.type === "number") val = Number(v);
-      if (row.type === "boolean") val = !!v;
-      writeRaw(row.name, val);
+    inflight.set(url, p2);
+    if (!flushTimer.isPending.value) flushTimer.start();
+  }
+  return p2;
+}
+function useMediaInfo(url) {
+  const info = /* @__PURE__ */ shallowRef(null);
+  watch(
+    () => String(toValue$2(url) ?? ""),
+    (key) => {
+      if (!key) {
+        info.value = null;
+        return;
+      }
+      const hit = cache.get(key);
+      info.value = hit ?? null;
+      if (hit !== void 0) return;
+      void loadMediaInfo(key).then((res) => {
+        if (String(toValue$2(url) ?? "") === key) info.value = res;
+      });
+    },
+    { immediate: true }
+  );
+  return info;
+}
+function dims(info) {
+  return info.width && info.height ? `${info.width}×${info.height}` : null;
+}
+function fps(info, t2) {
+  if (!info.fps) return null;
+  const n = Math.round(info.fps * 100) / 100;
+  return t2("v2.meta.fps", { n });
+}
+function clock(info) {
+  return info.duration_s && info.duration_s > 0 ? formatClock(info.duration_s) : null;
+}
+function channels(info, t2) {
+  if (!info.channels) return null;
+  if (info.channels === 1) return t2("v2.meta.mono");
+  if (info.channels === 2) return t2("v2.meta.stereo");
+  return t2("v2.meta.channels", { n: info.channels });
+}
+function sampleRate(info) {
+  if (!info.sample_rate) return null;
+  const khz = info.sample_rate / 1e3;
+  return `${Number.isInteger(khz) ? khz : khz.toFixed(1)} kHz`;
+}
+function metaTokens(info, t2) {
+  if (!info) return [];
+  const size2 = info.size_bytes > 0 ? formatBytes(info.size_bytes) : null;
+  let parts;
+  switch (info.kind) {
+    case "image":
+      parts = [dims(info), info.frames && info.frames > 1 ? t2("v2.meta.frames", { n: info.frames }) : null, size2];
+      break;
+    case "video":
+      parts = [dims(info), fps(info, t2), clock(info), info.has_audio === false ? t2("v2.meta.silent") : null, size2];
+      break;
+    case "audio":
+      parts = [sampleRate(info), channels(info, t2), clock(info), size2];
+      break;
+    default:
+      parts = [size2];
+  }
+  return parts.filter((p2) => !!p2);
+}
+function fileNameFromUrl(url) {
+  const m = /[?&]filename=([^&#]+)/.exec(url);
+  if (m) {
+    try {
+      return decodeURIComponent(m[1]);
+    } catch {
+      return m[1];
     }
+  }
+  return url.split("?")[0].split("/").pop() ?? "";
+}
+const _hoisted_1$o = ["title"];
+const _hoisted_2$n = {
+  key: 0,
+  class: "v2-meta__fmt"
+};
+const _hoisted_3$l = ["title"];
+const _sfc_main$r = /* @__PURE__ */ defineComponent({
+  __name: "MediaMetaV2",
+  props: {
+    url: {},
+    durationMs: {}
+  },
+  setup(__props) {
+    const { t: t2 } = useI18n();
+    const props = __props;
+    const info = useMediaInfo(() => props.url);
+    const tokens = computed(() => metaTokens(info.value, t2));
+    const genTime = computed(() => {
+      const ms = Number(props.durationMs);
+      return Number.isFinite(ms) && ms > 0 ? formatDuration(ms) : "";
+    });
+    const hoverTitle = computed(() => {
+      var _a2;
+      const name = props.url ? fileNameFromUrl(props.url) : "";
+      const codec = ((_a2 = info.value) == null ? void 0 : _a2.codec) ? String(info.value.codec).toUpperCase() : "";
+      return [name, codec].filter(Boolean).join(" · ");
+    });
     return (_ctx, _cache2) => {
-      return rows.value.length ? (openBlock(), createElementBlock("div", {
+      var _a2;
+      return tokens.value.length || genTime.value ? (openBlock(), createElementBlock("div", {
         key: 0,
-        class: "v2-params",
-        onPointerdown: _cache2[2] || (_cache2[2] = withModifiers(() => {
-        }, ["stop"]))
+        class: "v2-meta",
+        title: hoverTitle.value
       }, [
-        createBaseVNode("button", {
-          type: "button",
-          class: "v2-params__toggle",
-          onClick: _cache2[0] || (_cache2[0] = withModifiers(($event) => open.value = !unref(open), ["stop"]))
+        ((_a2 = unref(info)) == null ? void 0 : _a2.format) ? (openBlock(), createElementBlock("span", _hoisted_2$n, toDisplayString$1(unref(info).format), 1)) : createCommentVNode("", true),
+        (openBlock(true), createElementBlock(Fragment$1, null, renderList(tokens.value, (tok) => {
+          return openBlock(), createElementBlock("span", {
+            key: tok,
+            class: "v2-meta__tok"
+          }, toDisplayString$1(tok), 1);
+        }), 128)),
+        _cache2[1] || (_cache2[1] = createBaseVNode("span", { class: "v2-meta__spacer" }, null, -1)),
+        genTime.value ? (openBlock(), createElementBlock("span", {
+          key: 1,
+          class: "v2-meta__gen",
+          title: unref(t2)("v2.meta.genTime", { t: genTime.value })
         }, [
-          (openBlock(), createElementBlock("svg", {
+          _cache2[0] || (_cache2[0] = createBaseVNode("svg", {
             viewBox: "0 0 24 24",
             fill: "none",
             stroke: "currentColor",
-            "stroke-width": "2",
-            style: normalizeStyle({ transform: unref(open) ? "rotate(90deg)" : "" })
-          }, [..._cache2[3] || (_cache2[3] = [
-            createBaseVNode("path", { d: "M9 5l7 7-7 7" }, null, -1)
-          ])], 4)),
-          createBaseVNode("span", null, toDisplayString$1(unref(t2)("v2.params")), 1),
-          createBaseVNode("span", _hoisted_1$j, toDisplayString$1(rows.value.length), 1)
-        ]),
-        unref(open) ? (openBlock(), createElementBlock("div", _hoisted_2$i, [
-          (openBlock(true), createElementBlock(Fragment$1, null, renderList(rows.value, (row) => {
-            return openBlock(), createElementBlock("label", {
-              key: row.name,
-              class: "v2-params__row",
-              "data-wide": row.type === "textarea" ? "1" : ""
-            }, [
-              createBaseVNode("span", _hoisted_4$f, toDisplayString$1(row.name), 1),
-              row.type === "combo" ? (openBlock(), createElementBlock("div", _hoisted_5$e, [
-                createVNode(_sfc_main$4M, {
-                  "model-value": String(unref(values)[row.name] ?? ""),
-                  options: row.options,
-                  filterable: row.options.length > 12,
-                  "onUpdate:modelValue": (v) => write2(row, v)
-                }, null, 8, ["model-value", "options", "filterable", "onUpdate:modelValue"])
-              ])) : row.type === "number" ? (openBlock(), createElementBlock("input", {
-                key: 1,
-                type: "number",
-                class: "v2-params__input",
-                value: unref(values)[row.name],
-                min: row.min,
-                max: row.max,
-                step: row.step,
-                onChange: (e) => write2(row, e.target.value)
-              }, null, 40, _hoisted_6$c)) : row.type === "boolean" ? (openBlock(), createElementBlock("button", {
-                key: 2,
-                type: "button",
-                class: "v2-params__bool",
-                "data-on": unref(values)[row.name] ? "1" : "",
-                onClick: withModifiers(($event) => write2(row, !unref(values)[row.name]), ["stop"])
-              }, [..._cache2[4] || (_cache2[4] = [
-                createBaseVNode("span", null, null, -1)
-              ])], 8, _hoisted_7$b)) : row.type === "textarea" ? (openBlock(), createElementBlock("textarea", {
-                key: 3,
-                class: "v2-params__input v2-params__textarea",
-                value: String(unref(values)[row.name] ?? ""),
-                rows: "2",
-                onChange: (e) => write2(row, e.target.value),
-                onWheel: _cache2[1] || (_cache2[1] = withModifiers(() => {
-                }, ["stop"]))
-              }, null, 40, _hoisted_8$a)) : (openBlock(), createElementBlock("input", {
-                key: 4,
-                type: "text",
-                class: "v2-params__input",
-                value: String(unref(values)[row.name] ?? ""),
-                onChange: (e) => write2(row, e.target.value)
-              }, null, 40, _hoisted_9$a))
-            ], 8, _hoisted_3$g);
-          }), 128))
-        ])) : createCommentVNode("", true)
-      ], 32)) : createCommentVNode("", true);
+            "stroke-width": "2"
+          }, [
+            createBaseVNode("circle", {
+              cx: "12",
+              cy: "12",
+              r: "8.5"
+            }),
+            createBaseVNode("path", { d: "M12 7.5V12l3 2" })
+          ], -1)),
+          createTextVNode(" " + toDisplayString$1(genTime.value), 1)
+        ], 8, _hoisted_3$l)) : createCommentVNode("", true)
+      ], 8, _hoisted_1$o)) : createCommentVNode("", true);
     };
   }
 });
-const ParamsPanelV2 = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["__scopeId", "data-v-baf880de"]]);
-const _hoisted_1$i = ["data-drop"];
-const _hoisted_2$h = ["data-src", "data-type", "data-missing", "data-dragging", "data-drop-before", "title", "onPointerdown"];
-const _hoisted_3$f = ["src"];
-const _hoisted_4$e = {
-  key: 2,
-  class: "v2-refchip__glyph"
-};
-const _hoisted_5$d = {
-  key: 3,
-  class: "v2-refchip__glyph v2-refchip__glyph--missing"
-};
-const _hoisted_6$b = {
-  key: 4,
-  class: "v2-refchip__glyph v2-refchip__glyph--pending"
-};
-const _hoisted_7$a = {
-  key: 5,
-  class: "v2-refchip__link"
-};
-const _hoisted_8$9 = ["title", "onClick"];
-const _hoisted_9$9 = {
-  key: 0,
-  class: "v2-refchip v2-refchip--more"
-};
-const _hoisted_10$9 = ["title"];
-const MAX_VISIBLE = 12;
-const DRAG_THRESHOLD = 4;
-const _sfc_main$l = /* @__PURE__ */ defineComponent({
-  __name: "MediaStripV2",
-  props: {
-    getNode: { type: Function },
-    types: {}
-  },
-  setup(__props) {
-    const props = __props;
-    const rootEl = /* @__PURE__ */ ref(null);
-    const open = /* @__PURE__ */ ref(false);
-    const strip = useMediaStrip(props.getNode, props.types ? { types: props.types } : void 0);
-    const visibleItems = computed(() => strip.items.value.slice(0, MAX_VISIBLE));
-    const hiddenCount = computed(() => Math.max(0, strip.items.value.length - MAX_VISIBLE));
-    const drag = /* @__PURE__ */ ref(null);
-    function chipElements() {
-      var _a2;
-      return [...((_a2 = rootEl.value) == null ? void 0 : _a2.querySelectorAll(".v2-refchip[data-src]")) ?? []];
-    }
-    function onChipPointerDown(e, index2) {
-      if (e.button !== 0) return;
-      const el2 = e.currentTarget;
-      el2.setPointerCapture(e.pointerId);
-      drag.value = { from: index2, over: null, startX: e.clientX, startY: e.clientY, active: false, pointerId: e.pointerId };
-    }
-    function onChipPointerMove(e) {
-      var _a2;
-      const d = drag.value;
-      if (!d || d.pointerId !== e.pointerId) return;
-      if (!d.active) {
-        if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < DRAG_THRESHOLD) return;
-        d.active = true;
-      }
-      const chips = chipElements();
-      const fromType = (_a2 = visibleItems.value[d.from]) == null ? void 0 : _a2.type;
-      let over = null;
-      chips.forEach((el2, i) => {
-        var _a3;
-        if (((_a3 = visibleItems.value[i]) == null ? void 0 : _a3.type) !== fromType) return;
-        const r2 = el2.getBoundingClientRect();
-        if (e.clientX >= r2.left && e.clientX <= r2.right && e.clientY >= r2.top && e.clientY <= r2.bottom) {
-          over = e.clientX < r2.left + r2.width / 2 ? i : i + 1;
-        }
-      });
-      if (over != null) {
-        const last = visibleItems.value.map((it2, i) => it2.type === fromType ? i : -1).filter((i) => i >= 0).at(-1);
-        if (over > last) over = last + 1;
-      }
-      d.over = over;
-    }
-    function onChipPointerUp(e) {
-      const d = drag.value;
-      drag.value = null;
-      if (!d || d.pointerId !== e.pointerId || !d.active || d.over == null) return;
-      const item = visibleItems.value[d.from];
-      if (!item) return;
-      const sameType = visibleItems.value.filter((it2) => it2.type === item.type);
-      const firstIndex = visibleItems.value.indexOf(sameType[0]);
-      let to = d.over - firstIndex;
-      const from2 = item.index;
-      if (to > from2) to -= 1;
-      if (to === from2) return;
-      strip.move(item.type, from2, to);
-    }
-    function cancelDrag() {
-      drag.value = null;
-    }
-    onMounted(() => strip.init());
-    return (_ctx, _cache2) => {
-      return openBlock(), createElementBlock(Fragment$1, null, [
-        createVNode(_sfc_main$4r, {
-          open: open.value,
-          "onUpdate:open": _cache2[10] || (_cache2[10] = ($event) => open.value = $event),
-          width: "340px"
-        }, {
-          anchor: withCtx(() => [
-            createBaseVNode("div", {
-              ref_key: "rootEl",
-              ref: rootEl,
-              class: "v2-refs",
-              "data-drop": unref(strip).fileDrop.dragActive.value ? "1" : "",
-              onPointerdown: _cache2[4] || (_cache2[4] = withModifiers(() => {
-              }, ["stop"])),
-              onDragenter: _cache2[5] || (_cache2[5] = //@ts-ignore
-              (...args) => unref(strip).fileDrop.onDragEnter && unref(strip).fileDrop.onDragEnter(...args)),
-              onDragover: _cache2[6] || (_cache2[6] = //@ts-ignore
-              (...args) => unref(strip).fileDrop.onDragOver && unref(strip).fileDrop.onDragOver(...args)),
-              onDragleave: _cache2[7] || (_cache2[7] = //@ts-ignore
-              (...args) => unref(strip).fileDrop.onDragLeave && unref(strip).fileDrop.onDragLeave(...args)),
-              onDrop: _cache2[8] || (_cache2[8] = //@ts-ignore
-              (...args) => unref(strip).fileDrop.onDrop && unref(strip).fileDrop.onDrop(...args))
-            }, [
-              (openBlock(true), createElementBlock(Fragment$1, null, renderList(visibleItems.value, (it2, i) => {
-                var _a2;
-                return openBlock(), createElementBlock("div", {
-                  key: `${it2.type}:${it2.entry.key}`,
-                  class: "v2-refchip",
-                  "data-src": it2.entry.src,
-                  "data-type": it2.type,
-                  "data-missing": it2.missing ? "1" : "",
-                  "data-dragging": ((_a2 = drag.value) == null ? void 0 : _a2.from) === i ? "1" : "",
-                  "data-drop-before": drag.value && drag.value.over === i && drag.value.from !== i ? "1" : "",
-                  title: it2.label,
-                  onPointerdown: ($event) => onChipPointerDown($event, i),
-                  onPointermove: _cache2[1] || (_cache2[1] = ($event) => onChipPointerMove($event)),
-                  onPointerup: _cache2[2] || (_cache2[2] = ($event) => onChipPointerUp($event)),
-                  onPointercancel: cancelDrag
-                }, [
-                  it2.url && it2.type === "image" ? (openBlock(), createBlock(_sfc_main$53, {
-                    key: 0,
-                    src: it2.url,
-                    "thumb-max": 64,
-                    loading: "lazy",
-                    class: "v2-refchip__img",
-                    draggable: "false"
-                  }, null, 8, ["src"])) : it2.url && it2.type === "video" ? (openBlock(), createElementBlock("video", {
-                    key: 1,
-                    src: it2.url,
-                    muted: "",
-                    playsinline: "",
-                    preload: "metadata",
-                    class: "v2-refchip__img"
-                  }, null, 8, _hoisted_3$f)) : it2.type === "audio" ? (openBlock(), createElementBlock("span", _hoisted_4$e, "♪")) : it2.missing ? (openBlock(), createElementBlock("span", _hoisted_5$d, "!")) : (openBlock(), createElementBlock("span", _hoisted_6$b, "…")),
-                  createBaseVNode("span", {
-                    class: "v2-refchip__pos",
-                    style: normalizeStyle({ background: it2.color })
-                  }, toDisplayString$1(it2.position), 5),
-                  it2.entry.src === "link" ? (openBlock(), createElementBlock("span", _hoisted_7$a, "⟜")) : createCommentVNode("", true),
-                  createBaseVNode("button", {
-                    type: "button",
-                    class: "v2-refchip__x",
-                    title: _ctx.$t("imageRefs.remove"),
-                    onPointerdown: _cache2[0] || (_cache2[0] = withModifiers(() => {
-                    }, ["stop"])),
-                    onClick: withModifiers(($event) => unref(strip).remove(it2), ["stop"])
-                  }, "×", 40, _hoisted_8$9)
-                ], 40, _hoisted_2$h);
-              }), 128)),
-              hiddenCount.value > 0 ? (openBlock(), createElementBlock("div", _hoisted_9$9, "+" + toDisplayString$1(hiddenCount.value), 1)) : createCommentVNode("", true),
-              createBaseVNode("button", {
-                type: "button",
-                class: "v2-refchip v2-refchip--add",
-                title: _ctx.$t("imageRefs.add"),
-                onClick: _cache2[3] || (_cache2[3] = withModifiers(($event) => open.value = !open.value, ["stop"]))
-              }, "＋", 8, _hoisted_10$9)
-            ], 40, _hoisted_1$i)
-          ]),
-          default: withCtx(() => [
-            createVNode(_sfc_main$4G, {
-              "added-ids": unref(strip).addedIds.value,
-              "media-types": unref(strip).acceptedMediaTypes.value,
-              "batch-groups": unref(strip).batchGroups.value,
-              "added-batch-keys": unref(strip).addedBatchKeys.value,
-              onSelect: unref(strip).onAddAsset,
-              onDeselect: unref(strip).onRemoveAsset,
-              onSelectBatch: unref(strip).onAddBatchImage,
-              onDeselectBatch: unref(strip).onRemoveBatchImage,
-              onRefreshBatch: unref(strip).onRefreshBatch,
-              onUnpinBatch: unref(strip).onUnpinBatch,
-              onClose: _cache2[9] || (_cache2[9] = ($event) => open.value = false)
-            }, null, 8, ["added-ids", "media-types", "batch-groups", "added-batch-keys", "onSelect", "onDeselect", "onSelectBatch", "onDeselectBatch", "onRefreshBatch", "onUnpinBatch"])
-          ]),
-          _: 1
-        }, 8, ["open"]),
-        unref(strip).warnings.value.length ? (openBlock(), createElementBlock("div", {
-          key: 0,
-          class: "v2-refs-warns",
-          onPointerdown: _cache2[11] || (_cache2[11] = withModifiers(() => {
-          }, ["stop"]))
-        }, [
-          (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(strip).warnings.value, (w, i) => {
-            return openBlock(), createElementBlock("div", {
-              key: i,
-              class: "v2-refs-warns__row"
-            }, toDisplayString$1(w), 1);
-          }), 128))
-        ], 32)) : createCommentVNode("", true)
-      ], 64);
-    };
-  }
-});
-const MediaStripV2 = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["__scopeId", "data-v-71a01cd4"]]);
-const _sfc_main$k = /* @__PURE__ */ defineComponent({
-  __name: "ServerSelectV2",
-  props: {
-    getNode: { type: Function },
-    state: {}
-  },
-  setup(__props) {
-    const props = __props;
-    const { showServerSelect, serverOptions, serverSelection, onServerPick } = useStageServerSelect(() => props.state, props.getNode);
-    return (_ctx, _cache2) => {
-      return unref(showServerSelect) ? (openBlock(), createElementBlock("div", {
-        key: 0,
-        class: "v2-srv",
-        onPointerdown: _cache2[0] || (_cache2[0] = withModifiers(() => {
-        }, ["stop"]))
-      }, [
-        _cache2[1] || (_cache2[1] = createStaticVNode('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" data-v-8895ccb3><rect x="3.5" y="4" width="17" height="6.5" rx="1.5" data-v-8895ccb3></rect><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5" data-v-8895ccb3></rect><circle cx="7" cy="7.2" r="0.9" fill="currentColor" stroke="none" data-v-8895ccb3></circle><circle cx="7" cy="16.7" r="0.9" fill="currentColor" stroke="none" data-v-8895ccb3></circle></svg>', 1)),
-        createVNode(_sfc_main$4M, {
-          class: "v2-srv__select",
-          "model-value": unref(serverSelection),
-          options: unref(serverOptions),
-          filterable: false,
-          disabled: __props.state.running,
-          "onUpdate:modelValue": unref(onServerPick)
-        }, null, 8, ["model-value", "options", "disabled", "onUpdate:modelValue"])
-      ], 32)) : createCommentVNode("", true);
-    };
-  }
-});
-const ServerSelectV2 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["__scopeId", "data-v-8895ccb3"]]);
+const MediaMetaV2 = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["__scopeId", "data-v-2873c4ed"]]);
 const nudgeScope = effectScope(true);
 const nudgePending = /* @__PURE__ */ new Set();
 let nudged = [];
@@ -256168,245 +254755,59 @@ function installLinkDragHover(root = document) {
     }, { capture: true, passive: true });
   });
 }
-const COLLAPSED_PROP = "v2_panel_collapsed";
-function stageInfoLine(node, state2) {
-  var _a2, _b2;
-  const wf = String(((_a2 = getWidget(node, "workflow")) == null ? void 0 : _a2.value) ?? "").trim();
-  const prompt = String(
-    (state2.mainPrompt || ((_b2 = getWidget(node, "main_prompt")) == null ? void 0 : _b2.value)) ?? ""
-  ).replace(/\s+/g, " ").trim();
-  return [wf, prompt].filter(Boolean).join(" · ");
-}
-function bindPanelCollapse(node, opts) {
-  const anyNode = node;
-  const { panel, footer, run: run3 } = opts;
-  const bar = el$9("div", "v2-collapse");
-  const chevron = el$9("span", "v2-collapse__chevron", I(`<path d="M6 14l6-6 6 6"/>`, 2.2));
-  const infoEl = el$9("span", "v2-collapse__info");
-  bar.append(chevron, infoEl);
-  panel.prepend(bar);
-  const isCollapsed = () => {
-    var _a2;
-    return !!((_a2 = anyNode.properties) == null ? void 0 : _a2[COLLAPSED_PROP]);
-  };
-  const apply2 = () => {
-    const on = isCollapsed();
-    panel.toggleAttribute("data-v2-collapsed", on);
-    bar.title = on ? t$1("v2.panelExpand") : t$1("v2.panelCollapse");
-    infoEl.textContent = opts.info();
-    if (on) bar.appendChild(run3);
-    else footer.appendChild(run3);
-  };
-  bar.addEventListener("pointerdown", (e) => e.stopPropagation());
-  bar.addEventListener("click", (e) => {
-    var _a2;
-    e.stopPropagation();
-    anyNode.properties = anyNode.properties ?? {};
-    anyNode.properties[COLLAPSED_PROP] = !isCollapsed();
-    apply2();
-    (_a2 = anyNode.__comfytvSyncHeight) == null ? void 0 : _a2.call(anyNode);
-  });
-  opts.scope.run(() => {
-    watch(() => opts.info(), (txt) => {
-      infoEl.textContent = txt;
-    });
-  });
-  const prevConf = anyNode.onConfigure;
-  anyNode.onConfigure = function(...args) {
-    prevConf == null ? void 0 : prevConf.apply(this, args);
-    queueMicrotask(apply2);
-  };
-  apply2();
-}
-const CACHE_MAX = 400;
-const BATCH_MS = 20;
-const BATCH_MAX = 100;
-const cache = /* @__PURE__ */ new Map();
-const inflight = /* @__PURE__ */ new Map();
-const pending = /* @__PURE__ */ new Map();
-const scope$3 = effectScope(true);
-const flushTimer = scope$3.run(() => useTimeoutFn(() => {
-  void flush();
-}, BATCH_MS, { immediate: false }));
-function remember(url, info) {
-  cache.set(url, info);
-  if (cache.size > CACHE_MAX) cache.delete(cache.keys().next().value);
-}
-async function flush() {
-  const batch2 = [...pending.entries()];
-  pending.clear();
-  for (let i = 0; i < batch2.length; i += BATCH_MAX) {
-    const chunk = batch2.slice(i, i + BATCH_MAX);
-    let infos = {};
-    try {
-      infos = await fetchMediaInfoBatch(chunk.map(([u]) => u));
-    } catch (e) {
-      if (e instanceof ApiError && (e.status === 404 || e.status === 405)) {
-        await Promise.all(chunk.map(async ([u]) => {
-          infos[u] = await fetchMediaInfo(u).catch(() => null);
-        }));
-      }
-    }
-    for (const [url, resolve2] of chunk) {
-      const info = infos[url] ?? null;
-      inflight.delete(url);
-      remember(url, info);
-      resolve2(info);
-    }
+const REGISTRY = Symbol("v2PropObservers");
+function findDescriptor(obj, key) {
+  let cur = obj;
+  while (cur) {
+    const d = Object.getOwnPropertyDescriptor(cur, key);
+    if (d) return d;
+    cur = Object.getPrototypeOf(cur);
   }
+  return void 0;
 }
-function loadMediaInfo(url) {
-  const hit = cache.get(url);
-  if (hit !== void 0) return Promise.resolve(hit);
-  let p2 = inflight.get(url);
-  if (!p2) {
-    p2 = new Promise((resolve2) => {
-      pending.set(url, resolve2);
-    });
-    inflight.set(url, p2);
-    if (!flushTimer.isPending.value) flushTimer.start();
-  }
-  return p2;
-}
-function useMediaInfo(url) {
-  const info = /* @__PURE__ */ shallowRef(null);
-  watch(
-    () => String(toValue$2(url) ?? ""),
-    (key) => {
-      if (!key) {
-        info.value = null;
-        return;
-      }
-      const hit = cache.get(key);
-      info.value = hit ?? null;
-      if (hit !== void 0) return;
-      void loadMediaInfo(key).then((res) => {
-        if (String(toValue$2(url) ?? "") === key) info.value = res;
-      });
-    },
-    { immediate: true }
-  );
-  return info;
-}
-function dims(info) {
-  return info.width && info.height ? `${info.width}×${info.height}` : null;
-}
-function fps(info, t2) {
-  if (!info.fps) return null;
-  const n = Math.round(info.fps * 100) / 100;
-  return t2("v2.meta.fps", { n });
-}
-function clock(info) {
-  return info.duration_s && info.duration_s > 0 ? formatClock(info.duration_s) : null;
-}
-function channels(info, t2) {
-  if (!info.channels) return null;
-  if (info.channels === 1) return t2("v2.meta.mono");
-  if (info.channels === 2) return t2("v2.meta.stereo");
-  return t2("v2.meta.channels", { n: info.channels });
-}
-function sampleRate(info) {
-  if (!info.sample_rate) return null;
-  const khz = info.sample_rate / 1e3;
-  return `${Number.isInteger(khz) ? khz : khz.toFixed(1)} kHz`;
-}
-function metaTokens(info, t2) {
-  if (!info) return [];
-  const size2 = info.size_bytes > 0 ? formatBytes(info.size_bytes) : null;
-  let parts;
-  switch (info.kind) {
-    case "image":
-      parts = [dims(info), info.frames && info.frames > 1 ? t2("v2.meta.frames", { n: info.frames }) : null, size2];
-      break;
-    case "video":
-      parts = [dims(info), fps(info, t2), clock(info), info.has_audio === false ? t2("v2.meta.silent") : null, size2];
-      break;
-    case "audio":
-      parts = [sampleRate(info), channels(info, t2), clock(info), size2];
-      break;
-    default:
-      parts = [size2];
-  }
-  return parts.filter((p2) => !!p2);
-}
-function fileNameFromUrl(url) {
-  const m = /[?&]filename=([^&#]+)/.exec(url);
-  if (m) {
-    try {
-      return decodeURIComponent(m[1]);
-    } catch {
-      return m[1];
-    }
-  }
-  return url.split("?")[0].split("/").pop() ?? "";
-}
-const _hoisted_1$h = ["title"];
-const _hoisted_2$g = {
-  key: 0,
-  class: "v2-meta__fmt"
-};
-const _hoisted_3$e = ["title"];
-const _sfc_main$j = /* @__PURE__ */ defineComponent({
-  __name: "MediaMetaV2",
-  props: {
-    url: {},
-    durationMs: {}
-  },
-  setup(__props) {
-    const { t: t2 } = useI18n();
-    const props = __props;
-    const info = useMediaInfo(() => props.url);
-    const tokens = computed(() => metaTokens(info.value, t2));
-    const genTime = computed(() => {
-      const ms = Number(props.durationMs);
-      return Number.isFinite(ms) && ms > 0 ? formatDuration(ms) : "";
-    });
-    const hoverTitle = computed(() => {
-      var _a2;
-      const name = props.url ? fileNameFromUrl(props.url) : "";
-      const codec = ((_a2 = info.value) == null ? void 0 : _a2.codec) ? String(info.value.codec).toUpperCase() : "";
-      return [name, codec].filter(Boolean).join(" · ");
-    });
-    return (_ctx, _cache2) => {
-      var _a2;
-      return tokens.value.length || genTime.value ? (openBlock(), createElementBlock("div", {
-        key: 0,
-        class: "v2-meta",
-        title: hoverTitle.value
-      }, [
-        ((_a2 = unref(info)) == null ? void 0 : _a2.format) ? (openBlock(), createElementBlock("span", _hoisted_2$g, toDisplayString$1(unref(info).format), 1)) : createCommentVNode("", true),
-        (openBlock(true), createElementBlock(Fragment$1, null, renderList(tokens.value, (tok) => {
-          return openBlock(), createElementBlock("span", {
-            key: tok,
-            class: "v2-meta__tok"
-          }, toDisplayString$1(tok), 1);
-        }), 128)),
-        _cache2[1] || (_cache2[1] = createBaseVNode("span", { class: "v2-meta__spacer" }, null, -1)),
-        genTime.value ? (openBlock(), createElementBlock("span", {
-          key: 1,
-          class: "v2-meta__gen",
-          title: unref(t2)("v2.meta.genTime", { t: genTime.value })
-        }, [
-          _cache2[0] || (_cache2[0] = createBaseVNode("svg", {
-            viewBox: "0 0 24 24",
-            fill: "none",
-            stroke: "currentColor",
-            "stroke-width": "2"
-          }, [
-            createBaseVNode("circle", {
-              cx: "12",
-              cy: "12",
-              r: "8.5"
-            }),
-            createBaseVNode("path", { d: "M12 7.5V12l3 2" })
-          ], -1)),
-          createTextVNode(" " + toDisplayString$1(genTime.value), 1)
-        ], 8, _hoisted_3$e)) : createCommentVNode("", true)
-      ], 8, _hoisted_1$h)) : createCommentVNode("", true);
+function observeProperty(obj, key, listener) {
+  const registry2 = obj[REGISTRY] ?? (obj[REGISTRY] = /* @__PURE__ */ new Map());
+  let entry2 = registry2.get(key);
+  if (!entry2) {
+    const listeners2 = /* @__PURE__ */ new Set();
+    const notify = () => {
+      for (const fn3 of [...listeners2]) fn3();
     };
+    const desc = findDescriptor(obj, key);
+    if (desc && desc.configurable === false) {
+      throw new Error(`observeProperty: '${key}' is non-configurable`);
+    }
+    if (desc && (desc.get || desc.set)) {
+      Object.defineProperty(obj, key, {
+        configurable: true,
+        enumerable: desc.enumerable ?? true,
+        get: desc.get ? () => desc.get.call(obj) : void 0,
+        set: (v) => {
+          var _a2;
+          (_a2 = desc.set) == null ? void 0 : _a2.call(obj, v);
+          notify();
+        }
+      });
+    } else {
+      let backing = obj[key];
+      Object.defineProperty(obj, key, {
+        configurable: true,
+        enumerable: (desc == null ? void 0 : desc.enumerable) ?? true,
+        get: () => backing,
+        set: (v) => {
+          backing = v;
+          notify();
+        }
+      });
+    }
+    entry2 = { listeners: listeners2 };
+    registry2.set(key, entry2);
   }
-});
-const MediaMetaV2 = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["__scopeId", "data-v-2873c4ed"]]);
+  entry2.listeners.add(listener);
+  return () => {
+    entry2.listeners.delete(listener);
+  };
+}
 const queue = /* @__PURE__ */ new Map();
 const scope$2 = effectScope(true);
 const raf = scope$2.run(() => useRafFn(() => {
@@ -256434,6 +254835,184 @@ function scheduleMeasure(key, read2) {
 }
 function cancelMeasure(key) {
   queue.delete(key);
+}
+const RING_FADE_MS = 400;
+const I = (d, sw = 1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}">${d}</svg>`;
+const ICON_STOP = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>`;
+const RUN_BUTTON_HTML = `<span class="v2-run__up">${I(`<path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/>`, 2.4)}</span><span class="v2-run__stop">${ICON_STOP}</span>`;
+const ICON_GRIP = `<svg class="v2-grip" viewBox="0 0 24 24" fill="currentColor"><circle cx="8" cy="5" r="1.7"/><circle cx="16" cy="5" r="1.7"/><circle cx="8" cy="12" r="1.7"/><circle cx="16" cy="12" r="1.7"/><circle cx="8" cy="19" r="1.7"/><circle cx="16" cy="19" r="1.7"/></svg>`;
+function el$9(tag, cls, html) {
+  const e = document.createElement(tag);
+  e.className = cls;
+  if (html != null) e.innerHTML = html;
+  return e;
+}
+function growNodeHeight(node, delta) {
+  var _a2, _b2;
+  if (Math.abs(delta) <= 1) return;
+  node.setSize([node.size[0], node.size[1] + delta]);
+  (_b2 = (_a2 = app$1.graph) == null ? void 0 : _a2.setDirtyCanvas) == null ? void 0 : _b2.call(_a2, true, true);
+}
+function stopNativeAutoGrow(node) {
+  node.computeSize = () => [node.size[0], node.size[1]];
+}
+function bindCardHeight(node, opts) {
+  const anyNode = node;
+  const { card, flexible, min: min2 } = opts;
+  const laidOut = () => card.offsetHeight > 0;
+  const measurable = () => laidOut() && flexible.offsetHeight > 0;
+  const chromeOf = () => card.offsetHeight - flexible.offsetHeight;
+  let chrome2 = -1;
+  let applied = -1;
+  let wanted = 0;
+  let offset2 = 0;
+  let live = false;
+  const sample2 = () => {
+    chrome2 = chromeOf();
+    offset2 = card.offsetHeight - node.size[1];
+    wanted = Math.max(min2, flexible.offsetHeight);
+    applied = node.size[1];
+  };
+  const goLive = () => {
+    if (live || !measurable()) return;
+    live = true;
+    sample2();
+  };
+  const apply2 = () => {
+    var _a2, _b2;
+    goLive();
+    if (!live || !laidOut()) return;
+    chrome2 = chromeOf();
+    const h2 = chrome2 + wanted - offset2;
+    applied = h2;
+    if (Math.abs(h2 - node.size[1]) < 1) return;
+    node.setSize([node.size[0], h2]);
+    (_b2 = (_a2 = app$1.graph) == null ? void 0 : _a2.setDirtyCanvas) == null ? void 0 : _b2.call(_a2, true, true);
+  };
+  card.dataset.v2Height = "1";
+  card.addEventListener("pointerdown", goLive, { capture: true });
+  const prevConn = anyNode.onConnectionsChange;
+  anyNode.onConnectionsChange = function(...args) {
+    if (!anyNode.__comfytvRelinking) goLive();
+    return prevConn == null ? void 0 : prevConn.apply(this, args);
+  };
+  opts.scope.run(() => {
+    const onResize = () => {
+      if (!laidOut()) return;
+      if (!live) {
+        chrome2 = chromeOf();
+        return;
+      }
+      if (chromeOf() !== chrome2) apply2();
+      else if (measurable() && Math.abs(node.size[1] - applied) >= 1) sample2();
+    };
+    useResizeObserver(card, onResize);
+    useResizeObserver(flexible, onResize);
+  });
+  return apply2;
+}
+function bindPromptResize(node, promptAnchor, scope2) {
+  scope2.run(() => {
+    let last = -1;
+    useResizeObserver(promptAnchor, (entries2) => {
+      var _a2;
+      const h2 = ((_a2 = entries2[0]) == null ? void 0 : _a2.contentRect.height) ?? 0;
+      if (h2 <= 0) return;
+      if (last >= 0) {
+        const delta = h2 - last;
+        growNodeHeight(node, delta);
+      }
+      last = h2;
+    });
+  });
+}
+function hideNativeWidgets(node) {
+  for (const w of node.widgets ?? []) {
+    if (w.type === "v2") continue;
+    (w.options ?? (w.options = {})).hidden = true;
+    w.hidden = true;
+  }
+}
+function ensureMinSize(node, minW, minH) {
+  if (node.__comfytvConfigured) return;
+  const [w0, h0] = node.size;
+  node.setSize([Math.max(w0, minW), Math.max(h0, minH)]);
+}
+function createNodeScope(node) {
+  const scope2 = effectScope(true);
+  const anyNode = node;
+  const prev = anyNode.onRemoved;
+  anyNode.onRemoved = function(...args) {
+    scope2.stop();
+    prev == null ? void 0 : prev.apply(this, args);
+  };
+  return scope2;
+}
+function bindLivePreview(node, busy, state2) {
+  const img = el$9("img", "v2-preview__live");
+  img.alt = "";
+  busy.before(img);
+  const note = el$9("div", "v2-preview__note", t$1("v2.livePreviewLocalOnly"));
+  busy.append(note);
+  const servers2 = useServerStore();
+  watch(
+    () => [state2.livePreview, state2.running],
+    ([url, running]) => {
+      var _a2;
+      if (url) img.src = url;
+      else img.removeAttribute("src");
+      img.dataset.on = url ? "1" : "";
+      busy.dataset.live = url ? "1" : "";
+      note.hidden = !running || servers2.resolveSelection((_a2 = node.properties) == null ? void 0 : _a2.comfytv_server) == null;
+    },
+    { immediate: true }
+  );
+}
+function bindProgressRing(card, state2) {
+  let ring = null;
+  const remove2 = useTimeoutFn(() => {
+    ring == null ? void 0 : ring.remove();
+    ring = null;
+    delete card.dataset.v2Running;
+  }, RING_FADE_MS, { immediate: false });
+  watch(
+    () => {
+      var _a2, _b2;
+      return [state2.running, (_a2 = state2.progress) == null ? void 0 : _a2.value, (_b2 = state2.progress) == null ? void 0 : _b2.max];
+    },
+    ([running, v, m]) => {
+      if (!running) {
+        if (ring) {
+          ring.dataset.on = "";
+          remove2.start();
+        }
+        return;
+      }
+      remove2.stop();
+      if (!ring) {
+        ring = document.createElement("div");
+        ring.className = "v2-ring";
+        card.appendChild(ring);
+      }
+      card.dataset.v2Running = "1";
+      const value = Number(v) || 0;
+      const max2 = Number(m) || 0;
+      const p2 = max2 > 0 ? Math.min(1, Math.max(0, value / max2)) : 0;
+      ring.style.setProperty("--v2-p", p2.toFixed(4));
+      ring.dataset.on = "1";
+      ring.dataset.indeterminate = p2 <= 0 ? "1" : "";
+    },
+    { immediate: true }
+  );
+}
+function syncSelectionToolbar() {
+  queueMicrotask(() => {
+    var _a2, _b2;
+    document.body.toggleAttribute(
+      "data-v2-toolbar",
+      ((_b2 = (_a2 = app$1.canvas) == null ? void 0 : _a2.selectedItems) == null ? void 0 : _b2.size) === 1 && !!document.querySelector(".lg-node[data-v2-selected]")
+    );
+  });
 }
 function bindShellChrome(node, opts) {
   var _a2, _b2, _c;
@@ -256561,12 +255140,7 @@ function bindShellChrome(node, opts) {
     const root2 = card.closest("[data-node-id]");
     if (!root2) return;
     root2.toggleAttribute("data-v2-selected", !!anyNode.selected);
-    queueMicrotask(() => {
-      document.body.toggleAttribute(
-        "data-v2-toolbar",
-        !!document.querySelector(".lg-node[data-v2-selected]")
-      );
-    });
+    syncSelectionToolbar();
   };
   const prevSel = anyNode.onSelected;
   anyNode.onSelected = function(...args) {
@@ -256662,6 +255236,1436 @@ function bindMediaMeta(state2, media, socketAnchor, scope2) {
     }
   });
   scope2.run(() => onScopeDispose(() => islands.unmountAll()));
+}
+const ICON_HD = I(`<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M7 9v6M7 12h3.4M10.4 9v6M14 9v6h1.8a3 3 0 000-6z"/>`);
+const ICON_EXPAND = I(`<path d="M9 4H5.5A1.5 1.5 0 004 5.5V9M15 4h3.5A1.5 1.5 0 0120 5.5V9M9 20H5.5A1.5 1.5 0 014 18.5V15M15 20h3.5a1.5 1.5 0 001.5-1.5V15"/><rect x="9" y="9" width="6" height="6" rx="1"/>`);
+const ICON_ANGLES = I(`<path d="M12 3a9 9 0 109 9"/><path d="M21 3l-4.5.5L21 8z" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="3.4"/>`);
+const ICON_LIGHT$1 = I(`<path d="M12 2.5v3M4.9 4.9l2.1 2.1M2.5 12h3M19.1 4.9L17 7M21.5 12h-3"/><path d="M8.5 18a4.8 4.8 0 117 0v1.6a1 1 0 01-1 1h-5a1 1 0 01-1-1z"/>`);
+const ICON_REDRAW = I(`<path d="M4 20h4.5L20 8.5a2.1 2.1 0 00-3-3L5.5 17z"/><path d="M13.5 6.5l3 3"/>`);
+const ICON_ERASE$1 = I(`<path d="M7.5 20l-4-4a1.5 1.5 0 010-2.1l8.6-8.6a1.5 1.5 0 012.1 0l5.3 5.3a1.5 1.5 0 010 2.1L12.4 20z"/><path d="M7.5 20H20M6.2 10.6l7.2 7.2"/>`);
+const ICON_CUTOUT = I(`<circle cx="6.5" cy="6.5" r="2.5"/><circle cx="6.5" cy="17.5" r="2.5"/><path d="M8.6 8.3L20 19M8.6 15.7L20 5M13.3 12.1l2.2 2"/>`);
+const ICON_GRID$1 = I(`<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9.3h16M4 14.6h16M9.3 4v16M14.6 4v16"/>`);
+const ICON_PANORAMA = I(`<circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 000 18M12 3a13.5 13.5 0 010 18"/>`);
+const ICON_CROP$1 = I(`<path d="M6 2.5V16a2 2 0 002 2h13.5M2.5 6H16a2 2 0 012 2v13.5"/>`);
+const ICON_DOWNLOAD = I(`<path d="M12 3.5V15M7 10.5l5 5 5-5M4 19.5h16"/>`);
+function isImageOutputKind(kind) {
+  return kind === "image" || kind === "image-batch" || kind === "image-picker";
+}
+function outputImageUrl(state2) {
+  var _a2;
+  const raw = String(state2.output ?? "");
+  if (!raw.trim().startsWith("{")) return raw;
+  let images = [];
+  try {
+    const parsed = JSON.parse(raw);
+    if (Array.isArray(parsed == null ? void 0 : parsed.images)) images = parsed.images;
+  } catch {
+  }
+  if (images.length === 0) return "";
+  const idx = Number(state2.pickedIndex);
+  const i = Number.isFinite(idx) && idx >= 1 ? Math.min(idx, images.length) : 1;
+  return String(((_a2 = images[i - 1]) == null ? void 0 : _a2.image_url) ?? "");
+}
+function downloadUrl(url) {
+  var _a2;
+  if (!url) return;
+  const a2 = document.createElement("a");
+  a2.href = app$1.api.apiURL(url.replace(/^\/api/, ""));
+  a2.download = decodeURIComponent(((_a2 = url.split("filename=")[1]) == null ? void 0 : _a2.split("&")[0]) || url.split("/").pop() || "output");
+  a2.click();
+}
+function buildToolbar(dispatch) {
+  const bar = el$9("div", "v2-toolbar");
+  const items = [
+    [ICON_HD, t$1("v2.toolbar.hd"), "edit:hd"],
+    [ICON_EXPAND, t$1("v2.toolbar.expand"), "edit:outpaint"],
+    [ICON_ANGLES, t$1("v2.toolbar.angles"), "multiangle"],
+    [ICON_LIGHT$1, t$1("v2.toolbar.relight"), "relight"],
+    [ICON_REDRAW, t$1("v2.toolbar.redraw"), "edit:inpaint"],
+    [ICON_ERASE$1, t$1("v2.toolbar.erase"), "edit:erase"],
+    [ICON_CUTOUT, t$1("v2.toolbar.cutout"), "edit:cutout"],
+    null,
+    [ICON_GRID$1, "", "edit:grid"],
+    [ICON_PANORAMA, "", "panorama"],
+    [ICON_CROP$1, "", "edit:crop"],
+    [ICON_DOWNLOAD, "", "download"]
+  ];
+  const titleKeyOf = {
+    "edit:grid": "v2.toolbar.grid",
+    "panorama": "v2.toolbar.panorama",
+    "edit:crop": "v2.toolbar.crop",
+    "download": "v2.toolbar.download"
+  };
+  for (const item of items) {
+    if (!item) {
+      bar.appendChild(el$9("div", "v2-toolbar__sep"));
+      continue;
+    }
+    const [icon2, text, actionId] = item;
+    const btn2 = el$9(
+      "div",
+      text ? "v2-toolbar__btn" : "v2-toolbar__btn v2-toolbar__btn--icononly",
+      text ? `${icon2}<span>${text}</span>` : icon2
+    );
+    if (!text && titleKeyOf[actionId]) btn2.title = t$1(titleKeyOf[actionId]);
+    btn2.addEventListener("pointerdown", (e) => e.stopPropagation());
+    btn2.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dispatch(actionId);
+    });
+    bar.appendChild(btn2);
+  }
+  return bar;
+}
+function attachImageToolbar(card, kind, state2, onAction) {
+  if (!isImageOutputKind(kind)) return null;
+  const bar = buildToolbar((actionId) => {
+    if (actionId === "download") downloadUrl(outputImageUrl(state2));
+    else onAction(actionId);
+  });
+  card.appendChild(bar);
+  return bar;
+}
+const _hoisted_1$n = ["title", "onClick"];
+const _hoisted_2$m = ["title", "onClick"];
+const _hoisted_3$k = ["title"];
+const _hoisted_4$k = ["title"];
+const _hoisted_5$j = { class: "v2-vtb__menu" };
+const _hoisted_6$h = ["title", "onClick"];
+const _sfc_main$q = /* @__PURE__ */ defineComponent({
+  __name: "MediaToolbarV2",
+  props: {
+    state: {},
+    flavor: {},
+    onAction: { type: Function }
+  },
+  setup(__props) {
+    const { t: t2 } = useI18n();
+    const props = __props;
+    const SETS = {
+      video: {
+        category: "videoChange",
+        presets: VIDEO_CHANGE_PRESETS,
+        text: ["extend", "clip", "split", "speed", "interpolate", "stabilize", "fx-chain"],
+        icons: ["extract-frame", "concat", "demux"]
+      },
+      vfx: {
+        category: "videoChange",
+        presets: VIDEO_CHANGE_PRESETS,
+        text: ["color", "curves", "lut", "keyer", "glow", "blur-sharpen", "fx-chain"],
+        icons: ["scopes", "matte-monitor", "extract-frame"]
+      },
+      audio: {
+        category: "audioChange",
+        presets: AUDIO_CHANGE_PRESETS,
+        text: ["clip", "split", "dynamics", "eq", "denoise", "muse-reverb", "stem-split"],
+        icons: ["mix", "visualize", "analyze"]
+      }
+    };
+    const set = computed(() => SETS[props.flavor]);
+    function item(id) {
+      if (id === "extend") {
+        return {
+          action: "extend",
+          icon: "pi pi-arrow-right",
+          label: t2(actionLabelKey("video", "extend")),
+          tooltip: t2(actionTooltipKey("video", "extend"))
+        };
+      }
+      const p2 = set.value.presets.find((x) => x.id === id);
+      if (!p2) return null;
+      return {
+        action: `change:${p2.id}`,
+        icon: p2.icon,
+        label: t2(presetLabelKey(set.value.category, p2.id)),
+        tooltip: t2(presetTooltipKey(set.value.category, p2.id))
+      };
+    }
+    const textItems = computed(() => set.value.text.map(item).filter((x) => !!x));
+    const iconItems = computed(() => set.value.icons.map(item).filter((x) => !!x));
+    const moreOpen = /* @__PURE__ */ ref(false);
+    function fire(id) {
+      props.onAction(id);
+    }
+    function fireFromMenu(id) {
+      moreOpen.value = false;
+      props.onAction(id);
+    }
+    return (_ctx, _cache2) => {
+      return openBlock(), createElementBlock(Fragment$1, null, [
+        (openBlock(true), createElementBlock(Fragment$1, null, renderList(textItems.value, (item2) => {
+          return openBlock(), createElementBlock("button", {
+            key: item2.action,
+            type: "button",
+            class: "v2-toolbar__btn",
+            title: item2.tooltip,
+            onPointerdown: _cache2[0] || (_cache2[0] = withModifiers(() => {
+            }, ["stop"])),
+            onClick: withModifiers(($event) => fire(item2.action), ["stop"])
+          }, [
+            createVNode(_sfc_main$4i, {
+              name: item2.icon,
+              class: "v2-vtb__icon"
+            }, null, 8, ["name"]),
+            createBaseVNode("span", null, toDisplayString$1(item2.label), 1)
+          ], 40, _hoisted_1$n);
+        }), 128)),
+        _cache2[8] || (_cache2[8] = createBaseVNode("div", { class: "v2-toolbar__sep" }, null, -1)),
+        (openBlock(true), createElementBlock(Fragment$1, null, renderList(iconItems.value, (item2) => {
+          return openBlock(), createElementBlock("button", {
+            key: item2.action,
+            type: "button",
+            class: "v2-toolbar__btn v2-toolbar__btn--icononly",
+            title: item2.tooltip,
+            onPointerdown: _cache2[1] || (_cache2[1] = withModifiers(() => {
+            }, ["stop"])),
+            onClick: withModifiers(($event) => fire(item2.action), ["stop"])
+          }, [
+            createVNode(_sfc_main$4i, {
+              name: item2.icon,
+              class: "v2-vtb__icon"
+            }, null, 8, ["name"])
+          ], 40, _hoisted_2$m);
+        }), 128)),
+        createBaseVNode("button", {
+          type: "button",
+          class: "v2-toolbar__btn v2-toolbar__btn--icononly",
+          title: unref(t2)("stage.action.download"),
+          onPointerdown: _cache2[2] || (_cache2[2] = withModifiers(() => {
+          }, ["stop"])),
+          onClick: _cache2[3] || (_cache2[3] = withModifiers(($event) => unref(downloadUrl)(String(__props.state.output ?? "")), ["stop"]))
+        }, [..._cache2[6] || (_cache2[6] = [
+          createBaseVNode("svg", {
+            viewBox: "0 0 24 24",
+            fill: "none",
+            stroke: "currentColor",
+            "stroke-width": "1.7"
+          }, [
+            createBaseVNode("path", { d: "M12 3.5V15M7 10.5l5 5 5-5M4 19.5h16" })
+          ], -1)
+        ])], 40, _hoisted_3$k),
+        createVNode(_sfc_main$4r, {
+          open: moreOpen.value,
+          "onUpdate:open": _cache2[5] || (_cache2[5] = ($event) => moreOpen.value = $event),
+          align: "end",
+          width: "420px"
+        }, {
+          trigger: withCtx(() => [
+            createBaseVNode("button", {
+              type: "button",
+              class: "v2-toolbar__btn v2-toolbar__btn--icononly",
+              title: unref(t2)("v2.moreActions"),
+              onPointerdown: _cache2[4] || (_cache2[4] = withModifiers(() => {
+              }, ["stop"]))
+            }, [..._cache2[7] || (_cache2[7] = [
+              createBaseVNode("i", { class: "pi pi-chevron-down v2-vtb__chev" }, null, -1)
+            ])], 40, _hoisted_4$k)
+          ]),
+          default: withCtx(() => [
+            createBaseVNode("div", _hoisted_5$j, [
+              (openBlock(true), createElementBlock(Fragment$1, null, renderList(set.value.presets, (p2) => {
+                return openBlock(), createElementBlock("button", {
+                  key: p2.id,
+                  type: "button",
+                  class: "v2-vtb__item",
+                  title: unref(t2)(unref(presetTooltipKey)(set.value.category, p2.id)),
+                  onClick: withModifiers(($event) => fireFromMenu(`change:${p2.id}`), ["stop"])
+                }, [
+                  createVNode(_sfc_main$4i, {
+                    name: p2.icon,
+                    class: "v2-vtb__icon"
+                  }, null, 8, ["name"]),
+                  createBaseVNode("span", null, toDisplayString$1(unref(t2)(unref(presetLabelKey)(set.value.category, p2.id))), 1)
+                ], 8, _hoisted_6$h);
+              }), 128))
+            ])
+          ]),
+          _: 1
+        }, 8, ["open"])
+      ], 64);
+    };
+  }
+});
+const MediaToolbarV2 = /* @__PURE__ */ _export_sfc(_sfc_main$q, [["__scopeId", "data-v-2ab1ef28"]]);
+function isVideoOutputKind(kind) {
+  return kind === "video" || kind === "video-picker";
+}
+function isAudioOutputKind(kind) {
+  return kind === "audio" || kind === "audio-picker";
+}
+function attachOutputToolbar(node, card, kind, state2, onAction, opts = {}) {
+  if (isImageOutputKind(kind)) return attachImageToolbar(card, kind, state2, onAction);
+  const flavor = isVideoOutputKind(kind) ? opts.video ?? "video" : isAudioOutputKind(kind) ? "audio" : null;
+  if (!flavor) return null;
+  const bar = el$9("div", "v2-toolbar");
+  card.appendChild(bar);
+  const islands = createIslandGroup();
+  islands.mount(bar, MediaToolbarV2, { state: state2, flavor, onAction });
+  const anyNode = node;
+  const prevRemoved = anyNode.onRemoved;
+  anyNode.onRemoved = function(...args) {
+    islands.unmountAll();
+    prevRemoved == null ? void 0 : prevRemoved.apply(this, args);
+  };
+  return bar;
+}
+const V2_SHELLS = {};
+const _hoisted_1$m = { class: "v2-cparams__head" };
+const _hoisted_2$l = { class: "v2-cparams__title" };
+const _hoisted_3$j = ["disabled", "title"];
+const _hoisted_4$j = { class: "v2-cparams__menu" };
+const _hoisted_5$i = ["onClick"];
+const _hoisted_6$g = { class: "v2-cparams__menulabel" };
+const _hoisted_7$d = { class: "v2-cparams__menutype" };
+const _hoisted_8$d = ["title"];
+const _hoisted_9$d = { class: "v2-cparams__control" };
+const _hoisted_10$c = ["title", "onClick"];
+const _sfc_main$p = /* @__PURE__ */ defineComponent({
+  __name: "CustomParamsV2",
+  props: {
+    node: {},
+    state: {}
+  },
+  setup(__props) {
+    const { t: t2 } = useI18n();
+    const props = __props;
+    const {
+      menuOpen,
+      hasWidget,
+      attached,
+      available,
+      defLabel,
+      defType,
+      cfg,
+      cfgNum,
+      cfgStr,
+      numVal,
+      useSlider,
+      comboOptions,
+      attach: attach2,
+      detach,
+      setVal
+    } = useCustomParams(props.node, () => props.state);
+    return (_ctx, _cache2) => {
+      return unref(hasWidget) && (unref(attached).length || unref(available).length) ? (openBlock(), createElementBlock("div", {
+        key: 0,
+        class: "v2-cparams",
+        onPointerdown: _cache2[2] || (_cache2[2] = withModifiers(() => {
+        }, ["stop"]))
+      }, [
+        createBaseVNode("div", _hoisted_1$m, [
+          createBaseVNode("span", _hoisted_2$l, toDisplayString$1(unref(t2)("v2.customParams.title")), 1),
+          createVNode(_sfc_main$4r, {
+            open: unref(menuOpen),
+            "onUpdate:open": _cache2[1] || (_cache2[1] = ($event) => /* @__PURE__ */ isRef(menuOpen) ? menuOpen.value = $event : null),
+            align: "end",
+            width: "190px"
+          }, {
+            trigger: withCtx(() => [
+              createBaseVNode("button", {
+                type: "button",
+                class: "v2-cparams__add",
+                disabled: !unref(available).length,
+                title: unref(t2)("v2.customParams.addHint"),
+                onClick: _cache2[0] || (_cache2[0] = withModifiers(() => {
+                }, ["stop"]))
+              }, "+ " + toDisplayString$1(unref(t2)("v2.customParams.add")), 9, _hoisted_3$j)
+            ]),
+            default: withCtx(() => [
+              createBaseVNode("div", _hoisted_4$j, [
+                (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(available), (d) => {
+                  return openBlock(), createElementBlock("button", {
+                    key: d.key,
+                    type: "button",
+                    class: "v2-cparams__menuitem",
+                    onClick: ($event) => unref(attach2)(d)
+                  }, [
+                    createBaseVNode("span", _hoisted_6$g, toDisplayString$1(d.label), 1),
+                    createBaseVNode("span", _hoisted_7$d, toDisplayString$1(d.type), 1)
+                  ], 8, _hoisted_5$i);
+                }), 128))
+              ])
+            ]),
+            _: 1
+          }, 8, ["open"])
+        ]),
+        (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(attached), (item) => {
+          var _a2;
+          return openBlock(), createElementBlock("div", {
+            key: item.key,
+            class: "v2-cparams__row"
+          }, [
+            createBaseVNode("span", {
+              class: "v2-cparams__label",
+              title: unref(defLabel)(item.key)
+            }, toDisplayString$1(unref(defLabel)(item.key)), 9, _hoisted_8$d),
+            createBaseVNode("div", _hoisted_9$d, [
+              unref(defType)(item.key) === "boolean" ? (openBlock(), createBlock(_sfc_main$4L, {
+                key: 0,
+                "model-value": Boolean(item.value),
+                "onUpdate:modelValue": ($event) => unref(setVal)(item.key, $event)
+              }, null, 8, ["model-value", "onUpdate:modelValue"])) : unref(useSlider)(item.key) ? (openBlock(), createBlock(_sfc_main$4h, {
+                key: 1,
+                "model-value": unref(numVal)(item.value),
+                min: unref(cfgNum)(item.key, "min"),
+                max: unref(cfgNum)(item.key, "max"),
+                step: unref(cfgNum)(item.key, "step") ?? (unref(defType)(item.key) === "int" ? 1 : 0.1),
+                precision: unref(defType)(item.key) === "int" ? 0 : void 0,
+                "onUpdate:modelValue": ($event) => unref(setVal)(item.key, $event)
+              }, null, 8, ["model-value", "min", "max", "step", "precision", "onUpdate:modelValue"])) : unref(defType)(item.key) === "int" || unref(defType)(item.key) === "float" ? (openBlock(), createBlock(_sfc_main$4N, {
+                key: 2,
+                "model-value": unref(numVal)(item.value),
+                min: unref(cfgNum)(item.key, "min"),
+                max: unref(cfgNum)(item.key, "max"),
+                step: unref(cfgNum)(item.key, "step") ?? (unref(defType)(item.key) === "int" ? 1 : 0.1),
+                precision: unref(defType)(item.key) === "int" ? 0 : void 0,
+                "onUpdate:modelValue": ($event) => unref(setVal)(item.key, $event)
+              }, null, 8, ["model-value", "min", "max", "step", "precision", "onUpdate:modelValue"])) : unref(defType)(item.key) === "combo" ? (openBlock(), createBlock(_sfc_main$4M, {
+                key: 3,
+                "model-value": item.value,
+                options: unref(comboOptions)(item.key),
+                "onUpdate:modelValue": ($event) => unref(setVal)(item.key, $event)
+              }, null, 8, ["model-value", "options", "onUpdate:modelValue"])) : (openBlock(), createBlock(_sfc_main$4P, {
+                key: 4,
+                "model-value": item.value == null ? "" : String(item.value),
+                multiline: Boolean((_a2 = unref(cfg)(item.key)) == null ? void 0 : _a2.multiline),
+                placeholder: unref(cfgStr)(item.key, "placeholder"),
+                "onUpdate:modelValue": ($event) => unref(setVal)(item.key, $event)
+              }, null, 8, ["model-value", "multiline", "placeholder", "onUpdate:modelValue"]))
+            ]),
+            createBaseVNode("button", {
+              type: "button",
+              class: "v2-cparams__remove",
+              title: unref(t2)("v2.customParams.remove"),
+              onClick: ($event) => unref(detach)(item.key)
+            }, "−", 8, _hoisted_10$c)
+          ]);
+        }), 128))
+      ], 32)) : createCommentVNode("", true);
+    };
+  }
+});
+const CustomParamsV2 = /* @__PURE__ */ _export_sfc(_sfc_main$p, [["__scopeId", "data-v-e04ad207"]]);
+const _hoisted_1$l = ["aria-expanded"];
+const _hoisted_2$k = {
+  key: 0,
+  class: "v2-genopt__icon"
+};
+const _hoisted_3$i = { class: "v2-genopt__label" };
+const _hoisted_4$i = { class: "v2-genopt__title" };
+const _hoisted_5$h = { class: "v2-genopt__row" };
+const _hoisted_6$f = ["onClick"];
+const _hoisted_7$c = { class: "v2-genopt__title" };
+const _hoisted_8$c = { class: "v2-genopt__grid" };
+const _hoisted_9$c = ["onClick"];
+const _hoisted_10$b = { class: "v2-genopt__icon v2-genopt__icon--cell" };
+const _hoisted_11$a = { class: "v2-genopt__title" };
+const _hoisted_12$a = { class: "v2-genopt__row" };
+const _hoisted_13$a = ["onClick"];
+const _sfc_main$o = /* @__PURE__ */ defineComponent({
+  __name: "GenOptionsV2",
+  props: {
+    ratio: { default: null },
+    ratioOptions: { default: () => [] },
+    resolution: { default: null },
+    resolutionOptions: { default: () => [] },
+    batch: { default: null }
+  },
+  emits: ["update"],
+  setup(__props, { emit: __emit }) {
+    const props = __props;
+    const emit2 = __emit;
+    const { t: t2 } = useI18n();
+    const open = /* @__PURE__ */ ref(false);
+    const batchOptions = Array.from({ length: 8 }, (_, i) => String(i + 1));
+    const chipLabel = computed(() => [
+      props.ratio,
+      props.resolution,
+      props.batch != null ? t2("v2.batchCount", { n: props.batch }) : null
+    ].filter(Boolean).join(" · "));
+    function ratioBoxStyle(r2) {
+      const [a2, b] = String(r2).split(":").map(Number);
+      if (!a2 || !b) return { width: "11px", height: "11px" };
+      const long = 12;
+      const short = Math.max(5, Math.round(long * Math.min(a2, b) / Math.max(a2, b)));
+      return a2 >= b ? { width: `${long}px`, height: `${short}px` } : { width: `${short}px`, height: `${long}px` };
+    }
+    function pick2(name, value) {
+      emit2("update", name, value);
+    }
+    return (_ctx, _cache2) => {
+      return openBlock(), createBlock(_sfc_main$4r, {
+        open: open.value,
+        "onUpdate:open": _cache2[2] || (_cache2[2] = ($event) => open.value = $event),
+        side: "top",
+        width: "292px"
+      }, {
+        trigger: withCtx(() => [
+          createBaseVNode("button", {
+            type: "button",
+            class: "v2-genopt__chip",
+            "aria-expanded": open.value,
+            onPointerdown: _cache2[0] || (_cache2[0] = withModifiers(() => {
+            }, ["stop"]))
+          }, [
+            __props.ratio ? (openBlock(), createElementBlock("span", _hoisted_2$k, [
+              createBaseVNode("span", {
+                style: normalizeStyle(ratioBoxStyle(__props.ratio))
+              }, null, 4)
+            ])) : createCommentVNode("", true),
+            createBaseVNode("span", _hoisted_3$i, toDisplayString$1(chipLabel.value), 1),
+            (openBlock(), createElementBlock("svg", {
+              viewBox: "0 0 10 6",
+              fill: "none",
+              class: normalizeClass(["v2-genopt__chev", open.value && "v2-genopt__chev--open"])
+            }, [..._cache2[3] || (_cache2[3] = [
+              createBaseVNode("path", {
+                d: "M1 1l4 4 4-4",
+                stroke: "currentColor",
+                "stroke-width": "1.4"
+              }, null, -1)
+            ])], 2))
+          ], 40, _hoisted_1$l)
+        ]),
+        default: withCtx(() => [
+          createBaseVNode("div", {
+            class: "v2-genopt__pop",
+            onPointerdown: _cache2[1] || (_cache2[1] = withModifiers(() => {
+            }, ["stop"]))
+          }, [
+            __props.resolution != null ? (openBlock(), createElementBlock(Fragment$1, { key: 0 }, [
+              createBaseVNode("div", _hoisted_4$i, toDisplayString$1(unref(t2)("v2.genopt.resolution")), 1),
+              createBaseVNode("div", _hoisted_5$h, [
+                (openBlock(true), createElementBlock(Fragment$1, null, renderList(__props.resolutionOptions, (r2) => {
+                  return openBlock(), createElementBlock("button", {
+                    key: r2,
+                    type: "button",
+                    class: normalizeClass(["v2-genopt__opt", r2 === __props.resolution && "v2-genopt__opt--on"]),
+                    onClick: ($event) => pick2("resolution", r2)
+                  }, toDisplayString$1(r2), 11, _hoisted_6$f);
+                }), 128))
+              ])
+            ], 64)) : createCommentVNode("", true),
+            __props.ratio != null ? (openBlock(), createElementBlock(Fragment$1, { key: 1 }, [
+              createBaseVNode("div", _hoisted_7$c, toDisplayString$1(unref(t2)("v2.genopt.ratio")), 1),
+              createBaseVNode("div", _hoisted_8$c, [
+                (openBlock(true), createElementBlock(Fragment$1, null, renderList(__props.ratioOptions, (r2) => {
+                  return openBlock(), createElementBlock("button", {
+                    key: r2,
+                    type: "button",
+                    class: normalizeClass(["v2-genopt__cell", r2 === __props.ratio && "v2-genopt__opt--on"]),
+                    onClick: ($event) => pick2("aspect_ratio", r2)
+                  }, [
+                    createBaseVNode("span", _hoisted_10$b, [
+                      createBaseVNode("span", {
+                        style: normalizeStyle(ratioBoxStyle(r2))
+                      }, null, 4)
+                    ]),
+                    createBaseVNode("span", null, toDisplayString$1(r2), 1)
+                  ], 10, _hoisted_9$c);
+                }), 128))
+              ])
+            ], 64)) : createCommentVNode("", true),
+            __props.batch != null ? (openBlock(), createElementBlock(Fragment$1, { key: 2 }, [
+              createBaseVNode("div", _hoisted_11$a, toDisplayString$1(unref(t2)("v2.genopt.count")), 1),
+              createBaseVNode("div", _hoisted_12$a, [
+                (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(batchOptions), (n) => {
+                  return openBlock(), createElementBlock("button", {
+                    key: n,
+                    type: "button",
+                    class: normalizeClass(["v2-genopt__opt", n === __props.batch && "v2-genopt__opt--on"]),
+                    onClick: ($event) => pick2("batch_size", n)
+                  }, toDisplayString$1(unref(t2)("v2.batchCount", { n })), 11, _hoisted_13$a);
+                }), 128))
+              ])
+            ], 64)) : createCommentVNode("", true)
+          ], 32)
+        ]),
+        _: 1
+      }, 8, ["open"]);
+    };
+  }
+});
+function useWidgetValues(getNode2, names) {
+  const values = /* @__PURE__ */ reactive({});
+  const disposers = [];
+  const widgetOf2 = (name) => {
+    var _a2, _b2;
+    return (_b2 = (_a2 = getNode2()) == null ? void 0 : _a2.widgets) == null ? void 0 : _b2.find((w) => w.name === name);
+  };
+  for (const name of names) {
+    const w = widgetOf2(name);
+    if (!w) continue;
+    values[name] = w.value;
+    try {
+      disposers.push(observeProperty(w, "value", () => {
+        values[name] = w.value;
+      }));
+    } catch {
+      const orig = w.callback;
+      w.callback = (v) => {
+        orig == null ? void 0 : orig.call(w, v);
+        values[name] = w.value;
+      };
+    }
+  }
+  onBeforeUnmount(() => {
+    for (const d of disposers) d();
+    disposers.length = 0;
+  });
+  function write2(name, v) {
+    var _a2;
+    const w = widgetOf2(name);
+    if (!w) return;
+    w.value = v;
+    (_a2 = w.callback) == null ? void 0 : _a2.call(w, v);
+  }
+  return { values, widgetOf: widgetOf2, write: write2 };
+}
+const _hoisted_1$k = {
+  key: 0,
+  class: "v2-fsel__item v2-fsel__item--grow"
+};
+const _hoisted_2$j = ["title"];
+const _hoisted_3$h = ["data-on", "title", "onClick", "innerHTML"];
+const _hoisted_4$h = {
+  key: 2,
+  class: "v2-fsel__item"
+};
+const _hoisted_5$g = {
+  key: 0,
+  class: "v2-fsel__item"
+};
+const _hoisted_6$e = ["value", "min", "max", "step", "title", "onChange"];
+const _sfc_main$n = /* @__PURE__ */ defineComponent({
+  __name: "FooterSelectsV2",
+  props: {
+    getNode: { type: Function },
+    linkKind: {},
+    extra: {},
+    actions: {}
+  },
+  setup(__props) {
+    const AUTO_NAMES = ["workflow", "aspect_ratio", "resolution", "batch_size"];
+    const props = __props;
+    const { values, widgetOf: widgetOf2, write: write2 } = useWidgetValues(
+      props.getNode,
+      [...AUTO_NAMES, ...(props.extra ?? []).map((x) => x.name)]
+    );
+    function sv(name) {
+      const v = values[name];
+      return v == null ? "" : String(v);
+    }
+    function optionsOf(name) {
+      var _a2, _b2;
+      void comboOptionsVersion.value;
+      const vals = (_b2 = (_a2 = widgetOf2(name)) == null ? void 0 : _a2.options) == null ? void 0 : _b2.values;
+      return Array.isArray(vals) ? vals.map(String) : [];
+    }
+    function lastFavorite() {
+      var _a2, _b2;
+      const comfyClass = (_a2 = props.getNode()) == null ? void 0 : _a2.comfyClass;
+      const kind = comfyClass ? (_b2 = getStageMeta(comfyClass)) == null ? void 0 : _b2.workflow_kind : void 0;
+      return kind ? lastFavoriteOption(kind, optionsOf("workflow")) : void 0;
+    }
+    function optNum(name, key) {
+      var _a2, _b2;
+      const v = (_b2 = (_a2 = widgetOf2(name)) == null ? void 0 : _a2.options) == null ? void 0 : _b2[key];
+      return typeof v === "number" ? v : void 0;
+    }
+    function has(name) {
+      return !!widgetOf2(name);
+    }
+    const { t: t2 } = useI18n();
+    function isNumberWidget(name) {
+      var _a2;
+      const type = String(((_a2 = widgetOf2(name)) == null ? void 0 : _a2.type) ?? "");
+      return type === "number" || type === "slider" || type === "int" || type === "float";
+    }
+    function writeVal(name, v) {
+      write2(name, name === "batch_size" || isNumberWidget(name) ? Number(v) : v);
+    }
+    function onLinkWorkflow() {
+      openLinkWorkflow(props.linkKind ?? "image", {
+        onLinked: ({ label }) => {
+          var _a2;
+          const w = widgetOf2("workflow");
+          const vals = (_a2 = w == null ? void 0 : w.options) == null ? void 0 : _a2.values;
+          if (Array.isArray(vals) && !vals.includes(label)) vals.push(label);
+          writeVal("workflow", label);
+        }
+      });
+    }
+    return (_ctx, _cache2) => {
+      return openBlock(), createElementBlock("div", {
+        class: "v2-fsel",
+        onPointerdown: _cache2[4] || (_cache2[4] = withModifiers(() => {
+        }, ["stop"]))
+      }, [
+        has("workflow") || __props.linkKind ? (openBlock(), createElementBlock("div", _hoisted_1$k, [
+          createVNode(_sfc_main$4M, {
+            "model-value": sv("workflow"),
+            options: optionsOf("workflow"),
+            disabled: optionsOf("workflow").length === 0,
+            placeholder: optionsOf("workflow").length === 0 ? _ctx.$t("stage.noWorkflowShort") : void 0,
+            "separator-after": lastFavorite(),
+            "onUpdate:modelValue": _cache2[0] || (_cache2[0] = (v) => writeVal("workflow", v))
+          }, null, 8, ["model-value", "options", "disabled", "placeholder", "separator-after"])
+        ])) : createCommentVNode("", true),
+        __props.linkKind ? (openBlock(), createElementBlock("button", {
+          key: 1,
+          type: "button",
+          class: "v2-fsel__link",
+          title: unref(t2)("v2.linkWorkflow"),
+          onPointerdown: _cache2[1] || (_cache2[1] = withModifiers(() => {
+          }, ["stop"])),
+          onClick: withModifiers(onLinkWorkflow, ["stop"])
+        }, [..._cache2[5] || (_cache2[5] = [
+          createBaseVNode("svg", {
+            viewBox: "0 0 24 24",
+            fill: "none",
+            stroke: "currentColor",
+            "stroke-width": "1.9"
+          }, [
+            createBaseVNode("path", { d: "M10.5 13.5a4 4 0 005.7 0l3.3-3.3a4 4 0 10-5.7-5.7l-1.6 1.6" }),
+            createBaseVNode("path", { d: "M13.5 10.5a4 4 0 00-5.7 0l-3.3 3.3a4 4 0 105.7 5.7l1.6-1.6" })
+          ], -1)
+        ])], 40, _hoisted_2$j)) : createCommentVNode("", true),
+        (openBlock(true), createElementBlock(Fragment$1, null, renderList(__props.actions ?? [], (a2) => {
+          var _a2;
+          return openBlock(), createElementBlock("button", {
+            key: a2.id,
+            type: "button",
+            class: "v2-fsel__link",
+            "data-on": ((_a2 = a2.active) == null ? void 0 : _a2.call(a2)) ? "1" : "",
+            title: a2.title,
+            onPointerdown: _cache2[2] || (_cache2[2] = withModifiers(() => {
+            }, ["stop"])),
+            onClick: withModifiers(($event) => a2.onClick(), ["stop"]),
+            innerHTML: a2.icon
+          }, null, 40, _hoisted_3$h);
+        }), 128)),
+        has("aspect_ratio") || has("resolution") || has("batch_size") ? (openBlock(), createElementBlock("div", _hoisted_4$h, [
+          createVNode(_sfc_main$o, {
+            ratio: has("aspect_ratio") ? sv("aspect_ratio") : null,
+            "ratio-options": optionsOf("aspect_ratio"),
+            resolution: has("resolution") ? sv("resolution") : null,
+            "resolution-options": optionsOf("resolution"),
+            batch: has("batch_size") ? sv("batch_size") || "1" : null,
+            onUpdate: _cache2[3] || (_cache2[3] = (name, v) => writeVal(name, v))
+          }, null, 8, ["ratio", "ratio-options", "resolution", "resolution-options", "batch"])
+        ])) : createCommentVNode("", true),
+        (openBlock(true), createElementBlock(Fragment$1, null, renderList(__props.extra ?? [], (x) => {
+          return openBlock(), createElementBlock(Fragment$1, {
+            key: x.name
+          }, [
+            has(x.name) && (x.type ?? "combo") === "combo" ? (openBlock(), createElementBlock("div", _hoisted_5$g, [
+              createVNode(_sfc_main$4M, {
+                "model-value": sv(x.name),
+                options: optionsOf(x.name),
+                filterable: false,
+                "onUpdate:modelValue": (v) => writeVal(x.name, v)
+              }, null, 8, ["model-value", "options", "onUpdate:modelValue"])
+            ])) : has(x.name) ? (openBlock(), createElementBlock("input", {
+              key: 1,
+              type: "number",
+              class: "v2-fsel__num",
+              value: sv(x.name),
+              min: optNum(x.name, "min"),
+              max: optNum(x.name, "max"),
+              step: optNum(x.name, "step2") ?? optNum(x.name, "step") ?? 1,
+              title: x.titleKey ? unref(t2)(x.titleKey) : x.name,
+              onChange: (e) => writeVal(x.name, e.target.value)
+            }, null, 40, _hoisted_6$e)) : createCommentVNode("", true)
+          ], 64);
+        }), 128))
+      ], 32);
+    };
+  }
+});
+const FooterSelectsV2 = /* @__PURE__ */ _export_sfc(_sfc_main$n, [["__scopeId", "data-v-aff7a906"]]);
+const _hoisted_1$j = ["title"];
+const _hoisted_2$i = ["data-done", "title"];
+const _hoisted_3$g = ["fill"];
+const _hoisted_4$g = ["title"];
+const _hoisted_5$f = { class: "ctv:w-3 ctv:inline-block ctv:text-primary-background" };
+const _hoisted_6$d = {
+  key: 0,
+  class: "pi pi-check"
+};
+const _hoisted_7$b = { class: "ctv:flex-1 ctv:truncate ctv:italic ctv:text-muted-foreground" };
+const _hoisted_8$b = ["onClick"];
+const _hoisted_9$b = { class: "ctv:w-3 ctv:inline-block ctv:text-primary-background" };
+const _hoisted_10$a = {
+  key: 0,
+  class: "pi pi-check"
+};
+const _hoisted_11$9 = { class: "ctv:flex-1 ctv:truncate" };
+const _hoisted_12$9 = {
+  key: 0,
+  class: "ctv:my-1 ctv:border-t ctv:border-border-subtle"
+};
+const _hoisted_13$9 = { class: "ctv:flex-1 ctv:truncate" };
+const menuItemClass = "ctv:flex ctv:items-center ctv:gap-1.5 ctv:w-full ctv:px-1.5 ctv:py-1 ctv:rounded-sm ctv:cursor-pointer ctv:text-left ctv:text-2xs ctv:bg-transparent ctv:border-none ctv:text-base-foreground ctv:hover:bg-secondary-background-hover";
+const _sfc_main$m = /* @__PURE__ */ defineComponent({
+  __name: "MediaCornerV2",
+  props: {
+    state: {},
+    source: {},
+    onAction: { type: Function },
+    mediaType: {}
+  },
+  setup(__props) {
+    const { t: t2 } = useI18n();
+    const props = __props;
+    const mt2 = computed(() => props.mediaType ?? "image");
+    const {
+      tagMenu,
+      categories,
+      tagMenuStyle,
+      nameFromUrl,
+      isSaved,
+      openTagMenu,
+      closeTagMenu,
+      tagMenuHas,
+      tagMenuIsUncategorized,
+      setUncategorized,
+      toggleOutputTag,
+      createCategoryAndTag
+    } = useOutputAssetTagging();
+    const items = computed(() => mediaItems(props.state, props.source));
+    const idx = computed(() => pickedMediaIndex(props.state, items.value.length));
+    const current = computed(() => items.value[idx.value - 1] ?? null);
+    const savedNow = computed(() => current.value ? isSaved(current.value.url) : false);
+    function onView() {
+      if (!items.value.length) return;
+      openLightbox(
+        items.value.map((it2) => ({ url: it2.url, label: it2.label || nameFromUrl(it2.url) })),
+        idx.value - 1
+      );
+    }
+    const done = /* @__PURE__ */ ref(false);
+    const doneFlash = useTimeoutFn(() => {
+      done.value = false;
+    }, 1200, { immediate: false });
+    function onSave() {
+      const c2 = current.value;
+      if (!c2) return;
+      props.onAction("load-asset", {
+        imageUrl: c2.url,
+        label: c2.label || nameFromUrl(c2.url),
+        mediaType: mt2.value
+      });
+      done.value = true;
+      doneFlash.stop();
+      doneFlash.start();
+    }
+    function onTag(e) {
+      const c2 = current.value;
+      if (!c2) return;
+      openTagMenu(c2.url, c2.label || nameFromUrl(c2.url), e, mt2.value);
+    }
+    async function onCreateCategory() {
+      var _a2;
+      const name = (_a2 = await askText({
+        title: t2("assets.category.new"),
+        label: t2("assets.category.newPrompt")
+      })) == null ? void 0 : _a2.trim();
+      if (!name) return;
+      await createCategoryAndTag(name);
+    }
+    return (_ctx, _cache2) => {
+      return openBlock(), createElementBlock(Fragment$1, null, [
+        items.value.length ? (openBlock(), createElementBlock("div", {
+          key: 0,
+          class: "v2-corner",
+          onPointerdown: _cache2[1] || (_cache2[1] = withModifiers(() => {
+          }, ["stop"]))
+        }, [
+          mt2.value === "image" ? (openBlock(), createElementBlock("button", {
+            key: 0,
+            type: "button",
+            class: "v2-corner__btn",
+            title: unref(t2)("stage.action.viewFull"),
+            onClick: withModifiers(onView, ["stop"])
+          }, [..._cache2[6] || (_cache2[6] = [
+            createBaseVNode("svg", {
+              viewBox: "0 0 24 24",
+              fill: "none",
+              stroke: "currentColor",
+              "stroke-width": "2"
+            }, [
+              createBaseVNode("path", { d: "M9 4H5.5A1.5 1.5 0 004 5.5V9M15 4h3.5A1.5 1.5 0 0120 5.5V9M9 20H5.5A1.5 1.5 0 014 18.5V15M15 20h3.5a1.5 1.5 0 001.5-1.5V15" })
+            ], -1)
+          ])], 8, _hoisted_1$j)) : createCommentVNode("", true),
+          createBaseVNode("button", {
+            type: "button",
+            class: normalizeClass(["v2-corner__btn", { "v2-corner__btn--saved": savedNow.value }]),
+            "data-done": done.value ? "1" : "",
+            title: unref(t2)("stage.action.loadAsset"),
+            onClick: withModifiers(onSave, ["stop"])
+          }, [
+            (openBlock(), createElementBlock("svg", {
+              viewBox: "0 0 24 24",
+              fill: savedNow.value ? "currentColor" : "none",
+              stroke: "currentColor",
+              "stroke-width": "2"
+            }, [..._cache2[7] || (_cache2[7] = [
+              createBaseVNode("path", { d: "M6.5 3.5h11a1 1 0 011 1V21l-6.5-4-6.5 4V4.5a1 1 0 011-1z" }, null, -1)
+            ])], 8, _hoisted_3$g))
+          ], 10, _hoisted_2$i),
+          createBaseVNode("button", {
+            type: "button",
+            class: "v2-corner__btn",
+            title: unref(t2)("stage.action.addTag"),
+            onClick: _cache2[0] || (_cache2[0] = withModifiers(($event) => onTag($event), ["stop"]))
+          }, [..._cache2[8] || (_cache2[8] = [
+            createBaseVNode("svg", {
+              viewBox: "0 0 24 24",
+              fill: "none",
+              stroke: "currentColor",
+              "stroke-width": "2"
+            }, [
+              createBaseVNode("path", { d: "M3.5 11.2V5a1.5 1.5 0 011.5-1.5h6.2a2 2 0 011.4.6l7.4 7.4a2 2 0 010 2.8l-5.7 5.7a2 2 0 01-2.8 0l-7.4-7.4a2 2 0 01-.6-1.4z" }),
+              createBaseVNode("circle", {
+                cx: "8.3",
+                cy: "8.3",
+                r: "1.3",
+                fill: "currentColor",
+                stroke: "none"
+              })
+            ], -1)
+          ])], 8, _hoisted_4$g)
+        ], 32)) : createCommentVNode("", true),
+        (openBlock(), createBlock(Teleport, { to: "body" }, [
+          unref(tagMenu) ? (openBlock(), createElementBlock("div", {
+            key: 0,
+            class: "ctv:fixed ctv:inset-0 ctv:z-[9999]",
+            onClick: _cache2[4] || (_cache2[4] = //@ts-ignore
+            (...args) => unref(closeTagMenu) && unref(closeTagMenu)(...args)),
+            onWheel: _cache2[5] || (_cache2[5] = withModifiers(() => {
+            }, ["prevent", "stop"]))
+          }, [
+            createBaseVNode("div", {
+              class: "ctv:absolute ctv:w-44 ctv:max-h-64 ctv:overflow-y-auto ctv:p-1 ctv:rounded ctv:shadow-md ctv:text-xs ctv:bg-interface-menu-surface ctv:border ctv:border-border-default",
+              style: normalizeStyle(unref(tagMenuStyle)),
+              onClick: _cache2[3] || (_cache2[3] = withModifiers(() => {
+              }, ["stop"]))
+            }, [
+              createBaseVNode("button", {
+                type: "button",
+                class: normalizeClass(menuItemClass),
+                onClick: _cache2[2] || (_cache2[2] = withModifiers(
+                  //@ts-ignore
+                  (...args) => unref(setUncategorized) && unref(setUncategorized)(...args),
+                  ["stop"]
+                ))
+              }, [
+                createBaseVNode("span", _hoisted_5$f, [
+                  unref(tagMenuIsUncategorized)() ? (openBlock(), createElementBlock("i", _hoisted_6$d)) : createCommentVNode("", true)
+                ]),
+                createBaseVNode("span", _hoisted_7$b, toDisplayString$1(unref(t2)("assets.category.none")), 1)
+              ]),
+              _cache2[10] || (_cache2[10] = createBaseVNode("div", { class: "ctv:my-1 ctv:border-t ctv:border-border-subtle" }, null, -1)),
+              (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(categories), (cat2) => {
+                return openBlock(), createElementBlock("button", {
+                  key: cat2.id,
+                  type: "button",
+                  class: normalizeClass(menuItemClass),
+                  onClick: withModifiers(($event) => unref(toggleOutputTag)(cat2.id), ["stop"])
+                }, [
+                  createBaseVNode("span", _hoisted_9$b, [
+                    unref(tagMenuHas)(cat2.id) ? (openBlock(), createElementBlock("i", _hoisted_10$a)) : createCommentVNode("", true)
+                  ]),
+                  createBaseVNode("span", _hoisted_11$9, toDisplayString$1(cat2.name), 1)
+                ], 8, _hoisted_8$b);
+              }), 128)),
+              unref(categories).length ? (openBlock(), createElementBlock("div", _hoisted_12$9)) : createCommentVNode("", true),
+              createBaseVNode("button", {
+                type: "button",
+                class: normalizeClass([menuItemClass, "ctv:text-primary-background"]),
+                onClick: withModifiers(onCreateCategory, ["stop"])
+              }, [
+                _cache2[9] || (_cache2[9] = createBaseVNode("span", { class: "ctv:w-3 ctv:inline-block" }, [
+                  createBaseVNode("i", { class: "pi pi-plus" })
+                ], -1)),
+                createBaseVNode("span", _hoisted_13$9, toDisplayString$1(unref(t2)("assets.tagPopover.create")), 1)
+              ], 2)
+            ], 4)
+          ], 32)) : createCommentVNode("", true)
+        ]))
+      ], 64);
+    };
+  }
+});
+const MediaCornerV2 = /* @__PURE__ */ _export_sfc(_sfc_main$m, [["__scopeId", "data-v-57424a1e"]]);
+function useNodeUiFlag(getNode2, key, fallback = false) {
+  const tick = /* @__PURE__ */ ref(0);
+  return computed({
+    get() {
+      var _a2, _b2;
+      void tick.value;
+      const raw = (_b2 = (_a2 = getNode2()) == null ? void 0 : _a2.properties) == null ? void 0 : _b2[key];
+      return typeof raw === "boolean" ? raw : fallback;
+    },
+    set(value) {
+      const node = getNode2();
+      if (!node) return;
+      (node.properties ?? (node.properties = {}))[key] = value;
+      tick.value++;
+    }
+  });
+}
+const _hoisted_1$i = { class: "v2-params__count" };
+const _hoisted_2$h = {
+  key: 0,
+  class: "v2-params__grid"
+};
+const _hoisted_3$f = ["data-wide"];
+const _hoisted_4$f = { class: "v2-params__label" };
+const _hoisted_5$e = {
+  key: 0,
+  class: "v2-params__select"
+};
+const _hoisted_6$c = ["value", "min", "max", "step", "onChange"];
+const _hoisted_7$a = ["data-on", "onClick"];
+const _hoisted_8$a = ["value", "onChange"];
+const _hoisted_9$a = ["value", "onChange"];
+const _sfc_main$l = /* @__PURE__ */ defineComponent({
+  __name: "ParamsPanelV2",
+  props: {
+    getNode: { type: Function },
+    exclude: {}
+  },
+  setup(__props) {
+    const { t: t2 } = useI18n();
+    const props = __props;
+    const ALWAYS_SKIP = /* @__PURE__ */ new Set([
+      "force_run_token",
+      "project_id",
+      "parent_output_id",
+      "workflow",
+      "main_prompt",
+      "custom_params",
+      "selected_index",
+      "pool",
+      "v2_shell",
+      "comfytv_stage",
+      "$$node-text-preview",
+      "captured_image",
+      "meta_json"
+    ]);
+    function widgetsOf() {
+      var _a2;
+      return ((_a2 = props.getNode()) == null ? void 0 : _a2.widgets) ?? [];
+    }
+    const rows = computed(() => {
+      var _a2, _b2, _c, _d, _e2;
+      const skip = /* @__PURE__ */ new Set([...ALWAYS_SKIP, ...props.exclude ?? []]);
+      const out = [];
+      for (const w of widgetsOf()) {
+        const name = String((w == null ? void 0 : w.name) ?? "");
+        if (!name || skip.has(name) || name.startsWith("$$")) continue;
+        const type = String((w == null ? void 0 : w.type) ?? "");
+        if (type === "button" || type === "v2" || type === "stage" || type === "project") continue;
+        if (type === "combo") {
+          const vals = Array.isArray((_a2 = w == null ? void 0 : w.options) == null ? void 0 : _a2.values) ? w.options.values.map(String) : [];
+          out.push({ name, type: "combo", options: vals });
+        } else if (type === "number" || type === "slider" || type === "int" || type === "float") {
+          out.push({
+            name,
+            type: "number",
+            min: (_b2 = w == null ? void 0 : w.options) == null ? void 0 : _b2.min,
+            max: (_c = w == null ? void 0 : w.options) == null ? void 0 : _c.max,
+            step: ((_d = w == null ? void 0 : w.options) == null ? void 0 : _d.step2) ?? ((_e2 = w == null ? void 0 : w.options) == null ? void 0 : _e2.step)
+          });
+        } else if (type === "toggle" || type === "boolean") {
+          out.push({ name, type: "boolean" });
+        } else if (type === "customtext") {
+          out.push({ name, type: "textarea" });
+        } else if (type === "text" || type === "string") {
+          out.push({ name, type: "text" });
+        }
+      }
+      return out;
+    });
+    const open = useNodeUiFlag(props.getNode, "v2_params_open");
+    const { values, write: writeRaw } = useWidgetValues(
+      props.getNode,
+      rows.value.map((r2) => r2.name)
+    );
+    function write2(row, v) {
+      let val = v;
+      if (row.type === "number") val = Number(v);
+      if (row.type === "boolean") val = !!v;
+      writeRaw(row.name, val);
+    }
+    return (_ctx, _cache2) => {
+      return rows.value.length ? (openBlock(), createElementBlock("div", {
+        key: 0,
+        class: "v2-params",
+        onPointerdown: _cache2[2] || (_cache2[2] = withModifiers(() => {
+        }, ["stop"]))
+      }, [
+        createBaseVNode("button", {
+          type: "button",
+          class: "v2-params__toggle",
+          onClick: _cache2[0] || (_cache2[0] = withModifiers(($event) => open.value = !unref(open), ["stop"]))
+        }, [
+          (openBlock(), createElementBlock("svg", {
+            viewBox: "0 0 24 24",
+            fill: "none",
+            stroke: "currentColor",
+            "stroke-width": "2",
+            style: normalizeStyle({ transform: unref(open) ? "rotate(90deg)" : "" })
+          }, [..._cache2[3] || (_cache2[3] = [
+            createBaseVNode("path", { d: "M9 5l7 7-7 7" }, null, -1)
+          ])], 4)),
+          createBaseVNode("span", null, toDisplayString$1(unref(t2)("v2.params")), 1),
+          createBaseVNode("span", _hoisted_1$i, toDisplayString$1(rows.value.length), 1)
+        ]),
+        unref(open) ? (openBlock(), createElementBlock("div", _hoisted_2$h, [
+          (openBlock(true), createElementBlock(Fragment$1, null, renderList(rows.value, (row) => {
+            return openBlock(), createElementBlock("label", {
+              key: row.name,
+              class: "v2-params__row",
+              "data-wide": row.type === "textarea" ? "1" : ""
+            }, [
+              createBaseVNode("span", _hoisted_4$f, toDisplayString$1(row.name), 1),
+              row.type === "combo" ? (openBlock(), createElementBlock("div", _hoisted_5$e, [
+                createVNode(_sfc_main$4M, {
+                  "model-value": String(unref(values)[row.name] ?? ""),
+                  options: row.options,
+                  filterable: row.options.length > 12,
+                  "onUpdate:modelValue": (v) => write2(row, v)
+                }, null, 8, ["model-value", "options", "filterable", "onUpdate:modelValue"])
+              ])) : row.type === "number" ? (openBlock(), createElementBlock("input", {
+                key: 1,
+                type: "number",
+                class: "v2-params__input",
+                value: unref(values)[row.name],
+                min: row.min,
+                max: row.max,
+                step: row.step,
+                onChange: (e) => write2(row, e.target.value)
+              }, null, 40, _hoisted_6$c)) : row.type === "boolean" ? (openBlock(), createElementBlock("button", {
+                key: 2,
+                type: "button",
+                class: "v2-params__bool",
+                "data-on": unref(values)[row.name] ? "1" : "",
+                onClick: withModifiers(($event) => write2(row, !unref(values)[row.name]), ["stop"])
+              }, [..._cache2[4] || (_cache2[4] = [
+                createBaseVNode("span", null, null, -1)
+              ])], 8, _hoisted_7$a)) : row.type === "textarea" ? (openBlock(), createElementBlock("textarea", {
+                key: 3,
+                class: "v2-params__input v2-params__textarea",
+                value: String(unref(values)[row.name] ?? ""),
+                rows: "2",
+                onChange: (e) => write2(row, e.target.value),
+                onWheel: _cache2[1] || (_cache2[1] = withModifiers(() => {
+                }, ["stop"]))
+              }, null, 40, _hoisted_8$a)) : (openBlock(), createElementBlock("input", {
+                key: 4,
+                type: "text",
+                class: "v2-params__input",
+                value: String(unref(values)[row.name] ?? ""),
+                onChange: (e) => write2(row, e.target.value)
+              }, null, 40, _hoisted_9$a))
+            ], 8, _hoisted_3$f);
+          }), 128))
+        ])) : createCommentVNode("", true)
+      ], 32)) : createCommentVNode("", true);
+    };
+  }
+});
+const ParamsPanelV2 = /* @__PURE__ */ _export_sfc(_sfc_main$l, [["__scopeId", "data-v-baf880de"]]);
+const _hoisted_1$h = ["data-drop"];
+const _hoisted_2$g = ["data-src", "data-type", "data-missing", "data-dragging", "data-drop-before", "title", "onPointerdown"];
+const _hoisted_3$e = ["src"];
+const _hoisted_4$e = {
+  key: 2,
+  class: "v2-refchip__glyph"
+};
+const _hoisted_5$d = {
+  key: 3,
+  class: "v2-refchip__glyph v2-refchip__glyph--missing"
+};
+const _hoisted_6$b = {
+  key: 4,
+  class: "v2-refchip__glyph v2-refchip__glyph--pending"
+};
+const _hoisted_7$9 = {
+  key: 5,
+  class: "v2-refchip__link"
+};
+const _hoisted_8$9 = ["title", "onClick"];
+const _hoisted_9$9 = {
+  key: 0,
+  class: "v2-refchip v2-refchip--more"
+};
+const _hoisted_10$9 = ["title"];
+const MAX_VISIBLE = 12;
+const DRAG_THRESHOLD = 4;
+const _sfc_main$k = /* @__PURE__ */ defineComponent({
+  __name: "MediaStripV2",
+  props: {
+    getNode: { type: Function },
+    types: {}
+  },
+  setup(__props) {
+    const props = __props;
+    const rootEl = /* @__PURE__ */ ref(null);
+    const open = /* @__PURE__ */ ref(false);
+    const strip = useMediaStrip(props.getNode, props.types ? { types: props.types } : void 0);
+    const visibleItems = computed(() => strip.items.value.slice(0, MAX_VISIBLE));
+    const hiddenCount = computed(() => Math.max(0, strip.items.value.length - MAX_VISIBLE));
+    const drag = /* @__PURE__ */ ref(null);
+    function chipElements() {
+      var _a2;
+      return [...((_a2 = rootEl.value) == null ? void 0 : _a2.querySelectorAll(".v2-refchip[data-src]")) ?? []];
+    }
+    function onChipPointerDown(e, index2) {
+      if (e.button !== 0) return;
+      const el2 = e.currentTarget;
+      el2.setPointerCapture(e.pointerId);
+      drag.value = { from: index2, over: null, startX: e.clientX, startY: e.clientY, active: false, pointerId: e.pointerId };
+    }
+    function onChipPointerMove(e) {
+      var _a2;
+      const d = drag.value;
+      if (!d || d.pointerId !== e.pointerId) return;
+      if (!d.active) {
+        if (Math.hypot(e.clientX - d.startX, e.clientY - d.startY) < DRAG_THRESHOLD) return;
+        d.active = true;
+      }
+      const chips = chipElements();
+      const fromType = (_a2 = visibleItems.value[d.from]) == null ? void 0 : _a2.type;
+      let over = null;
+      chips.forEach((el2, i) => {
+        var _a3;
+        if (((_a3 = visibleItems.value[i]) == null ? void 0 : _a3.type) !== fromType) return;
+        const r2 = el2.getBoundingClientRect();
+        if (e.clientX >= r2.left && e.clientX <= r2.right && e.clientY >= r2.top && e.clientY <= r2.bottom) {
+          over = e.clientX < r2.left + r2.width / 2 ? i : i + 1;
+        }
+      });
+      if (over != null) {
+        const last = visibleItems.value.map((it2, i) => it2.type === fromType ? i : -1).filter((i) => i >= 0).at(-1);
+        if (over > last) over = last + 1;
+      }
+      d.over = over;
+    }
+    function onChipPointerUp(e) {
+      const d = drag.value;
+      drag.value = null;
+      if (!d || d.pointerId !== e.pointerId || !d.active || d.over == null) return;
+      const item = visibleItems.value[d.from];
+      if (!item) return;
+      const sameType = visibleItems.value.filter((it2) => it2.type === item.type);
+      const firstIndex = visibleItems.value.indexOf(sameType[0]);
+      let to = d.over - firstIndex;
+      const from2 = item.index;
+      if (to > from2) to -= 1;
+      if (to === from2) return;
+      strip.move(item.type, from2, to);
+    }
+    function cancelDrag() {
+      drag.value = null;
+    }
+    onMounted(() => strip.init());
+    return (_ctx, _cache2) => {
+      return openBlock(), createElementBlock(Fragment$1, null, [
+        createVNode(_sfc_main$4r, {
+          open: open.value,
+          "onUpdate:open": _cache2[10] || (_cache2[10] = ($event) => open.value = $event),
+          width: "340px"
+        }, {
+          anchor: withCtx(() => [
+            createBaseVNode("div", {
+              ref_key: "rootEl",
+              ref: rootEl,
+              class: "v2-refs",
+              "data-drop": unref(strip).fileDrop.dragActive.value ? "1" : "",
+              onPointerdown: _cache2[4] || (_cache2[4] = withModifiers(() => {
+              }, ["stop"])),
+              onDragenter: _cache2[5] || (_cache2[5] = //@ts-ignore
+              (...args) => unref(strip).fileDrop.onDragEnter && unref(strip).fileDrop.onDragEnter(...args)),
+              onDragover: _cache2[6] || (_cache2[6] = //@ts-ignore
+              (...args) => unref(strip).fileDrop.onDragOver && unref(strip).fileDrop.onDragOver(...args)),
+              onDragleave: _cache2[7] || (_cache2[7] = //@ts-ignore
+              (...args) => unref(strip).fileDrop.onDragLeave && unref(strip).fileDrop.onDragLeave(...args)),
+              onDrop: _cache2[8] || (_cache2[8] = //@ts-ignore
+              (...args) => unref(strip).fileDrop.onDrop && unref(strip).fileDrop.onDrop(...args))
+            }, [
+              (openBlock(true), createElementBlock(Fragment$1, null, renderList(visibleItems.value, (it2, i) => {
+                var _a2;
+                return openBlock(), createElementBlock("div", {
+                  key: `${it2.type}:${it2.entry.key}`,
+                  class: "v2-refchip",
+                  "data-src": it2.entry.src,
+                  "data-type": it2.type,
+                  "data-missing": it2.missing ? "1" : "",
+                  "data-dragging": ((_a2 = drag.value) == null ? void 0 : _a2.from) === i ? "1" : "",
+                  "data-drop-before": drag.value && drag.value.over === i && drag.value.from !== i ? "1" : "",
+                  title: it2.label,
+                  onPointerdown: ($event) => onChipPointerDown($event, i),
+                  onPointermove: _cache2[1] || (_cache2[1] = ($event) => onChipPointerMove($event)),
+                  onPointerup: _cache2[2] || (_cache2[2] = ($event) => onChipPointerUp($event)),
+                  onPointercancel: cancelDrag
+                }, [
+                  it2.url && it2.type === "image" ? (openBlock(), createBlock(_sfc_main$53, {
+                    key: 0,
+                    src: it2.url,
+                    "thumb-max": 64,
+                    loading: "lazy",
+                    class: "v2-refchip__img",
+                    draggable: "false"
+                  }, null, 8, ["src"])) : it2.url && it2.type === "video" ? (openBlock(), createElementBlock("video", {
+                    key: 1,
+                    src: it2.url,
+                    muted: "",
+                    playsinline: "",
+                    preload: "metadata",
+                    class: "v2-refchip__img"
+                  }, null, 8, _hoisted_3$e)) : it2.type === "audio" ? (openBlock(), createElementBlock("span", _hoisted_4$e, "♪")) : it2.missing ? (openBlock(), createElementBlock("span", _hoisted_5$d, "!")) : (openBlock(), createElementBlock("span", _hoisted_6$b, "…")),
+                  createBaseVNode("span", {
+                    class: "v2-refchip__pos",
+                    style: normalizeStyle({ background: it2.color })
+                  }, toDisplayString$1(it2.position), 5),
+                  it2.entry.src === "link" ? (openBlock(), createElementBlock("span", _hoisted_7$9, "⟜")) : createCommentVNode("", true),
+                  createBaseVNode("button", {
+                    type: "button",
+                    class: "v2-refchip__x",
+                    title: _ctx.$t("imageRefs.remove"),
+                    onPointerdown: _cache2[0] || (_cache2[0] = withModifiers(() => {
+                    }, ["stop"])),
+                    onClick: withModifiers(($event) => unref(strip).remove(it2), ["stop"])
+                  }, "×", 40, _hoisted_8$9)
+                ], 40, _hoisted_2$g);
+              }), 128)),
+              hiddenCount.value > 0 ? (openBlock(), createElementBlock("div", _hoisted_9$9, "+" + toDisplayString$1(hiddenCount.value), 1)) : createCommentVNode("", true),
+              createBaseVNode("button", {
+                type: "button",
+                class: "v2-refchip v2-refchip--add",
+                title: _ctx.$t("imageRefs.add"),
+                onClick: _cache2[3] || (_cache2[3] = withModifiers(($event) => open.value = !open.value, ["stop"]))
+              }, "＋", 8, _hoisted_10$9)
+            ], 40, _hoisted_1$h)
+          ]),
+          default: withCtx(() => [
+            createVNode(_sfc_main$4G, {
+              "added-ids": unref(strip).addedIds.value,
+              "media-types": unref(strip).acceptedMediaTypes.value,
+              "batch-groups": unref(strip).batchGroups.value,
+              "added-batch-keys": unref(strip).addedBatchKeys.value,
+              onSelect: unref(strip).onAddAsset,
+              onDeselect: unref(strip).onRemoveAsset,
+              onSelectBatch: unref(strip).onAddBatchImage,
+              onDeselectBatch: unref(strip).onRemoveBatchImage,
+              onRefreshBatch: unref(strip).onRefreshBatch,
+              onUnpinBatch: unref(strip).onUnpinBatch,
+              onClose: _cache2[9] || (_cache2[9] = ($event) => open.value = false)
+            }, null, 8, ["added-ids", "media-types", "batch-groups", "added-batch-keys", "onSelect", "onDeselect", "onSelectBatch", "onDeselectBatch", "onRefreshBatch", "onUnpinBatch"])
+          ]),
+          _: 1
+        }, 8, ["open"]),
+        unref(strip).warnings.value.length ? (openBlock(), createElementBlock("div", {
+          key: 0,
+          class: "v2-refs-warns",
+          onPointerdown: _cache2[11] || (_cache2[11] = withModifiers(() => {
+          }, ["stop"]))
+        }, [
+          (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(strip).warnings.value, (w, i) => {
+            return openBlock(), createElementBlock("div", {
+              key: i,
+              class: "v2-refs-warns__row"
+            }, toDisplayString$1(w), 1);
+          }), 128))
+        ], 32)) : createCommentVNode("", true)
+      ], 64);
+    };
+  }
+});
+const MediaStripV2 = /* @__PURE__ */ _export_sfc(_sfc_main$k, [["__scopeId", "data-v-71a01cd4"]]);
+const _sfc_main$j = /* @__PURE__ */ defineComponent({
+  __name: "ServerSelectV2",
+  props: {
+    getNode: { type: Function },
+    state: {}
+  },
+  setup(__props) {
+    const props = __props;
+    const { showServerSelect, serverOptions, serverSelection, onServerPick } = useStageServerSelect(() => props.state, props.getNode);
+    return (_ctx, _cache2) => {
+      return unref(showServerSelect) ? (openBlock(), createElementBlock("div", {
+        key: 0,
+        class: "v2-srv",
+        onPointerdown: _cache2[0] || (_cache2[0] = withModifiers(() => {
+        }, ["stop"]))
+      }, [
+        _cache2[1] || (_cache2[1] = createStaticVNode('<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" data-v-8895ccb3><rect x="3.5" y="4" width="17" height="6.5" rx="1.5" data-v-8895ccb3></rect><rect x="3.5" y="13.5" width="17" height="6.5" rx="1.5" data-v-8895ccb3></rect><circle cx="7" cy="7.2" r="0.9" fill="currentColor" stroke="none" data-v-8895ccb3></circle><circle cx="7" cy="16.7" r="0.9" fill="currentColor" stroke="none" data-v-8895ccb3></circle></svg>', 1)),
+        createVNode(_sfc_main$4M, {
+          class: "v2-srv__select",
+          "model-value": unref(serverSelection),
+          options: unref(serverOptions),
+          filterable: false,
+          disabled: __props.state.running,
+          "onUpdate:modelValue": unref(onServerPick)
+        }, null, 8, ["model-value", "options", "disabled", "onUpdate:modelValue"])
+      ], 32)) : createCommentVNode("", true);
+    };
+  }
+});
+const ServerSelectV2 = /* @__PURE__ */ _export_sfc(_sfc_main$j, [["__scopeId", "data-v-8895ccb3"]]);
+const COLLAPSED_PROP = "v2_panel_collapsed";
+function stageInfoLine(node, state2) {
+  var _a2, _b2;
+  const wf = String(((_a2 = getWidget(node, "workflow")) == null ? void 0 : _a2.value) ?? "").trim();
+  const prompt = String(
+    (state2.mainPrompt || ((_b2 = getWidget(node, "main_prompt")) == null ? void 0 : _b2.value)) ?? ""
+  ).replace(/\s+/g, " ").trim();
+  return [wf, prompt].filter(Boolean).join(" · ");
+}
+function bindPanelCollapse(node, opts) {
+  const anyNode = node;
+  const { panel, footer, run: run3 } = opts;
+  const bar = el$9("div", "v2-collapse");
+  const chevron = el$9("span", "v2-collapse__chevron", I(`<path d="M6 14l6-6 6 6"/>`, 2.2));
+  const infoEl = el$9("span", "v2-collapse__info");
+  bar.append(chevron, infoEl);
+  panel.prepend(bar);
+  const isCollapsed = () => {
+    var _a2;
+    return !!((_a2 = anyNode.properties) == null ? void 0 : _a2[COLLAPSED_PROP]);
+  };
+  const apply2 = () => {
+    const on = isCollapsed();
+    panel.toggleAttribute("data-v2-collapsed", on);
+    bar.title = on ? t$1("v2.panelExpand") : t$1("v2.panelCollapse");
+    infoEl.textContent = opts.info();
+    if (on) bar.appendChild(run3);
+    else footer.appendChild(run3);
+  };
+  bar.addEventListener("pointerdown", (e) => e.stopPropagation());
+  bar.addEventListener("click", (e) => {
+    var _a2;
+    e.stopPropagation();
+    anyNode.properties = anyNode.properties ?? {};
+    anyNode.properties[COLLAPSED_PROP] = !isCollapsed();
+    apply2();
+    (_a2 = anyNode.__comfytvSyncHeight) == null ? void 0 : _a2.call(anyNode);
+  });
+  opts.scope.run(() => {
+    watch(() => opts.info(), (txt) => {
+      infoEl.textContent = txt;
+    });
+  });
+  const prevConf = anyNode.onConfigure;
+  anyNode.onConfigure = function(...args) {
+    prevConf == null ? void 0 : prevConf.apply(this, args);
+    queueMicrotask(apply2);
+  };
+  apply2();
 }
 const V2_CSS_PANELS = `
 .v2-corner-host {
@@ -257332,8 +257336,8 @@ body[data-v2-slot-hover] .p-tooltip { display: none !important; }
   white-space: nowrap;
   z-index: 40;
 }
-.lg-node[data-v2-shell][data-v2-selected] .v2-toolbar { display: flex; }
-.lg-node[data-v2-shell][data-v2-selected] > div:has(> [data-part="node-frame"]) { clip-path: none; }
+body[data-v2-toolbar] .lg-node[data-v2-shell][data-v2-selected] .v2-toolbar { display: flex; }
+body[data-v2-toolbar] .lg-node[data-v2-shell][data-v2-selected] > div:has(> [data-part="node-frame"]) { clip-path: none; }
 .v2-toolbar:empty { display: none !important; }
 .v2-toolbar__btn {
   display: flex;
@@ -258527,21 +258531,17 @@ V2_SHELLS["ComfyTV.ImagePickerStage"] = makePoolPicker("image");
 V2_SHELLS["ComfyTV.VideoPickerStage"] = makePoolPicker("video");
 V2_SHELLS["ComfyTV.AudioPickerStage"] = makePoolPicker("audio");
 const _hoisted_1$f = { class: "v2-crop__canvas" };
-const _hoisted_2$e = {
-  key: 0,
-  class: "v2-crop__empty"
-};
-const _hoisted_3$c = { class: "v2-crop__status" };
-const _hoisted_4$c = { class: "v2-crop__dims" };
-const _hoisted_5$b = {
+const _hoisted_2$e = { class: "v2-crop__status" };
+const _hoisted_3$c = { class: "v2-crop__dims" };
+const _hoisted_4$c = {
   key: 0,
   class: "v2-crop__busy"
 };
-const _hoisted_6$a = {
+const _hoisted_5$b = {
   key: 1,
   class: "v2-crop__ok"
 };
-const _hoisted_7$9 = {
+const _hoisted_6$a = {
   key: 2,
   class: "v2-crop__idle"
 };
@@ -258569,19 +258569,18 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
             "source-image-url": unref(sourceImageUrl),
             bounds: unref(bounds2),
             "onUpdate:bounds": unref(setBounds)
-          }, null, 8, ["source-image-url", "bounds", "onUpdate:bounds"]),
-          !unref(sourceImageUrl) ? (openBlock(), createElementBlock("div", _hoisted_2$e, toDisplayString$1(_ctx.$t("v2.cropHint")), 1)) : createCommentVNode("", true)
+          }, null, 8, ["source-image-url", "bounds", "onUpdate:bounds"])
         ]),
-        createBaseVNode("div", _hoisted_3$c, [
-          createBaseVNode("span", _hoisted_4$c, toDisplayString$1(dims2.value), 1),
+        createBaseVNode("div", _hoisted_2$e, [
+          createBaseVNode("span", _hoisted_3$c, toDisplayString$1(dims2.value), 1),
           _cache2[1] || (_cache2[1] = createBaseVNode("span", { class: "v2-crop__spacer" }, null, -1)),
-          unref(computing) ? (openBlock(), createElementBlock("span", _hoisted_5$b, toDisplayString$1(_ctx.$t("v2.applying")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_6$a, toDisplayString$1(_ctx.$t("v2.appliedLive")), 1)) : (openBlock(), createElementBlock("span", _hoisted_7$9, toDisplayString$1(_ctx.$t("v2.dragToApply")), 1))
+          unref(computing) ? (openBlock(), createElementBlock("span", _hoisted_4$c, toDisplayString$1(_ctx.$t("v2.applying")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_5$b, toDisplayString$1(_ctx.$t("v2.appliedLive")), 1)) : (openBlock(), createElementBlock("span", _hoisted_6$a, toDisplayString$1(_ctx.$t("v2.dragToApply")), 1))
         ])
       ], 32);
     };
   }
 });
-const CropEditorV2 = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["__scopeId", "data-v-c14c73fc"]]);
+const CropEditorV2 = /* @__PURE__ */ _export_sfc(_sfc_main$h, [["__scopeId", "data-v-3a89da2d"]]);
 const CROP_CSS = `
 .v2-crop-card {
   padding: 0 6px 6px !important;
@@ -264925,6 +264924,7 @@ const extension = {
           }
         }
         selection.refreshFromCanvas();
+        syncSelectionToolbar();
       };
     };
     hookSelection();
@@ -265428,4 +265428,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-DqNfqJ7V.mjs.map
+//# sourceMappingURL=main-Btevw1tD.mjs.map
