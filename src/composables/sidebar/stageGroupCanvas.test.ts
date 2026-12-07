@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { reactive } from 'vue'
 
 const canvas: any = vi.hoisted(() => ({}))
 vi.mock('@/lib/comfyApp', () => ({ app: { canvas } }))
@@ -33,5 +34,11 @@ describe('stageGroupCanvas', () => {
     expect(items).toEqual(data)
     expect(items).not.toBe(data)
     expect(opts).toEqual({ position: [10, 20] })
+  })
+
+  it('pastes a group held in reactive state', () => {
+    const data = reactive({ nodes: [{ id: 1 }], links: [] })
+    insertStageGroup(data, [0, 0])
+    expect(canvas._deserializeItems.mock.calls[0][0]).toEqual({ nodes: [{ id: 1 }], links: [] })
   })
 })

@@ -24,6 +24,6 @@ function viewCenter(): [number, number] {
 
 export function insertStageGroup(data: Record<string, unknown>, pos: [number, number] = viewCenter()): void {
   const canvas = (app as any).canvas
-  canvas._deserializeItems(structuredClone(data), { position: pos })
+  canvas._deserializeItems(JSON.parse(JSON.stringify(data)), { position: pos })
   canvas.setDirty(true, true)
 }
