@@ -1,62 +1,52 @@
 import { computed, ref, watch } from 'vue'
-import type { Ref } from 'vue'
 
 import { listSkills } from '@/api'
 import type { Skill } from '@/api/schemas'
 
-export function useSkillSlash(draft: Ref<string>) {
+export function useSkillSlash(draft: () => string, onPick: (skill: Skill) => void) {
   const skills = ref<Skill[]>([])
-  const selected = ref<Skill | null>(null)
   const loaded = ref(false)
+  const active = ref(0)
+  const dismissed = ref<string | null>(null)
 
-  const open = computed(() =>
-    draft.value.startsWith('/')
-    && !draft.value.includes('\n')
-    && selected.value === null)
-
-  const query = computed(() => {
-    if (!open.value) return ''
-    return (draft.value.slice(1).split(/\s/, 1)[0] ?? '').toLowerCase()
-  })
+  const query = computed(() => /^\/(\S*)$/.exec(draft())?.[1]?.toLowerCase() ?? null)
+  const open = computed(() => query.value !== null && dismissed.value !== draft())
 
   const matches = computed(() => {
-    if (!open.value) return []
-    return skills.value.filter((s) => {
-      if (!s.enabled) return false
-      if (!query.value) return true
-      return s.name.toLowerCase().includes(query.value)
-        || (s.display_name || '').toLowerCase().includes(query.value)
-    })
+    const q = query.value
+    if (!open.value || q === null) return []
+    return skills.value.filter((s) => s.enabled && (
+      s.name.toLowerCase().includes(q) || (s.display_name || '').toLowerCase().includes(q)))
   })
 
   async function ensureLoaded(): Promise<void> {
     if (loaded.value) return
     loaded.value = true
     try {
-      skills.value = (await listSkills()).skills
+      const data = await listSkills()
+      skills.value = data.enabled ? data.skills : []
     } catch {
       loaded.value = false
     }
   }
 
-  function pick(skill: Skill): void {
-    selected.value = skill
-    draft.value = draft.value.replace(/^\/\S*\s?/, '')
-  }
-
-  function pickFirst(): boolean {
-    if (!open.value || matches.value.length === 0) return false
-    pick(matches.value[0]!)
-    return true
-  }
-
-  function clear(): void {
-    selected.value = null
-  }
-
   watch(open, (isOpen) => {
     if (isOpen) void ensureLoaded()
   }, { immediate: true })
+  watch(query, () => { active.value = 0 })
 
-  return { skills, selected, open, query, matches, pick, pickFirst, clear }
+  function onKeydown(event: KeyboardEvent): boolean {
+    const count = matches.value.length
+    if (count === 0 || event.isComposing) return false
+    if (event.key === 'ArrowDown') active.value = (active.value + 1) % count
+    else if (event.key === 'ArrowUp') active.value = (active.value + count - 1) % count
+    else if (event.key === 'Tab' || (event.key === 'Enter' && !event.shiftKey)) onPick(matches.value[active.value]!)
+    else if (event.key === 'Escape') dismissed.value = draft()
+    else return false
+    event.preventDefault()
+    event.stopPropagation()
+    return true
+  }
+
+  return { open, matches, active, onKeydown }
 }

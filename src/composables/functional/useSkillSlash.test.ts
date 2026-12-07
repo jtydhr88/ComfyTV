@@ -25,9 +25,13 @@ function flush(): Promise<void> {
   return new Promise((resolve) => setTimeout(resolve, 0))
 }
 
+function key(k: string): KeyboardEvent {
+  return new KeyboardEvent('keydown', { key: k, cancelable: true })
+}
+
 beforeEach(() => {
   vi.clearAllMocks()
-  listSkills.mockResolvedValue({ skills: [
+  listSkills.mockResolvedValue({ enabled: true, skills: [
     skill('trailer-cutter'),
     skill('poster-artist', { display_name: 'Poster Artist' }),
     skill('secret', { enabled: false }),
@@ -37,7 +41,7 @@ beforeEach(() => {
 describe('useSkillSlash', () => {
   it('opens on a leading slash and lazy-loads the list once', async () => {
     const draft = ref('')
-    const s = useSkillSlash(draft)
+    const s = useSkillSlash(() => draft.value, vi.fn())
     expect(s.open.value).toBe(false)
     expect(listSkills).not.toHaveBeenCalled()
     draft.value = '/'
@@ -55,10 +59,9 @@ describe('useSkillSlash', () => {
 
   it('filters by name and display name, hiding disabled skills', async () => {
     const draft = ref('/')
-    const s = useSkillSlash(draft)
+    const s = useSkillSlash(() => draft.value, vi.fn())
     await flush()
-    expect(s.matches.value.map(m => m.name)).toEqual(
-      ['trailer-cutter', 'poster-artist'])
+    expect(s.matches.value.map(m => m.name)).toEqual(['trailer-cutter', 'poster-artist'])
     draft.value = '/poster'
     expect(s.matches.value.map(m => m.name)).toEqual(['poster-artist'])
     draft.value = '/Artist'
@@ -67,47 +70,46 @@ describe('useSkillSlash', () => {
     expect(s.matches.value).toEqual([])
   })
 
-  it('does not open mid-message or after a newline', async () => {
+  it('stays closed mid-message, after a space and when skills are turned off', async () => {
     const draft = ref('hello /trailer')
-    const s = useSkillSlash(draft)
+    const s = useSkillSlash(() => draft.value, vi.fn())
     expect(s.open.value).toBe(false)
-    draft.value = '/trailer\nmore'
+    draft.value = '/trailer-cutter make a trailer'
     expect(s.open.value).toBe(false)
+    listSkills.mockResolvedValueOnce({ enabled: false, skills: [skill('trailer-cutter')] })
+    const off = useSkillSlash(() => '/', vi.fn())
+    await flush()
+    expect(off.matches.value).toEqual([])
   })
 
-  it('pick strips the slash token and closes the palette', async () => {
-    const draft = ref('/trail cut something epic')
-    const s = useSkillSlash(draft)
+  it('arrow keys move the highlight and Enter picks it', async () => {
+    const onPick = vi.fn()
+    const s = useSkillSlash(() => '/', onPick)
     await flush()
-    s.pick(s.matches.value[0]!)
-    expect(s.selected.value?.name).toBe('trailer-cutter')
-    expect(draft.value).toBe('cut something epic')
+    expect(s.onKeydown(key('ArrowDown'))).toBe(true)
+    expect(s.active.value).toBe(1)
+    const enter = key('Enter')
+    expect(s.onKeydown(enter)).toBe(true)
+    expect(enter.defaultPrevented).toBe(true)
+    expect(onPick).toHaveBeenCalledWith(expect.objectContaining({ name: 'poster-artist' }))
+  })
+
+  it('Escape closes the menu for the current text and other keys pass through', async () => {
+    const draft = ref('/')
+    const s = useSkillSlash(() => draft.value, vi.fn())
+    await flush()
+    expect(s.onKeydown(key('a'))).toBe(false)
+    expect(s.onKeydown(key('Escape'))).toBe(true)
     expect(s.open.value).toBe(false)
-  })
-
-  it('pickFirst picks the top match and reports whether it did', async () => {
-    const draft = ref('/poster')
-    const s = useSkillSlash(draft)
-    await flush()
-    expect(s.pickFirst()).toBe(true)
-    expect(s.selected.value?.name).toBe('poster-artist')
-    expect(s.pickFirst()).toBe(false)
-  })
-
-  it('clear releases the selection', async () => {
-    const draft = ref('/trailer-cutter ')
-    const s = useSkillSlash(draft)
-    await flush()
-    s.pickFirst()
-    expect(s.selected.value).not.toBeNull()
-    s.clear()
-    expect(s.selected.value).toBeNull()
+    expect(s.onKeydown(key('Enter'))).toBe(false)
+    draft.value = '/p'
+    expect(s.open.value).toBe(true)
   })
 
   it('retries loading after a failed fetch', async () => {
     listSkills.mockRejectedValueOnce(new Error('offline'))
     const draft = ref('/')
-    const s = useSkillSlash(draft)
+    const s = useSkillSlash(() => draft.value, vi.fn())
     await flush()
     expect(s.matches.value).toEqual([])
     draft.value = ''

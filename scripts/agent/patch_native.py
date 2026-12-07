@@ -194,7 +194,30 @@ def composer(s):
         EAGLE_MENU_ITEM
         + "              <DropdownMenuSeparator\n"
         '                v-if="canAttach && (canOpenAssets || canOpenEagle)"\n')
-    return s
+    s = replace_once(s, "import RunModePopover from './composer/RunModePopover.vue'\n",
+                     "import RunModePopover from './composer/RunModePopover.vue'\n"
+                     "import SkillSlashMenu from '@/agent/shell/SkillSlashMenu.vue'\n")
+    s = replace_once(
+        s,
+        "function onComposerKeydown(event: KeyboardEvent): void {\n"
+        "  if (handleMentionKeydown(event)) return\n",
+        "const skillMenuRef = useTemplateRef<InstanceType<typeof SkillSlashMenu>>('skillMenuRef')\n\n"
+        "function pickSkill(name: string): void {\n"
+        "  composer.setText(`/${name} `)\n"
+        "  editorRef.value?.focus()\n"
+        "}\n\n"
+        "function onComposerKeydown(event: KeyboardEvent): void {\n"
+        "  if (skillMenuRef.value?.onKeydown(event)) return\n"
+        "  if (handleMentionKeydown(event)) return\n")
+    return replace_once(
+        s,
+        '    <div\n      v-if="mentionVisible"\n',
+        '    <SkillSlashMenu\n'
+        '      ref="skillMenuRef"\n'
+        '      :draft="composer.draft.value"\n'
+        '      @pick="pickSkill"\n'
+        '    />\n'
+        '    <div\n      v-if="mentionVisible"\n')
 
 
 def transcript(s):

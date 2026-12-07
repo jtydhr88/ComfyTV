@@ -236,6 +236,7 @@
     "routeAccount": "桌面账号",
     "routeApiKey": "API Key",
     "entry": "ComfyTV Bot",
+    "skills": "技能",
     "errors": {
       "cli_not_found": "这台机器上找不到 {cli} 命令。",
       "agent_start_failed": "{agent} 无法启动：{detail}",

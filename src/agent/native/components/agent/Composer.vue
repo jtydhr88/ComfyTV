@@ -36,6 +36,7 @@ import { cn } from '@comfyorg/tailwind-utils'
 
 import AttachmentChip from './composer/AttachmentChip.vue'
 import RunModePopover from './composer/RunModePopover.vue'
+import SkillSlashMenu from '@/agent/shell/SkillSlashMenu.vue'
 
 const {
   streaming = false,
@@ -199,7 +200,15 @@ function onEditorSelectionChange(): void {
   syncMention()
 }
 
+const skillMenuRef = useTemplateRef<InstanceType<typeof SkillSlashMenu>>('skillMenuRef')
+
+function pickSkill(name: string): void {
+  composer.setText(`/${name} `)
+  editorRef.value?.focus()
+}
+
 function onComposerKeydown(event: KeyboardEvent): void {
+  if (skillMenuRef.value?.onKeydown(event)) return
   if (handleMentionKeydown(event)) return
   if (event.key === 'Enter') onEnter(event)
   if (
@@ -270,6 +279,11 @@ defineExpose({
     id="agent-composer"
     class="ctv:relative ctv:flex ctv:flex-col ctv:rounded-lg ctv:border ctv:border-border-default ctv:bg-base-background"
   >
+    <SkillSlashMenu
+      ref="skillMenuRef"
+      :draft="composer.draft.value"
+      @pick="pickSkill"
+    />
     <div
       v-if="mentionVisible"
       id="agent-reference-menu"

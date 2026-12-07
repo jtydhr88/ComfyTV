@@ -235,6 +235,7 @@
     "loading": "loading…",
     "routeAccount": "account",
     "routeApiKey": "API key",
-    "entry": "ComfyTV Bot"
+    "entry": "ComfyTV Bot",
+    "skills": "Skills"
   }
 }
