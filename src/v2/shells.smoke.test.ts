@@ -418,6 +418,8 @@ describe('V2 shell smoke', () => {
 
   it('neither litegraph auto-size path can resize a V2 card', () => {
     const node = makeNode('ComfyTV.VideoStage')
+    // a long title or many slot labels make the core width wider than the card
+    node.computeSize = () => [900, 999]
     expect(node.computeSize()[1]).toBe(999)
     V2_SHELLS['ComfyTV.VideoStage'](node as any, 'video', 'generator')
     const [w, h] = node.size
@@ -431,7 +433,7 @@ describe('V2 shell smoke', () => {
     node.setSize([Math.max(w, grown[0]), Math.max(h, grown[1])])
     expect(node.size).toEqual([w, h])
 
-    // the core node's own minimum width, so the card can still be dragged narrower
+    // a fixed minimum width, so the card can still be dragged narrower
     expect(node.computeSize()[0]).toBe(210)
     node.onRemoved?.()
   })
