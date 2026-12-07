@@ -13,7 +13,6 @@ vs **Load Image** (ComfyUI `input/` folder): external files → Load Image; in-p
 ## When to use it
 
 - After **Image Stage**, branch off and pick another image from the library for editing.
-- Reuse one shot from **Shot Images** without regenerating the whole storyboard batch.
 - Use **Load as asset node** from an image hover menu for a pre-filled picker node.
 - Share artifacts across branches in one project without re-running upstream stages.
 
@@ -75,7 +74,7 @@ Details: [bridges.md](https://github.com/jtydhr88/ComfyTV/blob/main/docs/bridges
 | Guide | Contents |
 | --- | --- |
 | [Getting started](https://github.com/jtydhr88/ComfyTV/blob/main/docs/getting-started.md) | Install, canvas basics, per-stage Run, snapshots, Project, Image Picker |
-| [Compose](https://github.com/jtydhr88/ComfyTV/blob/main/docs/compose.md) | Image Picker, Compare, Storyboard→Shot Images, timeline |
+| [Compose](https://github.com/jtydhr88/ComfyTV/blob/main/docs/compose.md) | Image Picker, Compare, Storyboard Editor, timeline |
 
 ## Repository and workflows
 

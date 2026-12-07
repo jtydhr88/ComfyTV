@@ -1,8 +1,8 @@
 var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-import { df as newCamera, D as DEFAULT_CAMERA_LOOK_AT, d9 as lookAtRotation, bV as bodyPreset, n as DEFAULT_CAMERA_POSITION, b$ as cloneAngles, aQ as POSES, o as DEFAULT_JOINT_ANGLES, eA as upsertKey, e5 as shapePoints, dk as newId, da as mainCamera, dg as newCameraTrack, ef as t, dV as sampleComposition, az as MAIN_CAMERA_TRACK_ID, i as CHARACTER_COLORS, b3 as SEATS$1, d_ as seatPlace, ay as MAIN_CAMERA_ID, dL as removeEntities, eg as timelineTimes, dZ as sceneRevision, d1 as isSceneEmpty, ed as summarizeScene, dn as nodeById, ci as currentOutput, eW as useReel, dq as normalizeComposition, d3 as kindNode, x as DirectorEngine, dj as newComposition, eG as useDirector, cF as freeSpot, ew as uploadFile, e8 as shotSize, B as BASE } from "./main-DXKc8OEb.mjs";
-import { d as cameraMove, B as shortSide, A as ASPECT_RATIOS, P as Playback, u as recordAnimation, J as videoToCanvas, b as addChild } from "./cameraMoves-DbbmPGs1.mjs";
+import { dg as newCamera, D as DEFAULT_CAMERA_LOOK_AT, da as lookAtRotation, bV as bodyPreset, n as DEFAULT_CAMERA_POSITION, b$ as cloneAngles, aQ as POSES, o as DEFAULT_JOINT_ANGLES, eB as upsertKey, e6 as shapePoints, dl as newId, db as mainCamera, dh as newCameraTrack, eg as t, dW as sampleComposition, az as MAIN_CAMERA_TRACK_ID, i as CHARACTER_COLORS, b3 as SEATS$1, d$ as seatPlace, ay as MAIN_CAMERA_ID, dM as removeEntities, eh as timelineTimes, d_ as sceneRevision, d1 as isSceneEmpty, ee as summarizeScene, dp as nodeById, ci as currentOutput, eX as useReel, dr as normalizeComposition, d3 as kindNode, x as DirectorEngine, dk as newComposition, eH as useDirector, cF as freeSpot, ex as uploadFile, e9 as shotSize, B as BASE } from "./main-BdY2qbjs.mjs";
+import { d as cameraMove, B as shortSide, A as ASPECT_RATIOS, P as Playback, u as recordAnimation, J as videoToCanvas, b as addChild } from "./cameraMoves-DgU1qZLi.mjs";
 const DISTANCE = { closeup: 1.6, close: 2.6, medium: 4, full: 6, long: 9 };
 const SHOT_FOV = { closeup: 35, close: 42, medium: 50, full: 55, long: 62 };
 const LOOK_KINDS = /* @__PURE__ */ new Set(["character", "prop", "emptyObject", "group"]);
@@ -52,13 +52,14 @@ function point(c, id) {
   if (!pts.length) return void 0;
   return rv({ x: pts.reduce((s, p) => s + p.x, 0) / pts.length, y: pts.reduce((s, p) => s + p.y, 0) / pts.length, z: pts.reduce((s, p) => s + p.z, 0) / pts.length });
 }
-function groupFit(c, id, shot, side) {
+const SIDE_AZIMUTH = { front: 0, right: 90, back: 180, left: -90 };
+function groupFit(c, id, shot, az) {
   const group = c.characterGroups.find((g) => g.id === id);
   if (!group) return void 0;
   const pts = group.members.map((m) => point(c, m.id)).filter((p) => !!p);
   if (pts.length < 2) return void 0;
   const span = (v2) => Math.max(...v2) - Math.min(...v2);
-  const width = span(side === "left" || side === "right" ? pts.map((p) => p.z) : pts.map((p) => p.x));
+  const width = span(pts.map((p) => p.x * Math.cos(az) - p.z * Math.sin(az)));
   const height = span(pts.map((p) => p.y)) + 2.8;
   const v = SHOT_FOV[shot] * Math.PI / 180;
   const h = 2 * Math.atan(ASPECT_16_9 * Math.tan(v / 2));
@@ -81,16 +82,16 @@ function placeCamera(scope, cmd, i, current) {
   const d0 = Math.hypot(dx, dy, dz);
   const shot = cmd.shot_size ?? (d0 < 2 ? "closeup" : d0 < 3.2 ? "close" : d0 < 5 ? "medium" : d0 < 7.5 ? "full" : "long");
   const angle = cmd.angle ?? (dy > 3 ? "bird_eye" : dy < -0.5 ? "worm_eye" : "level");
-  const side = cmd.side ?? (Math.abs(dx) > Math.abs(dz) ? dx < 0 ? "left" : "right" : dz < 0 ? "back" : "front");
-  const move = !current || !!(cmd.shot_size || cmd.angle || cmd.side || cmd.look_at);
+  const deg = cmd.azimuth_deg ?? (cmd.side ? SIDE_AZIMUTH[cmd.side] : current ? Math.atan2(dx, dz) * 180 / Math.PI : 0);
+  const az = deg * Math.PI / 180;
+  const move = !current || !!(cmd.shot_size || cmd.angle || cmd.side || cmd.azimuth_deg !== void 0 || cmd.look_at);
   let position = base.position;
   if (move) {
-    const fit = targetId ? groupFit(c, targetId, shot, side) : void 0;
+    const fit = targetId ? groupFit(c, targetId, shot, az) : void 0;
     const d = fit === void 0 ? DISTANCE[shot] : Math.max(DISTANCE[shot], fit);
-    const dir = side === "front" ? { x: 0, z: 1 } : side === "back" ? { x: 0, z: -1 } : side === "left" ? { x: -1, z: 0 } : { x: 1, z: 0 };
     const y = angle === "bird_eye" ? target.y + Math.max(5, 0.8 * d) : angle === "worm_eye" ? Math.max(0.25, target.y - 1) : angle === "over_shoulder" ? target.y + 0.55 : target.y + 0.25;
     const lateral = angle === "over_shoulder" ? Math.min(1, 0.2 * d) : 0;
-    position = rv({ x: target.x + dir.x * d + (side === "front" || side === "back" ? lateral : 0), y, z: target.z + dir.z * d });
+    position = rv({ x: target.x + Math.sin(az) * d + Math.cos(az) * lateral, y, z: target.z + Math.cos(az) * d - Math.sin(az) * lateral });
   }
   return {
     ...base,
@@ -365,6 +366,7 @@ const FIELDS = set(
   "shot_size",
   "angle",
   "side",
+  "azimuth_deg",
   "look_at",
   "fov",
   "panorama_ref",
@@ -379,11 +381,11 @@ const FIELDS = set(
   "resolution",
   "continue_from"
 );
-const UPDATE = ["body", "from_ref", "asset", "at", "facing", "pose", "sit_on", "scale", "rotation_deg", "color", "image_ref", "members", "shot_size", "angle", "side", "look_at", "fov"];
+const UPDATE = ["body", "from_ref", "asset", "at", "facing", "pose", "sit_on", "scale", "rotation_deg", "color", "image_ref", "members", "shot_size", "angle", "side", "azimuth_deg", "look_at", "fov"];
 const OP_FIELDS = {
   add_character: set("op", "ref", "body", "from_ref", "at", "facing", "pose", "sit_on", "scale", "color"),
   add_prop: set("op", "ref", "asset", "at", "rotation_deg", "scale", "color", "image_ref"),
-  add_camera: set("op", "ref", "shot_size", "angle", "side", "look_at", "fov"),
+  add_camera: set("op", "ref", "shot_size", "angle", "side", "azimuth_deg", "look_at", "fov"),
   add_empty_object: set("op", "ref", "at"),
   add_group: set("op", "ref", "members"),
   update: set("op", "ref", ...UPDATE),
@@ -521,6 +523,9 @@ function command(raw, i) {
     c.shot_size = pick(raw.shot_size, "shot_size", SHOTS, i);
     c.angle = pick(raw.angle, "angle", ANGLES, i);
     c.side = pick(raw.side, "side", SIDES, i);
+    c.azimuth_deg = optNum(raw.azimuth_deg, "azimuth_deg", i);
+    if (c.azimuth_deg !== void 0 && (c.azimuth_deg < -180 || c.azimuth_deg > 180)) fail(i, "azimuth_deg must be within [-180, 180].");
+    if (c.side && c.azimuth_deg !== void 0) fail(i, "Use side or azimuth_deg, not both.");
     c.look_at = optStr(raw.look_at, "look_at", i);
     c.fov = fov(raw.fov, i);
   };
@@ -622,7 +627,7 @@ const ASSET_IDS = {
 const KIND_FIELDS = {
   character: ["body", "from_ref", "at", "facing", "pose", "sit_on", "scale", "color"],
   prop: ["asset", "at", "scale", "rotation_deg", "color", "image_ref"],
-  camera: ["shot_size", "angle", "side", "look_at", "fov"],
+  camera: ["shot_size", "angle", "side", "azimuth_deg", "look_at", "fov"],
   emptyObject: ["at"],
   group: ["members"]
 };
@@ -1121,4 +1126,4 @@ async function applyDirector({ base_revision, commands, target_node }) {
 export {
   applyDirector
 };
-//# sourceMappingURL=host-0nWrfZsq.mjs.map
+//# sourceMappingURL=host-BQ9Aof1b.mjs.map

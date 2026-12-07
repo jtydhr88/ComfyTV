@@ -18173,8 +18173,8 @@ const _hoisted_13$1n = {
   class: "ctv-asset-actions ctv:absolute ctv:top-2 ctv:left-2 ctv:flex ctv:gap-1"
 };
 const _hoisted_14$1e = ["title"];
-const _hoisted_15$15 = ["title"];
-const _hoisted_16$_ = { class: "ctv:flex ctv:min-w-0 ctv:flex-col ctv:gap-1" };
+const _hoisted_15$16 = ["title"];
+const _hoisted_16$$ = { class: "ctv:flex ctv:min-w-0 ctv:flex-col ctv:gap-1" };
 const _hoisted_17$V = ["title"];
 const _hoisted_18$R = {
   key: 0,
@@ -18345,10 +18345,10 @@ const _sfc_main$52 = /* @__PURE__ */ defineComponent({
               onClick: _cache2[9] || (_cache2[9] = withModifiers(($event) => emit2("view-full"), ["stop"]))
             }, [
               createVNode(unref(IconMaximize$1), { class: "ctv:size-4" })
-            ], 8, _hoisted_15$15)) : createCommentVNode("", true)
+            ], 8, _hoisted_15$16)) : createCommentVNode("", true)
           ]))
         ]),
-        createBaseVNode("div", _hoisted_16$_, [
+        createBaseVNode("div", _hoisted_16$$, [
           createBaseVNode("span", {
             class: "ctv:line-clamp-2 ctv:break-all ctv:text-xs ctv:leading-tight ctv:text-base-foreground",
             title: __props.tooltip
@@ -68133,7 +68133,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-BnwrZ6vn.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-Df6Fst2S.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -68529,7 +68529,7 @@ function viewCenter() {
 }
 function insertStageGroup(data, pos = viewCenter()) {
   const canvas = app$1.canvas;
-  canvas._deserializeItems(structuredClone(data), { position: pos });
+  canvas._deserializeItems(JSON.parse(JSON.stringify(data)), { position: pos });
   canvas.setDirty(true, true);
 }
 const ASSET_DRAG_MIME = "application/x-comfytv-asset-id";
@@ -69405,8 +69405,8 @@ const _hoisted_11$1F = ["title", "onClick"];
 const _hoisted_12$1v = ["title", "onClick"];
 const _hoisted_13$1m = ["title"];
 const _hoisted_14$1d = { class: "ctv:shrink-0 ctv:flex ctv:flex-wrap ctv:items-center ctv:gap-1 ctv:py-1.5 ctv:px-2.5 ctv:border-b ctv:border-border-subtle" };
-const _hoisted_15$14 = ["onClick"];
-const _hoisted_16$Z = {
+const _hoisted_15$15 = ["onClick"];
+const _hoisted_16$_ = {
   key: 2,
   class: "ctv:shrink-0 ctv:flex ctv:items-center ctv:gap-2 ctv:my-1.5 ctv:mx-2.5 ctv:py-1.5 ctv:px-2 ctv:text-xs ctv:rounded ctv:bg-destructive-background/15 ctv:border ctv:border-destructive-background/50 ctv:text-destructive-background"
 };
@@ -69421,7 +69421,7 @@ const _hoisted_20$H = {
   class: "ctv:absolute ctv:inset-0 ctv:z-10 ctv:flex ctv:items-center ctv:justify-center ctv:pointer-events-none ctv:bg-primary-background/15 ctv:border-2 ctv:border-dashed ctv:border-primary-background ctv:rounded-lg"
 };
 const _hoisted_21$B = { class: "ctv:py-1 ctv:px-2.5 ctv:rounded ctv:text-xs ctv:font-semibold ctv:bg-interface-panel-surface ctv:text-base-foreground" };
-const _hoisted_22$u = { class: "ctv:flex-1 ctv:truncate" };
+const _hoisted_22$v = { class: "ctv:flex-1 ctv:truncate" };
 const _hoisted_23$t = { class: "ctv:flex-1 ctv:truncate" };
 const _hoisted_24$s = ["disabled", "title"];
 const _hoisted_25$p = { class: "ctv:flex-1 ctv:truncate" };
@@ -69698,10 +69698,10 @@ const _sfc_main$4Y = /* @__PURE__ */ defineComponent({
               createBaseVNode("span", {
                 class: normalizeClass(chipCountClass$2)
               }, toDisplayString$1(unref(mediaCount)(m)), 1)
-            ], 10, _hoisted_15$14);
+            ], 10, _hoisted_15$15);
           }), 128))
         ]),
-        unref(uploadError) ? (openBlock(), createElementBlock("div", _hoisted_16$Z, [
+        unref(uploadError) ? (openBlock(), createElementBlock("div", _hoisted_16$_, [
           createBaseVNode("span", _hoisted_17$U, toDisplayString$1(unref(uploadError)), 1),
           createBaseVNode("button", {
             class: "ctv:inline-flex ctv:bg-transparent ctv:border-none ctv:cursor-pointer ctv:text-inherit ctv:opacity-70 ctv:hover:opacity-100",
@@ -69757,7 +69757,7 @@ const _sfc_main$4Y = /* @__PURE__ */ defineComponent({
               onClick: _cache2[15] || (_cache2[15] = ($event) => unref(setViewMode)("list"))
             }, [
               createVNode(unref(IconTableOfContents), { class: "ctv:size-4 ctv:shrink-0" }),
-              createBaseVNode("span", _hoisted_22$u, toDisplayString$1(_ctx.$t("assets.view.list")), 1),
+              createBaseVNode("span", _hoisted_22$v, toDisplayString$1(_ctx.$t("assets.view.list")), 1),
               createVNode(unref(IconCheck$1), {
                 class: normalizeClass(["ctv:size-4 ctv:shrink-0", unref(viewMode) !== "list" && "ctv:opacity-0"])
               }, null, 8, ["class"])
@@ -71061,7 +71061,7 @@ const lightBall$1 = { "directional": "Directional", "point": "Point", "spot": "S
 const outpaint$1 = { "left": "Left", "top": "Top", "right": "Right", "bottom": "Bottom", "reset": "Reset", "output": "Output", "noInputImage": "Wire an image to begin" };
 const fileSlot$1 = { "releaseToUpload": "Release to upload", "clickOrDrag": "Click or drag {kind}", "remove": "Remove {kind}", "image": "image", "video": "video" };
 const mention$1 = { "promptPlaceholder": "Prompt — type {'@'} to insert a saved fragment", "newTag": "new", "create": "+ Create", "newFragment": "new fragment", "createFragment": "+ Create fragment", "invalidLabel": "Invalid label — start with a letter / underscore (Chinese is fine), then letters / digits / _ / -", "noEntries": "No entries yet — type a label to create one", "contentPlaceholder": "Content this {'@'}-token expands to. (For characters / other kinds, use the ComfyTV button → Entries dialog.)", "save": "Save (Ctrl+Enter)", "parse": "Recognize pasted references (e.g. {'@'}图片#0 / {'@'}image #0) and turn them into chips", "promptBadge": "expands", "imageSlots": "Connected inputs", "imageChip": "image {n}", "imageExpand": "image {n}", "videoChip": "video {n}", "videoExpand": "video {n}", "audioChip": "audio {n}", "audioExpand": "audio {n}", "imageItemTitle": 'Sent at run as "{text}" · {note}', "imageTooltipMissing": "Position {n} is empty right now — this token is dropped at run" };
-const entries$1 = { "title": "Entries", "movedNotice": 'Entry management has moved to the ComfyTV left sidebar — open the "Entries" tab there.', "movedNoticeDeprecation": "This dialog will be removed in the next release.", "import": "Import", "importTooltip": "Import entries from a JSON backup — rows identical to an existing entry are skipped, everything else is added as new", "export": "Export", "exportTooltip": "Export all entries of this project as a JSON backup", "exportEmpty": "No entries to export.", "importResult": "Imported {added} new, skipped {dup} duplicate and {invalid} invalid.", "importError": "Import failed: not a valid entries JSON file.", "refHelpPre": "Reference any entry in a stage's prompt with", "refHelpPost": "Unknown tokens stay literal.", "colLabel": "Label", "colContent": "Content", "deleteTitle": "Delete {'@'}{label}", "confirmDelete": "Delete {'@'}{label}? Existing {'@'}{label} tokens will fall back to literal text.", "labelError": "Start with a letter / underscore (Chinese is fine), then letters / digits / _ / -", "emptyKind": "No {kind} yet. Click + Add below.", "labelPlaceholder": "label", "save": "Save", "addKind": "+ Add {kind}", "promptHelp": "Prompt assets are inserted EXPANDED into the prompt (text + slot chips), not as a tag. They may reference slots ({'@'}image_N / {'@'}video_N / {'@'}audio_N) but no other entries.", "promptRefsError": "Prompt assets can't reference other entries — remove: {tokens}" };
+const entries$1 = { "title": "Entries", "movedNotice": 'Entry management has moved to the ComfyTV left sidebar — open the "Entries" tab there.', "movedNoticeDeprecation": "This dialog will be removed in the next release.", "import": "Import", "importTooltip": "Import entries from a JSON backup — rows identical to an existing entry are skipped, everything else is added as new", "export": "Export", "exportTooltip": "Export all entries of this project as a JSON backup", "exportEmpty": "No entries to export.", "importResult": "Imported {added} new, skipped {dup} duplicate and {invalid} invalid.", "importError": "Import failed: not a valid entries JSON file.", "refHelpPre": "Reference any entry in a stage's prompt with", "refHelpPost": "Unknown tokens stay literal.", "colLabel": "Label", "colContent": "Content", "deleteTitle": "Delete {'@'}{label}", "confirmDelete": "Delete {'@'}{label}? Existing {'@'}{label} tokens will fall back to literal text.", "labelError": "Start with a letter / underscore (Chinese is fine), then letters / digits / _ / -", "kinds": { "fragment": "Fragments", "prompt": "Prompts" }, "kindOne": { "fragment": "fragment", "prompt": "prompt" }, "contentPlaceholder": { "fragment": "Content this {'@'}-token expands to", "prompt": "Prompt text; may reference slots as {'@'}image_N / {'@'}video_N / {'@'}audio_N. Inserted expanded, not as a tag." }, "emptyKind": "No {kind} yet. Click + Add below.", "labelPlaceholder": "label", "save": "Save", "addKind": "+ Add {kind}", "promptHelp": "Prompt assets are inserted EXPANDED into the prompt (text + slot chips), not as a tag. They may reference slots ({'@'}image_N / {'@'}video_N / {'@'}audio_N) but no other entries.", "promptRefsError": "Prompt assets can't reference other entries — remove: {tokens}" };
 const promptUpstream$1 = { "connected": "{n} connected text input(s) will be appended to this prompt at run", "pending": "(upstream not run yet)" };
 const promptTools$1 = { "helper": "Helper", "looks": "Style", "moves": "Moves", "camera": "Camera", "parse": "Mentions", "save": "Save", "entries": "Entries" };
 const promptMoves$1 = { "open": "Camera moves — add a move or an angle to the prompt", "search": "Search camera moves", "group": { "move": "Moves", "angle": "Angles" }, "empty": "No matching camera move.", "move": { "static": "Static", "pushIn": "Push in", "pullOut": "Pull out", "panLeft": "Pan left", "panRight": "Pan right", "tiltUp": "Tilt up", "tiltDown": "Tilt down", "orbit": "Orbit", "tracking": "Tracking", "crane": "Crane", "handheld": "Handheld", "truckLeft": "Truck left", "truckRight": "Truck right", "craneDown": "Crane down", "pedestalUp": "Pedestal up", "dollyZoom": "Dolly zoom", "arc": "Arc", "followBehind": "Follow behind", "aerial": "Aerial", "fpv": "FPV flight" }, "angle": { "birdEye": "High angle", "level": "Eye level", "overShoulder": "Over the shoulder", "wormEye": "Low angle" } };
@@ -71087,7 +71087,7 @@ const materialStage$1 = { "presets": "Presets", "preset": { "plasticGlossy": "Gl
 const loaderDrop$1 = { "mismatchTitle": "Wrong file type", "typeMismatch": "This node only loads {kind}.", "assetTypeMismatch": "This node loads {expected}, but the dropped asset is {actual}.", "failedTitle": "ComfyTV upload", "uploadFailed": "Upload failed: {detail}" };
 const fxChain$1 = { "title": "FX Chain", "empty": "Chain FX nodes along the video wire into this node", "noPreview": "no live preview", "delivery": "Delivery", "dColorspace": "Colorspace", "dSize": "Resolution (short side)", "dFps": "Frame rate", "dCodec": "Codec", "dQuality": "Quality", "sourceOpt": "Source", "qDraft": "Draft", "qStandard": "Standard", "qHigh": "High" };
 const fxPreview$1 = { "run": "Preview clip", "stale": "Params changed — preview again", "window": "Real-filter preview · {s}s", "failed": "Preview failed — try again" };
-const fx$1 = { "processing": "Processing…", "done": "Done — ready for downstream", "adjustThenRun": "Adjust parameters, then Run", "fullscreen": "Full size", "exitFullscreen": "Exit full size", "chainMode": "Adjust freely — an FX Chain node downstream renders once", "makeProxy": "PROXY?", "makeProxyHint": "Large source — generate a lightweight proxy for smooth preview (Run still uses the original)", "needsTwoInputs": "Wire two videos into A and B", "needsAudioOrVideo": "Wire an audio or video input", "previewNote": "Preview is approximate — Run renders precisely", "mode": "Mode", "method": "Method", "effect": "Effect", "scope": "Scope", "preset": "Preset", "transition": "Transition", "amount": "Amount", "size": "Size", "strength": "Strength", "edgePreserve": "Edge keep", "exposure": "Exposure", "black": "Black", "temperature": "Temp (K)", "tempMix": "Temp mix", "hue": "Hue", "saturation": "Saturation", "vibrance": "Vibrance", "shadows": "Shadows", "midtones": "Midtones", "highlights": "Highlights", "preserveLightness": "Preserve lightness", "resetWheels": "Reset wheels", "master": "Master", "red": "Red", "green": "Green", "blue": "Blue", "resetCurve": "Reset curve", "curveHint": "Click to add · drag to move · right-click deletes", "keyColor": "Key color", "pickFromVideo": "Pick from frame", "similarity": "Similarity", "blend": "Blend", "despill": "Despill", "despillExpand": "Despill expand", "outAlpha": "Alpha (WebM)", "outMatte": "B/W matte", "duration": "Duration", "offset": "Offset", "offsetAuto": "0 = auto (end of A)", "lumaPattern": "Luma pattern", "lumaWiredHint": "Using the wired luma image", "softness": "Softness", "rangeX": "Range X", "rangeY": "Range Y", "edgeMode": "Edge fill", "threshold": "Threshold", "minGap": "Min gap", "detectHint": "Run scans for hard cuts and outputs one thumbnail per scene", "sceneFrames": "Scene frames", "sceneClips": "Scene clips", "sceneClipsHint": "Run splits the video at each cut into per-scene clips — wire the clips output into a Video Picker", "sceneClipPickHint": "Click a clip to select it — re-run and the clips output becomes that clip", "cutFast": "Fast (keyframe)", "cutPrecise": "Precise (re-encode)", "targetFps": "Target fps", "slowFactor": "Slow ×", "miMode": "Interp mode", "rateFrame": "Same rate", "rateField": "Double rate", "block": "Block", "atSeconds": "At (s)", "middle": "middle", "thresholdDb": "Threshold", "ratio": "Ratio", "attack": "Attack", "release": "Release", "makeup": "Makeup", "knee": "Knee", "intensity": "Intensity", "eqHint": "Double-click adds a band · drag moves · wheel = Q · double-click a dot removes", "targetI": "Target LUFS", "targetTp": "True peak", "targetLra": "LRA", "frameLen": "Frame (ms)", "gaussWin": "Gauss win", "silenceDb": "Silence (dB)", "minSilence": "Min silence (s)", "lutFile": "LUT file", "upload": "Upload", "interp": "Interp", "noLuts": "No LUTs yet — upload a .cube file", "lutPreviewUnavailable": "Live preview supports .cube and .3dl only — this LUT is applied on run", "refresh": "Refresh", "operator": "Blend mode", "opacity": "Opacity", "position": "Position", "scale": "Scale", "rotation": "Rotation", "skew": "Skew", "motionBlur": "Motion blur", "keyframes": "Keyframes", "addKey": "Add key", "delKey": "Delete key", "clearKeys": "Clear", "dragHint": "Drag the frame to move · wheel to scale", "cornerHint": "Drag the four corner handles", "rotoHint": "Click adds a point · drag moves · double-click a point removes it", "trackHint": "Click the frame to set the track point", "needsBgFg": "Wire background and foreground videos", "foreground": "Foreground", "background": "Background", "text": "Text", "fontLbl": "Font", "fontSize": "Size", "colorLbl": "Color", "strokeLbl": "Stroke", "boxLbl": "Box", "boxOpacity": "Box opacity", "edgeMargin": "Margin", "anchor": "Anchor", "tStart": "Start (s)", "tEnd": "End (s)", "tEndAuto": "-1 = to the end", "fade": "Fade (s)", "subsPlaceholder": "Paste SRT / WebVTT cues here…", "cues": "cues", "trackPoint": "Track point", "pattern": "Pattern", "searchR": "Search", "feather": "Feather", "invert": "Invert", "transitionGroup": { "fade": "Fade", "wipe": "Wipe", "slide": "Slide & Smooth", "shape": "Shapes", "diagslice": "Diagonal & Slice", "coverreveal": "Cover & Reveal", "wind": "Wind", "fx": "FX" }, "echoHint": "Layered frame echoes with feedback trails.", "needsRetimeMap": "Map mode needs a grayscale retime image", "expressionHint": "Vars: t, frame, duration, fps. Fns: noise, fbm, turbulence, smoothstep, remap, mix, hash, random, sin/cos…", "stab360Hint": "Two-pass: analyzes equirect yaw/pitch motion, smooths the camera path, then re-renders.", "stmapGenHint": "16-bit STMap for the undistort → comp → redistort workflow. Feed it into the STMap node." };
+const fx$1 = { "processing": "Processing…", "done": "Done — ready for downstream", "adjustThenRun": "Adjust parameters, then Run", "fullscreen": "Full size", "exitFullscreen": "Exit full size", "chainMode": "Adjust freely — an FX Chain node downstream renders once", "makeProxy": "PROXY?", "makeProxyHint": "Large source — generate a lightweight proxy for smooth preview (Run still uses the original)", "needsTwoInputs": "Wire two videos into A and B", "needsAudioOrVideo": "Wire an audio or video input", "previewNote": "Preview is approximate — Run renders precisely", "mode": "Mode", "method": "Method", "effect": "Effect", "scope": "Scope", "preset": "Preset", "transition": "Transition", "amount": "Amount", "size": "Size", "strength": "Strength", "edgePreserve": "Edge keep", "exposure": "Exposure", "black": "Black", "temperature": "Temp (K)", "tempMix": "Temp mix", "hue": "Hue", "saturation": "Saturation", "vibrance": "Vibrance", "shadows": "Shadows", "midtones": "Midtones", "highlights": "Highlights", "preserveLightness": "Preserve lightness", "resetWheels": "Reset wheels", "master": "Master", "red": "Red", "green": "Green", "blue": "Blue", "resetCurve": "Reset curve", "curveHint": "Click to add · drag to move · right-click deletes", "keyColor": "Key color", "pickFromVideo": "Pick from frame", "similarity": "Similarity", "blend": "Blend", "despill": "Despill", "despillExpand": "Despill expand", "outAlpha": "Alpha (WebM)", "outMatte": "B/W matte", "duration": "Duration", "offset": "Offset", "offsetAuto": "0 = auto (end of A)", "lumaPattern": "Luma pattern", "lumaWiredHint": "Using the wired luma image", "softness": "Softness", "rangeX": "Range X", "rangeY": "Range Y", "edgeMode": "Edge fill", "threshold": "Threshold", "minGap": "Min gap", "detectHint": "Run scans for hard cuts and outputs one thumbnail per scene", "sceneFrames": "Scene frames", "sceneClips": "Scene clips", "sceneClipsHint": "Run splits the video at each cut into per-scene clips — wire the clips output into a Video Picker", "sceneClipPickHint": "Click a clip to select it — re-run and the clips output becomes that clip", "cutFast": "Fast (keyframe)", "cutPrecise": "Precise (re-encode)", "targetFps": "Target fps", "slowFactor": "Slow ×", "miMode": "Interp mode", "rateFrame": "Same rate", "rateField": "Double rate", "block": "Block", "atSeconds": "At (s)", "middle": "middle", "thresholdDb": "Threshold", "ratio": "Ratio", "attack": "Attack", "release": "Release", "makeup": "Makeup", "knee": "Knee", "intensity": "Intensity", "eqHint": "Double-click adds a band · drag moves · wheel = Q · double-click a dot removes", "targetI": "Target LUFS", "targetTp": "True peak", "targetLra": "LRA", "frameLen": "Frame (ms)", "gaussWin": "Gauss win", "silenceDb": "Silence (dB)", "minSilence": "Min silence (s)", "lutFile": "LUT file", "upload": "Upload", "interp": "Interp", "noLuts": "No LUTs yet — upload a .cube file", "lutPreviewUnavailable": "Live preview supports .cube and .3dl only — this LUT is applied on run", "refresh": "Refresh", "operator": "Blend mode", "opacity": "Opacity", "position": "Position", "scale": "Scale", "rotation": "Rotation", "skew": "Skew", "motionBlur": "Motion blur", "keyframes": "Keyframes", "addKey": "Add key", "delKey": "Delete key", "clearKeys": "Clear", "dragHint": "Drag the frame to move · wheel to scale", "cornerHint": "Drag the four corner handles", "rotoHint": "Click adds a point · drag moves · double-click a point removes it", "trackHint": "Click the frame to set the track point", "needsBgFg": "Wire background and foreground videos", "foreground": "Foreground", "background": "Background", "text": "Text", "fontLbl": "Font", "fontSize": "Size", "colorLbl": "Color", "strokeLbl": "Stroke", "boxLbl": "Box", "boxOpacity": "Box opacity", "edgeMargin": "Margin", "anchor": "Anchor", "tStart": "Start (s)", "tEnd": "End (s)", "tEndAuto": "-1 = to the end", "fade": "Fade (s)", "subsPlaceholder": "Paste SRT / WebVTT cues here…", "cues": "cues", "addCue": "+ Add cue", "srtSource": "SRT source", "anchorBottom": "Bottom", "anchorTop": "Top", "typewriter": "Typewriter", "twOff": "Off", "twChars": "Chars", "twWords": "Words", "twLines": "Lines", "typeStep": "Step", "timeTokens": "Tokens", "blackpoint": "Black point", "whitepoint": "White point", "trackPoint": "Track point", "pattern": "Pattern", "searchR": "Search", "feather": "Feather", "invert": "Invert", "transitionGroup": { "fade": "Fade", "wipe": "Wipe", "slide": "Slide & Smooth", "shape": "Shapes", "diagslice": "Diagonal & Slice", "coverreveal": "Cover & Reveal", "wind": "Wind", "fx": "FX" }, "echoHint": "Layered frame echoes with feedback trails.", "needsRetimeMap": "Map mode needs a grayscale retime image", "expressionHint": "Vars: t, frame, duration, fps. Fns: noise, fbm, turbulence, smoothstep, remap, mix, hash, random, sin/cos…", "stab360Hint": "Two-pass: analyzes equirect yaw/pitch motion, smooths the camera path, then re-renders.", "stmapGenHint": "16-bit STMap for the undistort → comp → redistort workflow. Feed it into the STMap node." };
 const afx$1 = { "custom": "Custom", "compliance": "Platform compliance", "hum": "De-hum", "harmonics": "Harmonics", "waveformPro": "Waveform+", "spectrumPro": "Spectrum+", "rmsLayer": "RMS layer", "clipMarks": "Mark clipping", "dbAxis": "dB axis", "rangeDb": "Range", "gainDb": "Gain", "freqGain": "Freq gain (dB/oct)", "normalize": "Normalize", "peakTarget": "Peak target", "rmsConstraint": "RMS constraint", "lufsConstraint": "LUFS constraint", "strictestNote": "The strictest constraint wins (constant gain)", "gain": "Gain", "pan": "Pan", "panLaw": "Pan law", "panLawLinear": "Linear (Audacity)", "panLawPower": "Const. power (Ardour)", "dither": "Dither", "detect": "Detect", "bySilence": "By silence", "byJson": "Manual JSON", "minSegment": "Min segment", "edgeFade": "Edge fade", "namingLbl": "Naming", "prefixPh": "File name prefix…", "filesOut": "files exported", "sourceLbl": "Source", "wet": "Wet", "dryLbl": "Dry", "normalizePeak": "Normalize peak", "needsSrcAndIr": "Wire a source audio and an IR audio", "sweepHint": "Generates a Farina ESS sweep — play it in a room, record the response, then use Deconvolve", "fminLbl": "From", "fmaxLbl": "To", "ampLbl": "Amplitude", "tailLbl": "Tail silence", "deconvHint": "Feed the recorded sweep response; parameters must match the Sweep node", "irLen": "IR length", "echoFeedback": "Feedback (Audacity)", "echoFeedbackNote": "Infinite repeats, exact Audacity Echo structure", "keepSilence": "Keep silence (s)", "echoMountains": "Mountains", "echoMountains2": "Two mountains", "echoDoubled": "Doubled", "echoRobot": "Robot", "inGain": "In gain", "outGain": "Out gain", "delayMs": "Delay", "decay": "Decay", "rateHz": "Rate", "depth": "Depth", "regen": "Feedback", "width": "Width", "triangular": "Triangular", "sinusoidal": "Sinusoidal", "chorusSingle": "Single", "chorusDouble": "Double", "chorusTriple": "Triple", "widen": "Widen", "balance": "Balance", "mono": "Mono", "swap": "Swap L/R", "feedback": "Feedback", "drymix": "Dry mix", "range": "Range", "sideGain": "Side gain", "leftDelay": "L delay", "rightDelay": "R delay", "speed": "Speed", "pitch": "Pitch", "reverse": "Reverse", "tempo": "Tempo", "semitones": "Semitones", "speedNote": "atempo keeps pitch while changing speed", "pitchNote": "Pitch shift keeps duration (resample + atempo)", "declick": "De-click", "declip": "De-clip", "denorm": "Denormals", "wavelet": "Wavelet NR", "window": "Window", "burst": "Burst", "hsize": "History", "levelDb": "Level", "sigma": "Sigma", "percent": "Percent", "levels": "Levels", "clipLevel": "Clip", "adaptive": "Adaptive", "bits": "Bits", "mix": "Mix", "drive": "Drive", "freqHz": "Freq", "curveOutA": "Fade-out curve (A)", "curveInB": "Fade-in curve (B)", "overlap": "Overlap (B starts under A's fade)", "needsTwoAudio": "Wire two audio (or video) inputs into A and B", "loudness": "Loudness", "volume": "Volume", "stats": "Stats", "silence": "Silence", "analyzeHint": "Run measures the audio and prints a report", "waveform": "Waveform", "spectrum": "Spectrum", "splitChannels": "Split channels", "legend": "Legend", "mixBack": "Mix voice back over ducked audio", "threshold": "Threshold", "pitchHq": "Pitch HQ", "stretchHq": "Stretch HQ", "hqNote": "Phase-locked vocoder (StaffPad algorithm) — slower but much cleaner than the standard modes.", "stemSplitHint": "Hybrid Demucs 4-stem separation. First run downloads the model (~319 MB). Vocals / accompaniment cover karaoke workflows.", "reduction": "Reduction", "sensitivity": "Sensitivity", "freqSmoothing": "Freq Smoothing", "nrProfileWired": "Noise profile: from the wired noise sample.", "nrProfileAuto": "Noise profile: auto (quietest 10% of frames). Wire a noise-only clip into noise_sample for best results.", "beats": "Beats", "onsets": "Onsets", "notes": "Notes", "minGap": "Min Gap", "mirHint": "Outputs keyframe pulses (wire into Transform/Composite track) and labels JSON with times.", "reverbTime": "Reverb Time", "roomScale": "Room Scale", "predelay": "Pre-delay", "dry": "Dry", "late": "Late", "early": "Early Refl.", "timeLow": "Low Decay", "timeHigh": "High Decay", "modulation": "Modulation", "stereoSpread": "Stereo Spread" };
 const scopes$1 = { "liveSampling": "Sampling the upstream preview live", "wireHint": "Wire a live-preview node (Color / Curves / Blur / Stylize / Chroma Key) for live scopes" };
 const optics$1 = { "needsDepth": "Wire a depth map (image or video) first" };
@@ -71261,7 +71261,7 @@ const lightBall = { "directional": "定向光", "point": "点光源", "spot": "�
 const outpaint = { "left": "左", "top": "上", "right": "右", "bottom": "下", "reset": "重置", "output": "输出", "noInputImage": "先把一张图片连进来" };
 const fileSlot = { "releaseToUpload": "松开上传", "clickOrDrag": "点击或拖入{kind}", "remove": "移除{kind}", "image": "图片", "video": "视频" };
 const mention = { "promptPlaceholder": "提示词 — 输入 {'@'} 插入已保存的片段", "newTag": "新建", "create": "+ 新建", "newFragment": "新建片段", "createFragment": "+ 新建片段", "invalidLabel": "标签无效 — 以字母 / 下划线开头(支持中文),后跟字母 / 数字 / _ / -", "noEntries": "还没有条目 — 输入标签即可新建", "contentPlaceholder": "此 {'@'} 标记展开后的内容。(角色等其他类型请用 ComfyTV 按钮 → 条目对话框。)", "save": "保存 (Ctrl+Enter)", "parse": "识别粘贴的引用（如 {'@'}图片#0 / {'@'}image #0）并转换为标签", "promptBadge": "插入即展开", "imageSlots": "已连接的输入", "imageChip": "图{n}", "imageExpand": "图{n}", "videoChip": "视频{n}", "videoExpand": "视频{n}", "audioChip": "音频{n}", "audioExpand": "音频{n}", "imageItemTitle": "运行时发送为「{text}」· {note}", "imageTooltipMissing": "第 {n} 位当前为空 —— 运行时此标记会被移除" };
-const entries = { "title": "条目", "movedNotice": "条目管理已移到 ComfyTV 左侧边栏的「条目」tab。", "movedNoticeDeprecation": "此弹窗将在下个版本移除。", "import": "导入", "importTooltip": "从 JSON 备份导入词条——与现有词条完全相同的跳过,其余一律新增", "export": "导出", "exportTooltip": "把当前项目的全部词条导出为 JSON 备份", "exportEmpty": "没有可导出的词条。", "importResult": "导入 {added} 条新词条,跳过 {dup} 条重复、{invalid} 条无效。", "importError": "导入失败:不是有效的词条 JSON 文件。", "refHelpPre": "在 stage 提示词里用", "refHelpPost": "引用任意条目;未知标记保持原文。", "colLabel": "标签", "colContent": "内容", "deleteTitle": "删除 {'@'}{label}", "confirmDelete": "删除 {'@'}{label}?现有的 {'@'}{label} 标记将回退为原文。", "labelError": "以字母 / 下划线开头(支持中文),后跟字母 / 数字 / _ / -", "emptyKind": "还没有{kind}。点击下方 + 添加。", "labelPlaceholder": "标签", "save": "保存", "addKind": "+ 添加{kind}", "promptHelp": "提示词资产插入时会直接展开进提示词(文本+槽位标签),不以 {'@'} 标记形式存在。内容可引用槽位({'@'}image_N / {'@'}video_N / {'@'}audio_N),不允许引用其他条目。", "promptRefsError": "提示词资产不能引用其他条目——请移除:{tokens}" };
+const entries = { "title": "条目", "movedNotice": "条目管理已移到 ComfyTV 左侧边栏的「条目」tab。", "movedNoticeDeprecation": "此弹窗将在下个版本移除。", "import": "导入", "importTooltip": "从 JSON 备份导入词条——与现有词条完全相同的跳过,其余一律新增", "export": "导出", "exportTooltip": "把当前项目的全部词条导出为 JSON 备份", "exportEmpty": "没有可导出的词条。", "importResult": "导入 {added} 条新词条,跳过 {dup} 条重复、{invalid} 条无效。", "importError": "导入失败:不是有效的词条 JSON 文件。", "refHelpPre": "在 stage 提示词里用", "refHelpPost": "引用任意条目;未知标记保持原文。", "colLabel": "标签", "colContent": "内容", "deleteTitle": "删除 {'@'}{label}", "confirmDelete": "删除 {'@'}{label}?现有的 {'@'}{label} 标记将回退为原文。", "labelError": "以字母 / 下划线开头(支持中文),后跟字母 / 数字 / _ / -", "kinds": { "fragment": "片段", "prompt": "提示词" }, "kindOne": { "fragment": "片段", "prompt": "提示词" }, "contentPlaceholder": { "fragment": "这个 {'@'} 标记展开后的内容", "prompt": "提示词正文,可引用槽位 {'@'}image_N / {'@'}video_N / {'@'}audio_N。插入时直接展开,不保留标记。" }, "emptyKind": "还没有{kind}。点击下方 + 添加。", "labelPlaceholder": "标签", "save": "保存", "addKind": "+ 添加{kind}", "promptHelp": "提示词资产插入时会直接展开进提示词(文本+槽位标签),不以 {'@'} 标记形式存在。内容可引用槽位({'@'}image_N / {'@'}video_N / {'@'}audio_N),不允许引用其他条目。", "promptRefsError": "提示词资产不能引用其他条目——请移除:{tokens}" };
 const promptUpstream = { "connected": "已接入 {n} 段上游文本,运行时将拼接在提示词之后", "pending": "(上游尚未运行)" };
 const promptTools = { "helper": "助手", "looks": "风格", "moves": "运镜", "camera": "相机", "parse": "解析引用", "save": "保存", "entries": "条目" };
 const promptMoves = { "open": "运镜库 —— 点选运镜或机位角度加入提示词", "search": "搜索运镜名称", "group": { "move": "运镜", "angle": "角度" }, "empty": "没有匹配的运镜。", "move": { "static": "固定", "pushIn": "推镜", "pullOut": "拉镜", "panLeft": "左摇", "panRight": "右摇", "tiltUp": "上摇", "tiltDown": "下摇", "orbit": "环绕", "tracking": "跟拍", "crane": "升降", "handheld": "手持", "truckLeft": "左移", "truckRight": "右移", "craneDown": "降镜", "pedestalUp": "垂直升起", "dollyZoom": "滑动变焦", "arc": "弧形运镜", "followBehind": "背后跟随", "aerial": "航拍", "fpv": "穿越机飞行" }, "angle": { "birdEye": "俯视", "level": "平视", "overShoulder": "过肩", "wormEye": "仰视" } };
@@ -71287,7 +71287,7 @@ const materialStage = { "presets": "预设", "preset": { "plasticGlossy": "亮�
 const loaderDrop = { "mismatchTitle": "文件类型不匹配", "typeMismatch": "该节点只能加载{kind}。", "assetTypeMismatch": "该节点加载{expected}，拖入的素材是{actual}。", "failedTitle": "ComfyTV 上传", "uploadFailed": "上传失败: {detail}" };
 const fxChain = { "title": "特效链", "empty": "沿 video 线把 FX 节点串联接入本节点即可成链", "noPreview": "无实时预览", "delivery": "交付出片", "dColorspace": "色彩空间", "dSize": "分辨率(短边)", "dFps": "帧率", "dCodec": "编码", "dQuality": "质量", "sourceOpt": "原始", "qDraft": "草稿", "qStandard": "标准", "qHigh": "高" };
 const fxPreview = { "run": "预览片段", "stale": "参数已变 — 请重新预览", "window": "真实滤镜预览 · {s} 秒", "failed": "预览失败 — 请重试" };
-const fx = { "processing": "处理中…", "done": "完成 — 可供下游使用", "adjustThenRun": "调整参数后点击 Run", "fullscreen": "全屏编辑", "exitFullscreen": "退出全屏", "chainMode": "自由调整——由下游 FX Chain 节点一次渲染", "makeProxy": "PROXY?", "makeProxyHint": "源文件较大——生成轻量代理让预览流畅（运行仍使用原片）", "needsTwoInputs": "需要接入两个视频（A 和 B）", "needsAudioOrVideo": "需要接入音频或视频", "previewNote": "预览为近似效果 — Run 后精确渲染", "mode": "模式", "method": "方法", "effect": "效果", "scope": "示波器", "preset": "预设", "transition": "转场", "amount": "强度", "size": "尺寸", "strength": "力度", "edgePreserve": "保边", "exposure": "曝光", "black": "黑位", "temperature": "色温 (K)", "tempMix": "色温混合", "hue": "色相", "saturation": "饱和度", "vibrance": "自然饱和", "shadows": "阴影", "midtones": "中间调", "highlights": "高光", "preserveLightness": "保持明度", "resetWheels": "重置色轮", "master": "主通道", "red": "红", "green": "绿", "blue": "蓝", "resetCurve": "重置曲线", "curveHint": "单击添加 · 拖动移动 · 右键删除", "keyColor": "键色", "pickFromVideo": "从画面取色", "similarity": "相似度", "blend": "边缘融合", "despill": "去溢色", "despillExpand": "溢色扩展", "outAlpha": "透明通道 (WebM)", "outMatte": "黑白遮罩", "duration": "时长", "offset": "起始位置", "offsetAuto": "0 = 自动（A 末尾）", "lumaPattern": "亮度图案", "lumaWiredHint": "使用接入的亮度图", "softness": "柔和度", "rangeX": "水平搜索", "rangeY": "垂直搜索", "edgeMode": "边缘填充", "threshold": "阈值", "minGap": "最小间隔", "detectHint": "Run 扫描硬切点，每个场景输出一张缩略图", "sceneFrames": "场景帧", "sceneClips": "场景片段", "sceneClipsHint": "Run 在每个切点拆条，输出逐场景片段——把 clips 输出接到视频挑选器", "sceneClipPickHint": "点击选中片段——重新 Run 后 clips 输出即为所选片段", "cutFast": "快速（关键帧）", "cutPrecise": "精确（重编码）", "targetFps": "目标帧率", "slowFactor": "慢放倍数", "miMode": "补偿模式", "rateFrame": "同帧率", "rateField": "倍帧率", "block": "块大小", "atSeconds": "取帧时间 (s)", "middle": "中点", "thresholdDb": "阈值", "ratio": "压缩比", "attack": "启动", "release": "释放", "makeup": "增益补偿", "knee": "拐点", "intensity": "强度", "eqHint": "双击空白添加频段 · 拖动调节 · 滚轮调 Q · 双击圆点删除", "targetI": "目标响度 LUFS", "targetTp": "真峰值", "targetLra": "响度范围", "frameLen": "帧长 (ms)", "gaussWin": "高斯窗", "silenceDb": "静音阈值 (dB)", "minSilence": "最短静音 (s)", "lutFile": "LUT 文件", "upload": "上传", "interp": "插值", "noLuts": "暂无 LUT — 请上传 .cube 文件", "lutPreviewUnavailable": "实时预览仅支持 .cube 和 .3dl —— 该 LUT 将在运行时生效", "refresh": "刷新", "operator": "混合模式", "opacity": "不透明度", "position": "位置", "scale": "缩放", "rotation": "旋转", "skew": "斜切", "motionBlur": "运动模糊", "keyframes": "关键帧", "addKey": "打帧", "delKey": "删帧", "clearKeys": "清空", "dragHint": "拖动画面移动 · 滚轮缩放", "cornerHint": "拖动四个角点", "rotoHint": "单击加点 · 拖动移动 · 双击点删除", "trackHint": "在画面上单击设置跟踪点", "needsBgFg": "需要接入背景和前景视频", "foreground": "前景", "background": "背景", "text": "文本", "fontLbl": "字体", "fontSize": "字号", "colorLbl": "颜色", "strokeLbl": "描边", "boxLbl": "底框", "boxOpacity": "底框不透明度", "edgeMargin": "边距", "anchor": "锚点", "tStart": "开始 (s)", "tEnd": "结束 (s)", "tEndAuto": "-1 = 到结尾", "fade": "淡入淡出 (s)", "subsPlaceholder": "在此粘贴 SRT / WebVTT 字幕…", "cues": "条字幕", "trackPoint": "跟踪点", "pattern": "模板半径", "searchR": "搜索半径", "feather": "羽化", "invert": "反转", "transitionGroup": { "fade": "淡变", "wipe": "擦除", "slide": "滑动与平滑", "shape": "形状开合", "diagslice": "对角与切片", "coverreveal": "覆盖与揭示", "wind": "风蚀", "fx": "特效" }, "echoHint": "多帧残影叠加,带反馈拖尾。", "needsRetimeMap": "Map 模式需要接入灰度重定时图", "expressionHint": "变量:t、frame、duration、fps;函数:noise、fbm、turbulence、smoothstep、remap、mix、hash、random、sin/cos…", "stab360Hint": "两遍:分析 equirect 的 yaw/pitch 运动,平滑相机路径后重渲染。", "stmapGenHint": "16-bit STMap,用于 undistort→合成→redistort 工作流;接入 STMap 节点使用。" };
+const fx = { "processing": "处理中…", "done": "完成 — 可供下游使用", "adjustThenRun": "调整参数后点击 Run", "fullscreen": "全屏编辑", "exitFullscreen": "退出全屏", "chainMode": "自由调整——由下游 FX Chain 节点一次渲染", "makeProxy": "PROXY?", "makeProxyHint": "源文件较大——生成轻量代理让预览流畅（运行仍使用原片）", "needsTwoInputs": "需要接入两个视频（A 和 B）", "needsAudioOrVideo": "需要接入音频或视频", "previewNote": "预览为近似效果 — Run 后精确渲染", "mode": "模式", "method": "方法", "effect": "效果", "scope": "示波器", "preset": "预设", "transition": "转场", "amount": "强度", "size": "尺寸", "strength": "力度", "edgePreserve": "保边", "exposure": "曝光", "black": "黑位", "temperature": "色温 (K)", "tempMix": "色温混合", "hue": "色相", "saturation": "饱和度", "vibrance": "自然饱和", "shadows": "阴影", "midtones": "中间调", "highlights": "高光", "preserveLightness": "保持明度", "resetWheels": "重置色轮", "master": "主通道", "red": "红", "green": "绿", "blue": "蓝", "resetCurve": "重置曲线", "curveHint": "单击添加 · 拖动移动 · 右键删除", "keyColor": "键色", "pickFromVideo": "从画面取色", "similarity": "相似度", "blend": "边缘融合", "despill": "去溢色", "despillExpand": "溢色扩展", "outAlpha": "透明通道 (WebM)", "outMatte": "黑白遮罩", "duration": "时长", "offset": "起始位置", "offsetAuto": "0 = 自动（A 末尾）", "lumaPattern": "亮度图案", "lumaWiredHint": "使用接入的亮度图", "softness": "柔和度", "rangeX": "水平搜索", "rangeY": "垂直搜索", "edgeMode": "边缘填充", "threshold": "阈值", "minGap": "最小间隔", "detectHint": "Run 扫描硬切点，每个场景输出一张缩略图", "sceneFrames": "场景帧", "sceneClips": "场景片段", "sceneClipsHint": "Run 在每个切点拆条，输出逐场景片段——把 clips 输出接到视频挑选器", "sceneClipPickHint": "点击选中片段——重新 Run 后 clips 输出即为所选片段", "cutFast": "快速（关键帧）", "cutPrecise": "精确（重编码）", "targetFps": "目标帧率", "slowFactor": "慢放倍数", "miMode": "补偿模式", "rateFrame": "同帧率", "rateField": "倍帧率", "block": "块大小", "atSeconds": "取帧时间 (s)", "middle": "中点", "thresholdDb": "阈值", "ratio": "压缩比", "attack": "启动", "release": "释放", "makeup": "增益补偿", "knee": "拐点", "intensity": "强度", "eqHint": "双击空白添加频段 · 拖动调节 · 滚轮调 Q · 双击圆点删除", "targetI": "目标响度 LUFS", "targetTp": "真峰值", "targetLra": "响度范围", "frameLen": "帧长 (ms)", "gaussWin": "高斯窗", "silenceDb": "静音阈值 (dB)", "minSilence": "最短静音 (s)", "lutFile": "LUT 文件", "upload": "上传", "interp": "插值", "noLuts": "暂无 LUT — 请上传 .cube 文件", "lutPreviewUnavailable": "实时预览仅支持 .cube 和 .3dl —— 该 LUT 将在运行时生效", "refresh": "刷新", "operator": "混合模式", "opacity": "不透明度", "position": "位置", "scale": "缩放", "rotation": "旋转", "skew": "斜切", "motionBlur": "运动模糊", "keyframes": "关键帧", "addKey": "打帧", "delKey": "删帧", "clearKeys": "清空", "dragHint": "拖动画面移动 · 滚轮缩放", "cornerHint": "拖动四个角点", "rotoHint": "单击加点 · 拖动移动 · 双击点删除", "trackHint": "在画面上单击设置跟踪点", "needsBgFg": "需要接入背景和前景视频", "foreground": "前景", "background": "背景", "text": "文本", "fontLbl": "字体", "fontSize": "字号", "colorLbl": "颜色", "strokeLbl": "描边", "boxLbl": "底框", "boxOpacity": "底框不透明度", "edgeMargin": "边距", "anchor": "锚点", "tStart": "开始 (s)", "tEnd": "结束 (s)", "tEndAuto": "-1 = 到结尾", "fade": "淡入淡出 (s)", "subsPlaceholder": "在此粘贴 SRT / WebVTT 字幕…", "cues": "条字幕", "addCue": "+ 添加字幕", "srtSource": "SRT 源文本", "anchorBottom": "底部", "anchorTop": "顶部", "typewriter": "打字机", "twOff": "关闭", "twChars": "逐字", "twWords": "逐词", "twLines": "逐行", "typeStep": "间隔", "timeTokens": "时间标记", "blackpoint": "黑场", "whitepoint": "白场", "trackPoint": "跟踪点", "pattern": "模板半径", "searchR": "搜索半径", "feather": "羽化", "invert": "反转", "transitionGroup": { "fade": "淡变", "wipe": "擦除", "slide": "滑动与平滑", "shape": "形状开合", "diagslice": "对角与切片", "coverreveal": "覆盖与揭示", "wind": "风蚀", "fx": "特效" }, "echoHint": "多帧残影叠加,带反馈拖尾。", "needsRetimeMap": "Map 模式需要接入灰度重定时图", "expressionHint": "变量:t、frame、duration、fps;函数:noise、fbm、turbulence、smoothstep、remap、mix、hash、random、sin/cos…", "stab360Hint": "两遍:分析 equirect 的 yaw/pitch 运动,平滑相机路径后重渲染。", "stmapGenHint": "16-bit STMap,用于 undistort→合成→redistort 工作流;接入 STMap 节点使用。" };
 const afx = { "custom": "自定义", "compliance": "平台合规", "hum": "去电流声", "harmonics": "谐波数", "waveformPro": "波形+", "spectrumPro": "频谱+", "rmsLayer": "RMS 内层", "clipMarks": "标记削波", "dbAxis": "dB 纵轴", "rangeDb": "动态范围", "gainDb": "增益", "freqGain": "频率增益 (dB/oct)", "normalize": "归一化", "peakTarget": "峰值目标", "rmsConstraint": "RMS 约束", "lufsConstraint": "LUFS 约束", "strictestNote": "取最严格的约束（恒定增益）", "gain": "增益", "pan": "声像", "panLaw": "声像定律", "panLawLinear": "线性（Audacity）", "panLawPower": "等功率（Ardour）", "dither": "抖动", "detect": "检测方式", "bySilence": "按静音", "byJson": "手动 JSON", "minSegment": "最短片段", "edgeFade": "边缘淡化", "namingLbl": "命名", "prefixPh": "文件名前缀…", "filesOut": "个文件已导出", "sourceLbl": "源", "wet": "湿声", "dryLbl": "干声", "normalizePeak": "峰值归一", "needsSrcAndIr": "接入源音频和 IR 音频", "sweepHint": "生成 Farina ESS 扫频——在房间播放并录下响应，再用反卷积节点", "fminLbl": "起始", "fmaxLbl": "结束", "ampLbl": "幅度", "tailLbl": "尾部静音", "deconvHint": "输入录到的扫频响应；参数须与扫频节点一致", "irLen": "IR 长度", "echoFeedback": "无限回声（Audacity）", "echoFeedbackNote": "反馈式无限重复，与 Audacity Echo 结构一致", "keepSilence": "保留静音 (s)", "echoMountains": "山谷回声", "echoMountains2": "双重山谷", "echoDoubled": "加倍声部", "echoRobot": "机器人", "inGain": "输入增益", "outGain": "输出增益", "delayMs": "延迟", "decay": "衰减", "rateHz": "速率", "depth": "深度", "regen": "反馈", "width": "宽度", "triangular": "三角波", "sinusoidal": "正弦波", "chorusSingle": "单声部", "chorusDouble": "双声部", "chorusTriple": "三声部", "widen": "加宽", "balance": "平衡", "mono": "并成单声道", "swap": "交换左右", "feedback": "反馈", "drymix": "干声比例", "range": "范围", "sideGain": "侧声增益", "leftDelay": "左延迟", "rightDelay": "右延迟", "speed": "变速", "pitch": "变调", "reverse": "倒放", "tempo": "速度", "semitones": "半音", "speedNote": "atempo 变速不变调", "pitchNote": "变调不变时长（重采样 + atempo）", "declick": "去咔嗒", "declip": "去削波", "denorm": "去非规格化", "wavelet": "小波降噪", "window": "窗口", "burst": "突发", "hsize": "历史长度", "levelDb": "电平", "sigma": "Sigma", "percent": "百分比", "levels": "层数", "clipLevel": "削波电平", "adaptive": "自适应", "bits": "位深", "mix": "混合", "drive": "驱动", "freqHz": "频率", "curveOutA": "淡出曲线（A）", "curveInB": "淡入曲线（B）", "overlap": "重叠（B 在 A 淡出时进入）", "needsTwoAudio": "把两路音频（或视频）接入 A 和 B", "loudness": "响度", "volume": "音量", "stats": "统计", "silence": "静音", "analyzeHint": "点 Run 测量音频并输出报告", "waveform": "波形图", "spectrum": "频谱图", "splitChannels": "分声道", "legend": "图例", "mixBack": "闪避后混回人声", "threshold": "阈值", "pitchHq": "变调 HQ", "stretchHq": "变速 HQ", "hqNote": "相位锁定声码器(StaffPad 算法)——更慢,但音质远超普通模式。", "stemSplitHint": "Hybrid Demucs 四轨分离;首次运行自动下载模型(~319MB)。人声/伴奏两路输出即卡拉OK工作流。", "reduction": "降噪量", "sensitivity": "灵敏度", "freqSmoothing": "频率平滑", "nrProfileWired": "噪声样本:来自接入的 noise_sample 输入。", "nrProfileAuto": "噪声样本:自动(取最安静的 10% 帧)。接入纯噪声片段到 noise_sample 效果最佳。", "beats": "节拍", "onsets": "瞬态", "notes": "音符", "minGap": "最小间隔", "mirHint": "输出关键帧脉冲(接 Transform/Composite 的 track 输入)和带时间的 labels JSON。", "reverbTime": "混响时长", "roomScale": "房间尺度", "predelay": "预延迟", "dry": "干声", "late": "晚期混响", "early": "早反射", "timeLow": "低频衰减", "timeHigh": "高频衰减", "modulation": "调制", "stereoSpread": "立体声宽度" };
 const scopes = { "liveSampling": "实时采样上游预览", "wireHint": "连接带实时预览的节点（调色/曲线/模糊/风格化/抠像）以启用实时示波" };
 const optics = { "needsDepth": "先接入深度图(图片或视频)" };
@@ -71396,14 +71396,14 @@ const zh$1 = {
   appMode,
   bot
 };
-const agent$2 = { "title": "ComfyTV Bot", "diagnosticReport": { "retry": "Retry copy report", "clipboardFailed": "Clipboard access failed. Select and copy the report below, or retry.", "collectionFailed": "Could not collect the report. Retry, or turn off optional sources and retry.", "manualCopy": "Report to copy", "includedSources": "Include in the report (on by default)" }, "loadFailed": "The agent panel failed to load.", "entryButton": "Agent", "feedbackCaption": "Share feedback", "runNotice": "The agent can modify the graph. Check Run permissions before allowing it to execute the workflow.", "runNoticeExpanded": "The agent can modify your workflow. Check Run permissions before allowing it to execute.", "workflowEditNotice": "The agent can now edit {workflow}. It works on 1 workflow at a time, and you can switch workflows during chat.", "runApproval": { "lead": "This tool wants to run the workflow:", "question": "Do you approve?", "thisWorkflow": "this workflow", "cancel": "Cancel", "run": "Run" }, "dismiss": "Dismiss", "latest": "Latest", "copyUnavailable": "Only the current conversation can be copied in this version", "alpha": "ALPHA", "targetForThisChat": "Agent target for this chat", "newChat": "New chat", "newChatTitle": "Untitled", "maximize": "Maximize panel", "minimize": "Minimize panel", "close": "Close", "history": "Chat history", "showChatHistory": "Show chat history", "backToPreviousChat": "Back to previous chat", "historyCurrent": "Current", "historyToday": "Today", "historyYesterday": "Yesterday", "historyEarlier": "Earlier", "historyEmpty": "No conversations yet", "copyMarkdown": "Copy as markdown", "delete": "Delete", "untitledChat": "Untitled", "skip": "Skip", "gotIt": "Got it", "greeting": "Hello {name},", "greetingQuestion": "What do you want to make?", "placeholder": "Describe ideas, drag in media assets and files, or\nmention nodes", "suggestedPrompts": ["Add an image node with Z-Image Turbo, a neon cat at night, 16:9, and run it", "Use the picked image as reference for a 5-second image-to-video and QC the first frame", "Look at my canvas and tell me why the video node failed", "Trim this song into sections and build an audio-driven MV section by section", "I just linked a new workflow — bind seed, width and height for me"], "attach": "Attach a file", "attachFiles": "Upload to the asset library", "addToPrompt": "Add to prompt", "reference": "Reference", "nodes": "Nodes", "workflows": "Workflows", "noNodesToReference": "No nodes available to reference", "noWorkflowsToReference": "No workflows available to reference", "addNodesFromGraph": "Mention nodes from graph", "dragAndDropAssets": "Drag and drop assets here", "nodeSelection": { "bannerTitle": "Mention nodes from graph", "bannerSubtitle": "Select one or many nodes to add as reference", "exit": "Exit mode", "selectNode": "Select node" }, "addFromAssets": "From the asset library", "addFromEagle": "From the Eagle library", "assetNotAttachable": "Images, video, audio, 3D models, and text files can be attached", "attachmentTooLarge": "{name} is larger than {limit}", "attachmentUploadFailed": "{name} could not be uploaded", "mention": "Mention a node", "changeWorkflowForChat": "Change the workflow that the agent can edit", "chatOptions": "Chat options", "chooseWorkflow": "Choose a workflow", "selectWorkflowForNodes": "Please select a workflow first", "switchWorkflowForNodes": "Switch to {workflowName} to add nodes.", "selectWorkflowForAgent": "Select a workflow for agent to work in", "chooseWorkflowForChat": "Choose a workflow for this chat", "searchWorkflows": "Search workflows", "currentTab": "Current tab", "otherOpenWorkflows": "Other open workflows", "savingWorkflow": "Saving workflow", "unsavedWorkflow": "Unsaved", "selectWorkflowToGenerate": "Select a workflow to generate in", "switchWorkflow": "Switch workflow", "modelAuto": "Auto", "runModeTriggerAsk": "Ask", "runModeTriggerAuto": "Auto", "runModeTriggerAskTooltip": "Ask for permission", "runModeTriggerAutoTooltip": "Run workflow without permission", "runPermissions": "Run permissions", "runPermissionsDescription": "Choose when the agent needs your consent", "runModeAsk": "Ask before a workflow runs", "runModeAskDescription": "Comfy will ask for approval before each workflow run", "runModeAuto": "Auto-run without approval", "runModeAutoDescription": "Comfy will run workflows without asking for permission", "runModeLimit": "Auto-run with limits", "runModeLimitDescription": "Comfy will only confirm when a workflow run exceeds your credit limit", "runModeSaveFailed": "Could not save run permissions. Please try again.", "send": "Send", "stop": "Stop", "updatingGraph": "The agent is updating the graph", "editWhileWorking": "You can keep editing while it works", "nodesAdded": "The agent added 1 node to the graph | The agent added {count} nodes to the graph", "viewAddedNodes": "View node | View nodes", "stopShortcut": "Esc", "thinking": "Thinking...", "working": "Working...", "helpful": "Helpful", "notHelpful": "Not helpful", "worked": "Worked", "workedForSeconds": "Worked for {seconds} seconds", "workedForMinutes": "Worked for {minutes}m {seconds}s", "copy": "Copy", "copied": "Copied!", "remove": "Remove", "focusNode": "Show on canvas", "focusNodeLabel": "Show {node} on canvas", "removeNodeLabel": "Remove {node} reference", "uploading": "Uploading", "noNodesToMention": "No nodes in this workflow", "friend": "there", "sendFailed": "Message failed to send", "sendBusy": "A message is already being sent", "retryAfterSeconds": "You can try again in {seconds}s.", "malformedEvent": "The agent sent an event this panel could not read", "coachProgress": "{current} of {total}", "coachTitle": "Meet your Comfy Agent", "coachBody": "Describe your ideas, ask it to build and run workflows. It sees your canvas and files.", "coachWorkflowTitle": "Select a workflow for your agent to edit", "coachWorkflowBody": "The agent edits only the workflow you choose. You can also upload reference files or mention other workflows.", "coachGraphTitle": "Let the agent run while you edit", "coachGraphBody": "You can still edit the graph or switch tabs while the agent is working.", "coachHistoryTitle": "Pick up where you left off", "coachHistoryBody": "Previous chats are saved here. Open one to review it or continue working with the agent.", "downloadAssets": "Download assets", "toolOpenedNewTab": "Opened a new tab", "toolOpeningNewTab": "Opening a new tab", "toolSwitchedTabs": "Switched tabs", "toolSwitchingTabs": "Switching tabs", "toolSavedPreference": "Saved a preference", "toolSavingPreference": "Saving a preference", "toolForgotPreference": "Forgot a preference", "toolForgettingPreference": "Forgetting a preference", "openWorkflowTab": "Open {name}", "unavailableWorkflowReference": "{name} (unavailable)", "workflowReferenceUnavailableReason": "This referenced workflow is no longer available or you do not have access to it.", "removeWorkflowReference": "Remove {name} reference", "targetNavigationUnavailable": "This workflow target is no longer available.", "runModeTriggerAutoLimit": "Auto (limited)", "runModeTriggerAutoLimitTooltip": "Ask when credit limit is reached", "showMore": "Show more", "showLess": "Show less", "consent": { "title": "Meet Comfy Agent", "body1": "Comfy Agent helps you plan, build, run, and iterate on workflows. Describe what you want to create, and Comfy Agent will work as your powerful teammate.", "body2": "To build your workflows, Comfy Agent processes some of your data. Please rest assured, your data is never used for AI model training. By clicking Start, you agree to its usage.", "readDocs": "Read the docs", "reject": "Skip for now", "accept": "Start using Comfy Agent", "videoPlaceholder": "Video unavailable", "loadError": "Could not load your Agent preference. Try again.", "signInError": "Could not open sign-in. Please try again.", "saveError": "Could not save your preference. Try again." }, "paywall": { "title": "Out of credits", "body": { "subscribed": "This workspace has spent its monthly credits and its top-up balance. Add credits to keep the agent running.", "subscriptionRequired": "You've run out of available credits.", "member": "This workspace has used all its credits. Ask your workspace owner to add more.", "salesManaged": "This workspace is billed through your Comfy account team. Contact them to add credits.", "local": "You've spent your credit balance. Add credits to keep the agent running." }, "addCredits": "Add credits", "subscribe": "Subscribe", "upgradePlan": "Upgrade plan" } };
+const agent$2 = { "title": "ComfyTV Bot", "diagnosticReport": { "retry": "Retry copy report", "clipboardFailed": "Clipboard access failed. Select and copy the report below, or retry.", "collectionFailed": "Could not collect the report. Retry, or turn off optional sources and retry.", "manualCopy": "Report to copy", "includedSources": "Include in the report (on by default)" }, "loadFailed": "The agent panel failed to load.", "entryButton": "Agent", "feedbackCaption": "Share feedback", "runNotice": "The agent can modify the graph. Check Run permissions before allowing it to execute the workflow.", "runNoticeExpanded": "The agent can modify your workflow. Check Run permissions before allowing it to execute.", "workflowEditNotice": "The agent can now edit {workflow}. It works on 1 workflow at a time, and you can switch workflows during chat.", "runApproval": { "lead": "This tool wants to run the workflow:", "question": "Do you approve?", "thisWorkflow": "this workflow", "cancel": "Cancel", "run": "Run" }, "dismiss": "Dismiss", "latest": "Latest", "copyUnavailable": "Only the current conversation can be copied in this version", "alpha": "ALPHA", "targetForThisChat": "Agent target for this chat", "newChat": "New chat", "newChatTitle": "Untitled", "maximize": "Maximize panel", "minimize": "Minimize panel", "close": "Close", "history": "Chat history", "showChatHistory": "Show chat history", "backToPreviousChat": "Back to previous chat", "historyCurrent": "Current", "historyToday": "Today", "historyYesterday": "Yesterday", "historyEarlier": "Earlier", "historyEmpty": "No conversations yet", "copyMarkdown": "Copy as markdown", "delete": "Delete", "untitledChat": "Untitled", "skip": "Skip", "gotIt": "Got it", "greeting": "Hello {name},", "greetingQuestion": "What do you want to make?", "placeholder": "Describe ideas, drag in media assets and files, or\nmention nodes", "suggestedPrompts": ["Add an image node with Z-Image Turbo, a neon cat at night, 16:9, and run it", "Use the picked image as reference for a 5-second image-to-video and QC the first frame", "Look at my canvas and tell me why the video node failed", "Trim this song into sections and build an audio-driven MV section by section", "I just linked a new workflow — bind seed, width and height for me"], "attach": "Attach a file", "attachFiles": "Upload to the asset library", "addToPrompt": "Add to prompt", "reference": "Reference", "nodes": "Nodes", "workflows": "Workflows", "noNodesToReference": "No nodes available to reference", "noWorkflowsToReference": "No workflows available to reference", "addNodesFromGraph": "Mention nodes from graph", "dragAndDropAssets": "Drag and drop assets here", "nodeSelection": { "bannerTitle": "Mention nodes from graph", "bannerSubtitle": "Select one or many nodes to add as reference", "exit": "Exit mode", "selectNode": "Select node" }, "addFromAssets": "From the asset library", "addFromEagle": "From the Eagle library", "assetNotAttachable": "Images, video, audio, 3D models, and text files can be attached", "attachmentTooLarge": "{name} is larger than {limit}", "attachmentUploadFailed": "{name} could not be uploaded", "mention": "Mention a node", "changeWorkflowForChat": "Change the workflow that the agent can edit", "chatOptions": "Chat options", "chooseWorkflow": "Choose a workflow", "selectWorkflowForNodes": "Please select a workflow first", "switchWorkflowForNodes": "Switch to {workflowName} to add nodes.", "selectWorkflowForAgent": "Select a workflow for agent to work in", "chooseWorkflowForChat": "Choose a workflow for this chat", "searchWorkflows": "Search workflows", "currentTab": "Current tab", "otherOpenWorkflows": "Other open workflows", "savingWorkflow": "Saving workflow", "unsavedWorkflow": "Unsaved", "selectWorkflowToGenerate": "Select a workflow to generate in", "switchWorkflow": "Switch workflow", "modelAuto": "Auto", "runModeTriggerAsk": "Ask", "runModeTriggerAuto": "Auto", "runModeTriggerAskTooltip": "Ask for permission", "runModeTriggerAutoTooltip": "Run workflow without permission", "runPermissions": "Run permissions", "runPermissionsDescription": "Choose when the agent needs your consent", "runModeAsk": "Ask before a workflow runs", "runModeAskDescription": "The Bot will ask for approval before each workflow run", "runModeAuto": "Auto-run without approval", "runModeAutoDescription": "The Bot will run workflows without asking for permission", "runModeLimit": "Auto-run with limits", "runModeLimitDescription": "The Bot will only confirm when a workflow run exceeds your credit limit", "runModeSaveFailed": "Could not save run permissions. Please try again.", "send": "Send", "stop": "Stop", "updatingGraph": "The agent is updating the graph", "editWhileWorking": "You can keep editing while it works", "nodesAdded": "The agent added 1 node to the graph | The agent added {count} nodes to the graph", "viewAddedNodes": "View node | View nodes", "stopShortcut": "Esc", "thinking": "Thinking...", "working": "Working...", "helpful": "Helpful", "notHelpful": "Not helpful", "worked": "Worked", "workedForSeconds": "Worked for {seconds} seconds", "workedForMinutes": "Worked for {minutes}m {seconds}s", "copy": "Copy", "copied": "Copied!", "remove": "Remove", "focusNode": "Show on canvas", "focusNodeLabel": "Show {node} on canvas", "removeNodeLabel": "Remove {node} reference", "uploading": "Uploading", "noNodesToMention": "No nodes in this workflow", "friend": "there", "sendFailed": "Message failed to send", "sendBusy": "A message is already being sent", "retryAfterSeconds": "You can try again in {seconds}s.", "malformedEvent": "The agent sent an event this panel could not read", "coachProgress": "{current} of {total}", "coachTitle": "Meet your Comfy Agent", "coachBody": "Describe your ideas, ask it to build and run workflows. It sees your canvas and files.", "coachWorkflowTitle": "Select a workflow for your agent to edit", "coachWorkflowBody": "The agent edits only the workflow you choose. You can also upload reference files or mention other workflows.", "coachGraphTitle": "Let the agent run while you edit", "coachGraphBody": "You can still edit the graph or switch tabs while the agent is working.", "coachHistoryTitle": "Pick up where you left off", "coachHistoryBody": "Previous chats are saved here. Open one to review it or continue working with the agent.", "downloadAssets": "Download assets", "toolOpenedNewTab": "Opened a new tab", "toolOpeningNewTab": "Opening a new tab", "toolSwitchedTabs": "Switched tabs", "toolSwitchingTabs": "Switching tabs", "toolSavedPreference": "Saved a preference", "toolSavingPreference": "Saving a preference", "toolForgotPreference": "Forgot a preference", "toolForgettingPreference": "Forgetting a preference", "openWorkflowTab": "Open {name}", "unavailableWorkflowReference": "{name} (unavailable)", "workflowReferenceUnavailableReason": "This referenced workflow is no longer available or you do not have access to it.", "removeWorkflowReference": "Remove {name} reference", "targetNavigationUnavailable": "This workflow target is no longer available.", "runModeTriggerAutoLimit": "Auto (limited)", "runModeTriggerAutoLimitTooltip": "Ask when credit limit is reached", "showMore": "Show more", "showLess": "Show less", "consent": { "title": "Meet Comfy Agent", "body1": "Comfy Agent helps you plan, build, run, and iterate on workflows. Describe what you want to create, and Comfy Agent will work as your powerful teammate.", "body2": "To build your workflows, Comfy Agent processes some of your data. Please rest assured, your data is never used for AI model training. By clicking Start, you agree to its usage.", "readDocs": "Read the docs", "reject": "Skip for now", "accept": "Start using Comfy Agent", "videoPlaceholder": "Video unavailable", "loadError": "Could not load your Agent preference. Try again.", "signInError": "Could not open sign-in. Please try again.", "saveError": "Could not save your preference. Try again." }, "paywall": { "title": "Out of credits", "body": { "subscribed": "This workspace has spent its monthly credits and its top-up balance. Add credits to keep the agent running.", "subscriptionRequired": "You've run out of available credits.", "member": "This workspace has used all its credits. Ask your workspace owner to add more.", "salesManaged": "This workspace is billed through your Comfy account team. Contact them to add credits.", "local": "You've spent your credit balance. Add credits to keep the agent running." }, "addCredits": "Add credits", "subscribe": "Subscribe", "upgradePlan": "Upgrade plan" } };
 const errorCatalog$1 = { "promptErrors": { "agent_api_failed": { "desc": "Comfy Agent hit a server error.", "title": "Comfy Agent error" } } };
 const feedback$1 = { "title": "Share Feedback" };
 const g$1 = { "agentModified": "Agent updated this workflow", "agentWorking": "Agent is working on this workflow", "back": "Back", "delete": "Delete", "download": "Download", "edit": "Edit", "error": "Error", "mute": "Mute", "nodesCount": "{count} node | {count} nodes", "pause": "Pause", "play": "Play", "rename": "Rename", "saving": "Saving", "success": "Success", "unmute": "Unmute" };
 const mediaAsset$1 = { "selection": { "downloadsStarted": "Started downloading {count} file | Started downloading {count} files" } };
 const progressToast$1 = { "downloadsFailed": "{count} download failed | {count} downloads failed" };
 const shareWorkflow$1 = { "saveFailedDescription": "Failed to save workflow. Please try again.", "saveFailedTitle": "Save failed" };
-const agentBar$1 = { "provider": "Provider", "model": "Model", "defaultModel": "default model", "unavailable": "unavailable", "openSettings": "ComfyTV settings", "ready": "ready", "apply": "Apply", "loading": "loading…", "routeAccount": "account", "routeApiKey": "API key", "entry": "ComfyTV Bot" };
+const agentBar$1 = { "provider": "Provider", "model": "Model", "defaultModel": "default model", "unavailable": "unavailable", "openSettings": "ComfyTV settings", "ready": "ready", "apply": "Apply", "loading": "loading…", "routeAccount": "account", "routeApiKey": "API key", "entry": "ComfyTV Bot", "skills": "Skills" };
 const agentEn = {
   agent: agent$2,
   errorCatalog: errorCatalog$1,
@@ -71414,14 +71414,14 @@ const agentEn = {
   shareWorkflow: shareWorkflow$1,
   agentBar: agentBar$1
 };
-const agent$1 = { "addFromAssets": "从资产库选择", "addFromEagle": "从 Eagle 库选择", "addNodesFromGraph": "提及画布中的节点", "addToPrompt": "添加到提示词", "alpha": "ALPHA", "assetNotAttachable": "可附加图像、视频、音频、3D 模型和文本文件", "attach": "附加文件", "attachFiles": "上传到资产库", "attachmentTooLarge": "{name} 大于 {limit}", "attachmentUploadFailed": "无法上传 {name}", "backToPreviousChat": "返回上一个聊天", "changeWorkflowForChat": "更改代理可编辑的工作流", "chatOptions": "聊天选项", "chooseWorkflow": "选择工作流", "chooseWorkflowForChat": "为此聊天选择工作流", "close": "关闭", "coachBody": "描述你的想法，让它构建并运行工作流。它可以查看你的画布和文件。", "coachGraphBody": "智能体工作时，你仍可编辑工作流图或切换标签页。", "coachGraphTitle": "编辑时让智能体继续运行", "coachHistoryBody": "之前的聊天记录会保存在这里。打开一条记录以查看，或继续与智能体协作。", "coachHistoryTitle": "从上次中断处继续", "coachProgress": "{current} / {total}", "coachTitle": "认识你的 Comfy Agent", "coachWorkflowBody": "智能体仅编辑你选择的工作流。你还可以上传参考文件或提及其他工作流。", "coachWorkflowTitle": "选择要让智能体编辑的工作流", "consent": { "accept": "开始使用 Comfy Agent", "body1": "Comfy Agent 可帮助您规划、构建、运行和迭代工作流。描述您想要创建的内容，Comfy Agent 将成为您的强大伙伴。", "body2": "为构建您的工作流，Comfy Agent 会处理您的部分数据。请放心，您的数据绝不会用于 AI 模型训练。点击“开始”即表示您同意其使用。", "loadError": "无法加载您的 Agent 偏好设置。请重试。", "readDocs": "阅读文档", "reject": "暂时跳过", "saveError": "无法保存您的偏好设置。请重试。", "signInError": "无法打开登录。请重试。", "title": "认识 Comfy Agent", "videoPlaceholder": "视频不可用" }, "copied": "已复制！", "copy": "复制", "copyMarkdown": "复制为 Markdown", "copyUnavailable": "此版本只能复制当前对话", "currentTab": "当前标签页", "delete": "删除", "diagnosticReport": { "clipboardFailed": "无法访问剪贴板。请选择并复制下方报告，或重试。", "collectionFailed": "无法收集报告。请重试，或关闭可选来源后重试。", "includedSources": "包含在报告中（默认开启）", "manualCopy": "待复制的报告", "retry": "重试复制报告" }, "dismiss": "关闭", "downloadAssets": "下载资源", "dragAndDropAssets": "将资源拖放到此处", "editWhileWorking": "它工作时您仍可继续编辑", "entryButton": "智能代理", "feedbackCaption": "分享反馈", "focusNode": "在画布上显示", "focusNodeLabel": "在画布上显示 {node}", "friend": "您好", "gotIt": "知道了", "greeting": "你好，{name}，", "greetingQuestion": "你想创作什么？", "helpful": "有帮助", "history": "聊天记录", "historyCurrent": "当前", "historyEarlier": "更早", "historyEmpty": "暂无对话", "historyToday": "今天", "historyYesterday": "昨天", "latest": "最新", "loadFailed": "智能体面板加载失败。", "malformedEvent": "智能体发送了此面板无法读取的事件", "maximize": "最大化面板", "mention": "提及节点", "minimize": "最小化面板", "modelAuto": "自动", "newChat": "新建对话", "newChatTitle": "未命名", "noNodesToMention": "此工作流中没有节点", "noNodesToReference": "没有可引用的节点", "noWorkflowsToReference": "没有可引用的工作流", "nodeSelection": { "bannerSubtitle": "选择一个或多个节点作为参考添加", "bannerTitle": "提及画布中的节点", "exit": "退出模式", "selectNode": "选择节点" }, "nodes": "节点", "nodesAdded": "智能体已向工作流添加 1 个节点 | 智能体已向工作流添加 {count} 个节点", "notHelpful": "没有帮助", "openWorkflowTab": "打开 {name}", "otherOpenWorkflows": "其他已打开的工作流", "paywall": { "addCredits": "添加额度", "body": { "local": "您的额度余额已用完。添加额度以继续运行代理。", "member": "此工作区已用完所有额度。请让工作区所有者添加更多额度。", "salesManaged": "此工作区通过您的 Comfy 客户团队计费。请联系他们添加额度。", "subscribed": "此工作区已用完每月额度和充值余额。添加额度以继续运行代理。", "subscriptionRequired": "您的可用额度已用尽。" }, "subscribe": "订阅", "title": "额度不足", "upgradePlan": "升级套餐" }, "placeholder": "描述想法，拖入媒体资源和文件，或\n提及节点", "reference": "引用", "remove": "移除", "removeNodeLabel": "移除 {node} 引用", "removeWorkflowReference": "移除对 {name} 的引用", "retryAfterSeconds": "您可以在 {seconds}s 后重试。", "runApproval": { "cancel": "取消", "lead": "此工具想要运行以下工作流：", "question": "您批准吗？", "run": "运行", "thisWorkflow": "此工作流" }, "runModeAsk": "工作流运行前询问", "runModeAskDescription": "每次运行工作流前，Comfy 都会请求批准", "runModeAuto": "无需批准自动运行", "runModeAutoDescription": "Comfy 将不经许可自动运行工作流", "runModeLimit": "有限制地自动运行", "runModeLimitDescription": "仅当工作流运行超出您的积分限额时，Comfy 才会确认", "runModeSaveFailed": "无法保存运行权限。请重试。", "runModeTriggerAsk": "询问", "runModeTriggerAskTooltip": "请求许可", "runModeTriggerAuto": "自动", "runModeTriggerAutoLimit": "自动（受限）", "runModeTriggerAutoLimitTooltip": "达到额度上限时询问", "runModeTriggerAutoTooltip": "无需许可即可运行工作流", "runNotice": "代理可以修改节点图。允许其执行工作流前，请检查运行权限。", "runNoticeExpanded": "代理可以修改您的工作流。允许其执行前，请检查运行权限。", "runPermissions": "运行权限", "runPermissionsDescription": "选择代理何时需要您的同意", "savingWorkflow": "正在保存工作流", "searchWorkflows": "搜索工作流", "selectWorkflowForAgent": "选择一个供智能体处理的工作流", "selectWorkflowForNodes": "请先选择一个工作流", "selectWorkflowToGenerate": "选择要生成内容的工作流", "send": "发送", "sendBusy": "已有消息正在发送", "sendFailed": "消息发送失败", "showChatHistory": "显示聊天记录", "showLess": "显示更少", "showMore": "显示更多", "skip": "跳过", "stop": "停止", "stopShortcut": "Esc", "suggestedPrompts": ["加一个 Z-Image Turbo 的图片节点，夜里的霓虹猫，16:9，跑起来", "用选中的图做参考出一段 5 秒图生视频，质检一下首帧", "看看我的画布，告诉我视频节点为什么失败了", "把这首歌按段落切开，逐段做一支音频驱动的 MV", "我刚 link 了个新工作流，帮我把 seed、宽、高绑上"], "switchWorkflow": "切换工作流", "switchWorkflowForNodes": "切换到 {workflowName} 以添加节点。", "targetForThisChat": "本次聊天的智能体目标", "targetNavigationUnavailable": "此工作流目标已不可用。", "thinking": "思考中...", "title": "ComfyTV Bot", "toolForgettingPreference": "正在删除偏好设置", "toolForgotPreference": "已忘记偏好设置", "toolOpenedNewTab": "已打开新标签页", "toolOpeningNewTab": "正在打开新标签页", "toolSavedPreference": "已保存偏好设置", "toolSavingPreference": "正在保存偏好设置", "toolSwitchedTabs": "已切换标签页", "toolSwitchingTabs": "正在切换标签页", "unavailableWorkflowReference": "{name}（不可用）", "unsavedWorkflow": "未保存", "untitledChat": "未命名", "updatingGraph": "智能体正在更新工作流", "uploading": "正在上传", "viewAddedNodes": "查看节点 | 查看节点", "worked": "已完成", "workedForMinutes": "已用时 {minutes} 分 {seconds} 秒", "workedForSeconds": "已用时 {seconds} 秒", "workflowEditNotice": "智能体现在可以编辑 {workflow}。它一次只能处理 1 个工作流，你可以在聊天过程中切换工作流。", "workflowReferenceUnavailableReason": "此引用的工作流已不可用，或你无权访问它。", "workflows": "工作流", "working": "正在处理..." };
+const agent$1 = { "addFromAssets": "从资产库选择", "addFromEagle": "从 Eagle 库选择", "addNodesFromGraph": "提及画布中的节点", "addToPrompt": "添加到提示词", "alpha": "ALPHA", "assetNotAttachable": "可附加图像、视频、音频、3D 模型和文本文件", "attach": "附加文件", "attachFiles": "上传到资产库", "attachmentTooLarge": "{name} 大于 {limit}", "attachmentUploadFailed": "无法上传 {name}", "backToPreviousChat": "返回上一个聊天", "changeWorkflowForChat": "更改代理可编辑的工作流", "chatOptions": "聊天选项", "chooseWorkflow": "选择工作流", "chooseWorkflowForChat": "为此聊天选择工作流", "close": "关闭", "coachBody": "描述你的想法，让它构建并运行工作流。它可以查看你的画布和文件。", "coachGraphBody": "智能体工作时，你仍可编辑工作流图或切换标签页。", "coachGraphTitle": "编辑时让智能体继续运行", "coachHistoryBody": "之前的聊天记录会保存在这里。打开一条记录以查看，或继续与智能体协作。", "coachHistoryTitle": "从上次中断处继续", "coachProgress": "{current} / {total}", "coachTitle": "认识你的 Comfy Agent", "coachWorkflowBody": "智能体仅编辑你选择的工作流。你还可以上传参考文件或提及其他工作流。", "coachWorkflowTitle": "选择要让智能体编辑的工作流", "consent": { "accept": "开始使用 Comfy Agent", "body1": "Comfy Agent 可帮助您规划、构建、运行和迭代工作流。描述您想要创建的内容，Comfy Agent 将成为您的强大伙伴。", "body2": "为构建您的工作流，Comfy Agent 会处理您的部分数据。请放心，您的数据绝不会用于 AI 模型训练。点击“开始”即表示您同意其使用。", "loadError": "无法加载您的 Agent 偏好设置。请重试。", "readDocs": "阅读文档", "reject": "暂时跳过", "saveError": "无法保存您的偏好设置。请重试。", "signInError": "无法打开登录。请重试。", "title": "认识 Comfy Agent", "videoPlaceholder": "视频不可用" }, "copied": "已复制！", "copy": "复制", "copyMarkdown": "复制为 Markdown", "copyUnavailable": "此版本只能复制当前对话", "currentTab": "当前标签页", "delete": "删除", "diagnosticReport": { "clipboardFailed": "无法访问剪贴板。请选择并复制下方报告，或重试。", "collectionFailed": "无法收集报告。请重试，或关闭可选来源后重试。", "includedSources": "包含在报告中（默认开启）", "manualCopy": "待复制的报告", "retry": "重试复制报告" }, "dismiss": "关闭", "downloadAssets": "下载资源", "dragAndDropAssets": "将资源拖放到此处", "editWhileWorking": "它工作时您仍可继续编辑", "entryButton": "智能代理", "feedbackCaption": "分享反馈", "focusNode": "在画布上显示", "focusNodeLabel": "在画布上显示 {node}", "friend": "朋友", "gotIt": "知道了", "greeting": "你好，{name}，", "greetingQuestion": "你想创作什么？", "helpful": "有帮助", "history": "聊天记录", "historyCurrent": "当前", "historyEarlier": "更早", "historyEmpty": "暂无对话", "historyToday": "今天", "historyYesterday": "昨天", "latest": "最新", "loadFailed": "智能体面板加载失败。", "malformedEvent": "智能体发送了此面板无法读取的事件", "maximize": "最大化面板", "mention": "提及节点", "minimize": "最小化面板", "modelAuto": "自动", "newChat": "新建对话", "newChatTitle": "未命名", "noNodesToMention": "此工作流中没有节点", "noNodesToReference": "没有可引用的节点", "noWorkflowsToReference": "没有可引用的工作流", "nodeSelection": { "bannerSubtitle": "选择一个或多个节点作为参考添加", "bannerTitle": "提及画布中的节点", "exit": "退出模式", "selectNode": "选择节点" }, "nodes": "节点", "nodesAdded": "智能体已向工作流添加 1 个节点 | 智能体已向工作流添加 {count} 个节点", "notHelpful": "没有帮助", "openWorkflowTab": "打开 {name}", "otherOpenWorkflows": "其他已打开的工作流", "paywall": { "addCredits": "添加额度", "body": { "local": "您的额度余额已用完。添加额度以继续运行代理。", "member": "此工作区已用完所有额度。请让工作区所有者添加更多额度。", "salesManaged": "此工作区通过您的 Comfy 客户团队计费。请联系他们添加额度。", "subscribed": "此工作区已用完每月额度和充值余额。添加额度以继续运行代理。", "subscriptionRequired": "您的可用额度已用尽。" }, "subscribe": "订阅", "title": "额度不足", "upgradePlan": "升级套餐" }, "placeholder": "描述想法，拖入媒体资源和文件，或\n提及节点", "reference": "引用", "remove": "移除", "removeNodeLabel": "移除 {node} 引用", "removeWorkflowReference": "移除对 {name} 的引用", "retryAfterSeconds": "您可以在 {seconds}s 后重试。", "runApproval": { "cancel": "取消", "lead": "此工具想要运行以下工作流：", "question": "您批准吗？", "run": "运行", "thisWorkflow": "此工作流" }, "runModeAsk": "工作流运行前询问", "runModeAskDescription": "每次运行工作流前，Bot 都会请求批准", "runModeAuto": "无需批准自动运行", "runModeAutoDescription": "Bot 将不经许可自动运行工作流", "runModeLimit": "有限制地自动运行", "runModeLimitDescription": "仅当工作流运行超出您的积分限额时，Bot 才会确认", "runModeSaveFailed": "无法保存运行权限。请重试。", "runModeTriggerAsk": "询问", "runModeTriggerAskTooltip": "请求许可", "runModeTriggerAuto": "自动", "runModeTriggerAutoLimit": "自动（受限）", "runModeTriggerAutoLimitTooltip": "达到额度上限时询问", "runModeTriggerAutoTooltip": "无需许可即可运行工作流", "runNotice": "代理可以修改节点图。允许其执行工作流前，请检查运行权限。", "runNoticeExpanded": "代理可以修改您的工作流。允许其执行前，请检查运行权限。", "runPermissions": "运行权限", "runPermissionsDescription": "选择代理何时需要您的同意", "savingWorkflow": "正在保存工作流", "searchWorkflows": "搜索工作流", "selectWorkflowForAgent": "选择一个供智能体处理的工作流", "selectWorkflowForNodes": "请先选择一个工作流", "selectWorkflowToGenerate": "选择要生成内容的工作流", "send": "发送", "sendBusy": "已有消息正在发送", "sendFailed": "消息发送失败", "showChatHistory": "显示聊天记录", "showLess": "显示更少", "showMore": "显示更多", "skip": "跳过", "stop": "停止", "stopShortcut": "Esc", "suggestedPrompts": ["加一个 Z-Image Turbo 的图片节点，夜里的霓虹猫，16:9，跑起来", "用选中的图做参考出一段 5 秒图生视频，质检一下首帧", "看看我的画布，告诉我视频节点为什么失败了", "把这首歌按段落切开，逐段做一支音频驱动的 MV", "我刚 link 了个新工作流，帮我把 seed、宽、高绑上"], "switchWorkflow": "切换工作流", "switchWorkflowForNodes": "切换到 {workflowName} 以添加节点。", "targetForThisChat": "本次聊天的智能体目标", "targetNavigationUnavailable": "此工作流目标已不可用。", "thinking": "思考中...", "title": "ComfyTV Bot", "toolForgettingPreference": "正在删除偏好设置", "toolForgotPreference": "已忘记偏好设置", "toolOpenedNewTab": "已打开新标签页", "toolOpeningNewTab": "正在打开新标签页", "toolSavedPreference": "已保存偏好设置", "toolSavingPreference": "正在保存偏好设置", "toolSwitchedTabs": "已切换标签页", "toolSwitchingTabs": "正在切换标签页", "unavailableWorkflowReference": "{name}（不可用）", "unsavedWorkflow": "未保存", "untitledChat": "未命名", "updatingGraph": "智能体正在更新工作流", "uploading": "正在上传", "viewAddedNodes": "查看节点 | 查看节点", "worked": "已完成", "workedForMinutes": "已用时 {minutes} 分 {seconds} 秒", "workedForSeconds": "已用时 {seconds} 秒", "workflowEditNotice": "智能体现在可以编辑 {workflow}。它一次只能处理 1 个工作流，你可以在聊天过程中切换工作流。", "workflowReferenceUnavailableReason": "此引用的工作流已不可用，或你无权访问它。", "workflows": "工作流", "working": "正在处理..." };
 const errorCatalog = { "promptErrors": { "agent_api_failed": { "desc": "Comfy Agent 遇到服务器错误。", "title": "Comfy Agent 错误" } } };
 const feedback = { "title": "分享反馈" };
 const g = { "agentModified": "智能体已更新此工作流", "agentWorking": "智能体正在处理此工作流", "back": "返回", "delete": "删除", "download": "下载", "edit": "编辑", "error": "错误", "mute": "静音", "nodesCount": "{count} 个节点", "pause": "暂停", "play": "播放", "rename": "重命名", "saving": "正在保存", "success": "成功", "unmute": "取消静音" };
 const mediaAsset = { "selection": { "downloadsStarted": "开始下载 {count} 个文件" } };
 const progressToast = { "downloadsFailed": "{count} 个下载失败" };
 const shareWorkflow = { "saveFailedDescription": "保存工作流失败。请重试。", "saveFailedTitle": "保存失败" };
-const agentBar = { "provider": "服务提供方", "model": "模型", "defaultModel": "默认模型", "unavailable": "不可用", "openSettings": "ComfyTV 设置", "ready": "就绪", "apply": "应用", "loading": "加载中…", "routeAccount": "桌面账号", "routeApiKey": "API Key", "entry": "ComfyTV Bot" };
+const agentBar = { "provider": "服务提供方", "model": "模型", "defaultModel": "默认模型", "unavailable": "不可用", "openSettings": "ComfyTV 设置", "ready": "就绪", "apply": "应用", "loading": "加载中…", "routeAccount": "桌面账号", "routeApiKey": "API Key", "entry": "ComfyTV Bot", "skills": "技能", "errors": { "cli_not_found": "这台机器上找不到 {cli} 命令。", "agent_start_failed": "{agent} 无法启动：{detail}", "hermes_not_found": "这台机器上找不到 Hermes。请安装 Hermes Agent，或在 ComfyTV 设置的「Agent 与 MCP」里填写 Hermes SSH 主机，使用另一台机器上的 Hermes。", "hermes_bad_profile": "Hermes 配置名“{profile}”无效，只能用小写字母、数字、- 和 _。", "hermes_bad_ssh_host": "Hermes SSH 主机“{host}”无效，不能以 - 开头。", "ssh_not_found": "这台机器上找不到 ssh，连接 {host} 上的 Hermes 需要它。", "dsh_not_found": "找不到 dsh。请在 DeepSeek Harness 应用里使用“Manage dsh Command…”，或运行 npm install -g {'@'}deepseek-ai/dsh。", "dsh_profile_failed": "无法创建 {profile} 配置：{detail}", "dsh_model_gone": "已保存的 DeepSeek Harness 模型不再提供，请重新选择模型。", "dsh_no_account_model": "没有可用的 DeepSeek 账号模型。请登录 DeepSeek Harness 应用，或在模型菜单里选择一个 API Key 模型。", "codebuddy_not_found": "这台机器上找不到 CodeBuddy Code。请用 CodeBuddy Code 文档里的安装器安装，或运行 npm install -g {'@'}tencent-ai/codebuddy-code。", "codebuddy_login": "CodeBuddy 还没有登录。请在终端里运行 codebuddy，用 /login 登录。", "opencode_not_found": "这台机器上找不到 OpenCode。请运行 npm install -g opencode-ai，或用 opencode.ai 的安装器安装。", "opencode_login": "OpenCode 里没有可用的模型。请在终端里运行 opencode auth login 登录，或在 OpenCode 里接入一个模型服务商。", "opencode_model_gone": "已保存的 OpenCode 模型不再提供，请重新选择模型。", "antigravity_not_found": "这台机器上找不到 Antigravity CLI（agy）。请从 antigravity.google 安装，Windows 上也可以运行 winget install Google.AntigravityCLI。", "antigravity_login": "Antigravity 还没有登录。请在终端里运行 agy acp --login，或打开 agy 登录。", "antigravity_model_gone": "已保存的 Antigravity 模型不再提供，请重新选择模型。", "local_llm_no_endpoint": "还没有设置本地 LLM 端点，请在 ComfyTV 设置的「Agent 与 MCP」里填写它的 URL。", "local_llm_no_model": "本地 LLM 端点没有可用的模型。", "local_llm_probe_no_endpoint": "还没有设置端点，请在 ComfyTV 设置的「Agent 与 MCP」里填写本地 LLM 的 URL。", "local_llm_probe_no_models": "端点可以访问，但没有可用的模型。请先加载一个模型。", "local_llm_unreachable": "无法连接本地 LLM 端点：{detail}", "version_check_failed": "版本检查失败：{detail}" } };
 const agentZh = {
   agent: agent$1,
   errorCatalog,
@@ -72918,8 +72918,8 @@ const _hoisted_14$1c = {
   key: 0,
   class: "ctv:py-px ctv:px-1.5 ctv:rounded-lg ctv:bg-warning-background/30 ctv:text-2xs"
 };
-const _hoisted_15$13 = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
-const _hoisted_16$Y = { class: "ctv:font-medium ctv:truncate" };
+const _hoisted_15$14 = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
+const _hoisted_16$Z = { class: "ctv:font-medium ctv:truncate" };
 const _hoisted_17$T = {
   key: 0,
   class: "ctv:opacity-60 ctv:truncate ctv:ml-auto"
@@ -73054,11 +73054,11 @@ const _sfc_main$4X = /* @__PURE__ */ defineComponent({
                 key: stage2.uid || stage2.graph_node_id,
                 class: "ctv:rounded-lg ctv:border ctv:border-border-subtle ctv:py-1 ctv:px-2"
               }, [
-                createBaseVNode("div", _hoisted_15$13, [
+                createBaseVNode("div", _hoisted_15$14, [
                   createBaseVNode("span", {
                     class: normalizeClass(["ctv:size-2 ctv:rounded-full ctv:shrink-0", statusClass(stage2)])
                   }, null, 2),
-                  createBaseVNode("span", _hoisted_16$Y, toDisplayString$1(stage2.title || shortClass(stage2)), 1),
+                  createBaseVNode("span", _hoisted_16$Z, toDisplayString$1(stage2.title || shortClass(stage2)), 1),
                   stage2.workflow ? (openBlock(), createElementBlock("span", _hoisted_17$T, toDisplayString$1(stage2.workflow), 1)) : createCommentVNode("", true)
                 ]),
                 stage2.prompt ? (openBlock(), createElementBlock("div", _hoisted_18$P, toDisplayString$1(stage2.prompt), 1)) : createCommentVNode("", true)
@@ -73354,8 +73354,8 @@ const _hoisted_11$1D = {
 const _hoisted_12$1t = { class: "ctv:shrink-0 ctv:flex ctv:items-center ctv:gap-1.5 ctv:py-1.5 ctv:px-2.5 ctv:border-b ctv:border-border-subtle" };
 const _hoisted_13$1k = { class: "ctv:relative ctv:flex-1 ctv:min-w-0" };
 const _hoisted_14$1b = ["placeholder"];
-const _hoisted_15$12 = ["title"];
-const _hoisted_16$X = { value: "" };
+const _hoisted_15$13 = ["title"];
+const _hoisted_16$Y = { value: "" };
 const _hoisted_17$S = ["value"];
 const _hoisted_18$O = {
   key: 2,
@@ -73364,7 +73364,7 @@ const _hoisted_18$O = {
 const _hoisted_19$M = { class: "ctv:flex-1 ctv:truncate" };
 const _hoisted_20$G = { class: "ctv:shrink-0 ctv:flex ctv:flex-wrap ctv:items-center ctv:gap-1 ctv:py-1.5 ctv:px-2.5 ctv:border-b ctv:border-border-subtle" };
 const _hoisted_21$A = ["onClick"];
-const _hoisted_22$t = {
+const _hoisted_22$u = {
   key: 3,
   class: "ctv:shrink-0 ctv:my-1.5 ctv:mx-2.5 ctv:py-1.5 ctv:px-2 ctv:text-xs ctv:rounded ctv:break-all ctv:bg-destructive-background/15 ctv:border ctv:border-destructive-background/50 ctv:text-destructive-background"
 };
@@ -73562,12 +73562,12 @@ const _sfc_main$4W = /* @__PURE__ */ defineComponent({
             }, [
               createVNode(unref(IconSparkles), { class: "ctv:size-3" }),
               createTextVNode(" " + toDisplayString$1(_ctx.$t("eagle.ai.label")), 1)
-            ], 10, _hoisted_15$12)) : createCommentVNode("", true),
+            ], 10, _hoisted_15$13)) : createCommentVNode("", true),
             withDirectives(createBaseVNode("select", {
               "onUpdate:modelValue": _cache2[4] || (_cache2[4] = ($event) => /* @__PURE__ */ isRef(folder) ? folder.value = $event : null),
               class: "ctv:h-7 ctv:max-w-32 ctv:box-border ctv:px-1.5 ctv:rounded-lg ctv:text-xs ctv:[font-family:inherit] ctv:bg-secondary-background ctv:border ctv:border-border-subtle ctv:text-base-foreground ctv:focus-visible:outline-none"
             }, [
-              createBaseVNode("option", _hoisted_16$X, toDisplayString$1(_ctx.$t("eagle.folder.all")), 1),
+              createBaseVNode("option", _hoisted_16$Y, toDisplayString$1(_ctx.$t("eagle.folder.all")), 1),
               (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(folders), (f2) => {
                 return openBlock(), createElementBlock("option", {
                   key: f2.id,
@@ -73596,7 +73596,7 @@ const _sfc_main$4W = /* @__PURE__ */ defineComponent({
               }, toDisplayString$1(m ? _ctx.$t(`assets.media.${m}`) : _ctx.$t("assets.media.all")), 11, _hoisted_21$A);
             }), 64))
           ]),
-          unref(error2) ? (openBlock(), createElementBlock("div", _hoisted_22$t, toDisplayString$1(unref(error2)), 1)) : createCommentVNode("", true),
+          unref(error2) ? (openBlock(), createElementBlock("div", _hoisted_22$u, toDisplayString$1(unref(error2)), 1)) : createCommentVNode("", true),
           unref(items).length === 0 ? (openBlock(), createElementBlock("div", _hoisted_23$s, [
             createBaseVNode("div", _hoisted_24$r, toDisplayString$1(unref(loading2) ? _ctx.$t("eagle.loading") : _ctx.$t("eagle.empty")), 1)
           ])) : (openBlock(), createBlock(_sfc_main$4$, {
@@ -73686,17 +73686,9 @@ const _sfc_main$4W = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const KIND_LABELS = {
-  fragment: "Fragments",
-  prompt: "Prompts"
-};
 const KIND_META_FIELDS = {
   fragment: [],
   prompt: []
-};
-const KIND_CONTENT_PLACEHOLDER = {
-  fragment: "Content this @-token expands to",
-  prompt: "Prompt text; may reference slots as @image_N / @video_N / @audio_N. Inserted expanded, not as a tag."
 };
 function draftFromEntry(e) {
   return {
@@ -74716,8 +74708,8 @@ const _hoisted_13$1j = {
   class: "ctv:shrink-0 ctv:py-1.5 ctv:px-2.5 ctv:border-b ctv:border-border-subtle"
 };
 const _hoisted_14$1a = { class: "comfytv-entries-scroll ctv:flex-1 ctv:min-h-0 ctv:overflow-y-auto ctv:p-2.5 ctv:flex ctv:flex-col ctv:gap-2" };
-const _hoisted_15$11 = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
-const _hoisted_16$W = ["onUpdate:modelValue", "onBlur", "onKeydown"];
+const _hoisted_15$12 = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
+const _hoisted_16$X = ["onUpdate:modelValue", "onBlur", "onKeydown"];
 const _hoisted_17$R = ["title", "onClick"];
 const _hoisted_18$N = ["onUpdate:modelValue", "onBlur", "onKeydown"];
 const _hoisted_19$L = {
@@ -74726,7 +74718,7 @@ const _hoisted_19$L = {
 };
 const _hoisted_20$F = { class: "ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_21$z = ["onUpdate:modelValue", "placeholder", "onBlur"];
-const _hoisted_22$s = ["onUpdate:modelValue", "placeholder", "onBlur"];
+const _hoisted_22$t = ["onUpdate:modelValue", "placeholder", "onBlur"];
 const _hoisted_23$r = {
   key: 0,
   class: "ctv:m-0 ctv:p-4 ctv:text-center ctv:italic ctv:text-muted-foreground"
@@ -74752,11 +74744,12 @@ const _sfc_main$4T = /* @__PURE__ */ defineComponent({
   },
   setup(__props) {
     const props = __props;
+    const { t: t2 } = useI18n();
     const projectStore = useProjectStore();
     const projectId = computed(() => projectStore.currentProjectId || "");
     const activeKind = /* @__PURE__ */ ref("fragment");
     const metaFields = computed(() => KIND_META_FIELDS[activeKind.value]);
-    const newContentPlaceholder = computed(() => KIND_CONTENT_PLACEHOLDER[activeKind.value]);
+    const newContentPlaceholder = computed(() => t2(`entries.contentPlaceholder.${activeKind.value}`));
     const {
       allRows,
       activeRows,
@@ -74874,7 +74867,7 @@ const _sfc_main$4T = /* @__PURE__ */ defineComponent({
               class: normalizeClass(chipClass2(activeKind.value === k2)),
               onClick: ($event) => activeKind.value = k2
             }, [
-              createTextVNode(toDisplayString$1(unref(KIND_LABELS)[k2]) + " ", 1),
+              createTextVNode(toDisplayString$1(_ctx.$t(`entries.kinds.${k2}`)) + " ", 1),
               createBaseVNode("span", _hoisted_12$1s, toDisplayString$1(((_a2 = unref(rowsByKind)[k2]) == null ? void 0 : _a2.length) ?? 0), 1)
             ], 10, _hoisted_11$1C);
           }), 128))
@@ -74893,7 +74886,7 @@ const _sfc_main$4T = /* @__PURE__ */ defineComponent({
               key: entry2.id,
               class: normalizeClass(cardClass)
             }, [
-              createBaseVNode("div", _hoisted_15$11, [
+              createBaseVNode("div", _hoisted_15$12, [
                 withDirectives(createBaseVNode("input", {
                   "onUpdate:modelValue": ($event) => unref(drafts)[entry2.id].label = $event,
                   class: normalizeClass(labelInputClass(!unref(isValidLabel)(unref(drafts)[entry2.id].label))),
@@ -74902,7 +74895,7 @@ const _sfc_main$4T = /* @__PURE__ */ defineComponent({
                     withKeys(withModifiers(($event) => unref(saveIfDirty)(entry2), ["ctrl", "prevent"]), ["enter"]),
                     withKeys(withModifiers(($event) => unref(saveIfDirty)(entry2), ["meta", "prevent"]), ["enter"])
                   ]
-                }, null, 42, _hoisted_16$W), [
+                }, null, 42, _hoisted_16$X), [
                   [vModelText, unref(drafts)[entry2.id].label]
                 ]),
                 createVNode(_sfc_main$4V, {
@@ -74952,14 +74945,14 @@ const _sfc_main$4T = /* @__PURE__ */ defineComponent({
                     class: normalizeClass(inputClass2()),
                     placeholder: f2.placeholder ?? "",
                     onBlur: ($event) => unref(saveIfDirty)(entry2)
-                  }, null, 42, _hoisted_22$s)), [
+                  }, null, 42, _hoisted_22$t)), [
                     [vModelText, unref(drafts)[entry2.id].metadata[f2.name]]
                   ])
                 ]);
               }), 128))
             ]);
           }), 128)),
-          unref(activeRows).length === 0 && !unref(creating) ? (openBlock(), createElementBlock("p", _hoisted_23$r, toDisplayString$1(_ctx.$t("entries.emptyKind", { kind: unref(KIND_LABELS)[activeKind.value].toLowerCase() })), 1)) : createCommentVNode("", true),
+          unref(activeRows).length === 0 && !unref(creating) ? (openBlock(), createElementBlock("p", _hoisted_23$r, toDisplayString$1(_ctx.$t("entries.emptyKind", { kind: _ctx.$t(`entries.kinds.${activeKind.value}`).toLowerCase() })), 1)) : createCommentVNode("", true),
           unref(creating) ? (openBlock(), createElementBlock("div", {
             key: 1,
             class: normalizeClass(["create-row", cardClass])
@@ -75048,7 +75041,7 @@ const _sfc_main$4T = /* @__PURE__ */ defineComponent({
             class: normalizeClass(btnClass2("add")),
             onClick: _cache2[12] || (_cache2[12] = //@ts-ignore
             (...args) => unref(startCreate) && unref(startCreate)(...args))
-          }, toDisplayString$1(_ctx.$t("entries.addKind", { kind: unref(KIND_LABELS)[activeKind.value].slice(0, -1).toLowerCase() })), 3)) : createCommentVNode("", true)
+          }, toDisplayString$1(_ctx.$t("entries.addKind", { kind: _ctx.$t(`entries.kindOne.${activeKind.value}`) })), 3)) : createCommentVNode("", true)
         ])
       ]);
     };
@@ -75430,6 +75423,7 @@ const ComfyTV_AudioPickerStage$1 = { "display_name": "Audio Picker", "inputs": {
 const ComfyTV_VideoPickerStage$1 = { "display_name": "Video Picker", "inputs": { "append_results": { "name": "Append results" }, "batch": { "name": "Batch" }, "pool": { "name": "Pool" }, "selected_index": { "name": "Selected index" } }, "outputs": { "0": { "name": "Video" } } };
 const ComfyTV_Scene3DStage$1 = { "display_name": "3D Scene", "outputs": { "0": { "name": "Image", "tooltip": "Last captured frame (selected channel)." }, "1": { "name": "Video", "tooltip": "Last recorded clip (selected channel, webm)." }, "2": { "name": "Images", "tooltip": "All captures from the last Capture — one per scene camera." } } };
 const ComfyTV_Director3DStage$1 = { "display_name": "3D Director", "inputs": { "panorama": { "name": "panorama", "tooltip": "A 360° panorama used as the scene's backdrop." } }, "outputs": { "0": { "name": "Image" }, "1": { "name": "Video" } } };
+const ComfyTV_CustomStage$1 = { "display_name": "Custom Stage", "inputs": { "workflow": { "name": "Workflow" } }, "outputs": { "0": { "name": "Image" }, "1": { "name": "Images" }, "2": { "name": "Video" }, "3": { "name": "Audio" }, "4": { "name": "Text" }, "5": { "name": "Model" } } };
 const ComfyTV_LayerEditorStage$1 = { "display_name": "Layer Editor", "outputs": { "0": { "name": "Image", "tooltip": "Composited document (all visible layers)." }, "1": { "name": "Images", "tooltip": "Per-layer renders from the last Capture - one per visible layer." } } };
 const ComfyTV_PosterStage$1 = { "display_name": "Poster", "inputs": { "images": { "name": "Images", "tooltip": "Connected images fill the poster's image slots; double-click an image box on the card to re-pin its source." } }, "outputs": { "0": { "name": "Image", "tooltip": "The rendered poster." } } };
 const ComfyTV_StoryboardEditorStage$1 = { "display_name": "Storyboard Editor", "inputs": { "storyboard": { "name": "storyboard", "tooltip": "Optional - connect a Storyboard node to import its shots as boards." }, "images": { "name": "images", "tooltip": "Optional - connect an images batch to seed one board per image." } }, "outputs": { "0": { "name": "Image", "tooltip": "Composite of the cover board." }, "1": { "name": "Images", "tooltip": "One composite per board, in shot order." }, "2": { "name": "Video", "tooltip": "The last exported animatic video (boards timed back-to-back)." } } };
@@ -75608,6 +75602,7 @@ const enNodeDefs = {
   ComfyTV_VideoPickerStage: ComfyTV_VideoPickerStage$1,
   ComfyTV_Scene3DStage: ComfyTV_Scene3DStage$1,
   ComfyTV_Director3DStage: ComfyTV_Director3DStage$1,
+  ComfyTV_CustomStage: ComfyTV_CustomStage$1,
   ComfyTV_LayerEditorStage: ComfyTV_LayerEditorStage$1,
   ComfyTV_PosterStage: ComfyTV_PosterStage$1,
   ComfyTV_StoryboardEditorStage: ComfyTV_StoryboardEditorStage$1,
@@ -75786,6 +75781,7 @@ const ComfyTV_AudioPickerStage = { "display_name": "音频选择器", "inputs": 
 const ComfyTV_VideoPickerStage = { "display_name": "视频选择器", "inputs": { "append_results": { "name": "追加结果" }, "batch": { "name": "批次" }, "pool": { "name": "池" }, "selected_index": { "name": "选中索引" } }, "outputs": { "0": { "name": "视频" } } };
 const ComfyTV_Scene3DStage = { "display_name": "3D 场景", "outputs": { "0": { "name": "图像", "tooltip": "最近一次截取的画面（所选通道）。" }, "1": { "name": "视频", "tooltip": "最近一次录制的片段（所选通道，webm）。" }, "2": { "name": "图像组", "tooltip": "最近一次截取的全部画面——每个场景相机一张。" } } };
 const ComfyTV_Director3DStage = { "display_name": "3D 导演台", "inputs": { "panorama": { "name": "全景图", "tooltip": "作为场景背景的 360° 全景图。" } }, "outputs": { "0": { "name": "图像" }, "1": { "name": "视频" } } };
+const ComfyTV_CustomStage = { "display_name": "自定义节点", "inputs": { "workflow": { "name": "工作流" } }, "outputs": { "0": { "name": "图像" }, "1": { "name": "图像组" }, "2": { "name": "视频" }, "3": { "name": "音频" }, "4": { "name": "文本" }, "5": { "name": "模型" } } };
 const ComfyTV_LayerEditorStage = { "display_name": "图层编辑器", "outputs": { "0": { "name": "图像", "tooltip": "合成后的画面（所有可见图层）。" }, "1": { "name": "图像组", "tooltip": "最近一次截取的逐层画面——每个可见图层一张。" } } };
 const ComfyTV_PosterStage = { "display_name": "排版海报", "inputs": { "images": { "name": "图组", "tooltip": "接入的图片按槽位供海报元素取用；在卡片上双击图片框可改选图源。" } }, "outputs": { "0": { "name": "图像", "tooltip": "渲染完成的海报。" } } };
 const ComfyTV_StoryboardEditorStage = { "display_name": "故事板工作台", "inputs": { "storyboard": { "name": "分镜", "tooltip": "可选 — 连接 Storyboard 节点后可一键导入分镜为画板。" }, "images": { "name": "图组", "tooltip": "可选 — 连接图组后可一键铺板（每张图一块板）。" } }, "outputs": { "0": { "name": "图像", "tooltip": "封面画板的合成图。" }, "1": { "name": "图像组", "tooltip": "每块画板一张合成图，按镜头顺序排列。" }, "2": { "name": "视频", "tooltip": "最近一次导出的动画稿视频（按板时长串片）。" } } };
@@ -75964,6 +75960,7 @@ const zhNodeDefs = {
   ComfyTV_VideoPickerStage,
   ComfyTV_Scene3DStage,
   ComfyTV_Director3DStage,
+  ComfyTV_CustomStage,
   ComfyTV_LayerEditorStage,
   ComfyTV_PosterStage,
   ComfyTV_StoryboardEditorStage,
@@ -76357,7 +76354,7 @@ const _hoisted_11$1B = { class: "ctv:flex-1 ctv:min-w-0 ctv:truncate ctv:font-se
 const _hoisted_12$1r = { class: "ctv:text-2xs ctv:tabular-nums ctv:text-muted-foreground" };
 const _hoisted_13$1i = { class: "ctv:absolute ctv:top-1 ctv:right-1 ctv:flex ctv:gap-0.5 ctv:opacity-0 ctv:group-hover:opacity-100" };
 const _hoisted_14$19 = ["title", "onClick"];
-const _hoisted_15$10 = ["title", "onClick"];
+const _hoisted_15$11 = ["title", "onClick"];
 const saveBtnClass$1 = "ctv:inline-flex ctv:items-center ctv:gap-1 ctv:cursor-pointer ctv:shrink-0 ctv:[font-family:inherit] ctv:rounded-md ctv:border-none ctv:bg-secondary-background ctv:py-1 ctv:px-2 ctv:text-2xs ctv:text-base-foreground ctv:hover:bg-secondary-background-hover ctv:disabled:opacity-50 ctv:disabled:pointer-events-none";
 const iconBtnClass$7 = "ctv:inline-flex ctv:items-center ctv:justify-center ctv:cursor-pointer ctv:shrink-0 ctv:rounded-md ctv:border-none ctv:bg-secondary-background ctv:p-1 ctv:text-muted-foreground ctv:hover:bg-secondary-background-hover ctv:hover:text-base-foreground";
 const _sfc_main$4S = /* @__PURE__ */ defineComponent({
@@ -76436,7 +76433,7 @@ const _sfc_main$4S = /* @__PURE__ */ defineComponent({
                   onClick: withModifiers(($event) => unref(onDelete)(g2), ["stop"])
                 }, [
                   createVNode(unref(IconTrash$1), { class: "ctv:size-3.5" })
-                ], 10, _hoisted_15$10)
+                ], 10, _hoisted_15$11)
               ])
             ], 40, _hoisted_7$2D);
           }), 128))
@@ -76748,11 +76745,11 @@ const _hoisted_14$18 = {
   key: 0,
   class: "ctv:shrink-0 ctv:rounded ctv:px-1 ctv:py-0.5 ctv:text-2xs ctv:font-semibold ctv:bg-destructive-background/20 ctv:text-destructive-background"
 };
-const _hoisted_15$$ = {
+const _hoisted_15$10 = {
   key: 1,
   class: "ctv:shrink-0 ctv:text-2xs ctv:tabular-nums ctv:text-muted-foreground"
 };
-const _hoisted_16$V = ["title", "onClick"];
+const _hoisted_16$W = ["title", "onClick"];
 const _hoisted_17$Q = ["title", "onClick"];
 const sectionToggle$1 = "ctv:flex ctv:items-center ctv:gap-1.5 ctv:flex-1 ctv:min-w-0 ctv:py-1 ctv:px-0 ctv:cursor-pointer ctv:[font-family:inherit] ctv:bg-transparent ctv:border-none ctv:text-inherit ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:font-semibold ctv:text-muted-foreground ctv:hover:text-base-foreground";
 const iconBtnClass$5 = "ctv:inline-flex ctv:items-center ctv:justify-center ctv:cursor-pointer ctv:shrink-0 ctv:rounded-md ctv:border-none ctv:bg-transparent ctv:p-1 ctv:text-muted-foreground ctv:hover:bg-secondary-background-hover ctv:hover:text-base-foreground ctv:disabled:opacity-50 ctv:disabled:pointer-events-none";
@@ -76828,7 +76825,7 @@ const _sfc_main$4Q = /* @__PURE__ */ defineComponent({
                       class: "ctv:flex-1 ctv:min-w-0 ctv:truncate ctv:font-semibold",
                       title: r2.filename
                     }, toDisplayString$1(r2.name), 9, _hoisted_13$1g),
-                    r2.missing ? (openBlock(), createElementBlock("span", _hoisted_14$18, toDisplayString$1(_ctx.$t("resources.missing")), 1)) : (openBlock(), createElementBlock("span", _hoisted_15$$, toDisplayString$1(unref(formatResourceSize)(r2.size)), 1)),
+                    r2.missing ? (openBlock(), createElementBlock("span", _hoisted_14$18, toDisplayString$1(_ctx.$t("resources.missing")), 1)) : (openBlock(), createElementBlock("span", _hoisted_15$10, toDisplayString$1(unref(formatResourceSize)(r2.size)), 1)),
                     createVNode(_sfc_main$4V, {
                       "category-ids": r2.category_ids,
                       onToggle: ($event) => unref(toggleTag)(r2, $event),
@@ -76840,7 +76837,7 @@ const _sfc_main$4Q = /* @__PURE__ */ defineComponent({
                       onClick: ($event) => unref(onRename)(r2)
                     }, [
                       createVNode(unref(IconPencil), { class: "ctv:size-3.5" })
-                    ], 8, _hoisted_16$V),
+                    ], 8, _hoisted_16$W),
                     createBaseVNode("button", {
                       class: normalizeClass([iconBtnClass$5, "ctv:hover:text-destructive-background"]),
                       title: _ctx.$t("resources.remove"),
@@ -77403,8 +77400,8 @@ const _hoisted_11$1y = { class: "ctv:text-muted-foreground" };
 const _hoisted_12$1o = { class: "ctv:w-20 ctv:flex ctv:flex-col ctv:gap-0.5" };
 const _hoisted_13$1f = { class: "ctv:text-muted-foreground" };
 const _hoisted_14$17 = { class: "ctv:opacity-75" };
-const _hoisted_15$_ = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
-const _hoisted_16$U = ["disabled"];
+const _hoisted_15$$ = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
+const _hoisted_16$V = ["disabled"];
 const _hoisted_17$P = ["disabled"];
 const _hoisted_18$M = {
   key: 2,
@@ -77416,7 +77413,7 @@ const _hoisted_19$K = {
 };
 const _hoisted_20$E = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_21$y = { class: "ctv:flex-1 ctv:min-w-0" };
-const _hoisted_22$r = { class: "ctv:font-semibold ctv:truncate" };
+const _hoisted_22$s = { class: "ctv:font-semibold ctv:truncate" };
 const _hoisted_23$q = { class: "ctv:text-muted-foreground ctv:truncate" };
 const _hoisted_24$p = ["title"];
 const _hoisted_25$m = {
@@ -77531,13 +77528,13 @@ const _sfc_main$4O = /* @__PURE__ */ defineComponent({
               key: 1,
               class: normalizeClass(["ctv:py-1 ctv:px-1.5 ctv:rounded ctv:text-xs", unref(formCapsInfo).kind === "comfytv" ? "ctv:bg-emerald-500/10 ctv:text-emerald-400" : "ctv:bg-amber-400/10 ctv:text-amber-400"])
             }, toDisplayString$1(unref(formCapsInfo).label), 3)) : createCommentVNode("", true),
-            createBaseVNode("div", _hoisted_15$_, [
+            createBaseVNode("div", _hoisted_15$$, [
               createBaseVNode("button", {
                 class: normalizeClass(chipBtnClass$3),
                 disabled: unref(testing) || !unref(formValid),
                 onClick: _cache2[4] || (_cache2[4] = //@ts-ignore
                 (...args) => unref(onTestForm) && unref(onTestForm)(...args))
-              }, toDisplayString$1(unref(testing) ? _ctx.$t("servers.test.testing") : _ctx.$t("servers.test.action")), 9, _hoisted_16$U),
+              }, toDisplayString$1(unref(testing) ? _ctx.$t("servers.test.testing") : _ctx.$t("servers.test.action")), 9, _hoisted_16$V),
               _cache2[7] || (_cache2[7] = createBaseVNode("span", { class: "ctv:flex-1" }, null, -1)),
               createBaseVNode("button", {
                 class: normalizeClass(chipBtnClass$3),
@@ -77562,7 +77559,7 @@ const _sfc_main$4O = /* @__PURE__ */ defineComponent({
             }, [
               createBaseVNode("div", _hoisted_20$E, [
                 createBaseVNode("div", _hoisted_21$y, [
-                  createBaseVNode("div", _hoisted_22$r, toDisplayString$1(server.label), 1),
+                  createBaseVNode("div", _hoisted_22$s, toDisplayString$1(server.label), 1),
                   createBaseVNode("div", _hoisted_23$q, [
                     createTextVNode(toDisplayString$1(server.host) + ":" + toDisplayString$1(server.port) + " ", 1),
                     unref(rowTests)[server.id] ? (openBlock(), createElementBlock("span", {
@@ -88900,8 +88897,8 @@ const _hoisted_11$1x = { class: "ctv:flex ctv:items-center ctv:gap-2" };
 const _hoisted_12$1n = { class: "ctv:flex-1 ctv:min-w-0" };
 const _hoisted_13$1e = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_14$16 = { class: "ctv:font-semibold ctv:truncate" };
-const _hoisted_15$Z = { class: "ctv:shrink-0 ctv:rounded ctv:px-1 ctv:py-0.5 ctv:text-2xs ctv:bg-interface-menu-component-surface-hovered ctv:text-muted-foreground" };
-const _hoisted_16$T = ["title"];
+const _hoisted_15$_ = { class: "ctv:shrink-0 ctv:rounded ctv:px-1 ctv:py-0.5 ctv:text-2xs ctv:bg-interface-menu-component-surface-hovered ctv:text-muted-foreground" };
+const _hoisted_16$U = ["title"];
 const _hoisted_17$O = ["title", "onClick"];
 const _hoisted_18$L = { class: "ctv:flex-1 ctv:min-w-0" };
 const _hoisted_19$J = { class: "ctv:font-semibold ctv:truncate" };
@@ -88981,12 +88978,12 @@ const _sfc_main$4I = /* @__PURE__ */ defineComponent({
                 createBaseVNode("div", _hoisted_12$1n, [
                   createBaseVNode("div", _hoisted_13$1e, [
                     createBaseVNode("span", _hoisted_14$16, toDisplayString$1(skill.display_name || skill.name), 1),
-                    createBaseVNode("span", _hoisted_15$Z, toDisplayString$1(_ctx.$t(`skills.source.${skill.source}`)), 1)
+                    createBaseVNode("span", _hoisted_15$_, toDisplayString$1(_ctx.$t(`skills.source.${skill.source}`)), 1)
                   ]),
                   createBaseVNode("div", {
                     class: "ctv:text-muted-foreground ctv:leading-relaxed ctv:line-clamp-2",
                     title: skill.description
-                  }, toDisplayString$1(skill.description), 9, _hoisted_16$T)
+                  }, toDisplayString$1(skill.description), 9, _hoisted_16$U)
                 ]),
                 skill.source === "user" ? (openBlock(), createElementBlock("button", {
                   key: 0,
@@ -89715,8 +89712,8 @@ const _hoisted_12$1m = {
 };
 const _hoisted_13$1d = { class: "ctv:w-full ctv:truncate ctv:py-0.5 ctv:px-1 ctv:text-left ctv:text-3xs ctv:text-muted-foreground" };
 const _hoisted_14$15 = { class: "ctv:flex ctv:gap-1.5 ctv:items-center" };
-const _hoisted_15$Y = ["placeholder"];
-const _hoisted_16$S = {
+const _hoisted_15$Z = ["placeholder"];
+const _hoisted_16$T = {
   key: 0,
   class: "ctv:w-20 ctv:shrink-0"
 };
@@ -89725,7 +89722,7 @@ const _hoisted_18$K = ["disabled", "title"];
 const _hoisted_19$I = ["title"];
 const _hoisted_20$C = ["accept"];
 const _hoisted_21$w = { class: "comfytv-asset-scroll ctv:h-[224px] ctv:shrink-0 ctv:overflow-y-scroll" };
-const _hoisted_22$q = {
+const _hoisted_22$r = {
   key: 0,
   class: "ctv:py-4 ctv:px-1.5 ctv:text-center ctv:italic ctv:text-muted-foreground/60"
 };
@@ -89950,10 +89947,10 @@ const _sfc_main$4G = /* @__PURE__ */ defineComponent({
             type: "text",
             placeholder: _ctx.$t("promptAssets.search"),
             class: "ctv:flex-1 ctv:min-w-0 ctv:py-1 ctv:px-1.5 ctv:rounded-sm ctv:outline-none ctv:box-border ctv:text-xs ctv:leading-snug ctv:[font-family:inherit] ctv:bg-secondary-background ctv:text-base-foreground ctv:border ctv:border-border-default ctv:focus:border-primary-background"
-          }, null, 8, _hoisted_15$Y), [
+          }, null, 8, _hoisted_15$Z), [
             [vModelText, unref(query)]
           ]),
-          unref(showTypeFilter) ? (openBlock(), createElementBlock("div", _hoisted_16$S, [
+          unref(showTypeFilter) ? (openBlock(), createElementBlock("div", _hoisted_16$T, [
             createVNode(_sfc_main$4M, {
               "model-value": unref(typeFilter),
               options: unref(typeOptions),
@@ -90001,7 +89998,7 @@ const _sfc_main$4G = /* @__PURE__ */ defineComponent({
           [vShow, !hasBatch.value || tab.value === "library"]
         ]),
         withDirectives(createBaseVNode("div", _hoisted_21$w, [
-          unref(filtered).length === 0 ? (openBlock(), createElementBlock("div", _hoisted_22$q, toDisplayString$1(_ctx.$t("promptAssets.empty")), 1)) : (openBlock(), createElementBlock("div", _hoisted_23$p, [
+          unref(filtered).length === 0 ? (openBlock(), createElementBlock("div", _hoisted_22$r, toDisplayString$1(_ctx.$t("promptAssets.empty")), 1)) : (openBlock(), createElementBlock("div", _hoisted_23$p, [
             (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(filtered), (asset) => {
               return openBlock(), createElementBlock("button", {
                 key: asset.id,
@@ -90112,8 +90109,8 @@ const _hoisted_13$1c = {
   class: "ctv:grid ctv:grid-cols-[repeat(auto-fill,minmax(64px,1fr))] ctv:gap-1"
 };
 const _hoisted_14$14 = ["title", "disabled", "onClick"];
-const _hoisted_15$X = ["src"];
-const _hoisted_16$R = { class: "ctv:absolute ctv:top-0.5 ctv:left-0.5 ctv:px-1 ctv:rounded ctv:text-3xs ctv:uppercase ctv:bg-black/50 ctv:text-white/80" };
+const _hoisted_15$Y = ["src"];
+const _hoisted_16$S = { class: "ctv:absolute ctv:top-0.5 ctv:left-0.5 ctv:px-1 ctv:rounded ctv:text-3xs ctv:uppercase ctv:bg-black/50 ctv:text-white/80" };
 const _hoisted_17$M = {
   key: 0,
   class: "pi pi-spin pi-spinner ctv:absolute ctv:top-0.5 ctv:right-0.5 ctv:text-3xs ctv:text-white"
@@ -90310,8 +90307,8 @@ const _sfc_main$4F = /* @__PURE__ */ defineComponent({
                     isAdded(item) ? "ctv:opacity-55" : ""
                   ]),
                   onError: _cache2[4] || (_cache2[4] = ($event) => $event.target.style.opacity = "0.15")
-                }, null, 42, _hoisted_15$X),
-                createBaseVNode("span", _hoisted_16$R, toDisplayString$1(item.ext), 1),
+                }, null, 42, _hoisted_15$Y),
+                createBaseVNode("span", _hoisted_16$S, toDisplayString$1(item.ext), 1),
                 pendingId.value === item.id ? (openBlock(), createElementBlock("i", _hoisted_17$M)) : isAdded(item) ? (openBlock(), createElementBlock("span", _hoisted_18$J, [..._cache2[9] || (_cache2[9] = [
                   createBaseVNode("i", { class: "pi pi-check" }, null, -1)
                 ])])) : createCommentVNode("", true),
@@ -95714,7 +95711,7 @@ const _sfc_main$4E = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-BkLnrXgC.mjs"),
+      loader: () => import("./AgentPanelRoot-C-JB9H4n.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -95814,8 +95811,8 @@ const _hoisted_12$1k = {
 };
 const _hoisted_13$1b = { class: "ctv:ml-auto ctv:flex ctv:size-4 ctv:shrink-0 ctv:items-center ctv:justify-center" };
 const _hoisted_14$13 = { class: "ctv:truncate" };
-const _hoisted_15$W = { class: "ctv:ml-auto ctv:flex ctv:size-4 ctv:shrink-0 ctv:items-center ctv:justify-center" };
-const _hoisted_16$Q = { class: "ctv:truncate" };
+const _hoisted_15$X = { class: "ctv:ml-auto ctv:flex ctv:size-4 ctv:shrink-0 ctv:items-center ctv:justify-center" };
+const _hoisted_16$R = { class: "ctv:truncate" };
 const _hoisted_17$L = { class: "ctv:ml-auto ctv:flex ctv:size-4 ctv:shrink-0 ctv:items-center ctv:justify-center" };
 const _hoisted_18$I = {
   key: 2,
@@ -95830,7 +95827,7 @@ const itemClass = "ctv:text-agent-fg ctv:box-border ctv:flex ctv:h-7 ctv:w-full 
 const _sfc_main$4D = /* @__PURE__ */ defineComponent({
   __name: "ProviderBar",
   setup(__props) {
-    const { t: t2 } = useI18n();
+    const { t: t2, te: te2 } = useI18n();
     const providers = /* @__PURE__ */ ref([]);
     const provider = /* @__PURE__ */ ref("");
     const model = /* @__PURE__ */ ref("");
@@ -95879,8 +95876,12 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
     const statusText = computed(() => {
       const p2 = current.value;
       if (!p2) return "";
-      return p2.available ? p2.version || t2("agentBar.ready") : p2.detail;
+      return p2.available ? p2.version || t2("agentBar.ready") : detailText(p2);
     });
+    function detailText(p2) {
+      const key = `agentBar.errors.${p2.detail_code}`;
+      return p2.detail_code && te2(key) ? t2(key, p2.detail_params ?? {}) : p2.detail;
+    }
     async function fetchJson2(path, init) {
       const res = await api$1.fetchApi(path, init);
       return res.ok ? res.json() : null;
@@ -96033,7 +96034,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
                                 class: normalizeClass(unref(cn)("ctv:size-[7px] ctv:shrink-0 ctv:rounded-full", p2.available ? "ctv:bg-agent-success" : "ctv:bg-agent-danger"))
                               }, null, 2),
                               createBaseVNode("span", _hoisted_5$3l, toDisplayString$1(p2.label), 1),
-                              createBaseVNode("span", _hoisted_6$33, toDisplayString$1(p2.available ? p2.version : p2.detail), 1),
+                              createBaseVNode("span", _hoisted_6$33, toDisplayString$1(p2.available ? p2.version : detailText(p2)), 1),
                               createBaseVNode("span", _hoisted_7$2u, [
                                 createVNode(unref(DropdownMenuItemIndicator_default), null, {
                                   default: withCtx(() => [..._cache2[5] || (_cache2[5] = [
@@ -96144,7 +96145,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
                         }, {
                           default: withCtx(() => [
                             createBaseVNode("span", _hoisted_14$13, toDisplayString$1(unref(t2)("agentBar.defaultModel")), 1),
-                            createBaseVNode("span", _hoisted_15$W, [
+                            createBaseVNode("span", _hoisted_15$X, [
                               createVNode(unref(DropdownMenuItemIndicator_default), null, {
                                 default: withCtx(() => [..._cache2[9] || (_cache2[9] = [
                                   createBaseVNode("span", { class: "ctv:icon-[lucide--check] ctv:size-4" }, null, -1)
@@ -96162,7 +96163,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
                             class: normalizeClass(itemClass)
                           }, {
                             default: withCtx(() => [
-                              createBaseVNode("span", _hoisted_16$Q, toDisplayString$1(m), 1),
+                              createBaseVNode("span", _hoisted_16$R, toDisplayString$1(m), 1),
                               createBaseVNode("span", _hoisted_17$L, [
                                 createVNode(unref(DropdownMenuItemIndicator_default), null, {
                                   default: withCtx(() => [..._cache2[10] || (_cache2[10] = [
@@ -97510,11 +97511,11 @@ const _hoisted_14$11 = {
   key: 0,
   class: "ctv:flex ctv:flex-col ctv:gap-1.5 ctv:p-2"
 };
-const _hoisted_15$V = {
+const _hoisted_15$W = {
   key: 0,
   class: "ctv:text-3xs ctv:italic ctv:text-muted-foreground"
 };
-const _hoisted_16$P = { class: "ctv:text-2xs" };
+const _hoisted_16$Q = { class: "ctv:text-2xs" };
 const _hoisted_17$K = { class: "ctv:font-mono ctv:text-muted-foreground" };
 const _hoisted_18$H = {
   key: 0,
@@ -97526,7 +97527,7 @@ const _hoisted_21$t = {
   key: 1,
   class: "ctv:grid ctv:grid-cols-[60px_1fr] ctv:items-center ctv:gap-1.5 ctv:mt-0.5"
 };
-const _hoisted_22$p = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_22$q = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_23$o = {
   key: 2,
   class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:mt-0.5 ctv:cursor-pointer ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground"
@@ -97653,14 +97654,14 @@ const _sfc_main$4x = /* @__PURE__ */ defineComponent({
                   createBaseVNode("span", _hoisted_13$19, toDisplayString$1(unref(boundWidgetCount)(node, unref(isStageBound))) + " / " + toDisplayString$1(node.widgets.length), 1)
                 ], 8, _hoisted_9$1S),
                 !isNodeCollapsed(node.node_id) ? (openBlock(), createElementBlock("div", _hoisted_14$11, [
-                  unref(outputsTakenOver)(node) ? (openBlock(), createElementBlock("span", _hoisted_15$V, toDisplayString$1(_ctx.$t("configSidebar.outputsTakenOver")), 1)) : createCommentVNode("", true),
+                  unref(outputsTakenOver)(node) ? (openBlock(), createElementBlock("span", _hoisted_15$W, toDisplayString$1(_ctx.$t("configSidebar.outputsTakenOver")), 1)) : createCommentVNode("", true),
                   (openBlock(true), createElementBlock(Fragment$1, null, renderList(node.widgets.filter((w) => !unref(isOutputRow)(w)), (w) => {
                     var _a2;
                     return openBlock(), createElementBlock("div", {
                       key: `${w.node_id}/${w.widget_name}`,
                       class: "ctv:flex ctv:flex-col ctv:gap-1 ctv:[&_+_&]:pt-1.5 ctv:[&_+_&]:border-t ctv:[&_+_&]:border-border-subtle"
                     }, [
-                      createBaseVNode("div", _hoisted_16$P, [
+                      createBaseVNode("div", _hoisted_16$Q, [
                         createBaseVNode("span", _hoisted_17$K, "." + toDisplayString$1(w.widget_name), 1)
                       ]),
                       createVNode(_sfc_main$4z, {
@@ -97679,7 +97680,7 @@ const _sfc_main$4x = /* @__PURE__ */ defineComponent({
                         createBaseVNode("span", _hoisted_19$F, toDisplayString$1(_ctx.$t("configSidebar.customExposed")), 1),
                         createBaseVNode("span", _hoisted_20$z, toDisplayString$1(exposedOf(w).label) + " · " + toDisplayString$1(exposedOf(w).prompt ? _ctx.$t("configSidebar.customExposedPrompt") : exposedOf(w).kind), 1)
                       ])) : (openBlock(), createElementBlock("div", _hoisted_21$t, [
-                        createBaseVNode("span", _hoisted_22$p, toDisplayString$1(_ctx.$t("configSidebar.bindTo")), 1),
+                        createBaseVNode("span", _hoisted_22$q, toDisplayString$1(_ctx.$t("configSidebar.bindTo")), 1),
                         createVNode(_sfc_main$4M, {
                           "model-value": unref(dropdownValueFor)(w),
                           options: bindingOptions.value,
@@ -98532,8 +98533,8 @@ const _hoisted_13$18 = {
   class: "ctv:mt-1 ctv:text-2xs ctv:italic ctv:text-warning-background"
 };
 const _hoisted_14$10 = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
-const _hoisted_15$U = { class: "ctv:m-0 ctv:text-3xs ctv:leading-relaxed ctv:text-muted-foreground ctv:break-all" };
-const _hoisted_16$O = ["disabled"];
+const _hoisted_15$V = { class: "ctv:m-0 ctv:text-3xs ctv:leading-relaxed ctv:text-muted-foreground ctv:break-all" };
+const _hoisted_16$P = ["disabled"];
 const _hoisted_17$J = {
   key: 0,
   class: "ctv:text-3xs ctv:text-destructive-background"
@@ -98545,7 +98546,7 @@ const _hoisted_18$G = {
 const _hoisted_19$E = ["aria-expanded"];
 const _hoisted_20$y = { class: "ctv:flex-1 ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:font-semibold ctv:text-warning-background" };
 const _hoisted_21$s = { class: "ctv:text-3xs ctv:font-mono ctv:py-px ctv:px-1.5 ctv:rounded-lg ctv:bg-warning-background/10 ctv:text-warning-background/70" };
-const _hoisted_22$o = {
+const _hoisted_22$p = {
   key: 0,
   class: "ctv:flex ctv:flex-col ctv:gap-1 ctv:py-1.5 ctv:px-2"
 };
@@ -98732,7 +98733,7 @@ const _sfc_main$4w = /* @__PURE__ */ defineComponent({
                 class: normalizeClass(["ctv:text-2xs ctv:font-semibold", linkBroken.value ? "ctv:text-destructive-background" : "ctv:text-base-foreground"])
               }, toDisplayString$1(linkBroken.value ? _ctx.$t("configSidebar.linkBroken") : _ctx.$t("configSidebar.linkedSource")), 3)
             ]),
-            createBaseVNode("p", _hoisted_15$U, toDisplayString$1(linkBroken.value ? _ctx.$t("configSidebar.linkBrokenHint") : _ctx.$t("configSidebar.linkedSourceHint")), 1),
+            createBaseVNode("p", _hoisted_15$V, toDisplayString$1(linkBroken.value ? _ctx.$t("configSidebar.linkBrokenHint") : _ctx.$t("configSidebar.linkedSourceHint")), 1),
             createBaseVNode("button", {
               class: normalizeClass(resetBtn),
               disabled: unref(unlinkBusy),
@@ -98741,7 +98742,7 @@ const _sfc_main$4w = /* @__PURE__ */ defineComponent({
             }, [
               _cache2[10] || (_cache2[10] = createBaseVNode("i", { class: "pi pi-link" }, null, -1)),
               createTextVNode(" " + toDisplayString$1(_ctx.$t("configSidebar.unlink")), 1)
-            ], 8, _hoisted_16$O),
+            ], 8, _hoisted_16$P),
             unref(unlinkError) ? (openBlock(), createElementBlock("span", _hoisted_17$J, toDisplayString$1(unref(unlinkError)), 1)) : createCommentVNode("", true)
           ], 2)) : createCommentVNode("", true),
           ((_a2 = unref(config2).gui_notes) == null ? void 0 : _a2.length) ? (openBlock(), createElementBlock("section", _hoisted_18$G, [
@@ -98762,7 +98763,7 @@ const _sfc_main$4w = /* @__PURE__ */ defineComponent({
               createBaseVNode("span", _hoisted_20$y, toDisplayString$1(_ctx.$t("configSidebar.section.notes")), 1),
               createBaseVNode("span", _hoisted_21$s, toDisplayString$1(unref(config2).gui_notes.length), 1)
             ], 10, _hoisted_19$E),
-            !unref(notesCollapsed) ? (openBlock(), createElementBlock("div", _hoisted_22$o, [
+            !unref(notesCollapsed) ? (openBlock(), createElementBlock("div", _hoisted_22$p, [
               (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(config2).gui_notes, (note, i) => {
                 return openBlock(), createElementBlock("div", {
                   key: i,
@@ -99119,14 +99120,14 @@ const _hoisted_11$1q = ["title"];
 const _hoisted_12$1g = ["title"];
 const _hoisted_13$17 = ["title"];
 const _hoisted_14$$ = ["title"];
-const _hoisted_15$T = ["title"];
-const _hoisted_16$N = ["title"];
+const _hoisted_15$U = ["title"];
+const _hoisted_16$O = ["title"];
 const _hoisted_17$I = ["title"];
 const _hoisted_18$F = ["title"];
 const _hoisted_19$D = ["title"];
 const _hoisted_20$x = ["title", "disabled", "onClick"];
 const _hoisted_21$r = ["title", "disabled", "onClick"];
-const _hoisted_22$n = ["title", "disabled", "onClick"];
+const _hoisted_22$o = ["title", "disabled", "onClick"];
 const _hoisted_23$m = ["title", "disabled", "onClick"];
 const _hoisted_24$l = ["title", "disabled", "onClick"];
 const _hoisted_25$j = ["title"];
@@ -99252,7 +99253,7 @@ const _sfc_main$4v = /* @__PURE__ */ defineComponent({
                 key: 4,
                 class: normalizeClass([badge, "ctv:bg-base-foreground/10 ctv:text-muted-foreground"]),
                 title: _ctx.$t("stageManager.badge.builtinHint")
-              }, toDisplayString$1(_ctx.$t("stageManager.badge.builtin")), 11, _hoisted_15$T)) : createCommentVNode("", true),
+              }, toDisplayString$1(_ctx.$t("stageManager.badge.builtin")), 11, _hoisted_15$U)) : createCommentVNode("", true),
               w.link_type === unref(LINK_TYPE_NATIVE) ? (openBlock(), createElementBlock("span", {
                 key: 5,
                 class: normalizeClass([badge, "ctv:bg-primary-background/10 ctv:text-primary-foreground"]),
@@ -99260,7 +99261,7 @@ const _sfc_main$4v = /* @__PURE__ */ defineComponent({
               }, [
                 _cache2[8] || (_cache2[8] = createBaseVNode("i", { class: "pi pi-link ctv:text-3xs" }, null, -1)),
                 createTextVNode(" " + toDisplayString$1(_ctx.$t("stageManager.badge.linked")), 1)
-              ], 10, _hoisted_16$N)) : createCommentVNode("", true),
+              ], 10, _hoisted_16$O)) : createCommentVNode("", true),
               !w.file_exists ? (openBlock(), createElementBlock("span", {
                 key: 6,
                 class: normalizeClass([badge, "ctv:bg-destructive-background/15 ctv:text-destructive-background"]),
@@ -99309,7 +99310,7 @@ const _sfc_main$4v = /* @__PURE__ */ defineComponent({
                 createBaseVNode("i", {
                   class: normalizeClass(["pi", w.is_favorite ? "pi-heart-fill" : "pi-heart"])
                 }, null, 2)
-              ], 10, _hoisted_22$n),
+              ], 10, _hoisted_22$o),
               createBaseVNode("button", {
                 class: normalizeClass(["ctv-hover-reveal", iconBtn]),
                 title: w.is_hidden ? _ctx.$t("stageManager.unhide") : _ctx.$t("stageManager.hide"),
@@ -99628,8 +99629,8 @@ const _hoisted_11$1p = { class: "ctv:flex ctv:flex-col ctv:gap-1.5 ctv:p-2 ctv:r
 const _hoisted_12$1f = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:opacity-60" };
 const _hoisted_13$16 = { class: "ctv:flex ctv:gap-1.5" };
 const _hoisted_14$_ = { class: "ctv:flex-1" };
-const _hoisted_15$S = { class: "ctv:flex-1" };
-const _hoisted_16$M = { class: "ctv:flex-1" };
+const _hoisted_15$T = { class: "ctv:flex-1" };
+const _hoisted_16$N = { class: "ctv:flex-1" };
 const _hoisted_17$H = { class: "ctv:text-3xs ctv:text-muted-foreground/70 ctv:italic" };
 const _hoisted_18$E = { class: "ctv:flex ctv:items-center ctv:gap-2 ctv:mt-0.5" };
 const _hoisted_19$C = {
@@ -99644,7 +99645,7 @@ const _hoisted_21$q = {
   key: 0,
   class: "ctv:py-4 ctv:text-center ctv:italic ctv:text-muted-foreground/60"
 };
-const _hoisted_22$m = { class: "ctv:flex-1 ctv:min-w-0" };
+const _hoisted_22$n = { class: "ctv:flex-1 ctv:min-w-0" };
 const _hoisted_23$l = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_24$k = { class: "ctv:truncate ctv:font-semibold" };
 const _hoisted_25$i = {
@@ -99788,7 +99789,7 @@ const _sfc_main$4u = /* @__PURE__ */ defineComponent({
                         "onUpdate:modelValue": _cache2[6] || (_cache2[6] = ($event) => unref(form).min = $event)
                       }, null, 8, ["model-value", "step-snapping"])
                     ]),
-                    createBaseVNode("label", _hoisted_15$S, [
+                    createBaseVNode("label", _hoisted_15$T, [
                       createBaseVNode("span", {
                         class: normalizeClass(fieldLabel)
                       }, toDisplayString$1(_ctx.$t("stageParams.sidebar.max")), 1),
@@ -99798,7 +99799,7 @@ const _sfc_main$4u = /* @__PURE__ */ defineComponent({
                         "onUpdate:modelValue": _cache2[7] || (_cache2[7] = ($event) => unref(form).max = $event)
                       }, null, 8, ["model-value", "step-snapping"])
                     ]),
-                    createBaseVNode("label", _hoisted_16$M, [
+                    createBaseVNode("label", _hoisted_16$N, [
                       createBaseVNode("span", {
                         class: normalizeClass(fieldLabel)
                       }, toDisplayString$1(_ctx.$t("stageParams.sidebar.step")), 1),
@@ -99873,7 +99874,7 @@ const _sfc_main$4u = /* @__PURE__ */ defineComponent({
                     ((_a2 = unref(editing)) == null ? void 0 : _a2.id) === p2.id ? "ctv:border-primary-background" : "ctv:border-border-subtle"
                   ])
                 }, [
-                  createBaseVNode("div", _hoisted_22$m, [
+                  createBaseVNode("div", _hoisted_22$n, [
                     createBaseVNode("div", _hoisted_23$l, [
                       createBaseVNode("span", _hoisted_24$k, toDisplayString$1(p2.origin === 0 ? unref(stageParamLabel)(p2.key, p2.label) : p2.label), 1),
                       p2.origin === 0 ? (openBlock(), createElementBlock("span", _hoisted_25$i, toDisplayString$1(_ctx.$t("stageParams.sidebar.system")), 1)) : createCommentVNode("", true)
@@ -125563,8 +125564,8 @@ const _hoisted_11$1l = {
 const _hoisted_12$1b = { class: "ctv:text-xs ctv:text-muted-foreground" };
 const _hoisted_13$14 = { class: "ctv:text-base-foreground ctv:font-mono" };
 const _hoisted_14$Y = ["placeholder"];
-const _hoisted_15$R = { class: "ctv:flex ctv:justify-end ctv:gap-1.5" };
-const _hoisted_16$L = ["disabled"];
+const _hoisted_15$S = { class: "ctv:flex ctv:justify-end ctv:gap-1.5" };
+const _hoisted_16$M = ["disabled"];
 const ACTION_BTN_BASE = "ctv:relative ctv:inline-flex ctv:items-center ctv:justify-center ctv:gap-2 ctv:cursor-pointer ctv:touch-manipulation ctv:whitespace-nowrap ctv:appearance-none ctv:border-none ctv:transition-colors ctv:h-6 ctv:rounded-sm ctv:px-2 ctv:py-1 ctv:text-xs ctv:font-medium ctv:disabled:pointer-events-none ctv:disabled:opacity-50";
 const _sfc_main$4n = /* @__PURE__ */ defineComponent({
   __name: "MentionList",
@@ -125743,7 +125744,7 @@ const _sfc_main$4n = /* @__PURE__ */ defineComponent({
           }, null, 40, _hoisted_14$Y), [
             [vModelText, unref(pendingContent)]
           ]),
-          createBaseVNode("div", _hoisted_15$R, [
+          createBaseVNode("div", _hoisted_15$S, [
             createBaseVNode("button", {
               class: normalizeClass(actionBtn()),
               onClick: _cache2[6] || (_cache2[6] = //@ts-ignore
@@ -125754,7 +125755,7 @@ const _sfc_main$4n = /* @__PURE__ */ defineComponent({
               disabled: !unref(pendingContent).trim(),
               onClick: _cache2[7] || (_cache2[7] = //@ts-ignore
               (...args) => unref(saveCreate) && unref(saveCreate)(...args))
-            }, toDisplayString$1(_ctx.$t("mention.save")), 11, _hoisted_16$L)
+            }, toDisplayString$1(_ctx.$t("mention.save")), 11, _hoisted_16$M)
           ])
         ], 32))
       ], 32);
@@ -125796,7 +125797,7 @@ const _hoisted_14$X = {
   key: 2,
   class: "ctv:pt-2 ctv:border-t ctv:border-border-subtle ctv:text-xs ctv:leading-snug ctv:text-muted-foreground"
 };
-const _hoisted_15$Q = { class: "ctv:mr-2 ctv:text-base-foreground" };
+const _hoisted_15$R = { class: "ctv:mr-2 ctv:text-base-foreground" };
 const TAB = "ctv:inline-flex ctv:items-center ctv:h-7 ctv:px-3 ctv:cursor-pointer ctv:rounded-full ctv:border ctv:bg-transparent ctv:text-xs ctv:[font-family:inherit] ctv:transition-colors";
 const CARD = "ctv:flex ctv:flex-col ctv:gap-1.5 ctv:p-1 ctv:pb-1.5 ctv:cursor-pointer ctv:rounded-md ctv:border ctv:text-base-foreground ctv:[font-family:inherit] ctv:transition-colors";
 const _sfc_main$4m = /* @__PURE__ */ defineComponent({
@@ -125891,7 +125892,7 @@ const _sfc_main$4m = /* @__PURE__ */ defineComponent({
           shown.value.length === 0 ? (openBlock(), createElementBlock("div", _hoisted_13$13, toDisplayString$1(__props.emptyText), 1)) : createCommentVNode("", true)
         ]),
         hover.value ? (openBlock(), createElementBlock("div", _hoisted_14$X, [
-          createBaseVNode("b", _hoisted_15$Q, toDisplayString$1(label(hover.value)), 1),
+          createBaseVNode("b", _hoisted_15$R, toDisplayString$1(label(hover.value)), 1),
           createTextVNode(toDisplayString$1(describe(hover.value)), 1)
         ])) : createCommentVNode("", true)
       ]);
@@ -135508,8 +135509,8 @@ const _hoisted_13$12 = {
   class: "ctv:shrink-0 ctv:flex ctv:items-center ctv:justify-center ctv:size-4 ctv:rounded-full ctv:text-3xs ctv:leading-none ctv:bg-primary-background ctv:text-white ctv:shadow-[0_1px_3px_rgb(0_0_0/0.5)]"
 };
 const _hoisted_14$W = ["title"];
-const _hoisted_15$P = { class: "ctv:min-w-0 ctv:flex-1 ctv:truncate ctv:text-3xs ctv:font-bold ctv:text-[#ffb0d8]" };
-const _hoisted_16$K = ["src"];
+const _hoisted_15$Q = { class: "ctv:min-w-0 ctv:flex-1 ctv:truncate ctv:text-3xs ctv:font-bold ctv:text-[#ffb0d8]" };
+const _hoisted_16$L = ["src"];
 const _sfc_main$4a = /* @__PURE__ */ defineComponent({
   __name: "ValuePreviewBatch",
   props: {
@@ -135672,7 +135673,7 @@ const _sfc_main$4a = /* @__PURE__ */ defineComponent({
                 }, [..._cache2[5] || (_cache2[5] = [
                   createBaseVNode("i", { class: "pi pi-arrow-up" }, null, -1)
                 ])], 8, _hoisted_14$W)) : createCommentVNode("", true),
-                createBaseVNode("span", _hoisted_15$P, toDisplayString$1(track2.label ?? `#${track2.index ?? i + 1}`), 1)
+                createBaseVNode("span", _hoisted_15$Q, toDisplayString$1(track2.label ?? `#${track2.index ?? i + 1}`), 1)
               ], 42, _hoisted_12$19),
               __props.type === "COMFYTV_VIDEOS" ? (openBlock(), createBlock(ProxiedVideo, {
                 key: 0,
@@ -135692,7 +135693,7 @@ const _sfc_main$4a = /* @__PURE__ */ defineComponent({
                 preload: "metadata",
                 onClick: _cache2[1] || (_cache2[1] = withModifiers(() => {
                 }, ["stop"]))
-              }, null, 8, _hoisted_16$K)),
+              }, null, 8, _hoisted_16$L)),
               createBaseVNode("div", {
                 class: normalizeClass(unref(imgActionsClass))
               }, [
@@ -140048,8 +140049,8 @@ const _hoisted_13$11 = {
   class: "ctv:flex ctv:items-center ctv:gap-2.5 ctv:pt-3.5 ctv:pb-1 ctv:px-1"
 };
 const _hoisted_14$V = { class: "ctv:flex ctv:flex-col ctv:gap-0.5 ctv:min-w-0 ctv:text-2xs ctv:font-mono ctv:text-muted-foreground" };
-const _hoisted_15$O = { class: "ctv:text-base-foreground" };
-const _hoisted_16$J = { class: "ctv:max-w-full ctv:px-1 ctv:truncate ctv:text-3xs ctv:font-bold ctv:text-[#b8c4ff]" };
+const _hoisted_15$P = { class: "ctv:text-base-foreground" };
+const _hoisted_16$K = { class: "ctv:max-w-full ctv:px-1 ctv:truncate ctv:text-3xs ctv:font-bold ctv:text-[#b8c4ff]" };
 const _hoisted_17$G = {
   key: 1,
   class: "ctv:flex ctv:items-center ctv:gap-2 ctv:pt-3.5 ctv:pb-1 ctv:px-1"
@@ -140374,7 +140375,7 @@ const _sfc_main$48 = /* @__PURE__ */ defineComponent({
               style: normalizeStyle(materialSwatchStyle.value)
             }, null, 4),
             createBaseVNode("div", _hoisted_14$V, [
-              createBaseVNode("span", _hoisted_15$O, toDisplayString$1(materialParams.value.color), 1),
+              createBaseVNode("span", _hoisted_15$P, toDisplayString$1(materialParams.value.color), 1),
               createBaseVNode("span", null, "M " + toDisplayString$1(materialParams.value.metalness.toFixed(2)) + " · R " + toDisplayString$1(materialParams.value.roughness.toFixed(2)), 1),
               createBaseVNode("span", null, "T " + toDisplayString$1(materialParams.value.transmission.toFixed(2)) + " · A " + toDisplayString$1(materialParams.value.opacity.toFixed(2)), 1)
             ])
@@ -140387,7 +140388,7 @@ const _sfc_main$48 = /* @__PURE__ */ defineComponent({
             _cache2[14] || (_cache2[14] = createBaseVNode("span", { class: "ctv:text-[22px] ctv:leading-none ctv:text-[#b8c4ff]" }, [
               createBaseVNode("i", { class: "pi pi-bolt" })
             ], -1)),
-            createBaseVNode("span", _hoisted_16$J, toDisplayString$1(fxSpecInfo.value ? fxSpecInfo.value.label : "…"), 1)
+            createBaseVNode("span", _hoisted_16$K, toDisplayString$1(fxSpecInfo.value ? fxSpecInfo.value.label : "…"), 1)
           ], 2)) : (openBlock(), createElementBlock("div", _hoisted_17$G, [
             _cache2[15] || (_cache2[15] = createBaseVNode("span", { class: "ctv:shrink-0 ctv:flex ctv:items-center ctv:justify-center ctv:size-8 ctv:rounded-sm ctv:bg-[rgb(120_140_255/0.18)] ctv:text-[#b8c4ff]" }, [
               createBaseVNode("i", { class: "pi pi-bolt" })
@@ -140986,8 +140987,8 @@ const _hoisted_11$1h = { class: "ctv:text-3xs ctv:text-muted-foreground ctv:font
 const _hoisted_12$17 = { class: "ctv:flex ctv:flex-wrap ctv:gap-1.5" };
 const _hoisted_13$10 = ["title"];
 const _hoisted_14$U = { class: "ctv:absolute ctv:bottom-0 ctv:inset-x-0 ctv:py-0.5 ctv:px-1 ctv:text-3xs ctv:font-semibold ctv:tracking-wide ctv:text-white/90 ctv:overflow-hidden ctv:whitespace-nowrap ctv:text-ellipsis ctv:pointer-events-none ctv:bg-linear-to-b ctv:from-transparent ctv:to-black/75" };
-const _hoisted_15$N = ["title", "onClick"];
-const _hoisted_16$I = ["title"];
+const _hoisted_15$O = ["title", "onClick"];
+const _hoisted_16$J = ["title"];
 const _hoisted_17$F = ["title"];
 const _hoisted_18$C = {
   key: 7,
@@ -140996,7 +140997,7 @@ const _hoisted_18$C = {
 const _hoisted_19$A = { class: "ctv:shrink-0 ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:opacity-60" };
 const _hoisted_20$u = ["disabled"];
 const _hoisted_21$p = { key: 0 };
-const _hoisted_22$l = { key: 1 };
+const _hoisted_22$m = { key: 1 };
 const _hoisted_23$k = { key: 2 };
 const _hoisted_24$j = { key: 3 };
 const _hoisted_25$h = {
@@ -141371,7 +141372,7 @@ const _sfc_main$47 = /* @__PURE__ */ defineComponent({
                   onClick: ($event) => onDisconnect(inp.slot)
                 }, [..._cache2[18] || (_cache2[18] = [
                   createBaseVNode("i", { class: "pi pi-times" }, null, -1)
-                ])], 10, _hoisted_15$N)
+                ])], 10, _hoisted_15$O)
               ], 14, _hoisted_13$10);
             }), 128))
           ], 512), [
@@ -141400,7 +141401,7 @@ const _sfc_main$47 = /* @__PURE__ */ defineComponent({
               ])
             }, toDisplayString$1(__props.state.error.type) + ":", 3)) : createCommentVNode("", true),
             createTextVNode(" " + toDisplayString$1(__props.state.error.message), 1)
-          ], 8, _hoisted_16$I),
+          ], 8, _hoisted_16$J),
           createBaseVNode("button", {
             class: normalizeClass(tileDisconnectBtn),
             title: _ctx.$t("error.dismiss"),
@@ -141433,7 +141434,7 @@ const _sfc_main$47 = /* @__PURE__ */ defineComponent({
           __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_21$p, [
             _cache2[20] || (_cache2[20] = createBaseVNode("i", { class: "pi pi-stop" }, null, -1)),
             createTextVNode(" " + toDisplayString$1(_ctx.$t("stage.cancel")), 1)
-          ])) : __props.state.preparingWorkflow ? (openBlock(), createElementBlock("span", _hoisted_22$l, [
+          ])) : __props.state.preparingWorkflow ? (openBlock(), createElementBlock("span", _hoisted_22$m, [
             _cache2[21] || (_cache2[21] = createBaseVNode("i", { class: "pi pi-hourglass" }, null, -1)),
             createTextVNode(" " + toDisplayString$1(_ctx.$t("stage.preparingWorkflow")), 1)
           ])) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_23$k, [
@@ -141707,8 +141708,8 @@ const _hoisted_11$1g = { class: "ctv:flex ctv:items-center ctv:gap-1" };
 const _hoisted_12$16 = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:whitespace-nowrap ctv:text-[#FFB800]" };
 const _hoisted_13$$ = ["value"];
 const _hoisted_14$T = ["value"];
-const _hoisted_15$M = { class: "ctv:flex ctv:justify-around ctv:items-center" };
-const _hoisted_16$H = { class: "ctv:text-center ctv:text-[13px] ctv:font-semibold ctv:text-[#E93D82]" };
+const _hoisted_15$N = { class: "ctv:flex ctv:justify-around ctv:items-center" };
+const _hoisted_16$I = { class: "ctv:text-center ctv:text-[13px] ctv:font-semibold ctv:text-[#E93D82]" };
 const _hoisted_17$E = { class: "ctv:text-center ctv:text-[13px] ctv:font-semibold ctv:text-[#00FFD0]" };
 const _hoisted_18$B = { class: "ctv:text-center ctv:text-[13px] ctv:font-semibold ctv:text-[#FFB800]" };
 const _hoisted_19$z = ["title"];
@@ -141796,8 +141797,8 @@ const _sfc_main$45 = /* @__PURE__ */ defineComponent({
             ], 42, _hoisted_13$$)
           ])
         ]),
-        createBaseVNode("div", _hoisted_15$M, [
-          createBaseVNode("div", _hoisted_16$H, toDisplayString$1(Math.round(__props.azimuth)) + "°", 1),
+        createBaseVNode("div", _hoisted_15$N, [
+          createBaseVNode("div", _hoisted_16$I, toDisplayString$1(Math.round(__props.azimuth)) + "°", 1),
           createBaseVNode("div", _hoisted_17$E, toDisplayString$1(Math.round(__props.elevation)) + "°", 1),
           createBaseVNode("div", _hoisted_18$B, toDisplayString$1(__props.distance.toFixed(1)), 1),
           createBaseVNode("button", {
@@ -145920,8 +145921,8 @@ const _hoisted_11$1f = {
 const _hoisted_12$15 = { class: "ctv:flex ctv:h-7 ctv:items-center ctv:gap-1 ctv:rounded ctv:bg-black/60 ctv:p-0.5" };
 const _hoisted_13$_ = ["onClick"];
 const _hoisted_14$S = { class: "ctv:flex ctv:items-center ctv:gap-3" };
-const _hoisted_15$L = { class: "ctv:flex ctv:items-center ctv:gap-2" };
-const _hoisted_16$G = { class: "ctv:text-white/50" };
+const _hoisted_15$M = { class: "ctv:flex ctv:items-center ctv:gap-2" };
+const _hoisted_16$H = { class: "ctv:text-white/50" };
 const _hoisted_17$D = ["value"];
 const _hoisted_18$A = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-2" };
 const _hoisted_19$y = { class: "ctv:text-white/50" };
@@ -145930,7 +145931,7 @@ const _hoisted_21$o = {
   key: 0,
   class: "ctv:flex ctv:items-center ctv:gap-3"
 };
-const _hoisted_22$k = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-2" };
+const _hoisted_22$l = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-2" };
 const _hoisted_23$j = { class: "ctv:text-white/50" };
 const _hoisted_24$i = ["value"];
 const _hoisted_25$g = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-2" };
@@ -146066,8 +146067,8 @@ const _sfc_main$41 = /* @__PURE__ */ defineComponent({
             }), 128))
           ]),
           createBaseVNode("div", _hoisted_14$S, [
-            createBaseVNode("label", _hoisted_15$L, [
-              createBaseVNode("span", _hoisted_16$G, toDisplayString$1(_ctx.$t("lightBall.color")), 1),
+            createBaseVNode("label", _hoisted_15$M, [
+              createBaseVNode("span", _hoisted_16$H, toDisplayString$1(_ctx.$t("lightBall.color")), 1),
               createBaseVNode("input", {
                 type: "color",
                 value: unref(selectedLight).color,
@@ -146088,7 +146089,7 @@ const _sfc_main$41 = /* @__PURE__ */ defineComponent({
             ])
           ]),
           unref(selectedLight).type !== "directional" ? (openBlock(), createElementBlock("div", _hoisted_21$o, [
-            createBaseVNode("label", _hoisted_22$k, [
+            createBaseVNode("label", _hoisted_22$l, [
               createBaseVNode("span", _hoisted_23$j, toDisplayString$1(_ctx.$t("lightBall.range")), 1),
               createBaseVNode("input", {
                 type: "number",
@@ -146814,15 +146815,24 @@ function useImageCrop(options) {
     if (!isLockEnabled.value) return allResizeHandles.value;
     return allResizeHandles.value.filter((h2) => h2.isCorner);
   });
-  function defaultBounds() {
-    const w = Math.max(MIN_CROP_SIZE, Math.round(naturalWidth.value * 0.7));
-    const h2 = Math.max(MIN_CROP_SIZE, Math.round(naturalHeight.value * 0.7));
+  function fitBounds(b) {
+    const natW = naturalWidth.value;
+    const natH = naturalHeight.value;
+    const w0 = b.width;
+    const h0 = lockedRatio.value == null ? b.height : w0 / lockedRatio.value;
+    const s2 = Math.min(1, natW / w0, natH / h0);
+    const width = Math.max(MIN_CROP_SIZE, Math.round(w0 * s2));
+    const height = Math.max(MIN_CROP_SIZE, Math.round(h0 * s2));
     return {
-      x: Math.max(0, Math.floor((naturalWidth.value - w) / 2)),
-      y: Math.max(0, Math.floor((naturalHeight.value - h2) / 2)),
-      width: w,
-      height: h2
+      x: Math.max(0, Math.min(natW - width, Math.round(b.x))),
+      y: Math.max(0, Math.min(natH - height, Math.round(b.y))),
+      width,
+      height
     };
+  }
+  function defaultBounds() {
+    const b = fitBounds({ x: 0, y: 0, width: naturalWidth.value * 0.7, height: naturalHeight.value * 0.7 });
+    return { ...b, x: Math.floor((naturalWidth.value - b.width) / 2), y: Math.floor((naturalHeight.value - b.height) / 2) };
   }
   function handleImageLoad() {
     isLoading.value = false;
@@ -146830,9 +146840,8 @@ function useImageCrop(options) {
     if (naturalWidth.value <= 0 || naturalHeight.value <= 0) return;
     const noValidBounds = modelValue.value.width <= 0 || modelValue.value.height <= 0;
     const switchedImage = lastInitializedUrl.value !== null && lastInitializedUrl.value !== imageUrl.value;
-    if (noValidBounds || switchedImage) {
-      modelValue.value = defaultBounds();
-    }
+    if (noValidBounds) modelValue.value = defaultBounds();
+    else if (switchedImage) modelValue.value = fitBounds(modelValue.value);
     lastInitializedUrl.value = imageUrl.value;
   }
   function handleImageError() {
@@ -147956,17 +147965,17 @@ const _hoisted_14$R = {
   key: 0,
   class: "ctv-mt-time ctv-mt-time--strong"
 };
-const _hoisted_15$K = {
+const _hoisted_15$L = {
   key: 1,
   class: "ctv-mt-time ctv-mt-time--strong"
 };
-const _hoisted_16$F = { class: "ctv-mt-accent" };
+const _hoisted_16$G = { class: "ctv-mt-accent" };
 const _hoisted_17$C = ["title"];
 const _hoisted_18$z = { class: "ctv-mt-film" };
 const _hoisted_19$x = ["src"];
 const _hoisted_20$s = { class: "ctv-mt-fields" };
 const _hoisted_21$n = { class: "ctv-mt-field" };
-const _hoisted_22$j = ["disabled", "value"];
+const _hoisted_22$k = ["disabled", "value"];
 const _hoisted_23$i = {
   key: 0,
   class: "ctv-mt-field"
@@ -148114,9 +148123,9 @@ const _sfc_main$3Z = /* @__PURE__ */ defineComponent({
             createTextVNode(" " + toDisplayString$1(unref(selStart).toFixed(1)) + "s · ", 1),
             _cache2[27] || (_cache2[27] = createBaseVNode("span", { class: "ctv-mt-amber" }, "B", -1)),
             createTextVNode(" " + toDisplayString$1(Math.max(0, unref(duration2) - unref(selStart)).toFixed(1)) + "s ", 1)
-          ])) : (openBlock(), createElementBlock("span", _hoisted_15$K, [
+          ])) : (openBlock(), createElementBlock("span", _hoisted_15$L, [
             createTextVNode(toDisplayString$1(unref(formatTime)(unref(selStart))) + " – " + toDisplayString$1(unref(formatTime)(unref(selEnd))) + " ", 1),
-            createBaseVNode("span", _hoisted_16$F, "(" + toDisplayString$1(unref(selDuration).toFixed(1)) + "s)", 1)
+            createBaseVNode("span", _hoisted_16$G, "(" + toDisplayString$1(unref(selDuration).toFixed(1)) + "s)", 1)
           ]))
         ]),
         createBaseVNode("div", {
@@ -148212,7 +148221,7 @@ const _sfc_main$3Z = /* @__PURE__ */ defineComponent({
               disabled: unref(duration2) <= 0,
               value: unref(selStart).toFixed(2),
               onChange: _cache2[16] || (_cache2[16] = (e) => onFieldChange("start", e.target.value))
-            }, null, 40, _hoisted_22$j)
+            }, null, 40, _hoisted_22$k)
           ]),
           !isSplit.value ? (openBlock(), createElementBlock("label", _hoisted_23$i, [
             createBaseVNode("span", null, toDisplayString$1(_ctx.$t("videoTrim.end")), 1),
@@ -148440,8 +148449,8 @@ const _hoisted_11$1c = { class: "ctv:flex ctv:flex-col ctv:gap-1" };
 const _hoisted_12$12 = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:text-[11px]" };
 const _hoisted_13$X = { class: "ctv:min-w-9 ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_14$Q = ["value"];
-const _hoisted_15$J = ["title"];
-const _hoisted_16$E = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-[11px]" };
+const _hoisted_15$K = ["title"];
+const _hoisted_16$F = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-[11px]" };
 const _hoisted_17$B = { class: "ctv:w-3 ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_18$y = ["min", "disabled", "value", "onChange"];
 const _sfc_main$3X = /* @__PURE__ */ defineComponent({
@@ -148668,9 +148677,9 @@ const _sfc_main$3X = /* @__PURE__ */ defineComponent({
               createBaseVNode("i", {
                 class: normalizeClass(["pi", unref(isLockEnabled) ? "pi-lock" : "pi-lock-open"])
               }, null, 2)
-            ], 10, _hoisted_15$J)
+            ], 10, _hoisted_15$K)
           ]),
-          createBaseVNode("div", _hoisted_16$E, [
+          createBaseVNode("div", _hoisted_16$F, [
             (openBlock(), createElementBlock(Fragment$1, null, renderList(BOUND_FIELDS, (b) => {
               return createBaseVNode("label", {
                 key: b.label,
@@ -150841,11 +150850,11 @@ const _hoisted_14$P = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_15$I = {
+const _hoisted_15$J = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_16$D = {
+const _hoisted_16$E = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -150970,7 +150979,7 @@ const _sfc_main$3N = /* @__PURE__ */ defineComponent({
             ])
           ], 32),
           createBaseVNode("div", _hoisted_12$$, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_13$W, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_14$P, toDisplayString$1(_ctx.$t("videoVolume.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_15$I, toDisplayString$1(_ctx.$t("videoVolume.done")), 1)) : volume.value > 1 ? (openBlock(), createElementBlock("span", _hoisted_16$D, toDisplayString$1(_ctx.$t("videoVolume.previewCapNote")), 1)) : (openBlock(), createElementBlock("span", _hoisted_17$A, toDisplayString$1(_ctx.$t("videoVolume.adjustThenRun")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_13$W, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_14$P, toDisplayString$1(_ctx.$t("videoVolume.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_15$J, toDisplayString$1(_ctx.$t("videoVolume.done")), 1)) : volume.value > 1 ? (openBlock(), createElementBlock("span", _hoisted_16$E, toDisplayString$1(_ctx.$t("videoVolume.previewCapNote")), 1)) : (openBlock(), createElementBlock("span", _hoisted_17$A, toDisplayString$1(_ctx.$t("videoVolume.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -151218,14 +151227,14 @@ const _hoisted_11$17 = { class: "ctv-mt-time ctv-mt-accent" };
 const _hoisted_12$Z = ["title"];
 const _hoisted_13$U = { class: "ctv-mt-film" };
 const _hoisted_14$N = ["src"];
-const _hoisted_15$H = ["title", "onClick"];
-const _hoisted_16$C = { class: "ctv-mt-fields" };
+const _hoisted_15$I = ["title", "onClick"];
+const _hoisted_16$D = { class: "ctv-mt-fields" };
 const _hoisted_17$z = ["disabled"];
 const _hoisted_18$x = { class: "ctv-mt-field ctv-mt-field--count" };
 const _hoisted_19$w = ["value"];
 const _hoisted_20$r = ["disabled"];
 const _hoisted_21$m = ["disabled"];
-const _hoisted_22$i = { class: "ctv-mt-status" };
+const _hoisted_22$j = { class: "ctv-mt-status" };
 const _hoisted_23$h = { key: 0 };
 const _hoisted_24$g = { key: 1 };
 const _hoisted_25$e = {
@@ -151380,11 +151389,11 @@ const _sfc_main$3L = /* @__PURE__ */ defineComponent({
                   onPointerdown: _cache2[2] || (_cache2[2] = withModifiers(() => {
                   }, ["stop"])),
                   onClick: withModifiers(($event) => unref(removeMark2)(i), ["stop"])
-                }, toDisplayString$1(i + 1), 45, _hoisted_15$H);
+                }, toDisplayString$1(i + 1), 45, _hoisted_15$I);
               }), 128))
             ], 64)) : createCommentVNode("", true)
           ], 42, _hoisted_12$Z),
-          createBaseVNode("div", _hoisted_16$C, [
+          createBaseVNode("div", _hoisted_16$D, [
             createBaseVNode("button", {
               type: "button",
               class: "ctv-mt-btn ctv-mt-btn--grow",
@@ -151431,7 +151440,7 @@ const _sfc_main$3L = /* @__PURE__ */ defineComponent({
               createBaseVNode("span", null, toDisplayString$1(_ctx.$t("videoFrames.clear")), 1)
             ], 8, _hoisted_21$m)
           ]),
-          createBaseVNode("div", _hoisted_22$i, [
+          createBaseVNode("div", _hoisted_22$j, [
             !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_23$h, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_24$g, toDisplayString$1(_ctx.$t("videoFrames.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_25$e, toDisplayString$1(_ctx.$t("videoFrames.done")), 1)) : unref(marks).length === 0 ? (openBlock(), createElementBlock("span", _hoisted_26$d, toDisplayString$1(_ctx.$t("videoFrames.addFirst")), 1)) : (openBlock(), createElementBlock("span", _hoisted_27$d, toDisplayString$1(_ctx.$t("videoFrames.readyToRun", { n: unref(marks).length })), 1))
           ])
         ], 32),
@@ -151541,7 +151550,7 @@ const _hoisted_14$M = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_15$G = {
+const _hoisted_15$H = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -151651,7 +151660,7 @@ const _sfc_main$3K = /* @__PURE__ */ defineComponent({
             unref(srcW) > 0 ? (openBlock(), createElementBlock("div", _hoisted_10$1e, toDisplayString$1(unref(srcW)) + "×" + toDisplayString$1(unref(srcH)) + " → " + toDisplayString$1(unref(targetLabel)), 1)) : createCommentVNode("", true)
           ], 32),
           createBaseVNode("div", _hoisted_11$16, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_12$Y, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_13$T, toDisplayString$1(_ctx.$t("videoResize.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_14$M, toDisplayString$1(_ctx.$t("videoResize.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_15$G, toDisplayString$1(_ctx.$t("videoResize.adjustThenRun")), 1))
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_12$Y, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_13$T, toDisplayString$1(_ctx.$t("videoResize.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_14$M, toDisplayString$1(_ctx.$t("videoResize.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_15$H, toDisplayString$1(_ctx.$t("videoResize.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -152781,8 +152790,8 @@ const _hoisted_13$Q = {
   class: "ctv:flex ctv:flex-col ctv:gap-1"
 };
 const _hoisted_14$J = { class: "ctv:flex ctv:items-center ctv:gap-1" };
-const _hoisted_15$F = ["onClick"];
-const _hoisted_16$B = { class: "ctv:flex ctv:flex-col ctv:gap-1" };
+const _hoisted_15$G = ["onClick"];
+const _hoisted_16$C = { class: "ctv:flex ctv:flex-col ctv:gap-1" };
 const _hoisted_17$y = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wider ctv:text-muted-foreground ctv:truncate" };
 const _sfc_main$3F = /* @__PURE__ */ defineComponent({
   __name: "ColorGradeStageCard",
@@ -152893,7 +152902,7 @@ const _sfc_main$3F = /* @__PURE__ */ defineComponent({
                 class: normalizeClass(["ctv:flex-1 ctv:py-0.5 ctv:rounded ctv:text-2xs ctv:cursor-pointer ctv:border", cu.key === unref(activeCurveKey) ? "ctv:bg-secondary-background-hover ctv:border-border-subtle ctv:text-base-foreground" : "ctv:bg-secondary-background ctv:border-transparent ctv:text-muted-foreground ctv:hover:bg-secondary-background-hover"]),
                 style: normalizeStyle({ borderLeft: `3px solid ${cu.curveColor}` }),
                 onClick: ($event) => activeCurveKey.value = cu.key
-              }, toDisplayString$1(_ctx.$t(cu.labelKey)), 15, _hoisted_15$F);
+              }, toDisplayString$1(_ctx.$t(cu.labelKey)), 15, _hoisted_15$G);
             }), 128)),
             createBaseVNode("button", {
               type: "button",
@@ -152910,7 +152919,7 @@ const _sfc_main$3F = /* @__PURE__ */ defineComponent({
             onPointerup: unref(commitNow)
           }, null, 8, ["modelValue", "curve-color", "onPointerup"])) : createCommentVNode("", true)
         ])) : createCommentVNode("", true),
-        createBaseVNode("div", _hoisted_16$B, [
+        createBaseVNode("div", _hoisted_16$C, [
           (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(scalarUniforms), (u) => {
             return openBlock(), createElementBlock("div", {
               key: u.key,
@@ -155812,8 +155821,8 @@ const _hoisted_11$12 = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ct
 const _hoisted_12$U = { class: "ctv-pano-select-wrap" };
 const _hoisted_13$P = ["value"];
 const _hoisted_14$I = { class: "ctv:ml-auto ctv:text-2xs ctv:font-mono ctv:text-muted-foreground" };
-const _hoisted_15$E = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5" };
-const _hoisted_16$A = {
+const _hoisted_15$F = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5" };
+const _hoisted_16$B = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
@@ -155915,8 +155924,8 @@ const _sfc_main$3C = /* @__PURE__ */ defineComponent({
           ]),
           createBaseVNode("span", _hoisted_14$I, toDisplayString$1(unref(captureSize).w) + "×" + toDisplayString$1(unref(captureSize).h), 1)
         ]),
-        createBaseVNode("div", _hoisted_15$E, [
-          !unref(panoramaUrl) ? (openBlock(), createElementBlock("span", _hoisted_16$A, toDisplayString$1(_ctx.$t("panoramaView.connectPanorama")), 1)) : unref(capturing) ? (openBlock(), createElementBlock("span", _hoisted_17$x, toDisplayString$1(_ctx.$t("panoramaView.capturing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_18$w, toDisplayString$1(_ctx.$t("panoramaView.captured")), 1)) : (openBlock(), createElementBlock("span", _hoisted_19$v, toDisplayString$1(_ctx.$t("panoramaView.orbitToCapture")), 1))
+        createBaseVNode("div", _hoisted_15$F, [
+          !unref(panoramaUrl) ? (openBlock(), createElementBlock("span", _hoisted_16$B, toDisplayString$1(_ctx.$t("panoramaView.connectPanorama")), 1)) : unref(capturing) ? (openBlock(), createElementBlock("span", _hoisted_17$x, toDisplayString$1(_ctx.$t("panoramaView.capturing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_18$w, toDisplayString$1(_ctx.$t("panoramaView.captured")), 1)) : (openBlock(), createElementBlock("span", _hoisted_19$v, toDisplayString$1(_ctx.$t("panoramaView.orbitToCapture")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -156057,8 +156066,8 @@ const _hoisted_11$11 = ["value"];
 const _hoisted_12$T = { class: "ctv:flex ctv:items-center ctv:gap-1" };
 const _hoisted_13$O = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_14$H = { class: "ctv-pano-select-wrap" };
-const _hoisted_15$D = ["value"];
-const _hoisted_16$z = { class: "ctv:ml-auto ctv:text-2xs ctv:font-mono ctv:text-muted-foreground" };
+const _hoisted_15$E = ["value"];
+const _hoisted_16$A = { class: "ctv:ml-auto ctv:text-2xs ctv:font-mono ctv:text-muted-foreground" };
 const _hoisted_17$w = { class: "ctv:grid ctv:grid-cols-[80px_1fr_44px] ctv:items-center ctv:gap-1.5 ctv:py-1 ctv:px-2 ctv:rounded ctv:bg-secondary-background ctv:border ctv:border-border-subtle" };
 const _hoisted_18$v = { class: "ctv:text-xs ctv:text-muted-foreground" };
 const _hoisted_19$u = ["value", "disabled"];
@@ -156129,7 +156138,7 @@ const _sfc_main$3B = /* @__PURE__ */ defineComponent({
                   return openBlock(), createElementBlock("option", {
                     key: opt,
                     value: opt
-                  }, toDisplayString$1(opt), 9, _hoisted_15$D);
+                  }, toDisplayString$1(opt), 9, _hoisted_15$E);
                 }), 128))
               ], 512), [
                 [vModelSelect, resolution.value]
@@ -156137,7 +156146,7 @@ const _sfc_main$3B = /* @__PURE__ */ defineComponent({
               _cache2[4] || (_cache2[4] = createBaseVNode("i", { class: "pi pi-chevron-down ctv-pano-caret" }, null, -1))
             ])
           ]),
-          createBaseVNode("span", _hoisted_16$z, toDisplayString$1(unref(captureSize).w) + "×" + toDisplayString$1(unref(captureSize).h), 1)
+          createBaseVNode("span", _hoisted_16$A, toDisplayString$1(unref(captureSize).w) + "×" + toDisplayString$1(unref(captureSize).h), 1)
         ]),
         createBaseVNode("div", _hoisted_17$w, [
           createBaseVNode("span", _hoisted_18$v, toDisplayString$1(_ctx.$t("panoramaView.viewCount")), 1),
@@ -156446,11 +156455,11 @@ const _hoisted_13$N = {
   class: "ctv:absolute ctv:top-1 ctv:right-1 ctv:flex ctv:items-center ctv:justify-center ctv:size-4 ctv:rounded-full ctv:bg-primary-background ctv:text-base-foreground ctv:text-3xs ctv:font-bold ctv:shadow"
 };
 const _hoisted_14$G = { class: "ctv:shrink-0 ctv:flex ctv:items-center ctv:gap-2 ctv:text-2xs ctv:text-muted-foreground" };
-const _hoisted_15$C = {
+const _hoisted_15$D = {
   key: 0,
   class: "ctv:flex-1 ctv:truncate ctv:text-destructive-background"
 };
-const _hoisted_16$y = {
+const _hoisted_16$z = {
   key: 1,
   class: "ctv:flex-1 ctv:truncate ctv:text-success-background"
 };
@@ -156690,7 +156699,7 @@ const _sfc_main$3y = /* @__PURE__ */ defineComponent({
           }, null, 8, ["class", "type", "content"])
         ], 2)) : createCommentVNode("", true),
         createBaseVNode("div", _hoisted_14$G, [
-          unref(selectedAsset) && unref(selectedAsset).file_missing ? (openBlock(), createElementBlock("span", _hoisted_15$C, toDisplayString$1(_ctx.$t("assetLoader.fileMissing", { name: unref(selectedAsset).name || "—" })), 1)) : unref(selectedAsset) ? (openBlock(), createElementBlock("span", _hoisted_16$y, toDisplayString$1(_ctx.$t("assetLoader.selected", { name: unref(selectedAsset).name || "—" })), 1)) : (openBlock(), createElementBlock("span", _hoisted_17$v, toDisplayString$1(_ctx.$t("assetLoader.pickHint")), 1))
+          unref(selectedAsset) && unref(selectedAsset).file_missing ? (openBlock(), createElementBlock("span", _hoisted_15$D, toDisplayString$1(_ctx.$t("assetLoader.fileMissing", { name: unref(selectedAsset).name || "—" })), 1)) : unref(selectedAsset) ? (openBlock(), createElementBlock("span", _hoisted_16$z, toDisplayString$1(_ctx.$t("assetLoader.selected", { name: unref(selectedAsset).name || "—" })), 1)) : (openBlock(), createElementBlock("span", _hoisted_17$v, toDisplayString$1(_ctx.$t("assetLoader.pickHint")), 1))
         ]),
         createBaseVNode("div", {
           class: normalizeClass(unref(mediaType) === "model" ? "ctv:flex-1 ctv:min-h-0 ctv:flex ctv:flex-col" : "ctv:shrink-0")
@@ -159025,8 +159034,8 @@ const _hoisted_11$$ = {
 const _hoisted_12$R = ["title", "onClick"];
 const _hoisted_13$M = { class: "ctv:max-w-24 ctv:truncate" };
 const _hoisted_14$F = ["onClick"];
-const _hoisted_15$B = { class: "ctv:shrink-0" };
-const _hoisted_16$x = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
+const _hoisted_15$C = { class: "ctv:shrink-0" };
+const _hoisted_16$y = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_17$u = ["placeholder"];
 const _hoisted_18$u = ["disabled"];
 const _hoisted_19$t = { class: "comfytv-asset-scroll ctv:h-[300px] ctv:shrink-0 ctv:overflow-y-scroll" };
@@ -159038,7 +159047,7 @@ const _hoisted_21$l = {
   key: 1,
   class: "ctv:grid ctv:grid-cols-4 ctv:gap-1.5"
 };
-const _hoisted_22$h = ["title", "onClick"];
+const _hoisted_22$i = ["title", "onClick"];
 const _hoisted_23$g = { class: "ctv:relative ctv:w-full ctv:aspect-square ctv:bg-secondary-background-hover" };
 const _hoisted_24$f = {
   key: 0,
@@ -159338,7 +159347,7 @@ const _sfc_main$3x = /* @__PURE__ */ defineComponent({
             }), 128))
           ])) : createCommentVNode("", true)
         ], 32)) : createCommentVNode("", true),
-        createBaseVNode("div", _hoisted_15$B, [
+        createBaseVNode("div", _hoisted_15$C, [
           createVNode(StageCard, {
             state: __props.state,
             node: __props.node,
@@ -159364,7 +159373,7 @@ const _sfc_main$3x = /* @__PURE__ */ defineComponent({
               onClick: _cache2[6] || (_cache2[6] = withModifiers(() => {
               }, ["stop"]))
             }, [
-              createBaseVNode("div", _hoisted_16$x, [
+              createBaseVNode("div", _hoisted_16$y, [
                 withDirectives(createBaseVNode("input", {
                   ref_key: "searchEl",
                   ref: searchEl,
@@ -159416,7 +159425,7 @@ const _sfc_main$3x = /* @__PURE__ */ defineComponent({
                         createBaseVNode("i", { class: "pi pi-check" }, null, -1)
                       ])])) : createCommentVNode("", true),
                       createBaseVNode("span", _hoisted_25$d, toDisplayString$1(unref(baseName)(file)), 1)
-                    ], 10, _hoisted_22$h);
+                    ], 10, _hoisted_22$i);
                   }), 128))
                 ]))
               ]),
@@ -159756,8 +159765,8 @@ const _hoisted_11$_ = ["title"];
 const _hoisted_12$Q = ["onClick"];
 const _hoisted_13$L = ["min", "max", "step", "value", "onInput"];
 const _hoisted_14$E = ["min", "max", "step", "value", "onChange"];
-const _hoisted_15$A = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide ctv:shrink-0" };
-const _hoisted_16$w = {
+const _hoisted_15$B = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide ctv:shrink-0" };
+const _hoisted_16$x = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
@@ -159939,8 +159948,8 @@ const _sfc_main$3v = /* @__PURE__ */ defineComponent({
             ]);
           }), 128))
         ], 32),
-        createBaseVNode("div", _hoisted_15$A, [
-          !unref(sourceUrl) ? (openBlock(), createElementBlock("span", _hoisted_16$w, toDisplayString$1(_ctx.$t("lineArt.noInputModel")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_17$t, toDisplayString$1(_ctx.$t("lineArt.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_18$t, toDisplayString$1(_ctx.$t("lineArt.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_19$s, toDisplayString$1(_ctx.$t("lineArt.frameThenRun")), 1))
+        createBaseVNode("div", _hoisted_15$B, [
+          !unref(sourceUrl) ? (openBlock(), createElementBlock("span", _hoisted_16$x, toDisplayString$1(_ctx.$t("lineArt.noInputModel")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_17$t, toDisplayString$1(_ctx.$t("lineArt.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_18$t, toDisplayString$1(_ctx.$t("lineArt.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_19$s, toDisplayString$1(_ctx.$t("lineArt.frameThenRun")), 1))
         ]),
         createBaseVNode("div", _hoisted_20$o, [
           createVNode(StageCard, {
@@ -160239,14 +160248,14 @@ const _hoisted_14$D = {
   key: 0,
   class: "ctv:flex ctv:items-start ctv:gap-1.5"
 };
-const _hoisted_15$z = { class: "ctv:w-28 ctv:shrink-0 ctv:truncate ctv:text-2xs ctv:text-muted-foreground ctv:pt-0.5" };
-const _hoisted_16$v = { class: "ctv:flex ctv:flex-wrap ctv:gap-1" };
+const _hoisted_15$A = { class: "ctv:w-28 ctv:shrink-0 ctv:truncate ctv:text-2xs ctv:text-muted-foreground ctv:pt-0.5" };
+const _hoisted_16$w = { class: "ctv:flex ctv:flex-wrap ctv:gap-1" };
 const _hoisted_17$s = ["onClick"];
 const _hoisted_18$s = ["title"];
 const _hoisted_19$r = ["onClick"];
 const _hoisted_20$n = ["onClick"];
 const _hoisted_21$k = ["min", "max", "step", "value", "onInput"];
-const _hoisted_22$g = ["min", "max", "step", "value", "onChange"];
+const _hoisted_22$h = ["min", "max", "step", "value", "onChange"];
 const _hoisted_23$f = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide ctv:shrink-0" };
 const _hoisted_24$e = {
   key: 0,
@@ -160416,8 +160425,8 @@ const _sfc_main$3u = /* @__PURE__ */ defineComponent({
             }, ["stop"]))
           }, [
             unref(isMeshOp) ? (openBlock(), createElementBlock("div", _hoisted_14$D, [
-              createBaseVNode("span", _hoisted_15$z, toDisplayString$1(_ctx.$t("meshOps.operation")), 1),
-              createBaseVNode("div", _hoisted_16$v, [
+              createBaseVNode("span", _hoisted_15$A, toDisplayString$1(_ctx.$t("meshOps.operation")), 1),
+              createBaseVNode("div", _hoisted_16$w, [
                 (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(MESH_OPERATIONS), (op) => {
                   return openBlock(), createElementBlock("button", {
                     key: op,
@@ -160467,7 +160476,7 @@ const _sfc_main$3u = /* @__PURE__ */ defineComponent({
                     step: c2.step,
                     value: Number(unref(values)[c2.widget]),
                     onChange: ($event) => unref(setValue)(c2, $event.target.value)
-                  }, null, 40, _hoisted_22$g)
+                  }, null, 40, _hoisted_22$h)
                 ], 64))
               ]);
             }), 128))
@@ -161046,14 +161055,14 @@ const _hoisted_11$Y = ["title"];
 const _hoisted_12$O = ["title"];
 const _hoisted_13$J = { class: "ctv:absolute ctv:bottom-1 ctv:right-1 ctv:z-10 ctv:flex ctv:gap-1" };
 const _hoisted_14$C = ["onClick"];
-const _hoisted_15$y = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
-const _hoisted_16$u = { class: "ctv:w-28 ctv:shrink-0 ctv:truncate ctv:text-2xs ctv:text-muted-foreground" };
+const _hoisted_15$z = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
+const _hoisted_16$v = { class: "ctv:w-28 ctv:shrink-0 ctv:truncate ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_17$r = ["onClick"];
 const _hoisted_18$r = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_19$q = { class: "ctv:w-28 ctv:shrink-0 ctv:truncate ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_20$m = ["value"];
 const _hoisted_21$j = ["value"];
-const _hoisted_22$f = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide ctv:shrink-0" };
+const _hoisted_22$g = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide ctv:shrink-0" };
 const _hoisted_23$e = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -161482,8 +161491,8 @@ const _sfc_main$3r = /* @__PURE__ */ defineComponent({
           onMousedown: _cache2[5] || (_cache2[5] = withModifiers(() => {
           }, ["stop"]))
         }, [
-          createBaseVNode("div", _hoisted_15$y, [
-            createBaseVNode("span", _hoisted_16$u, toDisplayString$1(_ctx.$t("meshOps.booleanOp")), 1),
+          createBaseVNode("div", _hoisted_15$z, [
+            createBaseVNode("span", _hoisted_16$v, toDisplayString$1(_ctx.$t("meshOps.booleanOp")), 1),
             (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(BOOLEAN_OPERATIONS), (opt) => {
               return openBlock(), createElementBlock("button", {
                 key: opt,
@@ -161515,7 +161524,7 @@ const _sfc_main$3r = /* @__PURE__ */ defineComponent({
             }, null, 40, _hoisted_21$j)
           ])
         ], 32),
-        createBaseVNode("div", _hoisted_22$f, [
+        createBaseVNode("div", _hoisted_22$g, [
           !unref(modelAUrl) || !unref(modelBUrl) ? (openBlock(), createElementBlock("span", _hoisted_23$e, toDisplayString$1(_ctx.$t("meshOps.needTwoModels")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_24$d, toDisplayString$1(_ctx.$t("meshOps.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_25$b, toDisplayString$1(_ctx.$t("meshOps.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_26$a, toDisplayString$1(_ctx.$t("meshOps.placeThenRun")), 1))
         ]),
         createBaseVNode("div", _hoisted_27$a, [
@@ -161867,8 +161876,8 @@ const _hoisted_11$X = {
 const _hoisted_12$N = { class: "ctv:flex ctv:gap-1 ctv:flex-wrap" };
 const _hoisted_13$I = ["onClick"];
 const _hoisted_14$B = { class: "ctv:flex ctv:gap-2" };
-const _hoisted_15$x = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
-const _hoisted_16$t = ["onClick"];
+const _hoisted_15$y = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_16$u = ["onClick"];
 const _hoisted_17$q = { class: "ctv:ml-auto ctv:min-w-6 ctv:text-center ctv:font-mono ctv:text-xs ctv:text-base-foreground" };
 const _hoisted_18$q = ["onClick"];
 const _hoisted_19$p = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:py-0.5 ctv:px-1.5 ctv:rounded ctv:cursor-pointer ctv:bg-secondary-background ctv:border ctv:border-border-subtle ctv:select-none" };
@@ -162006,12 +162015,12 @@ const _sfc_main$3q = /* @__PURE__ */ defineComponent({
               key: ctl.label,
               class: "ctv:flex-1 ctv:flex ctv:items-center ctv:gap-1.5 ctv:py-0.5 ctv:px-1.5 ctv:rounded ctv:bg-secondary-background ctv:border ctv:border-border-subtle"
             }, [
-              createBaseVNode("span", _hoisted_15$x, toDisplayString$1(ctl.label), 1),
+              createBaseVNode("span", _hoisted_15$y, toDisplayString$1(ctl.label), 1),
               createBaseVNode("button", {
                 type: "button",
                 class: "ctv:size-5 ctv:rounded-sm ctv:border ctv:border-border-subtle ctv:bg-secondary-background ctv:text-base-foreground ctv:text-[13px] ctv:leading-none ctv:cursor-pointer ctv:hover:bg-secondary-background-hover",
                 onClick: ($event) => ctl.dec()
-              }, "−", 8, _hoisted_16$t),
+              }, "−", 8, _hoisted_16$u),
               createBaseVNode("span", _hoisted_17$q, toDisplayString$1(ctl.value), 1),
               createBaseVNode("button", {
                 type: "button",
@@ -162371,8 +162380,8 @@ const _hoisted_11$W = { class: "ctv:ml-auto ctv:min-w-6 ctv:text-center ctv:font
 const _hoisted_12$M = ["onClick"];
 const _hoisted_13$H = { class: "ctv:flex ctv:gap-1 ctv:items-center" };
 const _hoisted_14$A = { class: "ctv:flex ctv:items-center ctv:gap-1.5 ctv:py-0.5 ctv:px-1.5 ctv:rounded ctv:cursor-pointer ctv:bg-secondary-background ctv:border ctv:border-border-subtle ctv:select-none" };
-const _hoisted_15$w = ["checked"];
-const _hoisted_16$s = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_15$x = ["checked"];
+const _hoisted_16$t = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_17$p = { class: "ctv:ml-auto ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_18$p = ["onClick"];
 const _hoisted_19$o = ["value"];
@@ -162457,8 +162466,8 @@ const _sfc_main$3o = /* @__PURE__ */ defineComponent({
               class: "ctv:cursor-pointer ctv:accent-[var(--primary-background)]",
               checked: unref(outerGap),
               onChange: _cache2[1] || (_cache2[1] = ($event) => outerGap.value = $event.target.checked)
-            }, null, 40, _hoisted_15$w),
-            createBaseVNode("span", _hoisted_16$s, toDisplayString$1(_ctx.$t("imageConcat.outerGap")), 1)
+            }, null, 40, _hoisted_15$x),
+            createBaseVNode("span", _hoisted_16$t, toDisplayString$1(_ctx.$t("imageConcat.outerGap")), 1)
           ]),
           createBaseVNode("span", _hoisted_17$p, toDisplayString$1(_ctx.$t("imageConcat.bg")), 1),
           (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(BG_CHOICES), (c2) => {
@@ -162794,8 +162803,8 @@ const _hoisted_11$V = { class: "ctv:relative ctv:h-11 ctv:m-1 ctv:rounded ctv:bg
 const _hoisted_12$L = ["onPointerdown"];
 const _hoisted_13$G = ["src"];
 const _hoisted_14$z = { class: "ctv:absolute ctv:bottom-px ctv:right-[14px] ctv:text-3xs ctv:py-0 ctv:px-0.5 ctv:rounded-sm ctv:bg-black/60 ctv:text-white ctv:pointer-events-none" };
-const _hoisted_15$v = ["onPointerdown"];
-const _hoisted_16$r = {
+const _hoisted_15$w = ["onPointerdown"];
+const _hoisted_16$s = {
   key: 0,
   class: "ctv:text-xs ctv:text-white/40 ctv:p-1"
 };
@@ -162810,7 +162819,7 @@ const _hoisted_20$k = {
   class: "ctv:flex ctv:flex-col ctv:gap-1"
 };
 const _hoisted_21$h = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
-const _hoisted_22$e = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_22$f = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_23$d = ["value", "placeholder"];
 const _hoisted_24$c = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_25$a = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
@@ -162924,10 +162933,10 @@ const _sfc_main$3n = /* @__PURE__ */ defineComponent({
                   createBaseVNode("div", {
                     class: "ctv:absolute ctv:top-0 ctv:right-0 ctv:w-2 ctv:h-full ctv:cursor-ew-resize ctv:bg-white/10 ctv:hover:bg-white/30",
                     onPointerdown: withModifiers(($event) => unref(onResizePointerDown)($event, seg), ["stop"])
-                  }, null, 40, _hoisted_15$v)
+                  }, null, 40, _hoisted_15$w)
                 ], 46, _hoisted_12$L);
               }), 128)),
-              unref(segments).length === 0 ? (openBlock(), createElementBlock("div", _hoisted_16$r, toDisplayString$1(_ctx.$t("timeline.clickKeyframe")), 1)) : createCommentVNode("", true)
+              unref(segments).length === 0 ? (openBlock(), createElementBlock("div", _hoisted_16$s, toDisplayString$1(_ctx.$t("timeline.clickKeyframe")), 1)) : createCommentVNode("", true)
             ]),
             createBaseVNode("div", _hoisted_17$o, [
               unref(audioSeg) ? (openBlock(), createElementBlock("div", {
@@ -162959,7 +162968,7 @@ const _sfc_main$3n = /* @__PURE__ */ defineComponent({
         ]),
         unref(selectedSeg) ? (openBlock(), createElementBlock("div", _hoisted_20$k, [
           createBaseVNode("div", _hoisted_21$h, [
-            createBaseVNode("span", _hoisted_22$e, toDisplayString$1(_ctx.$t("timeline.segmentPrompt")), 1),
+            createBaseVNode("span", _hoisted_22$f, toDisplayString$1(_ctx.$t("timeline.segmentPrompt")), 1),
             createBaseVNode("button", {
               type: "button",
               class: "ctv:ml-auto ctv:bg-transparent ctv:border-0 ctv:cursor-pointer ctv:text-[13px]",
@@ -164107,7 +164116,7 @@ const _hoisted_13$F = {
   class: "ctv:text-3xs ctv:text-white/50"
 };
 const _hoisted_14$y = ["onPointerdown"];
-const _hoisted_15$u = ["title"];
+const _hoisted_15$v = ["title"];
 const _sfc_main$3j = /* @__PURE__ */ defineComponent({
   __name: "DirectorTrack",
   props: {
@@ -164217,7 +164226,7 @@ const _sfc_main$3j = /* @__PURE__ */ defineComponent({
               (...args) => __props.onAddClip && __props.onAddClip(...args))
             }, [..._cache2[3] || (_cache2[3] = [
               createBaseVNode("i", { class: "pi pi-plus" }, null, -1)
-            ])], 12, _hoisted_15$u)
+            ])], 12, _hoisted_15$v)
           ]),
           __props.previewActive ? (openBlock(), createElementBlock("div", {
             key: 0,
@@ -164508,17 +164517,17 @@ const _hoisted_11$S = { class: "ctv:flex ctv:items-center ctv:gap-2" };
 const _hoisted_12$I = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_13$E = { class: "ctv:text-2xs ctv:font-mono ctv:text-muted-foreground" };
 const _hoisted_14$x = ["title"];
-const _hoisted_15$t = {
+const _hoisted_15$u = {
   key: 1,
   class: "ctv:flex ctv:flex-col ctv:gap-1.5 ctv:rounded-md ctv:border ctv:border-border-subtle ctv:p-1.5"
 };
-const _hoisted_16$q = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
+const _hoisted_16$r = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_17$n = { class: "ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer" };
 const _hoisted_18$n = ["checked"];
 const _hoisted_19$m = { class: "ctv:text-2xs ctv:text-muted-foreground" };
 const _hoisted_20$j = ["value"];
 const _hoisted_21$g = { value: "" };
-const _hoisted_22$d = ["value"];
+const _hoisted_22$e = ["value"];
 const _hoisted_23$c = ["disabled", "title"];
 const _hoisted_24$b = ["title"];
 const _hoisted_25$9 = ["title"];
@@ -164795,8 +164804,8 @@ const _sfc_main$3i = /* @__PURE__ */ defineComponent({
             }, null, 8, ["content", "empty-label"])
           ], 512)
         ])) : createCommentVNode("", true),
-        unref(selectedClip) ? (openBlock(), createElementBlock("div", _hoisted_15$t, [
-          createBaseVNode("div", _hoisted_16$q, [
+        unref(selectedClip) ? (openBlock(), createElementBlock("div", _hoisted_15$u, [
+          createBaseVNode("div", _hoisted_16$r, [
             createBaseVNode("label", _hoisted_17$n, [
               createBaseVNode("input", {
                 type: "checkbox",
@@ -164816,7 +164825,7 @@ const _sfc_main$3i = /* @__PURE__ */ defineComponent({
                 return openBlock(), createElementBlock("option", {
                   key: w,
                   value: w
-                }, toDisplayString$1(w), 9, _hoisted_22$d);
+                }, toDisplayString$1(w), 9, _hoisted_22$e);
               }), 128))
             ], 40, _hoisted_20$j),
             unref(statuses).get(unref(selectedClip).id) ? (openBlock(), createElementBlock("button", {
@@ -165525,8 +165534,8 @@ const _hoisted_11$Q = {
 const _hoisted_12$G = { class: "ctv:flex ctv:flex-col ctv:gap-px ctv:ml-auto" };
 const _hoisted_13$D = ["disabled", "onClick", "title"];
 const _hoisted_14$w = ["disabled", "onClick", "title"];
-const _hoisted_15$s = ["disabled", "title", "onClick"];
-const _hoisted_16$p = { key: 0 };
+const _hoisted_15$t = ["disabled", "title", "onClick"];
+const _hoisted_16$q = { key: 0 };
 const _hoisted_17$m = {
   key: 1,
   class: "pi pi-refresh"
@@ -165535,7 +165544,7 @@ const _hoisted_18$m = ["title", "onClick"];
 const _hoisted_19$l = ["value", "placeholder", "onInput"];
 const _hoisted_20$i = { class: "ctv:flex ctv:gap-1.5" };
 const _hoisted_21$f = { class: "ctv-hover-host ctv:relative ctv:shrink-0 ctv:w-24 ctv:h-[72px] ctv:rounded ctv:overflow-hidden ctv:bg-black ctv:border ctv:border-border-subtle" };
-const _hoisted_22$c = ["src", "alt"];
+const _hoisted_22$d = ["src", "alt"];
 const _hoisted_23$b = {
   key: 2,
   class: "ctv:size-full ctv:flex ctv:items-center ctv:justify-center ctv:text-3xs ctv:text-white/35 ctv:text-center ctv:px-1"
@@ -165667,8 +165676,8 @@ const _sfc_main$3g = /* @__PURE__ */ defineComponent({
                   title: _ctx.$t("storyboard.regenerate"),
                   onClick: ($event) => unref(regenerateShot)(shot2.id, idx + 1)
                 }, [
-                  unref(regeneratingId) === shot2.id ? (openBlock(), createElementBlock("span", _hoisted_16$p, "…")) : (openBlock(), createElementBlock("i", _hoisted_17$m))
-                ], 8, _hoisted_15$s),
+                  unref(regeneratingId) === shot2.id ? (openBlock(), createElementBlock("span", _hoisted_16$q, "…")) : (openBlock(), createElementBlock("i", _hoisted_17$m))
+                ], 8, _hoisted_15$t),
                 createBaseVNode("button", {
                   type: "button",
                   class: "ctv:bg-transparent ctv:border-0 ctv:cursor-pointer ctv:text-[13px]",
@@ -165693,7 +165702,7 @@ const _sfc_main$3g = /* @__PURE__ */ defineComponent({
                     alt: `shot ${idx + 1}`,
                     class: "ctv:size-full ctv:object-cover",
                     draggable: "false"
-                  }, null, 8, _hoisted_22$c)) : createCommentVNode("", true),
+                  }, null, 8, _hoisted_22$d)) : createCommentVNode("", true),
                   shot2.image_url ? (openBlock(), createBlock(_sfc_main$4H, {
                     key: 1,
                     class: "ctv:top-0.5 ctv:left-0.5",
@@ -166724,8 +166733,8 @@ const _hoisted_13$B = {
   class: "ctv:flex ctv:items-center ctv:gap-1.5"
 };
 const _hoisted_14$v = { class: "ctv:text-muted-foreground" };
-const _hoisted_15$r = ["value"];
-const _hoisted_16$o = {
+const _hoisted_15$s = ["value"];
+const _hoisted_16$p = {
   key: 0,
   class: "ctv:flex ctv:justify-end ctv:gap-1.5"
 };
@@ -166807,14 +166816,14 @@ const _sfc_main$3d = /* @__PURE__ */ defineComponent({
               value: __props.tint,
               class: "ctv:h-6 ctv:w-8 ctv:cursor-pointer ctv:rounded-md ctv:border-0 ctv:bg-transparent ctv:p-0",
               onInput: onTintInput
-            }, null, 40, _hoisted_15$r)) : createCommentVNode("", true)
+            }, null, 40, _hoisted_15$s)) : createCommentVNode("", true)
           ])) : createCommentVNode("", true)
         ]),
         createVNode(_sfc_main$3f, {
           transform: __props.character.transform,
           onUpdateTransform: _cache2[5] || (_cache2[5] = ($event) => emit2("updateTransform", $event))
         }, null, 8, ["transform"]),
-        __props.fittable || __props.pathable ? (openBlock(), createElementBlock("div", _hoisted_16$o, [
+        __props.fittable || __props.pathable ? (openBlock(), createElementBlock("div", _hoisted_16$p, [
           __props.pathable && !__props.hasPath ? (openBlock(), createElementBlock("button", {
             key: 0,
             type: "button",
@@ -166913,8 +166922,8 @@ const _hoisted_14$u = {
   key: 0,
   class: "ctv:flex ctv:h-7 ctv:shrink-0 ctv:items-center ctv:gap-0.5 ctv:rounded-lg ctv:bg-secondary-background ctv:p-0.5"
 };
-const _hoisted_15$q = ["aria-pressed", "onClick"];
-const _hoisted_16$n = {
+const _hoisted_15$r = ["aria-pressed", "onClick"];
+const _hoisted_16$o = {
   key: 1,
   class: "ctv:w-14 ctv:shrink-0 ctv:text-muted-foreground"
 };
@@ -166926,7 +166935,7 @@ const _hoisted_19$k = {
 };
 const _hoisted_20$h = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-1.5" };
 const _hoisted_21$e = { class: "ctv:text-muted-foreground" };
-const _hoisted_22$b = ["value"];
+const _hoisted_22$c = ["value"];
 const _hoisted_23$a = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-1.5" };
 const _hoisted_24$9 = { class: "ctv:text-muted-foreground" };
 const _hoisted_25$7 = ["value"];
@@ -167000,9 +167009,9 @@ const _sfc_main$3c = /* @__PURE__ */ defineComponent({
                 "aria-pressed": unref(activeVector) === field,
                 class: normalizeClass(segmentClass(unref(activeVector) === field)),
                 onClick: ($event) => activeVector.value = field
-              }, toDisplayString$1(_ctx.$t(`scene3d.${field}`)), 11, _hoisted_15$q);
+              }, toDisplayString$1(_ctx.$t(`scene3d.${field}`)), 11, _hoisted_15$r);
             }), 128))
-          ])) : (openBlock(), createElementBlock("span", _hoisted_16$n, toDisplayString$1(_ctx.$t("scene3d.position")), 1)),
+          ])) : (openBlock(), createElementBlock("span", _hoisted_16$o, toDisplayString$1(_ctx.$t("scene3d.position")), 1)),
           (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(LIGHT_AXES), (axis2) => {
             return openBlock(), createElementBlock("label", {
               key: axis2,
@@ -167030,7 +167039,7 @@ const _sfc_main$3c = /* @__PURE__ */ defineComponent({
               value: __props.light.innerConeAngle ?? 30,
               class: normalizeClass(fieldClass$1),
               onChange: _cache2[3] || (_cache2[3] = ($event) => unref(onNumber)("innerConeAngle", $event))
-            }, null, 40, _hoisted_22$b)
+            }, null, 40, _hoisted_22$c)
           ]),
           createBaseVNode("label", _hoisted_23$a, [
             createBaseVNode("span", _hoisted_24$9, toDisplayString$1(_ctx.$t("scene3d.outerCone")), 1),
@@ -167500,7 +167509,7 @@ const _hoisted_11$M = { class: "ctv:flex ctv:items-center ctv:gap-2" };
 const _hoisted_12$C = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-1.5" };
 const _hoisted_13$z = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
 const _hoisted_14$t = { class: "ctv:flex ctv:flex-1 ctv:items-center ctv:gap-1.5" };
-const _hoisted_15$p = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
+const _hoisted_15$q = { class: "ctv:shrink-0 ctv:text-muted-foreground" };
 const _sfc_main$3b = /* @__PURE__ */ defineComponent({
   __name: "Scene3DOutputPanel",
   props: {
@@ -167585,7 +167594,7 @@ const _sfc_main$3b = /* @__PURE__ */ defineComponent({
             }, null, 8, ["model-value"])
           ]),
           createBaseVNode("label", _hoisted_14$t, [
-            createBaseVNode("span", _hoisted_15$p, toDisplayString$1(_ctx.$t("scene3d.frameCount")), 1),
+            createBaseVNode("span", _hoisted_15$q, toDisplayString$1(_ctx.$t("scene3d.frameCount")), 1),
             createVNode(_sfc_main$4N, {
               class: "ctv:flex-1 ctv:min-w-0",
               "model-value": __props.frameCount,
@@ -170501,14 +170510,14 @@ const _hoisted_11$J = ["aria-label", "title"];
 const _hoisted_12$B = ["value"];
 const _hoisted_13$y = ["aria-label"];
 const _hoisted_14$s = ["value"];
-const _hoisted_15$o = { class: "ctv:flex-1" };
-const _hoisted_16$m = ["aria-label"];
+const _hoisted_15$p = { class: "ctv:flex-1" };
+const _hoisted_16$n = ["aria-label"];
 const _hoisted_17$j = ["title"];
 const _hoisted_18$j = { class: "ctv:flex-1" };
 const _hoisted_19$j = ["aria-label", "disabled"];
 const _hoisted_20$g = { class: "ctv:shrink-0 ctv:text-3xs ctv:opacity-70" };
 const _hoisted_21$d = { class: "ctv:flex-1" };
-const _hoisted_22$a = ["aria-label", "title"];
+const _hoisted_22$b = ["aria-label", "title"];
 const _hoisted_23$9 = ["aria-label"];
 const _hoisted_24$8 = { class: "ctv:shrink-0 ctv:text-3xs ctv:opacity-70" };
 const groupHeaderClass = "ctv:flex ctv:items-center ctv:gap-1 ctv:pt-1 ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground";
@@ -170753,14 +170762,14 @@ const _sfc_main$35 = /* @__PURE__ */ defineComponent({
         createBaseVNode("div", {
           class: normalizeClass(groupHeaderClass)
         }, [
-          createBaseVNode("span", _hoisted_15$o, toDisplayString$1(_ctx.$t("scene3d.addCamera")), 1),
+          createBaseVNode("span", _hoisted_15$p, toDisplayString$1(_ctx.$t("scene3d.addCamera")), 1),
           createBaseVNode("button", {
             type: "button",
             class: normalizeClass(addSelectClass$1),
             "aria-label": _ctx.$t("scene3d.addCamera"),
             onClick: _cache2[5] || (_cache2[5] = //@ts-ignore
             (...args) => unref(addCamera2) && unref(addCamera2)(...args))
-          }, "+", 8, _hoisted_16$m)
+          }, "+", 8, _hoisted_16$n)
         ]),
         (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(state2).cameras, (cameraEntry, index2) => {
           return openBlock(), createBlock(_sfc_main$36, {
@@ -170840,7 +170849,7 @@ const _sfc_main$35 = /* @__PURE__ */ defineComponent({
             (...args) => unref(autoFillShotPrompts) && unref(autoFillShotPrompts)(...args))
           }, [
             createVNode(unref(IconWand$1), { class: "ctv:size-3" })
-          ], 8, _hoisted_22$a)) : createCommentVNode("", true),
+          ], 8, _hoisted_22$b)) : createCommentVNode("", true),
           createBaseVNode("button", {
             type: "button",
             class: normalizeClass(addSelectClass$1),
@@ -185421,7 +185430,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-BnwrZ6vn.mjs");
+const spark = () => import("./spark.module-Df6Fst2S.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192068,7 +192077,7 @@ const _sfc_main$30 = /* @__PURE__ */ defineComponent({
 const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-JFskRezH.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-UOelaqTk.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -215838,8 +215847,8 @@ const _hoisted_11$G = { class: "ctv:whitespace-nowrap ctv:text-[10px] ctv:text-[
 const _hoisted_12$z = ["aria-pressed", "onClick"];
 const _hoisted_13$w = ["disabled"];
 const _hoisted_14$q = ["disabled"];
-const _hoisted_15$n = ["disabled", "title"];
-const _hoisted_16$l = ["disabled", "title"];
+const _hoisted_15$o = ["disabled", "title"];
+const _hoisted_16$m = ["disabled", "title"];
 const _hoisted_17$i = ["disabled", "title", "onClick"];
 const _hoisted_18$i = ["disabled", "title"];
 const _hoisted_19$i = ["disabled", "title"];
@@ -216095,7 +216104,7 @@ const _sfc_main$2P = /* @__PURE__ */ defineComponent({
           (...args) => unref(editor).undo && unref(editor).undo(...args))
         }, [
           createVNode(unref(IconUndo), { class: "ctv:size-4" })
-        ], 10, _hoisted_15$n),
+        ], 10, _hoisted_15$o),
         createBaseVNode("button", {
           type: "button",
           class: normalizeClass(unref(iconBtnClass)),
@@ -216105,7 +216114,7 @@ const _sfc_main$2P = /* @__PURE__ */ defineComponent({
           (...args) => unref(editor).redo && unref(editor).redo(...args))
         }, [
           createVNode(unref(IconRedo), { class: "ctv:size-4" })
-        ], 10, _hoisted_16$l),
+        ], 10, _hoisted_16$m),
         createBaseVNode("div", {
           class: normalizeClass(unref(dividerClass))
         }, null, 2),
@@ -217619,8 +217628,8 @@ const _hoisted_11$F = ["title"];
 const _hoisted_12$y = ["title"];
 const _hoisted_13$v = ["title"];
 const _hoisted_14$p = ["title"];
-const _hoisted_15$m = ["title"];
-const _hoisted_16$k = ["title"];
+const _hoisted_15$n = ["title"];
+const _hoisted_16$l = ["title"];
 const _hoisted_17$h = ["title"];
 const _hoisted_18$h = ["disabled", "title"];
 const _hoisted_19$h = ["title"];
@@ -217752,7 +217761,7 @@ const _sfc_main$2F = /* @__PURE__ */ defineComponent({
           onClick: _cache2[13] || (_cache2[13] = ($event) => unref(editor).textToPath(__props.active.id))
         }, [
           createVNode(unref(IconSpline), { class: "ctv:size-3.5" })
-        ], 10, _hoisted_15$m)) : createCommentVNode("", true),
+        ], 10, _hoisted_15$n)) : createCommentVNode("", true),
         __props.active.kind === "raster" ? (openBlock(), createElementBlock(Fragment$1, { key: 5 }, [
           createBaseVNode("button", {
             type: "button",
@@ -217761,7 +217770,7 @@ const _sfc_main$2F = /* @__PURE__ */ defineComponent({
             onClick: _cache2[14] || (_cache2[14] = ($event) => unref(editor).cropToContent(__props.active.id))
           }, [
             createVNode(unref(IconCrop), { class: "ctv:size-3.5" })
-          ], 10, _hoisted_16$k),
+          ], 10, _hoisted_16$l),
           createBaseVNode("button", {
             type: "button",
             class: normalizeClass(unref(miniBtnClass$1)),
@@ -218926,8 +218935,8 @@ const _hoisted_11$B = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_12$w = ["value"];
 const _hoisted_13$t = ["value"];
 const _hoisted_14$o = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
-const _hoisted_15$l = { class: "ctv:flex ctv:gap-0.5 ctv:rounded ctv:bg-secondary-background ctv:p-0.5" };
-const _hoisted_16$j = ["title", "onClick"];
+const _hoisted_15$m = { class: "ctv:flex ctv:gap-0.5 ctv:rounded ctv:bg-secondary-background ctv:p-0.5" };
+const _hoisted_16$k = ["title", "onClick"];
 const labelClass = "ctv:shrink-0 ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground";
 const numInputClass = "ctv-num-input ctv:w-14 ctv:min-w-0 ctv:rounded ctv:border ctv:border-border-subtle ctv:bg-secondary-background ctv:px-1 ctv:py-0.5 ctv:text-[11px] ctv:font-mono ctv:text-base-foreground";
 const miniBtnClass = "ctv:inline-flex ctv:size-5 ctv:items-center ctv:justify-center ctv:rounded ctv:border-0 ctv:bg-transparent ctv:p-0 ctv:text-muted-foreground ctv:cursor-pointer ctv:hover:bg-secondary-background ctv:hover:text-base-foreground";
@@ -219066,7 +219075,7 @@ const _sfc_main$2y = /* @__PURE__ */ defineComponent({
           createBaseVNode("span", {
             class: normalizeClass(labelClass)
           }, toDisplayString$1(_ctx.$t("pentrado.align")), 1),
-          createBaseVNode("div", _hoisted_15$l, [
+          createBaseVNode("div", _hoisted_15$m, [
             (openBlock(), createElementBlock(Fragment$1, null, renderList(ALIGNS, (a2) => {
               return createBaseVNode("button", {
                 key: a2.value,
@@ -219076,7 +219085,7 @@ const _sfc_main$2y = /* @__PURE__ */ defineComponent({
                 onClick: ($event) => unref(patch2)({ align: a2.value })
               }, [
                 (openBlock(), createBlock(resolveDynamicComponent(a2.icon), { class: "ctv:size-3.5" }))
-              ], 10, _hoisted_16$j);
+              ], 10, _hoisted_16$k);
             }), 64))
           ])
         ])
@@ -221011,14 +221020,14 @@ const _hoisted_11$A = ["title"];
 const _hoisted_12$v = ["title"];
 const _hoisted_13$s = ["onClick"];
 const _hoisted_14$n = ["title"];
-const _hoisted_15$k = { class: "ctv:text-2xs ctv:text-primary-foreground ctv:min-w-6 ctv:text-center" };
-const _hoisted_16$i = ["onClick"];
+const _hoisted_15$l = { class: "ctv:text-2xs ctv:text-primary-foreground ctv:min-w-6 ctv:text-center" };
+const _hoisted_16$j = ["onClick"];
 const _hoisted_17$g = ["onClick"];
 const _hoisted_18$g = ["title"];
 const _hoisted_19$g = ["value"];
 const _hoisted_20$e = ["title"];
 const _hoisted_21$c = ["onClick"];
-const _hoisted_22$9 = ["disabled", "onClick"];
+const _hoisted_22$a = ["disabled", "onClick"];
 const _hoisted_23$8 = ["title"];
 const _hoisted_24$7 = { class: "ctv:text-3xs ctv:text-muted-foreground ctv:px-1.5 ctv:pb-1" };
 const _hoisted_25$6 = ["onClick"];
@@ -221457,7 +221466,7 @@ const _sfc_main$2v = /* @__PURE__ */ defineComponent({
                 class: normalizeClass(unref(miniBtn)(false)),
                 onClick: _cache2[17] || (_cache2[17] = ($event) => bumpFontSize(-2))
               }, "A−", 2),
-              createBaseVNode("span", _hoisted_15$k, toDisplayString$1(Math.round(Number(elProp("font_size", 32)))), 1),
+              createBaseVNode("span", _hoisted_15$l, toDisplayString$1(Math.round(Number(elProp("font_size", 32)))), 1),
               createBaseVNode("button", {
                 class: normalizeClass(unref(miniBtn)(false)),
                 onClick: _cache2[18] || (_cache2[18] = ($event) => bumpFontSize(2))
@@ -221470,7 +221479,7 @@ const _sfc_main$2v = /* @__PURE__ */ defineComponent({
                   key: a2.v,
                   class: normalizeClass(unref(miniBtn)(elProp("align", "left") === a2.v)),
                   onClick: ($event) => unref(ps).setElementProp("align", a2.v)
-                }, toDisplayString$1(a2.l), 11, _hoisted_16$i);
+                }, toDisplayString$1(a2.l), 11, _hoisted_16$j);
               }), 128)),
               createBaseVNode("span", {
                 class: normalizeClass(unref(sepClass))
@@ -221532,7 +221541,7 @@ const _sfc_main$2v = /* @__PURE__ */ defineComponent({
                 class: normalizeClass(unref(miniBtn)(false) + (unref(ps).selectedIds.value.length < 3 && (d.op === "hgap" || d.op === "vgap") ? " ctv:opacity-40" : "")),
                 disabled: unref(ps).selectedIds.value.length < 3 && (d.op === "hgap" || d.op === "vgap"),
                 onClick: ($event) => onArrange(d.op)
-              }, toDisplayString$1(d.l), 11, _hoisted_22$9);
+              }, toDisplayString$1(d.l), 11, _hoisted_22$a);
             }), 128)),
             createBaseVNode("span", {
               class: normalizeClass(unref(sepClass))
@@ -221773,8 +221782,8 @@ const _hoisted_11$z = ["value", "rows", "onInput"];
 const _hoisted_12$u = { class: "ctv:flex ctv:flex-col ctv:gap-1 ctv:pt-1 ctv:border-t ctv:border-border-subtle" };
 const _hoisted_13$r = { class: "ctv:opacity-60" };
 const _hoisted_14$m = { class: "ctv-hover-host ctv:relative ctv:w-full ctv:aspect-video ctv:rounded ctv:overflow-hidden ctv:bg-black ctv:border ctv:border-border-subtle" };
-const _hoisted_15$j = ["src"];
-const _hoisted_16$h = {
+const _hoisted_15$k = ["src"];
+const _hoisted_16$i = {
   key: 1,
   class: "ctv:size-full ctv:flex ctv:items-center ctv:justify-center ctv:text-3xs ctv:text-white/30"
 };
@@ -221886,7 +221895,7 @@ const _sfc_main$2u = /* @__PURE__ */ defineComponent({
               src: board.value.refUrl,
               class: "ctv:size-full ctv:object-contain",
               draggable: "false"
-            }, null, 8, _hoisted_15$j)) : (openBlock(), createElementBlock("div", _hoisted_16$h, toDisplayString$1(_ctx.$t("storyboardEditor.noRef")), 1)),
+            }, null, 8, _hoisted_15$k)) : (openBlock(), createElementBlock("div", _hoisted_16$i, toDisplayString$1(_ctx.$t("storyboardEditor.noRef")), 1)),
             board.value.refUrl ? (openBlock(), createBlock(_sfc_main$4H, {
               key: 2,
               class: "ctv:top-1 ctv:right-1",
@@ -221944,14 +221953,14 @@ const _hoisted_11$y = { key: 0 };
 const _hoisted_12$t = ["disabled"];
 const _hoisted_13$q = { key: 0 };
 const _hoisted_14$l = ["disabled"];
-const _hoisted_15$i = { key: 0 };
-const _hoisted_16$g = ["disabled", "title"];
+const _hoisted_15$j = { key: 0 };
+const _hoisted_16$h = ["disabled", "title"];
 const _hoisted_17$e = { key: 0 };
 const _hoisted_18$e = ["disabled", "title"];
 const _hoisted_19$e = { key: 0 };
 const _hoisted_20$d = { class: "ctv:flex ctv:gap-1.5 ctv:overflow-x-auto ctv:pb-1" };
 const _hoisted_21$b = ["onClick", "onDragstart", "onDragover", "onDragleave", "onDrop"];
-const _hoisted_22$8 = { class: "ctv:aspect-video ctv:w-full" };
+const _hoisted_22$9 = { class: "ctv:aspect-video ctv:w-full" };
 const _hoisted_23$7 = ["src"];
 const _hoisted_24$6 = {
   key: 1,
@@ -222125,7 +222134,7 @@ const _sfc_main$2t = /* @__PURE__ */ defineComponent({
             disabled: __props.sb.exportingZip.value,
             onClick: _cache2[8] || (_cache2[8] = ($event) => _ctx.$emit("export-zip"))
           }, [
-            __props.sb.exportingZip.value ? (openBlock(), createElementBlock("span", _hoisted_15$i, "…")) : (openBlock(), createElementBlock(Fragment$1, { key: 1 }, [
+            __props.sb.exportingZip.value ? (openBlock(), createElementBlock("span", _hoisted_15$j, "…")) : (openBlock(), createElementBlock(Fragment$1, { key: 1 }, [
               createTextVNode("PNG")
             ], 64))
           ], 8, _hoisted_14$l),
@@ -222139,7 +222148,7 @@ const _sfc_main$2t = /* @__PURE__ */ defineComponent({
             __props.exportingPsd ? (openBlock(), createElementBlock("span", _hoisted_17$e, "…")) : (openBlock(), createElementBlock(Fragment$1, { key: 1 }, [
               createTextVNode("PSD")
             ], 64))
-          ], 8, _hoisted_16$g),
+          ], 8, _hoisted_16$h),
           createBaseVNode("button", {
             type: "button",
             class: normalizeClass(stripBtn),
@@ -222192,7 +222201,7 @@ const _sfc_main$2t = /* @__PURE__ */ defineComponent({
               onDrop: withModifiers(($event) => onDrop(idx), ["prevent"]),
               onDragend: onDragEnd
             }, [
-              createBaseVNode("div", _hoisted_22$8, [
+              createBaseVNode("div", _hoisted_22$9, [
                 unref(boardImageUrl)(board) ? (openBlock(), createElementBlock("img", {
                   key: 0,
                   src: unref(boardImageUrl)(board),
@@ -223361,14 +223370,14 @@ const _hoisted_11$x = ["title"];
 const _hoisted_12$s = { class: "ctv:flex ctv:min-h-0 ctv:flex-1 ctv:gap-1" };
 const _hoisted_13$p = { class: "ctv:relative ctv:min-w-0 ctv:flex-1" };
 const _hoisted_14$k = ["src"];
-const _hoisted_15$h = ["src"];
-const _hoisted_16$f = ["viewBox"];
+const _hoisted_15$i = ["src"];
+const _hoisted_16$g = ["viewBox"];
 const _hoisted_17$d = ["stroke-width"];
 const _hoisted_18$d = ["x1", "x2", "y2"];
 const _hoisted_19$d = ["y1", "x2", "y2"];
 const _hoisted_20$c = ["stroke-width"];
 const _hoisted_21$a = ["x1", "x2", "y2"];
-const _hoisted_22$7 = ["y1", "x2", "y2"];
+const _hoisted_22$8 = ["y1", "x2", "y2"];
 const _hoisted_23$6 = ["stroke-width"];
 const _hoisted_24$5 = ["x1", "x2", "y2"];
 const _hoisted_25$4 = ["y1", "x2", "y2"];
@@ -223692,7 +223701,7 @@ const _sfc_main$2s = /* @__PURE__ */ defineComponent({
                     class: "ctv:absolute ctv:top-0 ctv:left-0 ctv:size-full ctv:pointer-events-none ctv:mix-blend-multiply ctv:opacity-30",
                     style: { "filter": "grayscale(1) sepia(1) saturate(3) hue-rotate(90deg)" },
                     draggable: "false"
-                  }, null, 8, _hoisted_15$h)) : createCommentVNode("", true),
+                  }, null, 8, _hoisted_15$i)) : createCommentVNode("", true),
                   unref(sb).guideCenter.value || unref(sb).guideThirds.value || unref(sb).guideGrid.value ? (openBlock(), createElementBlock("svg", {
                     key: 2,
                     class: "ctv:absolute ctv:top-0 ctv:left-0 ctv:size-full ctv:pointer-events-none",
@@ -223746,7 +223755,7 @@ const _sfc_main$2s = /* @__PURE__ */ defineComponent({
                           y1: guideSize.value.height * i / 3,
                           x2: guideSize.value.width,
                           y2: guideSize.value.height * i / 3
-                        }, null, 8, _hoisted_22$7);
+                        }, null, 8, _hoisted_22$8);
                       }), 64))
                     ], 8, _hoisted_20$c)) : createCommentVNode("", true),
                     unref(sb).guideCenter.value ? (openBlock(), createElementBlock("g", {
@@ -223768,7 +223777,7 @@ const _sfc_main$2s = /* @__PURE__ */ defineComponent({
                         y2: guideSize.value.height / 2
                       }, null, 8, _hoisted_25$4)
                     ], 8, _hoisted_23$6)) : createCommentVNode("", true)
-                  ], 8, _hoisted_16$f)) : createCommentVNode("", true)
+                  ], 8, _hoisted_16$g)) : createCommentVNode("", true)
                 ]),
                 _: 1
               }, 8, ["editor"]),
@@ -225159,23 +225168,23 @@ const _sfc_main$2m = /* @__PURE__ */ defineComponent({
             createVNode(FxSlider$1, {
               modelValue: unref(blackpoint),
               "onUpdate:modelValue": _cache2[6] || (_cache2[6] = ($event) => /* @__PURE__ */ isRef(blackpoint) ? blackpoint.value = $event : null),
-              label: "Black point",
+              label: _ctx.$t("fx.blackpoint"),
               min: -0.5,
               max: 0.5,
               step: 5e-3,
               "reset-to": 0,
               gradient: unref(LUMA_STOPS$1)
-            }, null, 8, ["modelValue", "gradient"]),
+            }, null, 8, ["modelValue", "label", "gradient"]),
             createVNode(FxSlider$1, {
               modelValue: unref(whitepoint),
               "onUpdate:modelValue": _cache2[7] || (_cache2[7] = ($event) => /* @__PURE__ */ isRef(whitepoint) ? whitepoint.value = $event : null),
-              label: "White point",
+              label: _ctx.$t("fx.whitepoint"),
               min: 0.5,
               max: 2,
               step: 5e-3,
               "reset-to": 1,
               gradient: unref(LUMA_STOPS$1)
-            }, null, 8, ["modelValue", "gradient"]),
+            }, null, 8, ["modelValue", "label", "gradient"]),
             createBaseVNode("div", _hoisted_1$2V, [
               createVNode(_sfc_main$2n, {
                 modelValue: unref(shadows2),
@@ -227808,8 +227817,8 @@ const _hoisted_11$v = {
 const _hoisted_12$r = { class: "ctv:grid ctv:grid-cols-3 ctv:gap-1" };
 const _hoisted_13$o = ["title", "onClick"];
 const _hoisted_14$j = { class: "ctv:truncate" };
-const _hoisted_15$g = { class: "ctv:text-2xs ctv:text-muted-foreground" };
-const _hoisted_16$e = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_15$h = { class: "ctv:text-2xs ctv:text-muted-foreground" };
+const _hoisted_16$f = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
 const _hoisted_17$c = {
   key: 0,
   class: "ctv:text-muted-foreground"
@@ -228075,9 +228084,9 @@ const _sfc_main$2d = /* @__PURE__ */ defineComponent({
             unit: "s",
             "reset-to": 0
           }, null, 8, ["modelValue", "label", "max"]),
-          createBaseVNode("div", _hoisted_15$g, toDisplayString$1(_ctx.$t("fx.offsetAuto")), 1)
+          createBaseVNode("div", _hoisted_15$h, toDisplayString$1(_ctx.$t("fx.offsetAuto")), 1)
         ], 32),
-        createBaseVNode("div", _hoisted_16$e, [
+        createBaseVNode("div", _hoisted_16$f, [
           !srcA.value || !srcB.value ? (openBlock(), createElementBlock("span", _hoisted_17$c, toDisplayString$1(_ctx.$t("fx.needsTwoInputs")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_18$c, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_19$c, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_20$b, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
@@ -228118,7 +228127,7 @@ const _hoisted_14$i = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_15$f = {
+const _hoisted_15$g = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -228379,7 +228388,7 @@ const _sfc_main$2c = /* @__PURE__ */ defineComponent({
           ])
         ], 32),
         createBaseVNode("div", _hoisted_11$u, [
-          !srcA.value || !srcB.value ? (openBlock(), createElementBlock("span", _hoisted_12$q, toDisplayString$1(_ctx.$t("fx.needsTwoInputs")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_13$n, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_14$i, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_15$f, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          !srcA.value || !srcB.value ? (openBlock(), createElementBlock("span", _hoisted_12$q, toDisplayString$1(_ctx.$t("fx.needsTwoInputs")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_13$n, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_14$i, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_15$g, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
         ]),
         createVNode(StageCard, {
           state: __props.state,
@@ -232275,8 +232284,8 @@ const _hoisted_13$k = {
   class: "ctv-mt-empty ctv-mt-empty--error"
 };
 const _hoisted_14$g = { class: "ctv-mt-fields" };
-const _hoisted_15$e = { class: "ctv-mt-field" };
-const _hoisted_16$d = ["disabled", "value"];
+const _hoisted_15$f = { class: "ctv-mt-field" };
+const _hoisted_16$e = ["disabled", "value"];
 const _hoisted_17$b = {
   key: 0,
   class: "ctv-mt-field"
@@ -232487,7 +232496,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
           ], 64)) : createCommentVNode("", true)
         ], 42, _hoisted_10$r),
         createBaseVNode("div", _hoisted_14$g, [
-          createBaseVNode("label", _hoisted_15$e, [
+          createBaseVNode("label", _hoisted_15$f, [
             createBaseVNode("span", null, toDisplayString$1(isSplit.value ? _ctx.$t("audioSplit.splitPoint") : _ctx.$t("audioTrim.start")), 1),
             createBaseVNode("input", {
               type: "number",
@@ -232496,7 +232505,7 @@ const _sfc_main$1Q = /* @__PURE__ */ defineComponent({
               disabled: unref(duration2) <= 0,
               value: unref(selStart).toFixed(2),
               onChange: _cache2[14] || (_cache2[14] = (e) => onFieldChange("start", e.target.value))
-            }, null, 40, _hoisted_16$d)
+            }, null, 40, _hoisted_16$e)
           ]),
           !isSplit.value ? (openBlock(), createElementBlock("label", _hoisted_17$b, [
             createBaseVNode("span", null, toDisplayString$1(_ctx.$t("audioTrim.end")), 1),
@@ -234962,20 +234971,22 @@ const _hoisted_6$Z = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_7$G = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_8$x = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
 const _hoisted_9$s = { class: "ctv:text-2xs ctv:text-muted-foreground" };
-const _hoisted_10$n = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
-const _hoisted_11$k = {
+const _hoisted_10$n = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_11$k = { class: "ctv:text-3xs ctv:text-muted-foreground ctv:tracking-wide" };
+const _hoisted_12$j = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_13$i = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_12$j = {
+const _hoisted_14$e = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_13$i = {
+const _hoisted_15$e = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_14$e = {
+const _hoisted_16$d = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -234991,6 +235002,7 @@ const _sfc_main$1E = /* @__PURE__ */ defineComponent({
   },
   setup(__props) {
     const props = __props;
+    const { t: t2 } = useI18n();
     const { fontOptions } = useFontLibrary();
     const ANCHORS_TOP = [
       { value: "top-left", label: "↖", title: "top-left" },
@@ -235045,21 +235057,21 @@ const _sfc_main$1E = /* @__PURE__ */ defineComponent({
         strokeColor: strokeColor.value,
         anchor: anchor2.value
       }),
-      textAt: (t2, wrap2) => titleTextAt({
+      textAt: (t22, wrap2) => titleTextAt({
         text: text.value,
         tStart: tStart.value,
         tEnd: tEnd.value,
         fadeS: fadeS.value,
         typewriter: typewriter.value,
         typeStep: typeStep.value
-      }, t2, fps2.value, wrap2)
+      }, t22, fps2.value, wrap2)
     });
-    const TYPEWRITERS = [
-      { value: "off", label: "Off" },
-      { value: "char", label: "Chars" },
-      { value: "word", label: "Words" },
-      { value: "line", label: "Lines" }
-    ];
+    const TYPEWRITERS = computed(() => [
+      { value: "off", label: t2("fx.twOff") },
+      { value: "char", label: t2("fx.twChars") },
+      { value: "word", label: t2("fx.twWords") },
+      { value: "line", label: t2("fx.twLines") }
+    ]);
     return (_ctx, _cache2) => {
       return openBlock(), createBlock(_sfc_main$3T, { node: __props.node }, {
         player: withCtx(() => [
@@ -235183,27 +235195,27 @@ const _sfc_main$1E = /* @__PURE__ */ defineComponent({
               max: 10,
               step: 0.1
             }, null, 8, ["modelValue", "label"]),
-            _cache2[17] || (_cache2[17] = createBaseVNode("div", { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" }, "Typewriter", -1)),
+            createBaseVNode("div", _hoisted_10$n, toDisplayString$1(_ctx.$t("fx.typewriter")), 1),
             createVNode(_sfc_main$2l, {
               modelValue: unref(typewriter),
               "onUpdate:modelValue": _cache2[12] || (_cache2[12] = ($event) => /* @__PURE__ */ isRef(typewriter) ? typewriter.value = $event : null),
-              options: TYPEWRITERS
-            }, null, 8, ["modelValue"]),
+              options: TYPEWRITERS.value
+            }, null, 8, ["modelValue", "options"]),
             unref(typewriter) !== "off" ? (openBlock(), createBlock(FxSlider$1, {
               key: 0,
               modelValue: unref(typeStep),
               "onUpdate:modelValue": _cache2[13] || (_cache2[13] = ($event) => /* @__PURE__ */ isRef(typeStep) ? typeStep.value = $event : null),
-              label: "Step",
+              label: _ctx.$t("fx.typeStep"),
               min: 0.02,
               max: 2,
               step: 0.01,
               "reset-to": 0.1,
               unit: "s"
-            }, null, 8, ["modelValue"])) : createCommentVNode("", true),
-            _cache2[18] || (_cache2[18] = createBaseVNode("div", { class: "ctv:text-3xs ctv:text-muted-foreground ctv:tracking-wide" }, " Tokens: #timecode# #shorttimecode# #frame# ", -1))
+            }, null, 8, ["modelValue", "label"])) : createCommentVNode("", true),
+            createBaseVNode("div", _hoisted_11$k, toDisplayString$1(_ctx.$t("fx.timeTokens")) + ": #timecode# #shorttimecode# #frame# ", 1)
           ], 32),
-          createBaseVNode("div", _hoisted_10$n, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_11$k, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_12$j, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_13$i, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_14$e, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          createBaseVNode("div", _hoisted_12$j, [
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_13$i, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_14$e, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_15$e, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_16$d, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -235287,30 +235299,31 @@ const _hoisted_3$1w = ["value", "onChange"];
 const _hoisted_4$1b = ["onClick"];
 const _hoisted_5$15 = { class: "ctv:text-2xs ctv:text-muted-foreground ctv:tracking-wide" };
 const _hoisted_6$Y = { class: "ctv:flex ctv:flex-col ctv:gap-1" };
-const _hoisted_7$F = ["placeholder"];
-const _hoisted_8$w = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
-const _hoisted_9$r = { class: "ctv:flex ctv:items-center ctv:gap-3 ctv:text-[11px]" };
-const _hoisted_10$m = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
-const _hoisted_11$j = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
-const _hoisted_12$i = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
-const _hoisted_13$h = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
-const _hoisted_14$d = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
-const _hoisted_15$d = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_7$F = { class: "ctv:text-2xs ctv:text-muted-foreground ctv:tracking-wide ctv:cursor-pointer" };
+const _hoisted_8$w = ["placeholder"];
+const _hoisted_9$r = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_10$m = { class: "ctv:flex ctv:items-center ctv:gap-3 ctv:text-[11px]" };
+const _hoisted_11$j = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
+const _hoisted_12$i = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_13$h = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
+const _hoisted_14$d = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_15$d = { class: "ctv:flex ctv:items-center ctv:gap-1.5" };
 const _hoisted_16$c = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
-const _hoisted_17$a = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
-const _hoisted_18$a = {
+const _hoisted_17$a = { class: "ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_18$a = { class: "ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide" };
+const _hoisted_19$a = {
   key: 0,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_19$a = {
+const _hoisted_20$a = {
   key: 1,
   class: "ctv:text-muted-foreground"
 };
-const _hoisted_20$a = {
+const _hoisted_21$9 = {
   key: 2,
   class: "ctv:text-success-background"
 };
-const _hoisted_21$9 = {
+const _hoisted_22$7 = {
   key: 3,
   class: "ctv:text-muted-foreground"
 };
@@ -235326,11 +235339,12 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
   },
   setup(__props) {
     const props = __props;
+    const { t: t2 } = useI18n();
     const { fontOptions } = useFontLibrary();
-    const ANCHORS = [
-      { value: "bottom", label: "Bottom" },
-      { value: "top", label: "Top" }
-    ];
+    const ANCHORS = computed(() => [
+      { value: "bottom", label: t2("fx.anchorBottom") },
+      { value: "top", label: t2("fx.anchorTop") }
+    ]);
     const sourceVideoUrl = computed(() => pickSourceImageUrl(props.state.inputs, "video"));
     const subs2 = useStrWidget(props.node, "subs", "");
     const font2 = useStrWidget(props.node, "font", "Inter-Regular");
@@ -235362,7 +235376,7 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
         boxOpacity: boxOpacity.value,
         margin: margin.value
       }),
-      textAt: (t2, wrap2) => cueTextAt(cues.value, t2, wrap2)
+      textAt: (t22, wrap2) => cueTextAt(cues.value, t22, wrap2)
     });
     return (_ctx, _cache2) => {
       return openBlock(), createBlock(_sfc_main$3T, { node: __props.node }, {
@@ -235439,20 +235453,20 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
               class: "ctv:py-0.5 ctv:text-2xs ctv:rounded ctv:cursor-pointer ctv:border ctv:bg-secondary-background ctv:border-border-subtle ctv:text-base-foreground ctv:hover:border-primary-background",
               onClick: _cache2[1] || (_cache2[1] = //@ts-ignore
               (...args) => unref(addCue) && unref(addCue)(...args))
-            }, "+ Add cue"),
+            }, toDisplayString$1(_ctx.$t("fx.addCue")), 1),
             createBaseVNode("div", _hoisted_5$15, toDisplayString$1(unref(cues).length) + " " + toDisplayString$1(_ctx.$t("fx.cues")), 1),
             createBaseVNode("details", _hoisted_6$Y, [
-              _cache2[16] || (_cache2[16] = createBaseVNode("summary", { class: "ctv:text-2xs ctv:text-muted-foreground ctv:tracking-wide ctv:cursor-pointer" }, "SRT source", -1)),
+              createBaseVNode("summary", _hoisted_7$F, toDisplayString$1(_ctx.$t("fx.srtSource")), 1),
               withDirectives(createBaseVNode("textarea", {
                 "onUpdate:modelValue": _cache2[2] || (_cache2[2] = ($event) => /* @__PURE__ */ isRef(subs2) ? subs2.value = $event : null),
                 rows: "6",
                 placeholder: _ctx.$t("fx.subsPlaceholder"),
                 class: "ctv:w-full ctv:p-1 ctv:text-[11px] ctv:rounded ctv:bg-secondary-background ctv:border ctv:border-border-subtle ctv:text-base-foreground ctv:resize-none ctv:font-mono"
-              }, null, 8, _hoisted_7$F), [
+              }, null, 8, _hoisted_8$w), [
                 [vModelText, unref(subs2)]
               ])
             ]),
-            createBaseVNode("div", _hoisted_8$w, toDisplayString$1(_ctx.$t("fx.fontLbl")), 1),
+            createBaseVNode("div", _hoisted_9$r, toDisplayString$1(_ctx.$t("fx.fontLbl")), 1),
             createVNode(_sfc_main$2l, {
               modelValue: unref(font2),
               "onUpdate:modelValue": _cache2[3] || (_cache2[3] = ($event) => /* @__PURE__ */ isRef(font2) ? font2.value = $event : null),
@@ -235467,9 +235481,9 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
               step: 1,
               decimals: 0
             }, null, 8, ["modelValue", "label"]),
-            createBaseVNode("div", _hoisted_9$r, [
-              createBaseVNode("label", _hoisted_10$m, [
-                createBaseVNode("span", _hoisted_11$j, toDisplayString$1(_ctx.$t("fx.colorLbl")), 1),
+            createBaseVNode("div", _hoisted_10$m, [
+              createBaseVNode("label", _hoisted_11$j, [
+                createBaseVNode("span", _hoisted_12$i, toDisplayString$1(_ctx.$t("fx.colorLbl")), 1),
                 withDirectives(createBaseVNode("input", {
                   "onUpdate:modelValue": _cache2[5] || (_cache2[5] = ($event) => /* @__PURE__ */ isRef(color) ? color.value = $event : null),
                   type: "color",
@@ -235478,8 +235492,8 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
                   [vModelText, unref(color)]
                 ])
               ]),
-              createBaseVNode("label", _hoisted_12$i, [
-                createBaseVNode("span", _hoisted_13$h, toDisplayString$1(_ctx.$t("fx.strokeLbl")), 1),
+              createBaseVNode("label", _hoisted_13$h, [
+                createBaseVNode("span", _hoisted_14$d, toDisplayString$1(_ctx.$t("fx.strokeLbl")), 1),
                 withDirectives(createBaseVNode("input", {
                   "onUpdate:modelValue": _cache2[6] || (_cache2[6] = ($event) => /* @__PURE__ */ isRef(strokeColor) ? strokeColor.value = $event : null),
                   type: "color",
@@ -235488,8 +235502,8 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
                   [vModelText, unref(strokeColor)]
                 ])
               ]),
-              createBaseVNode("label", _hoisted_14$d, [
-                createBaseVNode("span", _hoisted_15$d, toDisplayString$1(_ctx.$t("fx.boxLbl")), 1),
+              createBaseVNode("label", _hoisted_15$d, [
+                createBaseVNode("span", _hoisted_16$c, toDisplayString$1(_ctx.$t("fx.boxLbl")), 1),
                 withDirectives(createBaseVNode("input", {
                   "onUpdate:modelValue": _cache2[7] || (_cache2[7] = ($event) => /* @__PURE__ */ isRef(boxColor) ? boxColor.value = $event : null),
                   type: "color",
@@ -235517,12 +235531,12 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
               step: 0.01,
               "reset-to": 0
             }, null, 8, ["modelValue", "label"]),
-            createBaseVNode("div", _hoisted_16$c, toDisplayString$1(_ctx.$t("fx.anchor")), 1),
+            createBaseVNode("div", _hoisted_17$a, toDisplayString$1(_ctx.$t("fx.anchor")), 1),
             createVNode(_sfc_main$2l, {
               modelValue: unref(anchor2),
               "onUpdate:modelValue": _cache2[10] || (_cache2[10] = ($event) => /* @__PURE__ */ isRef(anchor2) ? anchor2.value = $event : null),
-              options: ANCHORS
-            }, null, 8, ["modelValue"]),
+              options: ANCHORS.value
+            }, null, 8, ["modelValue", "options"]),
             createVNode(FxSlider$1, {
               modelValue: unref(margin),
               "onUpdate:modelValue": _cache2[11] || (_cache2[11] = ($event) => /* @__PURE__ */ isRef(margin) ? margin.value = $event : null),
@@ -235533,8 +235547,8 @@ const _sfc_main$1D = /* @__PURE__ */ defineComponent({
               "reset-to": 0.05
             }, null, 8, ["modelValue", "label"])
           ], 32),
-          createBaseVNode("div", _hoisted_17$a, [
-            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_18$a, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_19$a, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_20$a, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_21$9, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
+          createBaseVNode("div", _hoisted_18$a, [
+            !sourceVideoUrl.value ? (openBlock(), createElementBlock("span", _hoisted_19$a, toDisplayString$1(_ctx.$t("videoTrim.noInputVideo")), 1)) : __props.state.running ? (openBlock(), createElementBlock("span", _hoisted_20$a, toDisplayString$1(_ctx.$t("fx.processing")), 1)) : __props.state.output ? (openBlock(), createElementBlock("span", _hoisted_21$9, toDisplayString$1(_ctx.$t("fx.done")), 1)) : (openBlock(), createElementBlock("span", _hoisted_22$7, toDisplayString$1(_ctx.$t("fx.adjustThenRun")), 1))
           ]),
           createVNode(StageCard, {
             state: __props.state,
@@ -254109,9 +254123,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-0nWrfZsq.mjs")).applyDirector(cmd);
+      return (await import("./host-BQ9Aof1b.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-DUSvj34s.mjs")).directorCode(cmd);
+      return (await import("./plugin-aQOCeJh7.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -257319,6 +257333,7 @@ body[data-v2-slot-hover] .p-tooltip { display: none !important; }
   z-index: 40;
 }
 .lg-node[data-v2-shell][data-v2-selected] .v2-toolbar { display: flex; }
+.lg-node[data-v2-shell][data-v2-selected] > div:has(> [data-part="node-frame"]) { clip-path: none; }
 .v2-toolbar:empty { display: none !important; }
 .v2-toolbar__btn {
   display: flex;
@@ -262285,6 +262300,7 @@ const DIRECTOR_CSS = `
   overflow: hidden;
   background: #262626;
 }
+.v2-director-body > .d3-node { position: absolute; inset: 0; height: auto; }
 `;
 const ICON_DIRECTOR = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10.5V3.5M10 10.5l-6 3.5M10 10.5l6 3.5"/><circle cx="10" cy="10.5" r="1.6"/><path d="M8 5.2l2-1.7 2 1.7M4.2 11.6l-.2 2.4 2.4.6M15.8 11.6l.2 2.4-2.4.6"/></svg>`;
 const BASE = 360;
@@ -262371,6 +262387,7 @@ const RELIGHT_CSS = `
   flex: 1 1 0%;
   min-height: 200px;
 }
+.v2-relight-host .v2-fx-embed > div > div:first-child > div:has(> canvas) { position: absolute; inset: 0; }
 `;
 const ICON_LIGHT = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2.5v3M4.9 4.9l2.1 2.1M2.5 12h3M19.1 4.9L17 7M21.5 12h-3"/><path d="M8.5 18a4.8 4.8 0 117 0v1.6a1 1 0 01-1 1h-5a1 1 0 01-1-1z"/></svg>`;
 let extraCssInstalled$1 = false;
@@ -265241,154 +265258,155 @@ export {
   facingYaw as cy,
   feedsDownstream as cz,
   AgentApiError as d,
-  selectedRefs as d$,
+  seatPlace as d$,
   isRef as d0,
   isSceneEmpty as d1,
   keymap as d2,
   kindNode as d3,
   leadOf as d4,
   lineSpot as d5,
-  loadImage$2 as d6,
-  loadModelPaths as d7,
-  loadNamed as d8,
-  lookAtRotation as d9,
-  openEaglePicker as dA,
-  parseAgentWsEvent as dB,
-  parseNodeId as dC,
-  parseNodeLocatorId as dD,
-  pickSelection as dE,
-  polyline as dF,
-  provide as dG,
-  reactiveOmit as dH,
-  readonly$1 as dI,
-  redo as dJ,
-  ref as dK,
-  removeEntities as dL,
-  render$2G as dM,
-  renderList as dN,
-  renderSlot as dO,
-  reportError as dP,
-  resolveDirective as dQ,
-  resolveDynamicComponent as dR,
-  resolvedPosition as dS,
-  rotationOf as dT,
-  sameTime as dU,
-  sampleComposition as dV,
-  saveComposition as dW,
-  saveCover as dX,
-  scene as dY,
-  sceneRevision as dZ,
-  seatPlace as d_,
-  mainCamera as da,
-  makePath as db,
-  mergeModels as dc,
-  mergeProps as dd,
-  moveHandle as de,
-  newCamera as df,
-  newCameraTrack as dg,
-  newCharacterTrack as dh,
-  newChatRequests as di,
-  newComposition as dj,
-  newId as dk,
-  newPropTrack as dl,
-  nextTick as dm,
-  nodeById as dn,
-  normalizeClass as dp,
-  normalizeComposition as dq,
-  normalizeProps as dr,
-  normalizeStyle as ds,
-  offset$2 as dt,
-  onBeforeUnmount as du,
-  onMounted as dv,
-  onScopeDispose as dw,
-  onUnmounted as dx,
-  openAssetPicker as dy,
-  openBlock as dz,
+  listSkills as d6,
+  loadImage$2 as d7,
+  loadModelPaths as d8,
+  loadNamed as d9,
+  openBlock as dA,
+  openEaglePicker as dB,
+  parseAgentWsEvent as dC,
+  parseNodeId as dD,
+  parseNodeLocatorId as dE,
+  pickSelection as dF,
+  polyline as dG,
+  provide as dH,
+  reactiveOmit as dI,
+  readonly$1 as dJ,
+  redo as dK,
+  ref as dL,
+  removeEntities as dM,
+  render$2G as dN,
+  renderList as dO,
+  renderSlot as dP,
+  reportError as dQ,
+  resolveDirective as dR,
+  resolveDynamicComponent as dS,
+  resolvedPosition as dT,
+  rotationOf as dU,
+  sameTime as dV,
+  sampleComposition as dW,
+  saveComposition as dX,
+  saveCover as dY,
+  scene as dZ,
+  sceneRevision as d_,
+  lookAtRotation as da,
+  mainCamera as db,
+  makePath as dc,
+  mergeModels as dd,
+  mergeProps as de,
+  moveHandle as df,
+  newCamera as dg,
+  newCameraTrack as dh,
+  newCharacterTrack as di,
+  newChatRequests as dj,
+  newComposition as dk,
+  newId as dl,
+  newPropTrack as dm,
+  nextTick as dn,
+  nodeById as dp,
+  normalizeClass as dq,
+  normalizeComposition as dr,
+  normalizeProps as ds,
+  normalizeStyle as dt,
+  offset$2 as du,
+  onBeforeUnmount as dv,
+  onMounted as dw,
+  onScopeDispose as dx,
+  onUnmounted as dy,
+  openAssetPicker as dz,
   BODIES as e,
-  useTimeline as e$,
-  send as e0,
-  sendShotToCanvas as e1,
-  setAnchorMode as e2,
-  setFollow as e3,
-  shallowRef as e4,
-  shapePoints as e5,
-  shift$1 as e6,
-  shotFov as e7,
-  shotSize as e8,
-  showView as e9,
-  upsertKey as eA,
-  upstream as eB,
-  useAgentPanelStore as eC,
-  useAgentRunModeStore as eD,
-  useClipboard as eE,
-  useClipboardItems as eF,
-  useDirector as eG,
-  useElementBounding as eH,
-  useEmitAsProps as eI,
-  useEventListener as eJ,
-  useFloating as eK,
-  useForwardExpose as eL,
-  useForwardPropsEmits as eM,
-  useI18n as eN,
-  useId as eO,
-  useId$1 as eP,
-  useIntersectionObserver as eQ,
-  useIntervalFn as eR,
-  useLocalStorage as eS,
-  useMediaControls as eT,
-  useModel as eU,
-  useRafFn as eV,
-  useReel as eW,
-  useResizeObserver as eX,
-  useSplat as eY,
-  useStorage as eZ,
-  useTemplateRef as e_,
-  sizeFor as ea,
-  splitAt as eb,
-  storeToRefs as ec,
-  summarizeScene as ed,
-  switchView as ee,
-  t as ef,
-  timelineTimes as eg,
-  toAttachment as eh,
-  toDisplayString$1 as ei,
-  toRaw as ej,
-  toRef$1 as ek,
-  toRefs as el,
-  toTurnId as em,
-  toValue$2 as en,
-  toastError as eo,
-  toolPrompt as ep,
-  trackPath as eq,
-  undo as er,
-  ungroup as es,
-  unlinkPanorama as et,
-  unref as eu,
-  updateEntity as ev,
-  uploadFile as ew,
-  uploadPanorama as ex,
-  uploadShot as ey,
-  uploadToLibrary as ez,
+  useTemplateRef as e$,
+  selectedRefs as e0,
+  send as e1,
+  sendShotToCanvas as e2,
+  setAnchorMode as e3,
+  setFollow as e4,
+  shallowRef as e5,
+  shapePoints as e6,
+  shift$1 as e7,
+  shotFov as e8,
+  shotSize as e9,
+  uploadToLibrary as eA,
+  upsertKey as eB,
+  upstream as eC,
+  useAgentPanelStore as eD,
+  useAgentRunModeStore as eE,
+  useClipboard as eF,
+  useClipboardItems as eG,
+  useDirector as eH,
+  useElementBounding as eI,
+  useEmitAsProps as eJ,
+  useEventListener as eK,
+  useFloating as eL,
+  useForwardExpose as eM,
+  useForwardPropsEmits as eN,
+  useI18n as eO,
+  useId as eP,
+  useId$1 as eQ,
+  useIntersectionObserver as eR,
+  useIntervalFn as eS,
+  useLocalStorage as eT,
+  useMediaControls as eU,
+  useModel as eV,
+  useRafFn as eW,
+  useReel as eX,
+  useResizeObserver as eY,
+  useSplat as eZ,
+  useStorage as e_,
+  showView as ea,
+  sizeFor as eb,
+  splitAt as ec,
+  storeToRefs as ed,
+  summarizeScene as ee,
+  switchView as ef,
+  t as eg,
+  timelineTimes as eh,
+  toAttachment as ei,
+  toDisplayString$1 as ej,
+  toRaw as ek,
+  toRef$1 as el,
+  toRefs as em,
+  toTurnId as en,
+  toValue$2 as eo,
+  toastError as ep,
+  toolPrompt as eq,
+  trackPath as er,
+  undo as es,
+  ungroup as et,
+  unlinkPanorama as eu,
+  unref as ev,
+  updateEntity as ew,
+  uploadFile as ex,
+  uploadPanorama as ey,
+  uploadShot as ez,
   Box3 as f,
-  useTimeoutFn as f0,
-  useTimestamp as f1,
-  useVModel as f2,
-  useWindowSize as f3,
-  useWorkflowStore as f4,
-  vModelText as f5,
-  vec as f6,
-  viewUrl as f7,
-  watch as f8,
-  watchDebounced as f9,
-  watchEffect as fa,
-  whenever as fb,
-  withCtx as fc,
-  withDirectives as fd,
-  withKeys as fe,
-  withModelPaths as ff,
-  withModifiers as fg,
-  zAgentAdmissionError as fh,
-  zDisownedWorkflowError as fi,
+  useTimeline as f0,
+  useTimeoutFn as f1,
+  useTimestamp as f2,
+  useVModel as f3,
+  useWindowSize as f4,
+  useWorkflowStore as f5,
+  vModelText as f6,
+  vec as f7,
+  viewUrl as f8,
+  watch as f9,
+  watchDebounced as fa,
+  watchEffect as fb,
+  whenever as fc,
+  withCtx as fd,
+  withDirectives as fe,
+  withKeys as ff,
+  withModelPaths as fg,
+  withModifiers as fh,
+  zAgentAdmissionError as fi,
+  zDisownedWorkflowError as fj,
   BufferAttribute as g,
   BufferGeometry as h,
   CHARACTER_COLORS as i,
@@ -265410,4 +265428,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-DXKc8OEb.mjs.map
+//# sourceMappingURL=main-BdY2qbjs.mjs.map

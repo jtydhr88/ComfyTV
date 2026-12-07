@@ -79,7 +79,7 @@
 | 教程 | 内容 |
 | --- | --- |
 | [入门指南](https://github.com/jtydhr88/ComfyTV/blob/main/docs/getting-started.zh.md) | 安装、画布基础、逐节点 Run、快照、Project、Image Picker |
-| [拼接与编排](https://github.com/jtydhr88/ComfyTV/blob/main/docs/compose.zh.md) | Image Picker、Compare、Storyboard→Shot Images、时间线 |
+| [拼接与编排](https://github.com/jtydhr88/ComfyTV/blob/main/docs/compose.zh.md) | Image Picker、Compare、Storyboard Editor、时间线 |
 | [图像工具](https://github.com/jtydhr88/ComfyTV/blob/main/docs/image-tools.zh.md) | 裁剪、Inpaint、扩图、放大、多角度、变体 preset 等完整说明 |
 
 ## 仓库与工作流
@@ -112,7 +112,6 @@ A：Loader 导入已有文件；Image Stage 生成批量图。生成后先用 Pi
 ## 相关节点
 
 - **Image Stage** —— 常见上游；首次 Run 自动创建 Picker。
-- **Shot Images** —— 分镜批量；可再接 Picker 挑单镜。
 - **Compare** —— 对比改前改后（需两张独立 `COMFYTV_IMAGE`）。
 - **Grid Split** / **Image Variations** / **Panorama Multi-View** —— 多图上游。
 - **→ ComfyTV Images** —— 原生批量转入。
