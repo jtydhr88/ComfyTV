@@ -21,6 +21,7 @@ const DIRECTOR_CSS = `
   overflow: hidden;
   background: #262626;
 }
+.v2-director-body > .d3-node { position: absolute; inset: 0; height: auto; }
 `
 
 const ICON_DIRECTOR = `<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10.5V3.5M10 10.5l-6 3.5M10 10.5l6 3.5"/><circle cx="10" cy="10.5" r="1.6"/><path d="M8 5.2l2-1.7 2 1.7M4.2 11.6l-.2 2.4 2.4.6M15.8 11.6l.2 2.4-2.4.6"/></svg>`
