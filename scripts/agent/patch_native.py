@@ -364,6 +364,11 @@ def tool_names(s):
                         "  return comfyToolLabel(name)\n")
 
 
+def attach_docx(s):
+    s = replace_once(s, "new Set(['glb', 'md', 'txt'])", "new Set(['glb', 'md', 'txt', 'docx'])")
+    return replace_once(s, ".glb,.md,.txt,.json", ".glb,.md,.txt,.docx,.json")
+
+
 rw("AgentPanelRoot.vue", panel_root)
 rw("components/agent/AgentPanel.vue", agent_panel)
 rw("components/agent/Composer.vue", composer)
@@ -385,6 +390,7 @@ rw("composables/agent/useAgentWorkflowSelection.ts", workflow_selection)
 rw("composables/agent/useAgentSession.ts", session_answer_ask)
 rw("stores/agent/agentConversationStore.ts", conversation_drop_ask)
 rw("services/agent/agentToolGlyph.ts", tool_names)
+rw("utils/attachableFiles.ts", attach_docx)
 
 for r, _, fs in os.walk(OVERRIDES):
     for f in fs:
