@@ -50,7 +50,6 @@ import { installAppModeHint } from '@/composables/appModeHint'
 import { guardGhostPlacement } from '@/composables/ghostPlacementInert'
 import { installWorkflowRegistrySync } from '@/composables/stages/workflowRegistrySync'
 import { syncSelectionToolbar } from '@/v2/shellChrome'
-import { ensureMinSize } from '@/v2/shellCommon'
 import '@/v2/imageBatchShell'
 import '@/v2/poolPickersV2'
 import '@/v2/cropV2'
@@ -420,11 +419,16 @@ const extension: ComfyExtension = {
 
     mountStage(node, entry.kind, (entry.variant ?? 'generator') as StageVariant)
 
-    ensureMinSize(
-      node,
-      RICH_STAGE_DEFAULT_WIDTHS[node.comfyClass] ?? 320,
-      RICH_STAGE_DEFAULT_HEIGHTS[node.comfyClass] ?? node.computeSize()[1] + GENERIC_STAGE_CARD_HEIGHT - STAGE_MIN_HEIGHT,
-    )
+    const props = ((node as any).properties ??= {})
+    if (!props.comfytv_sized) {
+      const [w, h] = node.size
+      const cardH = RICH_STAGE_DEFAULT_HEIGHTS[node.comfyClass] ?? GENERIC_STAGE_CARD_HEIGHT
+      node.setSize([
+        Math.max(w, RICH_STAGE_DEFAULT_WIDTHS[node.comfyClass] ?? 320),
+        Math.max(h, node.computeSize()[1] - STAGE_MIN_HEIGHT + cardH),
+      ])
+      props.comfytv_sized = true
+    }
   },
 }
 
