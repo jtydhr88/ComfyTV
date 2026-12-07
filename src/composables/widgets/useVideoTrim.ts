@@ -23,6 +23,7 @@ export function useVideoTrim(opts: {
   const thumbnails = ref<string[]>([])
   let filmstripSeq = 0
   let infoSeq = 0
+  let filmstripFailed = false
 
   watch(opts.sourceVideoUrl, (url) => {
     const mySeq = ++infoSeq
@@ -39,6 +40,7 @@ export function useVideoTrim(opts: {
 
   async function buildFilmstrip(url: string) {
     const mySeq = ++filmstripSeq
+    filmstripFailed = false
     thumbnails.value = []
     const v = document.createElement('video')
     v.muted = true
@@ -66,6 +68,7 @@ export function useVideoTrim(opts: {
         thumbnails.value = [...out]
       }
     } catch (err) {
+      filmstripFailed = true
       console.warn('[ComfyTV/videoTrim] filmstrip generation failed', err)
     } finally {
       v.removeAttribute('src')
@@ -77,6 +80,11 @@ export function useVideoTrim(opts: {
     if (url) void buildFilmstrip(url)
     else { filmstripSeq++; thumbnails.value = [] }
   }, { immediate: true })
+
+  watch(core.loadError, (failed) => {
+    const url = opts.sourceVideoUrl.value
+    if (!failed && filmstripFailed && url) void buildFilmstrip(url)
+  })
 
   onBeforeUnmount(() => {
     filmstripSeq++
