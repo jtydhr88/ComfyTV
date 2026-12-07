@@ -529,12 +529,7 @@ export function useAgentSession(deps: AgentSessionDeps) {
   ): Promise<void> {
     const currentThreadId = conversationStore.threadId
     const messageId = conversationStore.activeTurnId
-    if (
-      currentThreadId === null ||
-      messageId === null ||
-      answeringAskIds.value.has(askId)
-    )
-      return
+    if (currentThreadId === null || answeringAskIds.value.has(askId)) return
     setAskAnswering(askId, true)
     try {
       await rest.answerAsk(currentThreadId, askId, [selection])
@@ -542,6 +537,10 @@ export function useAgentSession(deps: AgentSessionDeps) {
     } catch (error) {
       setAskAnswering(askId, false)
       if (error instanceof AgentApiError && error.status === 409) {
+        if (messageId === null) {
+          conversationStore.dropAsk(askId)
+          return
+        }
         conversationStore.ingest({
           type: 'agent_ask_resolved',
           data: {

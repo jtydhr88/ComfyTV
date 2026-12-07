@@ -316,6 +316,47 @@ def message_feedback(s):
         "")
 
 
+def session_answer_ask(s):
+    s = replace_once(
+        s,
+        "    if (\n"
+        "      currentThreadId === null ||\n"
+        "      messageId === null ||\n"
+        "      answeringAskIds.value.has(askId)\n"
+        "    )\n"
+        "      return\n",
+        "    if (currentThreadId === null || answeringAskIds.value.has(askId)) return\n")
+    return replace_once(
+        s,
+        "      if (error instanceof AgentApiError && error.status === 409) {\n",
+        "      if (error instanceof AgentApiError && error.status === 409) {\n"
+        "        if (messageId === null) {\n"
+        "          conversationStore.dropAsk(askId)\n"
+        "          return\n"
+        "        }\n")
+
+
+def conversation_drop_ask(s):
+    s = replace_once(
+        s,
+        "    function ingest(event: AgentChatEvent): void {\n",
+        "    function dropAsk(askId: string): void {\n"
+        "      for (const message of messages.value) {\n"
+        "        if (\n"
+        "          message.parts.some(\n"
+        "            (part) => part.type === 'runApproval' && part.askId === askId\n"
+        "          )\n"
+        "        )\n"
+        "          message.parts = message.parts.filter(\n"
+        "            (part) => part.type !== 'runApproval' || part.askId !== askId\n"
+        "          )\n"
+        "      }\n"
+        "    }\n\n"
+        "    function ingest(event: AgentChatEvent): void {\n"
+        "      if (event.type === 'agent_ask_resolved') dropAsk(event.data.ask_id)\n")
+    return replace_once(s, "      abortActiveTurn,\n", "      abortActiveTurn,\n      dropAsk,\n")
+
+
 rw("AgentPanelRoot.vue", panel_root)
 rw("components/agent/AgentPanel.vue", agent_panel)
 rw("components/agent/Composer.vue", composer)
@@ -334,6 +375,8 @@ rw("components/agent/PanelHeader.vue", panel_header)
 rw("components/agent/composer/RunModePopover.vue", run_mode_popover)
 rw("components/agent/composer/WorkflowSelectorChip.vue", workflow_chip)
 rw("composables/agent/useAgentWorkflowSelection.ts", workflow_selection)
+rw("composables/agent/useAgentSession.ts", session_answer_ask)
+rw("stores/agent/agentConversationStore.ts", conversation_drop_ask)
 
 for r, _, fs in os.walk(OVERRIDES):
     for f in fs:

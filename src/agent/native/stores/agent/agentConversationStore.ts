@@ -121,7 +121,21 @@ export const useAgentConversationStore = defineStore(
       transport = createAgentEventTransport(message, replaceActive)
     }
 
+    function dropAsk(askId: string): void {
+      for (const message of messages.value) {
+        if (
+          message.parts.some(
+            (part) => part.type === 'runApproval' && part.askId === askId
+          )
+        )
+          message.parts = message.parts.filter(
+            (part) => part.type !== 'runApproval' || part.askId !== askId
+          )
+      }
+    }
+
     function ingest(event: AgentChatEvent): void {
+      if (event.type === 'agent_ask_resolved') dropAsk(event.data.ask_id)
       if (transport && event.data.message_id === activeTurnId.value) {
         if (event.type === 'agent_message_done') {
           transport.settle()
@@ -334,6 +348,7 @@ export const useAgentConversationStore = defineStore(
       startTurn,
       ingest,
       abortActiveTurn,
+      dropAsk,
       stashActiveTurn,
       resumeBackgroundTurn,
       settleBackgroundTurn,
