@@ -2196,6 +2196,18 @@
     "deleteTitle": "删除 {'@'}{label}",
     "confirmDelete": "删除 {'@'}{label}?现有的 {'@'}{label} 标记将回退为原文。",
     "labelError": "以字母 / 下划线开头(支持中文),后跟字母 / 数字 / _ / -",
+    "kinds": {
+      "fragment": "片段",
+      "prompt": "提示词"
+    },
+    "kindOne": {
+      "fragment": "片段",
+      "prompt": "提示词"
+    },
+    "contentPlaceholder": {
+      "fragment": "这个 {'@'} 标记展开后的内容",
+      "prompt": "提示词正文,可引用槽位 {'@'}image_N / {'@'}video_N / {'@'}audio_N。插入时直接展开,不保留标记。"
+    },
     "emptyKind": "还没有{kind}。点击下方 + 添加。",
     "labelPlaceholder": "标签",
     "save": "保存",

@@ -2196,6 +2196,18 @@
     "deleteTitle": "Delete {'@'}{label}",
     "confirmDelete": "Delete {'@'}{label}? Existing {'@'}{label} tokens will fall back to literal text.",
     "labelError": "Start with a letter / underscore (Chinese is fine), then letters / digits / _ / -",
+    "kinds": {
+      "fragment": "Fragments",
+      "prompt": "Prompts"
+    },
+    "kindOne": {
+      "fragment": "fragment",
+      "prompt": "prompt"
+    },
+    "contentPlaceholder": {
+      "fragment": "Content this {'@'}-token expands to",
+      "prompt": "Prompt text; may reference slots as {'@'}image_N / {'@'}video_N / {'@'}audio_N. Inserted expanded, not as a tag."
+    },
     "emptyKind": "No {kind} yet. Click + Add below.",
     "labelPlaceholder": "label",
     "save": "Save",

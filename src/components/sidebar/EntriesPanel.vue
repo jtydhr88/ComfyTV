@@ -49,7 +49,7 @@
         :class="chipClass(activeKind === k)"
         @click="activeKind = k"
       >
-        {{ KIND_LABELS[k] }}
+        {{ $t(`entries.kinds.${k}`) }}
         <span class="ctv:py-0 ctv:px-1.5 ctv:rounded-lg ctv:text-2xs ctv:bg-base-foreground/10">{{ rowsByKind[k]?.length ?? 0 }}</span>
       </button>
     </div>
@@ -115,7 +115,7 @@
 
       <p v-if="activeRows.length === 0 && !creating"
          class="ctv:m-0 ctv:p-4 ctv:text-center ctv:italic ctv:text-muted-foreground">
-        {{ $t('entries.emptyKind', { kind: KIND_LABELS[activeKind].toLowerCase() }) }}
+        {{ $t('entries.emptyKind', { kind: $t(`entries.kinds.${activeKind}`).toLowerCase() }) }}
       </p>
 
       <div v-if="creating" :class="['create-row', cardClass]">
@@ -162,7 +162,7 @@
       </div>
 
       <button v-if="!creating" :class="btnClass('add')" @click="startCreate">
-        {{ $t('entries.addKind', { kind: KIND_LABELS[activeKind].slice(0, -1).toLowerCase() }) }}
+        {{ $t('entries.addKind', { kind: $t(`entries.kindOne.${activeKind}`) }) }}
       </button>
     </div>
   </div>
@@ -170,12 +170,9 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
-import {
-  KIND_CONTENT_PLACEHOLDER,
-  KIND_LABELS,
-  KIND_META_FIELDS,
-} from '@/composables/dialog/entryCatalog'
+import { KIND_META_FIELDS } from '@/composables/dialog/entryCatalog'
 import ItemTagButton from '@/components/sidebar/ItemTagButton.vue'
 import TagFilterChips from '@/components/sidebar/TagFilterChips.vue'
 import { entryContentError, useEntryEditor } from '@/composables/dialog/useEntryEditor'
@@ -186,13 +183,14 @@ import { ENTRY_KINDS, type EntryKind } from '@/stores/entryStore'
 import { isValidLabel } from '@/utils/labelRegex'
 
 const props = defineProps<{ active?: boolean }>()
+const { t } = useI18n()
 
 const projectStore = useProjectStore()
 const projectId = computed(() => projectStore.currentProjectId || '')
 
 const activeKind = ref<EntryKind>('fragment')
 const metaFields = computed(() => KIND_META_FIELDS[activeKind.value])
-const newContentPlaceholder = computed(() => KIND_CONTENT_PLACEHOLDER[activeKind.value])
+const newContentPlaceholder = computed(() => t(`entries.contentPlaceholder.${activeKind.value}`))
 
 const {
   allRows, activeRows, rowsByKind,

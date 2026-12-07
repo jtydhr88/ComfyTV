@@ -28,7 +28,8 @@ describe('EntriesPanel', () => {
     })
 
     expect(screen.getByText(/reference any entry/i)).toBeInTheDocument()
-    expect(screen.getByRole('button', { name: /\+ add/i })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: '+ Add fragment' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /^Prompts/ })).toBeInTheDocument()
     expect(screen.getByText(/no fragments yet/i)).toBeInTheDocument()
   })
 
