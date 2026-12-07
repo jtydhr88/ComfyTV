@@ -430,6 +430,9 @@ describe('V2 shell smoke', () => {
     const grown = node.computeSize()
     node.setSize([Math.max(w, grown[0]), Math.max(h, grown[1])])
     expect(node.size).toEqual([w, h])
+
+    // the core node's own minimum width, so the card can still be dragged narrower
+    expect(node.computeSize()[0]).toBe(210)
     node.onRemoved?.()
   })
 

@@ -31,7 +31,8 @@ function growNodeHeight(node: ComfyNode, delta: number) {
 export function stopNativeAutoGrow(node: ComfyNode) {
   // V2 slots float outside layout, so litegraph's natural size would only fight the card.
   // Both core auto-size paths read computeSize(), so pinning it here covers them all.
-  ;(node as any).computeSize = () => [node.size[0], node.size[1]]
+  const native = node.computeSize.bind(node)
+  ;(node as any).computeSize = () => [native()[0], node.size[1]]
 }
 
 // The card owns the node height: height = chrome + the flexible block's wanted height,
