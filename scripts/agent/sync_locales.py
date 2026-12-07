@@ -25,6 +25,19 @@ OVERRIDES = {
     "agent.addFromAssets": {"en": "From the asset library", "zh": "从资产库选择"},
     "agent.addFromEagle": {"en": "From the Eagle library", "zh": "从 Eagle 库选择"},
     "agent.attachFiles": {"en": "Upload to the asset library", "zh": "上传到资产库"},
+    "agent.friend": {"en": "there", "zh": "朋友"},
+    "agent.runModeAskDescription": {
+        "en": "The Bot will ask for approval before each workflow run",
+        "zh": "每次运行工作流前，Bot 都会请求批准",
+    },
+    "agent.runModeAutoDescription": {
+        "en": "The Bot will run workflows without asking for permission",
+        "zh": "Bot 将不经许可自动运行工作流",
+    },
+    "agent.runModeLimitDescription": {
+        "en": "The Bot will only confirm when a workflow run exceeds your credit limit",
+        "zh": "仅当工作流运行超出您的积分限额时，Bot 才会确认",
+    },
     "agent.suggestedPrompts": {
         "en": [
             "Add an image node with Z-Image Turbo, a neon cat at night, 16:9, and run it",
