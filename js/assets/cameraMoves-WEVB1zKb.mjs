@@ -1,4 +1,4 @@
-import { df as moveHandle, bT as bezierPointsOf, bH as anchorRatio, eB as upsertKey, ec as splitAt, dV as sameTime, db as mainCamera, dW as sampleComposition, di as newCharacterTrack, dl as newId, dm as newPropTrack, dh as newCameraTrack, az as MAIN_CAMERA_TRACK_ID, bX as call, e1 as send, bJ as api, bZ as canvasBlob, c7 as create, f0 as useTimeline, eH as useDirector, aA as MAX_DURATION, eg as t, eX as useReel, cz as feedsDownstream, bS as besideSource, eb as sizeFor, ex as uploadFile, dc as makePath, er as trackPath } from "./main-BdY2qbjs.mjs";
+import { df as moveHandle, bT as bezierPointsOf, bH as anchorRatio, eB as upsertKey, ec as splitAt, dV as sameTime, db as mainCamera, dW as sampleComposition, di as newCharacterTrack, dl as newId, dm as newPropTrack, dh as newCameraTrack, az as MAIN_CAMERA_TRACK_ID, bX as call, e1 as send, bJ as api, bZ as canvasBlob, c7 as create, f0 as useTimeline, eH as useDirector, aA as MAX_DURATION, eg as t, eX as useReel, cz as feedsDownstream, bS as besideSource, eb as sizeFor, ex as uploadFile, dc as makePath, er as trackPath } from "./main-DqNfqJ7V.mjs";
 const ZERO = { x: 0, y: 0, z: 0 };
 const r3$1 = (v) => Math.round(v * 1e3) / 1e3;
 const r6 = (v) => Math.round(v * 1e6) / 1e6;
@@ -693,4 +693,4 @@ export {
   setKey as y,
   setSpeedCurve as z
 };
-//# sourceMappingURL=cameraMoves-DgU1qZLi.mjs.map
+//# sourceMappingURL=cameraMoves-WEVB1zKb.mjs.map
