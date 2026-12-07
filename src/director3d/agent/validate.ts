@@ -27,6 +27,7 @@ export interface Command {
   shot_size?: string
   angle?: string
   side?: string
+  azimuth_deg?: number
   look_at?: string
   fov?: number
   panorama_ref?: string
@@ -82,14 +83,14 @@ const ASPECTS = set('1:1', '3:4', '4:3', '9:16', '16:9', '21:9')
 const RESOLUTIONS = set('720p', '1080p')
 const FIELDS = set(
   'op', 'ref', 'body', 'from_ref', 'asset', 'at', 'facing', 'pose', 'sit_on', 'scale', 'rotation_deg', 'color', 'image_ref', 'members',
-  'shot_size', 'angle', 'side', 'look_at', 'fov', 'panorama_ref', 'sky_color', 'seconds', 'keyframes', 'walk_cycle', 'path',
+  'shot_size', 'angle', 'side', 'azimuth_deg', 'look_at', 'fov', 'panorama_ref', 'sky_color', 'seconds', 'keyframes', 'walk_cycle', 'path',
   'moves', 'views', 'aspect_ratio', 'resolution', 'continue_from',
 )
-const UPDATE = ['body', 'from_ref', 'asset', 'at', 'facing', 'pose', 'sit_on', 'scale', 'rotation_deg', 'color', 'image_ref', 'members', 'shot_size', 'angle', 'side', 'look_at', 'fov']
+const UPDATE = ['body', 'from_ref', 'asset', 'at', 'facing', 'pose', 'sit_on', 'scale', 'rotation_deg', 'color', 'image_ref', 'members', 'shot_size', 'angle', 'side', 'azimuth_deg', 'look_at', 'fov']
 const OP_FIELDS: Record<string, Set<string>> = {
   add_character: set('op', 'ref', 'body', 'from_ref', 'at', 'facing', 'pose', 'sit_on', 'scale', 'color'),
   add_prop: set('op', 'ref', 'asset', 'at', 'rotation_deg', 'scale', 'color', 'image_ref'),
-  add_camera: set('op', 'ref', 'shot_size', 'angle', 'side', 'look_at', 'fov'),
+  add_camera: set('op', 'ref', 'shot_size', 'angle', 'side', 'azimuth_deg', 'look_at', 'fov'),
   add_empty_object: set('op', 'ref', 'at'),
   add_group: set('op', 'ref', 'members'),
   update: set('op', 'ref', ...UPDATE),
@@ -243,6 +244,9 @@ function command(raw: unknown, i: number): Command {
     c.shot_size = pick(raw.shot_size, 'shot_size', SHOTS, i)
     c.angle = pick(raw.angle, 'angle', ANGLES, i)
     c.side = pick(raw.side, 'side', SIDES, i)
+    c.azimuth_deg = optNum(raw.azimuth_deg, 'azimuth_deg', i)
+    if (c.azimuth_deg !== undefined && (c.azimuth_deg < -180 || c.azimuth_deg > 180)) fail(i, 'azimuth_deg must be within [-180, 180].')
+    if (c.side && c.azimuth_deg !== undefined) fail(i, 'Use side or azimuth_deg, not both.')
     c.look_at = optStr(raw.look_at, 'look_at', i)
     c.fov = fov(raw.fov, i)
   }

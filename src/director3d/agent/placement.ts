@@ -63,20 +63,22 @@ function point(c: Composition, id: string): Vec3 | undefined {
   return rv({ x: pts.reduce((s, p) => s + p.x, 0) / pts.length, y: pts.reduce((s, p) => s + p.y, 0) / pts.length, z: pts.reduce((s, p) => s + p.z, 0) / pts.length })
 }
 
-function groupFit(c: Composition, id: string, shot: string, side: string): number | undefined {
+const SIDE_AZIMUTH: Record<string, number> = { front: 0, right: 90, back: 180, left: -90 }
+
+function groupFit(c: Composition, id: string, shot: string, az: number): number | undefined {
   const group = c.characterGroups.find((g) => g.id === id)
   if (!group) return undefined
   const pts = group.members.map((m) => point(c, m.id)).filter((p): p is Vec3 => !!p)
   if (pts.length < 2) return undefined
   const span = (v: number[]) => Math.max(...v) - Math.min(...v)
-  const width = span(side === 'left' || side === 'right' ? pts.map((p) => p.z) : pts.map((p) => p.x))
+  const width = span(pts.map((p) => p.x * Math.cos(az) - p.z * Math.sin(az)))
   const height = span(pts.map((p) => p.y)) + 2.8
   const v = (SHOT_FOV[shot] * Math.PI) / 180
   const h = 2 * Math.atan(ASPECT_16_9 * Math.tan(v / 2))
   return 1.15 * Math.max(width / 2 / Math.tan(h / 2), height / 2 / Math.tan(v / 2)) + 1
 }
 
-export function placeCamera(scope: Scope, cmd: Pick<Command, 'shot_size' | 'angle' | 'side' | 'look_at' | 'fov'>, i: number, current?: Camera): Camera {
+export function placeCamera(scope: Scope, cmd: Pick<Command, 'shot_size' | 'angle' | 'side' | 'azimuth_deg' | 'look_at' | 'fov'>, i: number, current?: Camera): Camera {
   const c = scope.c
   let targetId = current?.lookAtTarget ?? ''
   let fixed: Vec3 | undefined
@@ -93,16 +95,16 @@ export function placeCamera(scope: Scope, cmd: Pick<Command, 'shot_size' | 'angl
   const d0 = Math.hypot(dx, dy, dz)
   const shot = cmd.shot_size ?? (d0 < 2 ? 'closeup' : d0 < 3.2 ? 'close' : d0 < 5 ? 'medium' : d0 < 7.5 ? 'full' : 'long')
   const angle = cmd.angle ?? (dy > 3 ? 'bird_eye' : dy < -0.5 ? 'worm_eye' : 'level')
-  const side = cmd.side ?? (Math.abs(dx) > Math.abs(dz) ? (dx < 0 ? 'left' : 'right') : dz < 0 ? 'back' : 'front')
-  const move = !current || !!(cmd.shot_size || cmd.angle || cmd.side || cmd.look_at)
+  const deg = cmd.azimuth_deg ?? (cmd.side ? SIDE_AZIMUTH[cmd.side] : current ? (Math.atan2(dx, dz) * 180) / Math.PI : 0)
+  const az = (deg * Math.PI) / 180
+  const move = !current || !!(cmd.shot_size || cmd.angle || cmd.side || cmd.azimuth_deg !== undefined || cmd.look_at)
   let position = base.position
   if (move) {
-    const fit = targetId ? groupFit(c, targetId, shot, side) : undefined
+    const fit = targetId ? groupFit(c, targetId, shot, az) : undefined
     const d = fit === undefined ? DISTANCE[shot] : Math.max(DISTANCE[shot], fit)
-    const dir = side === 'front' ? { x: 0, z: 1 } : side === 'back' ? { x: 0, z: -1 } : side === 'left' ? { x: -1, z: 0 } : { x: 1, z: 0 }
     const y = angle === 'bird_eye' ? target.y + Math.max(5, 0.8 * d) : angle === 'worm_eye' ? Math.max(0.25, target.y - 1) : angle === 'over_shoulder' ? target.y + 0.55 : target.y + 0.25
     const lateral = angle === 'over_shoulder' ? Math.min(1, 0.2 * d) : 0
-    position = rv({ x: target.x + dir.x * d + (side === 'front' || side === 'back' ? lateral : 0), y, z: target.z + dir.z * d })
+    position = rv({ x: target.x + Math.sin(az) * d + Math.cos(az) * lateral, y, z: target.z + Math.cos(az) * d - Math.sin(az) * lateral })
   }
   return {
     ...base,

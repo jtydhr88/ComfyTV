@@ -24,7 +24,7 @@ const ASSET_IDS: Record<string, PropAssetId> = {
 const KIND_FIELDS: Record<EntityKind, string[]> = {
   character: ['body', 'from_ref', 'at', 'facing', 'pose', 'sit_on', 'scale', 'color'],
   prop: ['asset', 'at', 'scale', 'rotation_deg', 'color', 'image_ref'],
-  camera: ['shot_size', 'angle', 'side', 'look_at', 'fov'],
+  camera: ['shot_size', 'angle', 'side', 'azimuth_deg', 'look_at', 'fov'],
   emptyObject: ['at'],
   group: ['members'],
 }

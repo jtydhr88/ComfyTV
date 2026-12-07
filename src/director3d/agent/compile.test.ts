@@ -53,6 +53,17 @@ describe('compile: scene commands', () => {
     expect(Object.keys(out.refIds)).toEqual(['hero', 'friend', 'seat', 'board', 'mark', 'pair', 'wide', 'detail'])
   })
 
+  it('places a camera at any azimuth around its subject', () => {
+    const out = run([...CAST, { op: 'add_camera', ref: 'diag', shot_size: 'medium', azimuth_deg: 45, look_at: 'hero' }])
+    const cam = out.composition.cameras.find((c) => c.label === 'diag')!
+    const dx = cam.position.x - cam.lookAt.x
+    const dz = cam.position.z - cam.lookAt.z
+    expect(dx).toBeGreaterThan(0)
+    expect(dx).toBeCloseTo(dz, 2)
+    expect(code(() => run([...CAST, { op: 'add_camera', ref: 'x', side: 'front', azimuth_deg: 10 }]))).toEqual(['invalid_command', 2])
+    expect(code(() => run([...CAST, { op: 'add_camera', ref: 'x', azimuth_deg: 200 }]))).toEqual(['invalid_command', 2])
+  })
+
   it('leaves the given composition untouched', () => {
     const base = newComposition('Main')
     const before = JSON.stringify(base)
