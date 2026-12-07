@@ -1,3 +1,4 @@
+import { registerJobOwner } from '@/utils/jobOwner'
 import { extractRunError } from '@/utils/runError'
 import { getWidget, writeWidget } from '@/utils/widget'
 
@@ -518,5 +519,6 @@ export async function handleGraphRun(app: any): Promise<CommandResult> {
       : 'no prompt was queued — an all-ComfyTV canvas runs per stage via run_stage'
     throw new Error(`queue did not accept the graph: ${detail}`)
   }
+  registerJobOwner(app, promptId)
   return { queued: true, prompt_id: promptId }
 }

@@ -463,6 +463,15 @@ describe('handleGraphRun', () => {
     expect(app.extensionManager.setting.get).toHaveBeenCalledWith('Comfy.Execution.PreviewMethod')
   })
 
+  it('hands the queued job to the open workflow so its nodes show the outputs', async () => {
+    const app: any = runApp({ prompt_id: 'p-2', number: 0, node_errors: {} })
+    const workflow = { path: 'workflows/shots.json' }
+    const execution = { registerJobOwner: vi.fn() }
+    app.extensionManager._p = { _s: new Map<string, unknown>([['workflow', { activeWorkflow: workflow }], ['execution', execution]]) }
+    await handleGraphRun(app)
+    expect(execution.registerJobOwner).toHaveBeenCalledWith('p-2', workflow)
+  })
+
   it('surfaces node_errors when nothing was queued', async () => {
     const app = runApp({
       prompt_id: '',

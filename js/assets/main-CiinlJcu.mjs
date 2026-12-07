@@ -68133,7 +68133,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-CN13Hs-S.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-wt7vXSxw.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95714,7 +95714,7 @@ const _sfc_main$4E = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-DgmtUA76.mjs"),
+      loader: () => import("./AgentPanelRoot-Dsqw8Ymw.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185421,7 +185421,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-CN13Hs-S.mjs");
+const spark = () => import("./spark.module-wt7vXSxw.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192068,7 +192068,7 @@ const _sfc_main$30 = /* @__PURE__ */ defineComponent({
 const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-R_Sbe_jN.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-CQnhiQpR.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -252314,6 +252314,12 @@ const useExecutionStore = /* @__PURE__ */ defineStore("comfytv-execution", () =>
     remoteJobForNode
   };
 });
+function registerJobOwner(app2, promptId) {
+  var _a2, _b2, _c, _d, _e2;
+  const stores = (_b2 = (_a2 = app2 == null ? void 0 : app2.extensionManager) == null ? void 0 : _a2._p) == null ? void 0 : _b2._s;
+  const workflow2 = (_c = stores == null ? void 0 : stores.get("workflow")) == null ? void 0 : _c.activeWorkflow;
+  if (workflow2) (_e2 = (_d = stores.get("execution")) == null ? void 0 : _d.registerJobOwner) == null ? void 0 : _e2.call(_d, promptId, workflow2);
+}
 function extractRunError(e, nodeId) {
   var _a2;
   const resp = e == null ? void 0 : e.response;
@@ -252468,6 +252474,7 @@ function createStageRun(opts) {
         previewMethod: (_p = (_o = (_n2 = a2.extensionManager) == null ? void 0 : _n2.setting) == null ? void 0 : _o.get) == null ? void 0 : _p.call(_o, "Comfy.Execution.PreviewMethod")
       });
       runningPromptId = (queueResp == null ? void 0 : queueResp.prompt_id) ? String(queueResp.prompt_id) : null;
+      if (runningPromptId) registerJobOwner(a2, runningPromptId);
     } catch (e) {
       console.error("[ComfyTV/stage] queuePrompt failed", e);
       const err2 = extractRunError(e, node.id);
@@ -253553,6 +253560,7 @@ async function handleGraphRun(app2) {
     const detail = Object.keys(nodeErrors).length ? JSON.stringify(nodeErrors).slice(0, NODE_ERRORS_CAP) : "no prompt was queued — an all-ComfyTV canvas runs per stage via run_stage";
     throw new Error(`queue did not accept the graph: ${detail}`);
   }
+  registerJobOwner(app2, promptId);
   return { queued: true, prompt_id: promptId };
 }
 const SIZING_WIDGETS = ["resolution", "aspect_ratio"];
@@ -254101,9 +254109,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-Cdp1LQ08.mjs")).applyDirector(cmd);
+      return (await import("./host-DozkSC9E.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-DNMFo1Vl.mjs")).directorCode(cmd);
+      return (await import("./plugin-CF_hk89g.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -265402,4 +265410,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-YpDvHWfs.mjs.map
+//# sourceMappingURL=main-CiinlJcu.mjs.map
