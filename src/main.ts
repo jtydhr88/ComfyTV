@@ -49,6 +49,7 @@ import { installMcpCommandBus } from '@/composables/stages/useMcpCommandBus'
 import { installAppModeHint } from '@/composables/appModeHint'
 import { guardGhostPlacement } from '@/composables/ghostPlacementInert'
 import { installWorkflowRegistrySync } from '@/composables/stages/workflowRegistrySync'
+import { syncSelectionToolbar } from '@/v2/shellChrome'
 import '@/v2/imageBatchShell'
 import '@/v2/poolPickersV2'
 import '@/v2/cropV2'
@@ -313,6 +314,7 @@ const extension: ComfyExtension = {
           }
         }
         selection.refreshFromCanvas()
+        syncSelectionToolbar()
       }
     }
     hookSelection()
