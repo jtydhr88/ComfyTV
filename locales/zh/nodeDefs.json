@@ -982,8 +982,8 @@
   "ComfyTV_ImageConcatStage": {
     "display_name": "图片拼接",
     "inputs": {
-      "batch": {
-        "name": "图像组"
+      "images": {
+        "name": "图片"
       }
     },
     "outputs": {
@@ -1017,6 +1017,25 @@
     "outputs": {
       "0": {
         "name": "图像"
+      }
+    }
+  },
+  "ComfyTV_TextLoaderStage": {
+    "display_name": "输入文本",
+    "inputs": {
+      "images": {
+        "name": "图片"
+      },
+      "videos": {
+        "name": "视频"
+      },
+      "audio": {
+        "name": "音频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文本"
       }
     }
   },
@@ -1717,6 +1736,20 @@
   "ComfyTV_VideoMuxAudioStage": {
     "display_name": "合成音轨"
   },
+  "ComfyTV_MakeProxyStage": {
+    "display_name": "生成预览代理",
+    "inputs": {
+      "video": {
+        "name": "视频",
+        "tooltip": "要生成预览代理的源 /view 地址。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "代理"
+      }
+    }
+  },
   "ComfyTV_VideoFramesStage": {
     "display_name": "批量抽帧"
   },
@@ -2024,11 +2057,71 @@
       }
     }
   },
+  "ComfyTV_DirectorStage": {
+    "display_name": "导演台",
+    "inputs": {
+      "workflow": {
+        "name": "工作流",
+        "tooltip": "片段默认使用的视频工作流，每个片段可以在时间线里单独改。"
+      },
+      "resolution": {
+        "name": "分辨率",
+        "tooltip": "所有片段共用的输出分辨率档位。"
+      },
+      "aspect_ratio": {
+        "name": "宽高比",
+        "tooltip": "所有片段共用的输出宽高比。"
+      },
+      "generate_audio": {
+        "name": "生成音频",
+        "tooltip": "片段工作流是否生成音频。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "视频"
+      }
+    }
+  },
+  "ComfyTV_BlenderSceneStage": {
+    "display_name": "Blender 场景"
+  },
+  "ComfyTV_BlenderCameraStage": {
+    "display_name": "Blender 相机",
+    "outputs": {
+      "0": {
+        "name": "图像"
+      }
+    }
+  },
+  "ComfyTV_BlenderAnimationStage": {
+    "display_name": "Blender 动画",
+    "outputs": {
+      "0": {
+        "name": "视频"
+      }
+    }
+  },
   "ComfyTV_CustomStage": {
     "display_name": "自定义节点",
     "inputs": {
       "workflow": {
         "name": "工作流"
+      },
+      "texts": {
+        "name": "文本"
+      },
+      "images": {
+        "name": "图片"
+      },
+      "videos": {
+        "name": "视频"
+      },
+      "audio": {
+        "name": "音频"
+      },
+      "models": {
+        "name": "模型"
       }
     },
     "outputs": {
@@ -2104,6 +2197,63 @@
       "2": {
         "name": "视频",
         "tooltip": "最近一次导出的动画稿视频（按板时长串片）。"
+      }
+    }
+  },
+  "ComfyTV_MaterialStage": {
+    "display_name": "材质球",
+    "inputs": {
+      "workflow": {
+        "name": "工作流",
+        "tooltip": "接入图片时，用这个视觉语言模型工作流估计 PBR 参数。"
+      },
+      "image": {
+        "name": "图像"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "材质"
+      },
+      "1": {
+        "name": "图像"
+      }
+    }
+  },
+  "ComfyTV_SplitPartStage": {
+    "display_name": "部件分割",
+    "inputs": {
+      "workflow": {
+        "name": "工作流",
+        "tooltip": "要运行的分割工作流。"
+      },
+      "image": {
+        "name": "图像"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像组"
+      },
+      "1": {
+        "name": "图像"
+      }
+    }
+  },
+  "ComfyTV_MaskCleanup": {
+    "display_name": "蒙版清理 (ComfyTV)",
+    "inputs": {
+      "mask": {
+        "name": "蒙版"
+      },
+      "min_region_frac": {
+        "name": "最小区域比例",
+        "tooltip": "比蒙版最大区域的这个比例还小的孤岛会被去掉，小洞会被补上（绝对下限 64 像素）。"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "蒙版"
       }
     }
   },
@@ -2300,6 +2450,252 @@
   },
   "ComfyTV_AudioDenoiseStage": {
     "display_name": "音频降噪"
+  },
+  "ComfyTV_AudioEchoStage": {
+    "display_name": "音频回声",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      }
+    }
+  },
+  "ComfyTV_AudioModulationStage": {
+    "display_name": "音频调制",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "效果参数"
+      }
+    }
+  },
+  "ComfyTV_AudioStereoStage": {
+    "display_name": "音频声场",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "效果参数"
+      }
+    }
+  },
+  "ComfyTV_AudioTimePitchStage": {
+    "display_name": "音频变速变调",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "效果参数"
+      }
+    }
+  },
+  "ComfyTV_AudioRepairStage": {
+    "display_name": "音频修复",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "效果参数"
+      }
+    }
+  },
+  "ComfyTV_AudioSaturateStage": {
+    "display_name": "音频饱和",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      },
+      "1": {
+        "name": "效果参数"
+      }
+    }
+  },
+  "ComfyTV_AudioCrossfadeStage": {
+    "display_name": "音频交叉淡化",
+    "inputs": {
+      "audio_a": {
+        "name": "音频 A"
+      },
+      "audio_b": {
+        "name": "音频 B"
+      },
+      "video_a": {
+        "name": "视频 A"
+      },
+      "video_b": {
+        "name": "视频 B"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      }
+    }
+  },
+  "ComfyTV_AudioAnalyzeStage": {
+    "display_name": "音频分析",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "报告"
+      }
+    }
+  },
+  "ComfyTV_AudioVisualizeStage": {
+    "display_name": "音频可视化",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "图像"
+      }
+    }
+  },
+  "ComfyTV_AudioMixStage": {
+    "display_name": "音频混音",
+    "inputs": {
+      "audio_a": {
+        "name": "音频 A"
+      },
+      "audio_b": {
+        "name": "音频 B"
+      },
+      "audio_c": {
+        "name": "音频 C"
+      },
+      "audio_d": {
+        "name": "音频 D"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      }
+    }
+  },
+  "ComfyTV_AudioSegmentExportStage": {
+    "display_name": "音频分段导出",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "文件列表"
+      }
+    }
+  },
+  "ComfyTV_AudioConvolveStage": {
+    "display_name": "音频卷积混响 (IR)",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "ir": {
+        "name": "脉冲响应 (IR)"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      }
+    }
+  },
+  "ComfyTV_AudioSweepStage": {
+    "display_name": "音频扫频 (ESS)",
+    "outputs": {
+      "0": {
+        "name": "音频"
+      }
+    }
+  },
+  "ComfyTV_AudioDeconvolveStage": {
+    "display_name": "音频逆卷积 (IR)",
+    "inputs": {
+      "audio": {
+        "name": "音频"
+      },
+      "video": {
+        "name": "视频"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "音频"
+      }
+    }
   },
   "ComfyTV_VideoCompositeStage": {
     "display_name": "视频合成"

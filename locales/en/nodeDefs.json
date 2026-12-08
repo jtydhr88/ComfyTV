@@ -982,8 +982,8 @@
   "ComfyTV_ImageConcatStage": {
     "display_name": "Image Concat",
     "inputs": {
-      "batch": {
-        "name": "Batch"
+      "images": {
+        "name": "Images"
       }
     },
     "outputs": {
@@ -1017,6 +1017,25 @@
     "outputs": {
       "0": {
         "name": "Image"
+      }
+    }
+  },
+  "ComfyTV_TextLoaderStage": {
+    "display_name": "Input Text",
+    "inputs": {
+      "images": {
+        "name": "Images"
+      },
+      "videos": {
+        "name": "Videos"
+      },
+      "audio": {
+        "name": "Audio"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Text"
       }
     }
   },
@@ -1701,6 +1720,20 @@
   "ComfyTV_VideoMuxAudioStage": {
     "display_name": "Mux Audio"
   },
+  "ComfyTV_MakeProxyStage": {
+    "display_name": "Make Proxy",
+    "inputs": {
+      "video": {
+        "name": "Video",
+        "tooltip": "Source /view URL to build a preview proxy for."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Proxy"
+      }
+    }
+  },
   "ComfyTV_VideoFramesStage": {
     "display_name": "Extract Frames"
   },
@@ -2008,11 +2041,71 @@
       }
     }
   },
+  "ComfyTV_DirectorStage": {
+    "display_name": "Director",
+    "inputs": {
+      "workflow": {
+        "name": "Workflow",
+        "tooltip": "Default video workflow for clips. Each clip may override it in the timeline."
+      },
+      "resolution": {
+        "name": "Resolution",
+        "tooltip": "Output resolution tier shared by every clip."
+      },
+      "aspect_ratio": {
+        "name": "Aspect ratio",
+        "tooltip": "Output aspect ratio shared by every clip."
+      },
+      "generate_audio": {
+        "name": "Generate audio",
+        "tooltip": "Whether clip workflows should generate audio."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Video"
+      }
+    }
+  },
+  "ComfyTV_BlenderSceneStage": {
+    "display_name": "Blender Scene"
+  },
+  "ComfyTV_BlenderCameraStage": {
+    "display_name": "Blender Camera",
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ComfyTV_BlenderAnimationStage": {
+    "display_name": "Blender Animation",
+    "outputs": {
+      "0": {
+        "name": "Video"
+      }
+    }
+  },
   "ComfyTV_CustomStage": {
     "display_name": "Custom Stage",
     "inputs": {
       "workflow": {
         "name": "Workflow"
+      },
+      "texts": {
+        "name": "Texts"
+      },
+      "images": {
+        "name": "Images"
+      },
+      "videos": {
+        "name": "Videos"
+      },
+      "audio": {
+        "name": "Audio"
+      },
+      "models": {
+        "name": "Models"
       }
     },
     "outputs": {
@@ -2088,6 +2181,63 @@
       "2": {
         "name": "Video",
         "tooltip": "The last exported animatic video (boards timed back-to-back)."
+      }
+    }
+  },
+  "ComfyTV_MaterialStage": {
+    "display_name": "Material",
+    "inputs": {
+      "workflow": {
+        "name": "Workflow",
+        "tooltip": "VLM workflow used to estimate PBR parameters when an image is connected."
+      },
+      "image": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Material"
+      },
+      "1": {
+        "name": "Image"
+      }
+    }
+  },
+  "ComfyTV_SplitPartStage": {
+    "display_name": "Split Parts",
+    "inputs": {
+      "workflow": {
+        "name": "Workflow",
+        "tooltip": "Which segmentation workflow to run."
+      },
+      "image": {
+        "name": "Image"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Images"
+      },
+      "1": {
+        "name": "Image"
+      }
+    }
+  },
+  "ComfyTV_MaskCleanup": {
+    "display_name": "Mask Cleanup (ComfyTV)",
+    "inputs": {
+      "mask": {
+        "name": "Mask"
+      },
+      "min_region_frac": {
+        "name": "Min region fraction",
+        "tooltip": "Islands/holes smaller than this fraction of the mask's largest region are removed/filled (absolute floor: 64 px)."
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Mask"
       }
     }
   },
@@ -2284,6 +2434,252 @@
   },
   "ComfyTV_AudioDenoiseStage": {
     "display_name": "Audio Denoise"
+  },
+  "ComfyTV_AudioEchoStage": {
+    "display_name": "Audio Echo",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Audio"
+      }
+    }
+  },
+  "ComfyTV_AudioModulationStage": {
+    "display_name": "Audio Modulation",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Audio"
+      },
+      "1": {
+        "name": "FX spec"
+      }
+    }
+  },
+  "ComfyTV_AudioStereoStage": {
+    "display_name": "Audio Stereo",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Audio"
+      },
+      "1": {
+        "name": "FX spec"
+      }
+    }
+  },
+  "ComfyTV_AudioTimePitchStage": {
+    "display_name": "Audio Time / Pitch",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Audio"
+      },
+      "1": {
+        "name": "FX spec"
+      }
+    }
+  },
+  "ComfyTV_AudioRepairStage": {
+    "display_name": "Audio Repair",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Audio"
+      },
+      "1": {
+        "name": "FX spec"
+      }
+    }
+  },
+  "ComfyTV_AudioSaturateStage": {
+    "display_name": "Audio Saturate",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Audio"
+      },
+      "1": {
+        "name": "FX spec"
+      }
+    }
+  },
+  "ComfyTV_AudioCrossfadeStage": {
+    "display_name": "Audio Crossfade",
+    "inputs": {
+      "audio_a": {
+        "name": "Audio A"
+      },
+      "audio_b": {
+        "name": "Audio B"
+      },
+      "video_a": {
+        "name": "Video A"
+      },
+      "video_b": {
+        "name": "Video B"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Audio"
+      }
+    }
+  },
+  "ComfyTV_AudioAnalyzeStage": {
+    "display_name": "Audio Analyze",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Report"
+      }
+    }
+  },
+  "ComfyTV_AudioVisualizeStage": {
+    "display_name": "Audio Visualize",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Image"
+      }
+    }
+  },
+  "ComfyTV_AudioMixStage": {
+    "display_name": "Audio Mix",
+    "inputs": {
+      "audio_a": {
+        "name": "Audio A"
+      },
+      "audio_b": {
+        "name": "Audio B"
+      },
+      "audio_c": {
+        "name": "Audio C"
+      },
+      "audio_d": {
+        "name": "Audio D"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Audio"
+      }
+    }
+  },
+  "ComfyTV_AudioSegmentExportStage": {
+    "display_name": "Audio Split Export",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Files"
+      }
+    }
+  },
+  "ComfyTV_AudioConvolveStage": {
+    "display_name": "Audio Convolve (IR)",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "ir": {
+        "name": "Impulse response (IR)"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Audio"
+      }
+    }
+  },
+  "ComfyTV_AudioSweepStage": {
+    "display_name": "Audio Sweep (ESS)",
+    "outputs": {
+      "0": {
+        "name": "Audio"
+      }
+    }
+  },
+  "ComfyTV_AudioDeconvolveStage": {
+    "display_name": "Audio Deconvolve (IR)",
+    "inputs": {
+      "audio": {
+        "name": "Audio"
+      },
+      "video": {
+        "name": "Video"
+      }
+    },
+    "outputs": {
+      "0": {
+        "name": "Audio"
+      }
+    }
   },
   "ComfyTV_VideoCompositeStage": {
     "display_name": "Video Composite"
