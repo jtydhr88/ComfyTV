@@ -536,6 +536,38 @@ describe('V2 shell smoke', () => {
     }
   })
 
+  it('a result grows the preview to the media aspect at the card width, unless dragged', () => {
+    for (const drag of [false, true]) {
+      const node = makeNode('ComfyTV.VideoStage')
+      const api = V2_SHELLS['ComfyTV.VideoStage'](node as any, 'video', 'generator')!
+      const card = node.widgets.find((w: any) => w.name === 'v2_shell').element as HTMLElement
+      const preview = card.querySelector('.v2-preview') as HTMLElement
+      const chrome = 220
+      let previewH = 160
+      Object.defineProperty(preview, 'offsetHeight', { get: () => previewH })
+      Object.defineProperty(preview, 'clientWidth', { get: () => 380 })
+      Object.defineProperty(card, 'offsetHeight', { get: () => previewH + chrome })
+      card.dispatchEvent(new Event('resize'))
+      card.dispatchEvent(new PointerEvent('pointerdown'))
+      const h0 = node.size[1]
+      if (drag) {
+        previewH = 120
+        node.size[1] = h0 - 40
+        card.dispatchEvent(new Event('resize'))
+      }
+      const before = node.size[1]
+
+      useStageStore().applyExecutedPayload(api.state, { output: ['/view?filename=a.mp4'] })
+      const media = document.createElement('img')
+      Object.defineProperty(media, 'naturalWidth', { get: () => 1024 })
+      Object.defineProperty(media, 'naturalHeight', { get: () => 1024 })
+      preview.appendChild(media)
+      media.dispatchEvent(new Event('load'))
+      expect(node.size[1], `drag ${drag}`).toBe(drag ? before : h0 + 380 - 160)
+      node.onRemoved?.()
+    }
+  })
+
   it('a drag below the card minimum survives chrome changes and results', () => {
     for (const live of [true, false]) {
       const node = makeNode('ComfyTV.VideoStage')

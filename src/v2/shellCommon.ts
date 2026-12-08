@@ -60,6 +60,7 @@ export function bindCardHeight(node: ComfyNode, opts: {
   let live = false
   let dragged = false
   let lastCard = -1
+  let fitPending = false
 
   // Panels hydrate asynchronously after mount — islands, and a media strip that waits on the
   // server. Absorbing that into the preview is what flexbox would do and keeps a saved node at
@@ -88,8 +89,20 @@ export function bindCardHeight(node: ComfyNode, opts: {
     ;(app as any).graph?.setDirtyCanvas?.(true, true)
   }
 
+  const fitMedia = (e: Event) => {
+    const m = e.target as HTMLImageElement & HTMLVideoElement
+    const w = m.naturalWidth || m.videoWidth
+    const h = m.naturalHeight || m.videoHeight
+    if (!fitPending || dragged || !w || !h || m.closest('.v2-strip')) return
+    fitPending = false
+    wanted = Math.max(wanted, Math.round(flexible.clientWidth * h / w))
+    apply()
+  }
+
   card.dataset.v2Height = '1'
   card.addEventListener('pointerdown', goLive, { capture: true })
+  flexible.addEventListener('load', fitMedia, { capture: true })
+  flexible.addEventListener('loadedmetadata', fitMedia, { capture: true })
   const prevConn = anyNode.onConnectionsChange
   anyNode.onConnectionsChange = function (...args: unknown[]) {
     if (!anyNode.__comfytvRelinking) goLive()
@@ -118,6 +131,7 @@ export function bindCardHeight(node: ComfyNode, opts: {
           goLive()
           wanted = Math.max(min, wanted)
           apply()
+          fitPending = true
         })
       })
     }
