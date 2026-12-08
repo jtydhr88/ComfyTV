@@ -68135,7 +68135,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-CtjaQ7de.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-CyMKY_Pv.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -75381,9 +75381,10 @@ const ComfyTV_CutoutStage$1 = { "display_name": "Cutout", "inputs": { "image": {
 const ComfyTV_DirectorTimelineStage$1 = { "display_name": "Director Timeline", "inputs": { "audio": { "name": "Audio" }, "frame_rate": { "name": "Frame rate" }, "image0": { "name": "Image #0" }, "image1": { "name": "Image #1" }, "image10": { "name": "Image #10" }, "image11": { "name": "Image #11" }, "image12": { "name": "Image #12" }, "image13": { "name": "Image #13" }, "image14": { "name": "Image #14" }, "image15": { "name": "Image #15" }, "image16": { "name": "Image #16" }, "image17": { "name": "Image #17" }, "image18": { "name": "Image #18" }, "image19": { "name": "Image #19" }, "image2": { "name": "Image #2" }, "image20": { "name": "Image #20" }, "image21": { "name": "Image #21" }, "image22": { "name": "Image #22" }, "image23": { "name": "Image #23" }, "image3": { "name": "Image #3" }, "image4": { "name": "Image #4" }, "image5": { "name": "Image #5" }, "image6": { "name": "Image #6" }, "image7": { "name": "Image #7" }, "image8": { "name": "Image #8" }, "image9": { "name": "Image #9" }, "images": { "name": "Images" }, "timeline_data": { "name": "Timeline data" } }, "outputs": { "0": { "name": "Timeline" } } };
 const ComfyTV_EraseStage$1 = { "display_name": "Erase", "inputs": { "mask_data": { "tooltip": "Annotated path of the mask PNG, written by the painter on Run.", "name": "Mask" }, "image": { "name": "Image" }, "workflow": { "name": "Workflow" } }, "outputs": { "0": { "name": "Image" } } };
 const ComfyTV_GridSplitStage$1 = { "display_name": "Grid Split", "inputs": { "border": { "name": "Border" }, "cols": { "name": "Columns" }, "image": { "name": "Image" }, "outer_border": { "name": "Outer border" }, "rows": { "name": "Rows" } }, "outputs": { "0": { "name": "Images" }, "1": { "name": "Image" } } };
-const ComfyTV_ImageConcatStage$1 = { "display_name": "Image Concat", "inputs": { "batch": { "name": "Batch" } }, "outputs": { "0": { "name": "Image" } } };
+const ComfyTV_ImageConcatStage$1 = { "display_name": "Image Concat", "inputs": { "images": { "name": "Images" } }, "outputs": { "0": { "name": "Image" } } };
 const ComfyTV_ImageEditStage$1 = { "display_name": "Image Edit", "inputs": { "main_prompt": { "tooltip": "Edit instruction (required). Action-based language: 'remove X', 'change X to Y', 'replace X with Y'. Different from Inpaint — this model doesn't use a mask; the instruction is the whole interface." }, "images": { "name": "Images" }, "workflow": { "name": "Workflow" } }, "outputs": { "0": { "name": "Image" } } };
 const ComfyTV_ImageLoaderStage$1 = { "display_name": "Load Image", "inputs": {}, "outputs": { "0": { "name": "Image" } } };
+const ComfyTV_TextLoaderStage$1 = { "display_name": "Input Text", "inputs": { "images": { "name": "Images" }, "videos": { "name": "Videos" }, "audio": { "name": "Audio" } }, "outputs": { "0": { "name": "Text" } } };
 const ComfyTV_ImagePickerStage$1 = { "display_name": "Image Picker", "inputs": { "append_results": { "name": "Append results" }, "batch": { "name": "Batch" }, "pool": { "name": "Pool" }, "selected_index": { "name": "Selected index" } }, "outputs": { "0": { "name": "Image" } } };
 const ComfyTV_ImageStage$1 = { "display_name": "Image Stage", "inputs": { "aspect_ratio": { "name": "Aspect ratio" }, "batch_size": { "name": "Batch size" }, "image0": { "name": "Image #0" }, "image1": { "name": "Image #1" }, "image10": { "name": "Image #10" }, "image11": { "name": "Image #11" }, "image2": { "name": "Image #2" }, "image3": { "name": "Image #3" }, "image4": { "name": "Image #4" }, "image5": { "name": "Image #5" }, "image6": { "name": "Image #6" }, "image7": { "name": "Image #7" }, "image8": { "name": "Image #8" }, "image9": { "name": "Image #9" }, "images": { "name": "Images" }, "resolution": { "name": "Resolution" }, "text0": { "name": "Text #0" }, "text1": { "name": "Text #1" }, "text2": { "name": "Text #2" }, "text3": { "name": "Text #3" }, "text4": { "name": "Text #4" }, "text5": { "name": "Text #5" }, "text6": { "name": "Text #6" }, "text7": { "name": "Text #7" }, "texts": { "name": "Texts" }, "workflow": { "name": "Workflow" } }, "outputs": { "0": { "name": "Images" }, "1": { "name": "Image" } } };
 const ComfyTV_ImageVariationsStage$1 = { "display_name": "Image Variations", "inputs": { "image": { "name": "Image" }, "variant_count": { "name": "Variant count" }, "workflow": { "name": "Workflow" } }, "outputs": { "0": { "name": "Images" }, "1": { "name": "Image" } } };
@@ -75411,6 +75412,7 @@ const ComfyTV_AudioClipStage$1 = { "display_name": "Audio Trim", "outputs": { "0
 const ComfyTV_AudioSplitStage$1 = { "display_name": "Audio Split", "outputs": { "0": { "name": "Audio A" }, "1": { "name": "Audio B" } } };
 const ComfyTV_VideoVolumeStage$1 = { "display_name": "Video Volume" };
 const ComfyTV_VideoMuxAudioStage$1 = { "display_name": "Mux Audio" };
+const ComfyTV_MakeProxyStage$1 = { "display_name": "Make Proxy", "inputs": { "video": { "name": "Video", "tooltip": "Source /view URL to build a preview proxy for." } }, "outputs": { "0": { "name": "Proxy" } } };
 const ComfyTV_VideoFramesStage$1 = { "display_name": "Extract Frames" };
 const ComfyTV_VideoConcatStage$1 = { "display_name": "Video Concat", "outputs": { "0": { "name": "Video" } } };
 const ComfyTV_VideoCropStage$1 = { "display_name": "Video Crop", "inputs": { "h": { "name": "Height" }, "video": { "name": "Video" }, "w": { "name": "Width" }, "x": { "name": "X" }, "y": { "name": "Y" } }, "outputs": { "0": { "name": "Video" } } };
@@ -75425,10 +75427,17 @@ const ComfyTV_AudioPickerStage$1 = { "display_name": "Audio Picker", "inputs": {
 const ComfyTV_VideoPickerStage$1 = { "display_name": "Video Picker", "inputs": { "append_results": { "name": "Append results" }, "batch": { "name": "Batch" }, "pool": { "name": "Pool" }, "selected_index": { "name": "Selected index" } }, "outputs": { "0": { "name": "Video" } } };
 const ComfyTV_Scene3DStage$1 = { "display_name": "3D Scene", "outputs": { "0": { "name": "Image", "tooltip": "Last captured frame (selected channel)." }, "1": { "name": "Video", "tooltip": "Last recorded clip (selected channel, webm)." }, "2": { "name": "Images", "tooltip": "All captures from the last Capture — one per scene camera." } } };
 const ComfyTV_Director3DStage$1 = { "display_name": "3D Director", "inputs": { "panorama": { "name": "panorama", "tooltip": "A 360° panorama used as the scene's backdrop." } }, "outputs": { "0": { "name": "Image" }, "1": { "name": "Video" } } };
-const ComfyTV_CustomStage$1 = { "display_name": "Custom Stage", "inputs": { "workflow": { "name": "Workflow" } }, "outputs": { "0": { "name": "Image" }, "1": { "name": "Images" }, "2": { "name": "Video" }, "3": { "name": "Audio" }, "4": { "name": "Text" }, "5": { "name": "Model" } } };
+const ComfyTV_DirectorStage$1 = { "display_name": "Director", "inputs": { "workflow": { "name": "Workflow", "tooltip": "Default video workflow for clips. Each clip may override it in the timeline." }, "resolution": { "name": "Resolution", "tooltip": "Output resolution tier shared by every clip." }, "aspect_ratio": { "name": "Aspect ratio", "tooltip": "Output aspect ratio shared by every clip." }, "generate_audio": { "name": "Generate audio", "tooltip": "Whether clip workflows should generate audio." } }, "outputs": { "0": { "name": "Video" } } };
+const ComfyTV_BlenderSceneStage$1 = { "display_name": "Blender Scene" };
+const ComfyTV_BlenderCameraStage$1 = { "display_name": "Blender Camera", "outputs": { "0": { "name": "Image" } } };
+const ComfyTV_BlenderAnimationStage$1 = { "display_name": "Blender Animation", "outputs": { "0": { "name": "Video" } } };
+const ComfyTV_CustomStage$1 = { "display_name": "Custom Stage", "inputs": { "workflow": { "name": "Workflow" }, "texts": { "name": "Texts" }, "images": { "name": "Images" }, "videos": { "name": "Videos" }, "audio": { "name": "Audio" }, "models": { "name": "Models" } }, "outputs": { "0": { "name": "Image" }, "1": { "name": "Images" }, "2": { "name": "Video" }, "3": { "name": "Audio" }, "4": { "name": "Text" }, "5": { "name": "Model" } } };
 const ComfyTV_LayerEditorStage$1 = { "display_name": "Layer Editor", "outputs": { "0": { "name": "Image", "tooltip": "Composited document (all visible layers)." }, "1": { "name": "Images", "tooltip": "Per-layer renders from the last Capture - one per visible layer." } } };
 const ComfyTV_PosterStage$1 = { "display_name": "Poster", "inputs": { "images": { "name": "Images", "tooltip": "Connected images fill the poster's image slots; double-click an image box on the card to re-pin its source." } }, "outputs": { "0": { "name": "Image", "tooltip": "The rendered poster." } } };
 const ComfyTV_StoryboardEditorStage$1 = { "display_name": "Storyboard Editor", "inputs": { "storyboard": { "name": "storyboard", "tooltip": "Optional - connect a Storyboard node to import its shots as boards." }, "images": { "name": "images", "tooltip": "Optional - connect an images batch to seed one board per image." } }, "outputs": { "0": { "name": "Image", "tooltip": "Composite of the cover board." }, "1": { "name": "Images", "tooltip": "One composite per board, in shot order." }, "2": { "name": "Video", "tooltip": "The last exported animatic video (boards timed back-to-back)." } } };
+const ComfyTV_MaterialStage$1 = { "display_name": "Material", "inputs": { "workflow": { "name": "Workflow", "tooltip": "VLM workflow used to estimate PBR parameters when an image is connected." }, "image": { "name": "Image" } }, "outputs": { "0": { "name": "Material" }, "1": { "name": "Image" } } };
+const ComfyTV_SplitPartStage$1 = { "display_name": "Split Parts", "inputs": { "workflow": { "name": "Workflow", "tooltip": "Which segmentation workflow to run." }, "image": { "name": "Image" } }, "outputs": { "0": { "name": "Images" }, "1": { "name": "Image" } } };
+const ComfyTV_MaskCleanup$1 = { "display_name": "Mask Cleanup (ComfyTV)", "inputs": { "mask": { "name": "Mask" }, "min_region_frac": { "name": "Min region fraction", "tooltip": "Islands/holes smaller than this fraction of the mask's largest region are removed/filled (absolute floor: 64 px)." } }, "outputs": { "0": { "name": "Mask" } } };
 const ComfyTV_Model3DStage$1 = { "display_name": "3D Model Stage", "inputs": { "workflow": { "name": "Workflow" }, "texts": { "name": "Texts" }, "images": { "name": "Images" }, "models": { "name": "Models" } }, "outputs": { "0": { "name": "Model", "tooltip": "Generated 3D model (GLB)." }, "1": { "name": "Image", "tooltip": "Snapshot of the preview viewport — updates as you orbit." } } };
 const ComfyTV_ModelLoaderStage$1 = { "display_name": "Load 3D Model", "inputs": {}, "outputs": { "0": { "name": "Model" }, "1": { "name": "Image", "tooltip": "Snapshot of the preview viewport — updates as you orbit." } } };
 const ComfyTV_AssetModelLoaderStage$1 = { "display_name": "Load 3D Model from Asset", "inputs": {}, "outputs": { "0": { "name": "Model" }, "1": { "name": "Image", "tooltip": "Snapshot of the preview viewport — updates as you orbit." } } };
@@ -75455,6 +75464,20 @@ const ComfyTV_AudioDynamicsStage$1 = { "display_name": "Audio Dynamics" };
 const ComfyTV_AudioEQStage$1 = { "display_name": "Audio EQ" };
 const ComfyTV_AudioLoudnessStage$1 = { "display_name": "Audio Loudness" };
 const ComfyTV_AudioDenoiseStage$1 = { "display_name": "Audio Denoise" };
+const ComfyTV_AudioEchoStage$1 = { "display_name": "Audio Echo", "inputs": { "audio": { "name": "Audio" }, "video": { "name": "Video" } }, "outputs": { "0": { "name": "Audio" } } };
+const ComfyTV_AudioModulationStage$1 = { "display_name": "Audio Modulation", "inputs": { "audio": { "name": "Audio" }, "video": { "name": "Video" } }, "outputs": { "0": { "name": "Audio" }, "1": { "name": "FX spec" } } };
+const ComfyTV_AudioStereoStage$1 = { "display_name": "Audio Stereo", "inputs": { "audio": { "name": "Audio" }, "video": { "name": "Video" } }, "outputs": { "0": { "name": "Audio" }, "1": { "name": "FX spec" } } };
+const ComfyTV_AudioTimePitchStage$1 = { "display_name": "Audio Time / Pitch", "inputs": { "audio": { "name": "Audio" }, "video": { "name": "Video" } }, "outputs": { "0": { "name": "Audio" }, "1": { "name": "FX spec" } } };
+const ComfyTV_AudioRepairStage$1 = { "display_name": "Audio Repair", "inputs": { "audio": { "name": "Audio" }, "video": { "name": "Video" } }, "outputs": { "0": { "name": "Audio" }, "1": { "name": "FX spec" } } };
+const ComfyTV_AudioSaturateStage$1 = { "display_name": "Audio Saturate", "inputs": { "audio": { "name": "Audio" }, "video": { "name": "Video" } }, "outputs": { "0": { "name": "Audio" }, "1": { "name": "FX spec" } } };
+const ComfyTV_AudioCrossfadeStage$1 = { "display_name": "Audio Crossfade", "inputs": { "audio_a": { "name": "Audio A" }, "audio_b": { "name": "Audio B" }, "video_a": { "name": "Video A" }, "video_b": { "name": "Video B" } }, "outputs": { "0": { "name": "Audio" } } };
+const ComfyTV_AudioAnalyzeStage$1 = { "display_name": "Audio Analyze", "inputs": { "audio": { "name": "Audio" }, "video": { "name": "Video" } }, "outputs": { "0": { "name": "Report" } } };
+const ComfyTV_AudioVisualizeStage$1 = { "display_name": "Audio Visualize", "inputs": { "audio": { "name": "Audio" }, "video": { "name": "Video" } }, "outputs": { "0": { "name": "Image" } } };
+const ComfyTV_AudioMixStage$1 = { "display_name": "Audio Mix", "inputs": { "audio_a": { "name": "Audio A" }, "audio_b": { "name": "Audio B" }, "audio_c": { "name": "Audio C" }, "audio_d": { "name": "Audio D" } }, "outputs": { "0": { "name": "Audio" } } };
+const ComfyTV_AudioSegmentExportStage$1 = { "display_name": "Audio Split Export", "inputs": { "audio": { "name": "Audio" }, "video": { "name": "Video" } }, "outputs": { "0": { "name": "Files" } } };
+const ComfyTV_AudioConvolveStage$1 = { "display_name": "Audio Convolve (IR)", "inputs": { "audio": { "name": "Audio" }, "ir": { "name": "Impulse response (IR)" }, "video": { "name": "Video" } }, "outputs": { "0": { "name": "Audio" } } };
+const ComfyTV_AudioSweepStage$1 = { "display_name": "Audio Sweep (ESS)", "outputs": { "0": { "name": "Audio" } } };
+const ComfyTV_AudioDeconvolveStage$1 = { "display_name": "Audio Deconvolve (IR)", "inputs": { "audio": { "name": "Audio" }, "video": { "name": "Video" } }, "outputs": { "0": { "name": "Audio" } } };
 const ComfyTV_VideoCompositeStage$1 = { "display_name": "Video Composite" };
 const ComfyTV_VideoTransformStage$1 = { "display_name": "Video Transform" };
 const ComfyTV_CornerPinStage$1 = { "display_name": "Corner Pin" };
@@ -75563,6 +75586,7 @@ const enNodeDefs = {
   ComfyTV_ImageConcatStage: ComfyTV_ImageConcatStage$1,
   ComfyTV_ImageEditStage: ComfyTV_ImageEditStage$1,
   ComfyTV_ImageLoaderStage: ComfyTV_ImageLoaderStage$1,
+  ComfyTV_TextLoaderStage: ComfyTV_TextLoaderStage$1,
   ComfyTV_ImagePickerStage: ComfyTV_ImagePickerStage$1,
   ComfyTV_ImageStage: ComfyTV_ImageStage$1,
   ComfyTV_ImageVariationsStage: ComfyTV_ImageVariationsStage$1,
@@ -75590,6 +75614,7 @@ const enNodeDefs = {
   ComfyTV_AudioSplitStage: ComfyTV_AudioSplitStage$1,
   ComfyTV_VideoVolumeStage: ComfyTV_VideoVolumeStage$1,
   ComfyTV_VideoMuxAudioStage: ComfyTV_VideoMuxAudioStage$1,
+  ComfyTV_MakeProxyStage: ComfyTV_MakeProxyStage$1,
   ComfyTV_VideoFramesStage: ComfyTV_VideoFramesStage$1,
   ComfyTV_VideoConcatStage: ComfyTV_VideoConcatStage$1,
   ComfyTV_VideoCropStage: ComfyTV_VideoCropStage$1,
@@ -75604,10 +75629,17 @@ const enNodeDefs = {
   ComfyTV_VideoPickerStage: ComfyTV_VideoPickerStage$1,
   ComfyTV_Scene3DStage: ComfyTV_Scene3DStage$1,
   ComfyTV_Director3DStage: ComfyTV_Director3DStage$1,
+  ComfyTV_DirectorStage: ComfyTV_DirectorStage$1,
+  ComfyTV_BlenderSceneStage: ComfyTV_BlenderSceneStage$1,
+  ComfyTV_BlenderCameraStage: ComfyTV_BlenderCameraStage$1,
+  ComfyTV_BlenderAnimationStage: ComfyTV_BlenderAnimationStage$1,
   ComfyTV_CustomStage: ComfyTV_CustomStage$1,
   ComfyTV_LayerEditorStage: ComfyTV_LayerEditorStage$1,
   ComfyTV_PosterStage: ComfyTV_PosterStage$1,
   ComfyTV_StoryboardEditorStage: ComfyTV_StoryboardEditorStage$1,
+  ComfyTV_MaterialStage: ComfyTV_MaterialStage$1,
+  ComfyTV_SplitPartStage: ComfyTV_SplitPartStage$1,
+  ComfyTV_MaskCleanup: ComfyTV_MaskCleanup$1,
   ComfyTV_Model3DStage: ComfyTV_Model3DStage$1,
   ComfyTV_ModelLoaderStage: ComfyTV_ModelLoaderStage$1,
   ComfyTV_AssetModelLoaderStage: ComfyTV_AssetModelLoaderStage$1,
@@ -75634,6 +75666,20 @@ const enNodeDefs = {
   ComfyTV_AudioEQStage: ComfyTV_AudioEQStage$1,
   ComfyTV_AudioLoudnessStage: ComfyTV_AudioLoudnessStage$1,
   ComfyTV_AudioDenoiseStage: ComfyTV_AudioDenoiseStage$1,
+  ComfyTV_AudioEchoStage: ComfyTV_AudioEchoStage$1,
+  ComfyTV_AudioModulationStage: ComfyTV_AudioModulationStage$1,
+  ComfyTV_AudioStereoStage: ComfyTV_AudioStereoStage$1,
+  ComfyTV_AudioTimePitchStage: ComfyTV_AudioTimePitchStage$1,
+  ComfyTV_AudioRepairStage: ComfyTV_AudioRepairStage$1,
+  ComfyTV_AudioSaturateStage: ComfyTV_AudioSaturateStage$1,
+  ComfyTV_AudioCrossfadeStage: ComfyTV_AudioCrossfadeStage$1,
+  ComfyTV_AudioAnalyzeStage: ComfyTV_AudioAnalyzeStage$1,
+  ComfyTV_AudioVisualizeStage: ComfyTV_AudioVisualizeStage$1,
+  ComfyTV_AudioMixStage: ComfyTV_AudioMixStage$1,
+  ComfyTV_AudioSegmentExportStage: ComfyTV_AudioSegmentExportStage$1,
+  ComfyTV_AudioConvolveStage: ComfyTV_AudioConvolveStage$1,
+  ComfyTV_AudioSweepStage: ComfyTV_AudioSweepStage$1,
+  ComfyTV_AudioDeconvolveStage: ComfyTV_AudioDeconvolveStage$1,
   ComfyTV_VideoCompositeStage: ComfyTV_VideoCompositeStage$1,
   ComfyTV_VideoTransformStage: ComfyTV_VideoTransformStage$1,
   ComfyTV_CornerPinStage: ComfyTV_CornerPinStage$1,
@@ -75739,9 +75785,10 @@ const ComfyTV_CutoutStage = { "display_name": "抠图", "inputs": { "image": { "
 const ComfyTV_DirectorTimelineStage = { "display_name": "导演时间线", "inputs": { "audio": { "name": "音频" }, "frame_rate": { "name": "帧率" }, "image0": { "name": "图像 #0" }, "image1": { "name": "图像 #1" }, "image10": { "name": "图像 #10" }, "image11": { "name": "图像 #11" }, "image12": { "name": "图像 #12" }, "image13": { "name": "图像 #13" }, "image14": { "name": "图像 #14" }, "image15": { "name": "图像 #15" }, "image16": { "name": "图像 #16" }, "image17": { "name": "图像 #17" }, "image18": { "name": "图像 #18" }, "image19": { "name": "图像 #19" }, "image2": { "name": "图像 #2" }, "image20": { "name": "图像 #20" }, "image21": { "name": "图像 #21" }, "image22": { "name": "图像 #22" }, "image23": { "name": "图像 #23" }, "image3": { "name": "图像 #3" }, "image4": { "name": "图像 #4" }, "image5": { "name": "图像 #5" }, "image6": { "name": "图像 #6" }, "image7": { "name": "图像 #7" }, "image8": { "name": "图像 #8" }, "image9": { "name": "图像 #9" }, "images": { "name": "图像" }, "timeline_data": { "name": "时间线数据" } }, "outputs": { "0": { "name": "时间线" } } };
 const ComfyTV_EraseStage = { "display_name": "擦除", "inputs": { "mask_data": { "tooltip": "蒙版的 annotated path,由画笔 UI 上传后写入", "name": "蒙版" }, "image": { "name": "图像" }, "workflow": { "name": "工作流" } }, "outputs": { "0": { "name": "图像" } } };
 const ComfyTV_GridSplitStage = { "display_name": "宫格分割", "inputs": { "border": { "name": "边框" }, "cols": { "name": "列数" }, "image": { "name": "图像" }, "outer_border": { "name": "外边框" }, "rows": { "name": "行数" } }, "outputs": { "0": { "name": "图像组" }, "1": { "name": "图像" } } };
-const ComfyTV_ImageConcatStage = { "display_name": "图片拼接", "inputs": { "batch": { "name": "图像组" } }, "outputs": { "0": { "name": "图像" } } };
+const ComfyTV_ImageConcatStage = { "display_name": "图片拼接", "inputs": { "images": { "name": "图片" } }, "outputs": { "0": { "name": "图像" } } };
 const ComfyTV_ImageEditStage = { "display_name": "图像编辑", "inputs": { "main_prompt": { "tooltip": "编辑指令(必填)" }, "images": { "name": "图片" }, "workflow": { "name": "工作流" } }, "outputs": { "0": { "name": "图像" } } };
 const ComfyTV_ImageLoaderStage = { "display_name": "加载图片", "inputs": {}, "outputs": { "0": { "name": "图像" } } };
+const ComfyTV_TextLoaderStage = { "display_name": "输入文本", "inputs": { "images": { "name": "图片" }, "videos": { "name": "视频" }, "audio": { "name": "音频" } }, "outputs": { "0": { "name": "文本" } } };
 const ComfyTV_ImagePickerStage = { "display_name": "图片选择器", "inputs": { "append_results": { "name": "追加结果" }, "batch": { "name": "批次" }, "pool": { "name": "池" }, "selected_index": { "name": "选中索引" } }, "outputs": { "0": { "name": "图像" } } };
 const ComfyTV_ImageStage = { "display_name": "图像阶段", "inputs": { "aspect_ratio": { "name": "宽高比" }, "batch_size": { "name": "批次大小" }, "image0": { "name": "图像 #0" }, "image1": { "name": "图像 #1" }, "image10": { "name": "图像 #10" }, "image11": { "name": "图像 #11" }, "image2": { "name": "图像 #2" }, "image3": { "name": "图像 #3" }, "image4": { "name": "图像 #4" }, "image5": { "name": "图像 #5" }, "image6": { "name": "图像 #6" }, "image7": { "name": "图像 #7" }, "image8": { "name": "图像 #8" }, "image9": { "name": "图像 #9" }, "images": { "name": "图像" }, "resolution": { "name": "分辨率" }, "text0": { "name": "文本 #0" }, "text1": { "name": "文本 #1" }, "text2": { "name": "文本 #2" }, "text3": { "name": "文本 #3" }, "text4": { "name": "文本 #4" }, "text5": { "name": "文本 #5" }, "text6": { "name": "文本 #6" }, "text7": { "name": "文本 #7" }, "texts": { "name": "文本" }, "workflow": { "name": "工作流" } }, "outputs": { "0": { "name": "图像组" }, "1": { "name": "图像" } } };
 const ComfyTV_ImageVariationsStage = { "display_name": "图像变体", "inputs": { "image": { "name": "图像" }, "variant_count": { "name": "变体数量" }, "workflow": { "name": "工作流" } }, "outputs": { "0": { "name": "图像组" }, "1": { "name": "图像" } } };
@@ -75769,6 +75816,7 @@ const ComfyTV_AudioClipStage = { "display_name": "音频剪辑", "inputs": { "au
 const ComfyTV_AudioSplitStage = { "display_name": "音频分割", "inputs": { "audio": { "name": "音频" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "前段 A" }, "1": { "name": "后段 B" } } };
 const ComfyTV_VideoVolumeStage = { "display_name": "音量调整" };
 const ComfyTV_VideoMuxAudioStage = { "display_name": "合成音轨" };
+const ComfyTV_MakeProxyStage = { "display_name": "生成预览代理", "inputs": { "video": { "name": "视频", "tooltip": "要生成预览代理的源 /view 地址。" } }, "outputs": { "0": { "name": "代理" } } };
 const ComfyTV_VideoFramesStage = { "display_name": "批量抽帧" };
 const ComfyTV_VideoConcatStage = { "display_name": "视频拼接", "outputs": { "0": { "name": "视频" } } };
 const ComfyTV_VideoCropStage = { "display_name": "视频裁剪", "inputs": { "h": { "name": "高度" }, "video": { "name": "视频" }, "w": { "name": "宽度" }, "x": { "name": "X" }, "y": { "name": "Y" } }, "outputs": { "0": { "name": "视频" } } };
@@ -75783,10 +75831,17 @@ const ComfyTV_AudioPickerStage = { "display_name": "音频选择器", "inputs": 
 const ComfyTV_VideoPickerStage = { "display_name": "视频选择器", "inputs": { "append_results": { "name": "追加结果" }, "batch": { "name": "批次" }, "pool": { "name": "池" }, "selected_index": { "name": "选中索引" } }, "outputs": { "0": { "name": "视频" } } };
 const ComfyTV_Scene3DStage = { "display_name": "3D 场景", "outputs": { "0": { "name": "图像", "tooltip": "最近一次截取的画面（所选通道）。" }, "1": { "name": "视频", "tooltip": "最近一次录制的片段（所选通道，webm）。" }, "2": { "name": "图像组", "tooltip": "最近一次截取的全部画面——每个场景相机一张。" } } };
 const ComfyTV_Director3DStage = { "display_name": "3D 导演台", "inputs": { "panorama": { "name": "全景图", "tooltip": "作为场景背景的 360° 全景图。" } }, "outputs": { "0": { "name": "图像" }, "1": { "name": "视频" } } };
-const ComfyTV_CustomStage = { "display_name": "自定义节点", "inputs": { "workflow": { "name": "工作流" } }, "outputs": { "0": { "name": "图像" }, "1": { "name": "图像组" }, "2": { "name": "视频" }, "3": { "name": "音频" }, "4": { "name": "文本" }, "5": { "name": "模型" } } };
+const ComfyTV_DirectorStage = { "display_name": "导演台", "inputs": { "workflow": { "name": "工作流", "tooltip": "片段默认使用的视频工作流，每个片段可以在时间线里单独改。" }, "resolution": { "name": "分辨率", "tooltip": "所有片段共用的输出分辨率档位。" }, "aspect_ratio": { "name": "宽高比", "tooltip": "所有片段共用的输出宽高比。" }, "generate_audio": { "name": "生成音频", "tooltip": "片段工作流是否生成音频。" } }, "outputs": { "0": { "name": "视频" } } };
+const ComfyTV_BlenderSceneStage = { "display_name": "Blender 场景" };
+const ComfyTV_BlenderCameraStage = { "display_name": "Blender 相机", "outputs": { "0": { "name": "图像" } } };
+const ComfyTV_BlenderAnimationStage = { "display_name": "Blender 动画", "outputs": { "0": { "name": "视频" } } };
+const ComfyTV_CustomStage = { "display_name": "自定义节点", "inputs": { "workflow": { "name": "工作流" }, "texts": { "name": "文本" }, "images": { "name": "图片" }, "videos": { "name": "视频" }, "audio": { "name": "音频" }, "models": { "name": "模型" } }, "outputs": { "0": { "name": "图像" }, "1": { "name": "图像组" }, "2": { "name": "视频" }, "3": { "name": "音频" }, "4": { "name": "文本" }, "5": { "name": "模型" } } };
 const ComfyTV_LayerEditorStage = { "display_name": "图层编辑器", "outputs": { "0": { "name": "图像", "tooltip": "合成后的画面（所有可见图层）。" }, "1": { "name": "图像组", "tooltip": "最近一次截取的逐层画面——每个可见图层一张。" } } };
 const ComfyTV_PosterStage = { "display_name": "排版海报", "inputs": { "images": { "name": "图组", "tooltip": "接入的图片按槽位供海报元素取用；在卡片上双击图片框可改选图源。" } }, "outputs": { "0": { "name": "图像", "tooltip": "渲染完成的海报。" } } };
 const ComfyTV_StoryboardEditorStage = { "display_name": "故事板工作台", "inputs": { "storyboard": { "name": "分镜", "tooltip": "可选 — 连接 Storyboard 节点后可一键导入分镜为画板。" }, "images": { "name": "图组", "tooltip": "可选 — 连接图组后可一键铺板（每张图一块板）。" } }, "outputs": { "0": { "name": "图像", "tooltip": "封面画板的合成图。" }, "1": { "name": "图像组", "tooltip": "每块画板一张合成图，按镜头顺序排列。" }, "2": { "name": "视频", "tooltip": "最近一次导出的动画稿视频（按板时长串片）。" } } };
+const ComfyTV_MaterialStage = { "display_name": "材质球", "inputs": { "workflow": { "name": "工作流", "tooltip": "接入图片时，用这个视觉语言模型工作流估计 PBR 参数。" }, "image": { "name": "图像" } }, "outputs": { "0": { "name": "材质" }, "1": { "name": "图像" } } };
+const ComfyTV_SplitPartStage = { "display_name": "部件分割", "inputs": { "workflow": { "name": "工作流", "tooltip": "要运行的分割工作流。" }, "image": { "name": "图像" } }, "outputs": { "0": { "name": "图像组" }, "1": { "name": "图像" } } };
+const ComfyTV_MaskCleanup = { "display_name": "蒙版清理 (ComfyTV)", "inputs": { "mask": { "name": "蒙版" }, "min_region_frac": { "name": "最小区域比例", "tooltip": "比蒙版最大区域的这个比例还小的孤岛会被去掉，小洞会被补上（绝对下限 64 像素）。" } }, "outputs": { "0": { "name": "蒙版" } } };
 const ComfyTV_Model3DStage = { "display_name": "3D 模型阶段", "inputs": { "workflow": { "name": "工作流" }, "texts": { "name": "文本" }, "images": { "name": "图像" }, "models": { "name": "模型" } }, "outputs": { "0": { "name": "模型", "tooltip": "生成的 3D 模型（GLB）。" }, "1": { "name": "图像", "tooltip": "预览视口的当前画面截图——旋转视角后自动更新。" } } };
 const ComfyTV_ModelLoaderStage = { "display_name": "加载 3D 模型", "inputs": {}, "outputs": { "0": { "name": "模型" }, "1": { "name": "图像", "tooltip": "预览视口的当前画面截图——旋转视角后自动更新。" } } };
 const ComfyTV_AssetModelLoaderStage = { "display_name": "从资产加载 3D 模型", "inputs": {}, "outputs": { "0": { "name": "模型" }, "1": { "name": "图像", "tooltip": "预览视口的当前画面截图——旋转视角后自动更新。" } } };
@@ -75813,6 +75868,20 @@ const ComfyTV_AudioDynamicsStage = { "display_name": "音频动态" };
 const ComfyTV_AudioEQStage = { "display_name": "音频均衡器" };
 const ComfyTV_AudioLoudnessStage = { "display_name": "音频响度" };
 const ComfyTV_AudioDenoiseStage = { "display_name": "音频降噪" };
+const ComfyTV_AudioEchoStage = { "display_name": "音频回声", "inputs": { "audio": { "name": "音频" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "音频" } } };
+const ComfyTV_AudioModulationStage = { "display_name": "音频调制", "inputs": { "audio": { "name": "音频" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "音频" }, "1": { "name": "效果参数" } } };
+const ComfyTV_AudioStereoStage = { "display_name": "音频声场", "inputs": { "audio": { "name": "音频" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "音频" }, "1": { "name": "效果参数" } } };
+const ComfyTV_AudioTimePitchStage = { "display_name": "音频变速变调", "inputs": { "audio": { "name": "音频" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "音频" }, "1": { "name": "效果参数" } } };
+const ComfyTV_AudioRepairStage = { "display_name": "音频修复", "inputs": { "audio": { "name": "音频" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "音频" }, "1": { "name": "效果参数" } } };
+const ComfyTV_AudioSaturateStage = { "display_name": "音频饱和", "inputs": { "audio": { "name": "音频" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "音频" }, "1": { "name": "效果参数" } } };
+const ComfyTV_AudioCrossfadeStage = { "display_name": "音频交叉淡化", "inputs": { "audio_a": { "name": "音频 A" }, "audio_b": { "name": "音频 B" }, "video_a": { "name": "视频 A" }, "video_b": { "name": "视频 B" } }, "outputs": { "0": { "name": "音频" } } };
+const ComfyTV_AudioAnalyzeStage = { "display_name": "音频分析", "inputs": { "audio": { "name": "音频" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "报告" } } };
+const ComfyTV_AudioVisualizeStage = { "display_name": "音频可视化", "inputs": { "audio": { "name": "音频" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "图像" } } };
+const ComfyTV_AudioMixStage = { "display_name": "音频混音", "inputs": { "audio_a": { "name": "音频 A" }, "audio_b": { "name": "音频 B" }, "audio_c": { "name": "音频 C" }, "audio_d": { "name": "音频 D" } }, "outputs": { "0": { "name": "音频" } } };
+const ComfyTV_AudioSegmentExportStage = { "display_name": "音频分段导出", "inputs": { "audio": { "name": "音频" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "文件列表" } } };
+const ComfyTV_AudioConvolveStage = { "display_name": "音频卷积混响 (IR)", "inputs": { "audio": { "name": "音频" }, "ir": { "name": "脉冲响应 (IR)" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "音频" } } };
+const ComfyTV_AudioSweepStage = { "display_name": "音频扫频 (ESS)", "outputs": { "0": { "name": "音频" } } };
+const ComfyTV_AudioDeconvolveStage = { "display_name": "音频逆卷积 (IR)", "inputs": { "audio": { "name": "音频" }, "video": { "name": "视频" } }, "outputs": { "0": { "name": "音频" } } };
 const ComfyTV_VideoCompositeStage = { "display_name": "视频合成" };
 const ComfyTV_VideoTransformStage = { "display_name": "视频变换" };
 const ComfyTV_CornerPinStage = { "display_name": "四角定位" };
@@ -75921,6 +75990,7 @@ const zhNodeDefs = {
   ComfyTV_ImageConcatStage,
   ComfyTV_ImageEditStage,
   ComfyTV_ImageLoaderStage,
+  ComfyTV_TextLoaderStage,
   ComfyTV_ImagePickerStage,
   ComfyTV_ImageStage,
   ComfyTV_ImageVariationsStage,
@@ -75948,6 +76018,7 @@ const zhNodeDefs = {
   ComfyTV_AudioSplitStage,
   ComfyTV_VideoVolumeStage,
   ComfyTV_VideoMuxAudioStage,
+  ComfyTV_MakeProxyStage,
   ComfyTV_VideoFramesStage,
   ComfyTV_VideoConcatStage,
   ComfyTV_VideoCropStage,
@@ -75962,10 +76033,17 @@ const zhNodeDefs = {
   ComfyTV_VideoPickerStage,
   ComfyTV_Scene3DStage,
   ComfyTV_Director3DStage,
+  ComfyTV_DirectorStage,
+  ComfyTV_BlenderSceneStage,
+  ComfyTV_BlenderCameraStage,
+  ComfyTV_BlenderAnimationStage,
   ComfyTV_CustomStage,
   ComfyTV_LayerEditorStage,
   ComfyTV_PosterStage,
   ComfyTV_StoryboardEditorStage,
+  ComfyTV_MaterialStage,
+  ComfyTV_SplitPartStage,
+  ComfyTV_MaskCleanup,
   ComfyTV_Model3DStage,
   ComfyTV_ModelLoaderStage,
   ComfyTV_AssetModelLoaderStage,
@@ -75992,6 +76070,20 @@ const zhNodeDefs = {
   ComfyTV_AudioEQStage,
   ComfyTV_AudioLoudnessStage,
   ComfyTV_AudioDenoiseStage,
+  ComfyTV_AudioEchoStage,
+  ComfyTV_AudioModulationStage,
+  ComfyTV_AudioStereoStage,
+  ComfyTV_AudioTimePitchStage,
+  ComfyTV_AudioRepairStage,
+  ComfyTV_AudioSaturateStage,
+  ComfyTV_AudioCrossfadeStage,
+  ComfyTV_AudioAnalyzeStage,
+  ComfyTV_AudioVisualizeStage,
+  ComfyTV_AudioMixStage,
+  ComfyTV_AudioSegmentExportStage,
+  ComfyTV_AudioConvolveStage,
+  ComfyTV_AudioSweepStage,
+  ComfyTV_AudioDeconvolveStage,
   ComfyTV_VideoCompositeStage,
   ComfyTV_VideoTransformStage,
   ComfyTV_CornerPinStage,
@@ -95718,7 +95810,7 @@ const _sfc_main$4E = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-DR6c23mU.mjs"),
+      loader: () => import("./AgentPanelRoot-DQraySmA.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185508,7 +185600,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-CtjaQ7de.mjs");
+const spark = () => import("./spark.module-CyMKY_Pv.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192155,7 +192247,7 @@ const _sfc_main$30 = /* @__PURE__ */ defineComponent({
 const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-CqOdAOUi.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-CmUXIDwd.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -254216,9 +254308,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-D8Tb0LjD.mjs")).applyDirector(cmd);
+      return (await import("./host-BGPhXyRu.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-DkcNw04J.mjs")).directorCode(cmd);
+      return (await import("./plugin-w7mhJvmY.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -265560,4 +265652,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-Ghb2UKOb.mjs.map
+//# sourceMappingURL=main-CMdV8ec8.mjs.map
