@@ -26,8 +26,8 @@
     },
     "panelCollapse": "Collapse the panel — keeps a one-line summary and Run",
     "panelExpand": "Expand the panel",
-    "imageStageTitle": "Image · ImageStage",
-    "pickerTitle": "Pick · Image Picker",
+    "imageStageTitle": "Image Stage · Generate",
+    "pickerTitle": "Image Picker · Pick",
     "cropTitle": "Crop · Edit",
     "ed": {
       "rotate": "Rotate · Edit",
@@ -1097,7 +1097,7 @@
     "video": {
       "extend": {
         "label": "Extend",
-        "tooltip": "Extract this clip's last frame and spawn a new VideoStage using it as the I2V start frame — write a prompt for the continuation"
+        "tooltip": "Extract this clip's last frame and spawn a new Video Stage using it as the I2V start frame — write a prompt for the continuation"
       },
       "change": {
         "label": "Edit Video",
@@ -1113,7 +1113,7 @@
     "text": {
       "refine": {
         "label": "Refine",
-        "tooltip": "Continue rewriting in a new TextStage"
+        "tooltip": "Continue rewriting in a new Text Stage"
       }
     },
     "panorama": {
