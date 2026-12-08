@@ -311,7 +311,7 @@ export function createStageRun(opts: {
   }
 
   const nodeRunHandlers = {
-    getNodeId: () => String(node.id),
+    getNodeId: () => (node.graph?.rootGraph === (app as any).rootGraph ? String(node.id) : ''),
     onProgress,
     onProgressText,
     onError: onExecError,
