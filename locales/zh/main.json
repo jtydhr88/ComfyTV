@@ -2753,6 +2753,7 @@
     "title": "特效链",
     "empty": "沿 video 线把 FX 节点串联接入本节点即可成链",
     "noPreview": "无实时预览",
+    "unknown": "未知特效",
     "delivery": "交付出片",
     "dColorspace": "色彩空间",
     "dSize": "分辨率(短边)",

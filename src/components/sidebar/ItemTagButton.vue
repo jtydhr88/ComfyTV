@@ -6,7 +6,7 @@
     :class="[triggerClass, names.length
       ? 'ctv:text-primary-background'
       : 'ctv:text-muted-foreground ctv:hover:text-base-foreground']"
-    :title="names.join(', ') || $t('assets.menu.tags')"
+    :title="names.join(', ') || $t('assets.card.tags')"
     @click.stop="onOpen"
   >
     <IconTag class="ctv:size-3.5 ctv:shrink-0" />

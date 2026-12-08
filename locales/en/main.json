@@ -2753,6 +2753,7 @@
     "title": "FX Chain",
     "empty": "Chain FX nodes along the video wire into this node",
     "noPreview": "no live preview",
+    "unknown": "Unknown effect",
     "delivery": "Delivery",
     "dColorspace": "Colorspace",
     "dSize": "Resolution (short side)",
