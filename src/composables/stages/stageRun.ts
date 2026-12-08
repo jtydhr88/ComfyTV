@@ -57,6 +57,11 @@ export function createStageRun(opts: {
     }
   }
 
+  const attachPicker = (cls: string) => {
+    const picker = spawnConsumingNode(node, cls, 'batch')
+    if (picker && picker.size[0] < node.size[0]) picker.setSize([node.size[0], picker.size[1]])
+  }
+
   const onRunRequest = async () => {
     if (state.running) return
     if (variant === 'loader') return
@@ -99,7 +104,7 @@ export function createStageRun(opts: {
       && !outputHasLinks(node, 0)
       && !outputHasLinks(node, 1)
     ) {
-      spawnConsumingNode(node, 'ComfyTV.ImagePickerStage', 'batch')
+      attachPicker('ComfyTV.ImagePickerStage')
     }
 
     if (
@@ -107,7 +112,7 @@ export function createStageRun(opts: {
       && node.comfyClass === 'ComfyTV.ImageEditStage'
       && !outputHasLinks(node, 0)
     ) {
-      spawnConsumingNode(node, 'ComfyTV.ImagePickerStage', 'batch')
+      attachPicker('ComfyTV.ImagePickerStage')
     }
 
     if (
@@ -115,7 +120,7 @@ export function createStageRun(opts: {
       && node.comfyClass === 'ComfyTV.VideoStage'
       && !outputHasLinks(node, 0)
     ) {
-      spawnConsumingNode(node, 'ComfyTV.VideoPickerStage', 'batch')
+      attachPicker('ComfyTV.VideoPickerStage')
     }
 
     state.running = true
