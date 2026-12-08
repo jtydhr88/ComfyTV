@@ -68135,7 +68135,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-CyMKY_Pv.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-B0Yc8ClO.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95810,7 +95810,7 @@ const _sfc_main$4E = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-DQraySmA.mjs"),
+      loader: () => import("./AgentPanelRoot-DJiD7kpk.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185600,7 +185600,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-CyMKY_Pv.mjs");
+const spark = () => import("./spark.module-B0Yc8ClO.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192247,7 +192247,7 @@ const _sfc_main$30 = /* @__PURE__ */ defineComponent({
 const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-CmUXIDwd.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-sm9Kl27Q.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -254308,9 +254308,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-BGPhXyRu.mjs")).applyDirector(cmd);
+      return (await import("./host-BGR3J_dh.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-w7mhJvmY.mjs")).directorCode(cmd);
+      return (await import("./plugin-pEOtbJQE.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -255023,6 +255023,7 @@ function cancelMeasure(key) {
 }
 const RING_FADE_MS = 400;
 const CARD_MIN_WIDTH = 210;
+const CARD_MIN_HEIGHT = 200;
 const I = (d, sw = 1.7) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}">${d}</svg>`;
 const ICON_STOP = `<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>`;
 const RUN_BUTTON_HTML = `<span class="v2-run__up">${I(`<path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/>`, 2.4)}</span><span class="v2-run__stop">${ICON_STOP}</span>`;
@@ -255040,7 +255041,22 @@ function growNodeHeight(node, delta) {
   (_b2 = (_a2 = app$1.graph) == null ? void 0 : _a2.setDirtyCanvas) == null ? void 0 : _b2.call(_a2, true, true);
 }
 function stopNativeAutoGrow(node) {
-  node.computeSize = () => [CARD_MIN_WIDTH, node.size[1]];
+  var _a2;
+  const classic = () => {
+    var _a3;
+    return !((_a3 = window.LiteGraph) == null ? void 0 : _a3.vueNodesMode);
+  };
+  node.computeSize = () => {
+    var _a3;
+    return [
+      CARD_MIN_WIDTH,
+      classic() && ((_a3 = app$1.canvas) == null ? void 0 : _a3.resizing_node) === node ? CARD_MIN_HEIGHT : node.size[1]
+    ];
+  };
+  for (const w of node.widgets ?? []) {
+    const min2 = (_a2 = w.options) == null ? void 0 : _a2.getMinHeight;
+    if (min2) w.options.getMinHeight = () => classic() ? CARD_MIN_HEIGHT : min2();
+  }
 }
 function bindCardHeight(node, opts) {
   const anyNode = node;
@@ -257471,6 +257487,7 @@ body[data-v2-slot-hover] .p-tooltip { display: none !important; }
   min-height: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
+.dom-widget > .v2-card { overflow-y: auto; }
 
 .v2-ring {
   position: absolute;
@@ -265652,4 +265669,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-CMdV8ec8.mjs.map
+//# sourceMappingURL=main-C662oIYa.mjs.map

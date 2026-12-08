@@ -254,6 +254,7 @@ body[data-v2-slot-hover] .p-tooltip { display: none !important; }
   min-height: 0;
   font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
 }
+.dom-widget > .v2-card { overflow-y: auto; }
 
 .v2-ring {
   position: absolute;

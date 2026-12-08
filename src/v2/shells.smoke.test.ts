@@ -438,6 +438,26 @@ describe('V2 shell smoke', () => {
     node.onRemoved?.()
   })
 
+  it('the classic canvas lets a resize drag shrink a V2 card to a small floor', () => {
+    const node = makeNode('ComfyTV.ImageStage')
+    V2_SHELLS['ComfyTV.ImageStage'](node as any, 'image', 'generator')
+    const shell = node.widgets.find((w: any) => w.name === 'v2_shell')
+    const anyApp = app as any
+    const prevCanvas = anyApp.canvas
+    vi.stubGlobal('LiteGraph', { vueNodesMode: true })
+    anyApp.canvas = { resizing_node: node }
+    expect(node.computeSize()[1]).toBe(node.size[1])
+    expect(shell.options.getMinHeight()).toBe(470)
+
+    vi.stubGlobal('LiteGraph', { vueNodesMode: false })
+    expect(node.computeSize()[1]).toBe(200)
+    expect(shell.options.getMinHeight()).toBe(200)
+    anyApp.canvas = { resizing_node: null }
+    expect(node.computeSize()[1]).toBe(node.size[1])
+    anyApp.canvas = prevCanvas
+    node.onRemoved?.()
+  })
+
   it('the card derives node height from chrome, so the preview never moves', () => {
     const node = makeNode('ComfyTV.VideoStage')
     V2_SHELLS['ComfyTV.VideoStage'](node as any, 'video', 'generator')

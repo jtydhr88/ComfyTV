@@ -8,6 +8,7 @@ import { useStageStore, type StageState } from '@/stores/stageStore'
 
 const RING_FADE_MS = 400
 const CARD_MIN_WIDTH = 210
+const CARD_MIN_HEIGHT = 200
 
 export const I = (d: string, sw = 1.7) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}">${d}</svg>`
@@ -32,7 +33,15 @@ function growNodeHeight(node: ComfyNode, delta: number) {
 export function stopNativeAutoGrow(node: ComfyNode) {
   // V2 slots float outside layout, so litegraph's natural size would only fight the card.
   // Both core auto-size paths read computeSize(), so pinning it here covers them all.
-  ;(node as any).computeSize = () => [CARD_MIN_WIDTH, node.size[1]]
+  const classic = () => !(window as any).LiteGraph?.vueNodesMode
+  ;(node as any).computeSize = () => [
+    CARD_MIN_WIDTH,
+    classic() && (app as any).canvas?.resizing_node === node ? CARD_MIN_HEIGHT : node.size[1],
+  ]
+  for (const w of (node.widgets ?? []) as any[]) {
+    const min = w.options?.getMinHeight
+    if (min) w.options.getMinHeight = () => (classic() ? CARD_MIN_HEIGHT : min())
+  }
 }
 
 // The card owns the node height: height = chrome + the flexible block's wanted height,
