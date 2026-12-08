@@ -6,7 +6,7 @@
     >
       <div
         ref="tabBar"
-        class="ctv-sidebar-tabbar ctv:flex ctv:min-w-0 ctv:flex-1 ctv:gap-1 ctv:overflow-x-auto"
+        :class="['ctv-sidebar-tabbar ctv:flex ctv:min-w-0 ctv:flex-1 ctv:gap-1 ctv:overflow-x-auto', { 'ctv:flex-wrap': compact }]"
         @wheel="onTabWheel"
       >
         <button
@@ -156,7 +156,8 @@ onMounted(() => {
 function tabClass(active: boolean) {
   return [
     'ctv:flex ctv:shrink-0 ctv:items-center ctv:justify-center ctv:cursor-pointer ctv:whitespace-nowrap ctv:[font-family:inherit]',
-    'ctv:rounded-lg ctv:border-none ctv:px-2.5 ctv:py-1.5 ctv:text-xs ctv:transition-all ctv:duration-200',
+    'ctv:rounded-lg ctv:border-none ctv:py-1.5 ctv:text-xs ctv:transition-all ctv:duration-200',
+    compact.value ? 'ctv:px-1.5' : 'ctv:px-2.5',
     'ctv:focus-visible:outline-none',
     active
       ? 'ctv:bg-interface-menu-component-surface-hovered ctv:text-base-foreground ctv:font-semibold'
