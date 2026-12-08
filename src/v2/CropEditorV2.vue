@@ -3,6 +3,7 @@
     <div class="v2-crop__canvas">
       <CropCanvas
         :source-image-url="sourceImageUrl"
+        v-model:ratio="ratio"
         :bounds="bounds"
         @update:bounds="setBounds"
       />
@@ -30,7 +31,7 @@ const props = defineProps<{
   state: StageState
 }>()
 
-const { sourceImageUrl, bounds, setBounds, computing } = useCropStage(props.node, props.state)
+const { sourceImageUrl, bounds, ratio, setBounds, computing } = useCropStage(props.node, props.state)
 
 const dims = computed(() => {
   const b = bounds.value

@@ -112,6 +112,8 @@ const emit = defineEmits<{
   'update:bounds': [v: Bounds]
 }>()
 
+const ratio = defineModel<number | null>('ratio', { default: null })
+
 const imageEl = ref<HTMLImageElement | null>(null)
 const containerEl = ref<HTMLDivElement | null>(null)
 
@@ -146,6 +148,7 @@ const {
   containerEl,
   sourceImageUrl: sourceImageUrlRef,
   modelValue: boundsRef,
+  lockedRatio: ratio,
 })
 
 const { t } = useI18n()

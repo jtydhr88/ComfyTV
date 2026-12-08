@@ -14,6 +14,28 @@ const WIDGETS: Record<keyof Bounds, string> = {
   height: 'crop_h',
 }
 
+const RATIO_PROP = 'crop_ratio'
+
+export function useCropRatio(node: LGraphNode) {
+  const read = (): number | null => {
+    const v = node?.properties?.[RATIO_PROP]
+    return typeof v === 'number' && v > 0 ? v : null
+  }
+  const ratio = ref<number | null>(read())
+
+  watch(ratio, (v) => {
+    if (!node?.properties) return
+    if (v == null) delete node.properties[RATIO_PROP]
+    else node.properties[RATIO_PROP] = v
+  })
+
+  onNodeConfigure(node, () => {
+    ratio.value = read()
+  })
+
+  return ratio
+}
+
 export interface CropRect {
   sx: number
   sy: number
@@ -53,6 +75,7 @@ export function useCropStage(node: LGraphNode, state: StageState) {
   }
 
   const bounds = ref<Bounds>(readBounds({ x: 0, y: 0, width: 0, height: 0 }))
+  const ratio = useCropRatio(node)
 
   function setBounds(v: Bounds): void {
     bounds.value = v
@@ -99,6 +122,7 @@ export function useCropStage(node: LGraphNode, state: StageState) {
   return {
     sourceImageUrl,
     bounds,
+    ratio,
     setBounds,
     computing,
   }

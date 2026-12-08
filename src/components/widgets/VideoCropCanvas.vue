@@ -156,6 +156,8 @@ const emit = defineEmits<{
   'update:bounds': [v: Bounds]
 }>()
 
+const ratio = defineModel<number | null>('ratio', { default: null })
+
 const videoEl = ref<HTMLVideoElement | null>(null)
 const containerEl = ref<HTMLDivElement | null>(null)
 const seekEl = ref<HTMLDivElement | null>(null)
@@ -189,6 +191,7 @@ const {
   containerEl,
   sourceImageUrl: sourceVideoUrlRef,
   modelValue: boundsRef,
+  lockedRatio: ratio,
 })
 
 const {

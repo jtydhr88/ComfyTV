@@ -2,6 +2,7 @@
   <div class="ctv:flex ctv:flex-col ctv:gap-1.5 ctv:w-full ctv:grow">
     <VideoCropCanvas
       :source-video-url="sourceVideoUrl"
+      v-model:ratio="ratio"
       :bounds="bounds"
       @update:bounds="onBoundsUpdate"
     />
@@ -31,6 +32,7 @@ import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
 import VideoCropCanvas from '@/components/widgets/VideoCropCanvas.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
+import { useCropRatio } from '@/composables/stages/useCropStage'
 import type { Bounds } from '@/composables/widgets/useImageCrop'
 import { bindWidgetCallback, onNodeConfigure, readWidgetNum, writeWidget } from '@/utils/widget'
 
@@ -51,6 +53,8 @@ const bounds = ref<Bounds>({
   width:  readWidgetNum(props.node, 'w', 0),
   height: readWidgetNum(props.node, 'h', 0),
 })
+
+const ratio = useCropRatio(props.node)
 
 function onBoundsUpdate(v: Bounds) {
   bounds.value = v

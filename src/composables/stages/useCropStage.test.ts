@@ -29,6 +29,7 @@ function makeNode(b: Partial<{ x: number; y: number; w: number; h: number }> = {
       makeWidget('crop_w', b.w ?? 0),
       makeWidget('crop_h', b.h ?? 0),
     ],
+    properties: {} as Record<string, unknown>,
     onConfigure: null as any,
   }
 }
@@ -165,6 +166,22 @@ describe('useCropStage', () => {
     } finally {
       spy.mockRestore()
     }
+  })
+
+  it('keeps the locked ratio in node properties and restores it on configure', async () => {
+    const node = makeNode()
+    node.properties.crop_ratio = 3 / 4
+    const api = useCropStage(node, makeState())
+    expect(api.ratio.value).toBe(3 / 4)
+    api.ratio.value = 16 / 9
+    await nextTick()
+    expect(node.properties.crop_ratio).toBe(16 / 9)
+    api.ratio.value = null
+    await nextTick()
+    expect('crop_ratio' in node.properties).toBe(false)
+    node.properties.crop_ratio = 1
+    node.onConfigure?.({})
+    expect(api.ratio.value).toBe(1)
   })
 
   it('configures the pipeline for the cropper subfolder', () => {

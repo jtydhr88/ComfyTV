@@ -43,10 +43,11 @@ interface UseImageCropOptions {
   containerEl: Ref<HTMLDivElement | null>
   sourceImageUrl: Ref<string | null>
   modelValue: Ref<Bounds>
+  lockedRatio: Ref<number | null>
 }
 
 export function useImageCrop(options: UseImageCropOptions) {
-  const { imageEl, containerEl, sourceImageUrl, modelValue } = options
+  const { imageEl, containerEl, sourceImageUrl, modelValue, lockedRatio } = options
 
   const imageUrl = computed(() => sourceImageUrl.value)
   const isLoading = ref(false)
@@ -92,8 +93,6 @@ export function useImageCrop(options: UseImageCropOptions) {
   const resizeStartCropWidth = ref(0)
   const resizeStartCropHeight = ref(0)
 
-  const lockedRatio = ref<number | null>(null)
-
   const selectedRatio = computed({
     get: () => {
       if (lockedRatio.value == null) return 'custom'
@@ -105,8 +104,9 @@ export function useImageCrop(options: UseImageCropOptions) {
         lockedRatio.value = null
         return
       }
-      lockedRatio.value = ASPECT_RATIOS[key as keyof typeof ASPECT_RATIOS] ?? null
-      applyLockedRatio()
+      const ratio = ASPECT_RATIOS[key as keyof typeof ASPECT_RATIOS] ?? null
+      lockedRatio.value = ratio
+      if (ratio != null) applyLockedRatio(ratio)
     },
   })
 
@@ -120,9 +120,7 @@ export function useImageCrop(options: UseImageCropOptions) {
     },
   })
 
-  function applyLockedRatio() {
-    if (lockedRatio.value == null) return
-    const ratio = lockedRatio.value
+  function applyLockedRatio(ratio: number) {
     const w = cropWidth.value
     let newHeight = Math.round(w / ratio)
     if (cropY.value + newHeight > naturalHeight.value) {

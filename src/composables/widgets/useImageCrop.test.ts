@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ref } from 'vue'
+import { customRef, ref } from 'vue'
 
 import { useImageCrop, type Bounds } from './useImageCrop'
 
@@ -14,7 +14,7 @@ function setup(bounds: Bounds) {
   const imageEl = ref<HTMLImageElement | null>(image(1024, 1024))
   const url = ref<string | null>('a.png')
   const model = ref<Bounds>(bounds)
-  const crop = useImageCrop({ imageEl, containerEl: ref(document.createElement('div')), sourceImageUrl: url, modelValue: model })
+  const crop = useImageCrop({ imageEl, containerEl: ref(document.createElement('div')), sourceImageUrl: url, modelValue: model, lockedRatio: ref<number | null>(null) })
   crop.handleImageLoad()
   return { crop, imageEl, url, model }
 }
@@ -47,5 +47,16 @@ describe('useImageCrop', () => {
     url.value = 'c.png'
     crop.handleImageLoad()
     expect(model.value.width / model.value.height).toBeCloseTo(3 / 4, 2)
+  })
+
+  it('resizes to a picked ratio when the ratio model updates later', () => {
+    const pending: Array<number | null> = []
+    const model = ref<Bounds>({ x: 0, y: 0, width: 400, height: 400 })
+    const lockedRatio = customRef<number | null>(() => ({ get: () => null, set: (v) => { pending.push(v) } }))
+    const crop = useImageCrop({ imageEl: ref(image(1024, 1024)), containerEl: ref(document.createElement('div')), sourceImageUrl: ref('a.png'), modelValue: model, lockedRatio })
+    crop.handleImageLoad()
+    crop.selectedRatio.value = '16:9'
+    expect(pending).toEqual([16 / 9])
+    expect(model.value.height).toBe(225)
   })
 })

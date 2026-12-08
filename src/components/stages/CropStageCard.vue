@@ -2,6 +2,7 @@
   <div class="ctv:flex ctv:flex-col ctv:gap-1.5 ctv:w-full ctv:grow">
     <CropCanvas
       :source-image-url="sourceImageUrl"
+      v-model:ratio="ratio"
       :bounds="bounds"
       @update:bounds="onBoundsUpdate"
     />
@@ -41,7 +42,7 @@ const props = defineProps<{
   node: LGraphNode
 }>()
 
-const { sourceImageUrl, bounds, setBounds, computing } = useCropStage(props.node, props.state)
+const { sourceImageUrl, bounds, ratio, setBounds, computing } = useCropStage(props.node, props.state)
 
 function onBoundsUpdate(v: Bounds) {
   setBounds(v)
