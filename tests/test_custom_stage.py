@@ -237,6 +237,8 @@ def test_duplicate_workflow_copies_config(reset_db, tmp_path, monkeypatch):
     assert {(b["node_id"], b["input_name"]) for b in cfg["bindings"]} == \
         {(b["node_id"], b["input_name"]) for b in wdb.get_workflow_config("custom", "wf")["bindings"]}
     assert Path(cfg["file_path"]).exists() and Path(cfg["file_path"]).name != "wf.json"
+    assert wdb.get_workflow_state("custom", "wf 竖版")["has_api"] is True
+    assert wdb.get_workflow_config("custom", "wf 竖版")["has_api"] is True
 
     wdb.set_custom_io(cfg["id"], {"inputs": [], "outputs": RAW["outputs"][:1]})
     assert len(wdb.get_workflow_config("custom", "wf")["meta"]["custom_io"]["inputs"]) == 5

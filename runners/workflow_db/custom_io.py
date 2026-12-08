@@ -44,7 +44,7 @@ def set_custom_io(workflow_id: int, raw: Any) -> Optional[dict]:
 
 
 _COPY_FIELDS = (
-    "api_json", "description", "result_type", "result_node",
+    "api_json", "api_nodes_hash", "description", "result_type", "result_node",
     "sizing_json", "prune_when_missing_json", "meta_json", "order_",
 )
 

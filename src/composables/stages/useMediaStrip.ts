@@ -38,6 +38,7 @@ import { usePinnedBatchStore } from '@/stores/pinnedBatchStore'
 import { useProjectStore } from '@/stores/projectStore'
 import { useSelectionStore } from '@/stores/selectionStore'
 import { useStageStore } from '@/stores/stageStore'
+import { bindWidgetCallback } from '@/utils/widget'
 
 export interface BatchGroup {
   id: string
@@ -249,6 +250,7 @@ export function useMediaStrip(
   const scheduleWarnings = useDebounceFn(() => void recomputeWarnings(), 300)
 
   watch(() => selectionStore.bindingsVersion, () => void scheduleWarnings())
+  bindWidgetCallback(getNode(), 'workflow', () => void scheduleWarnings())
 
   function init() {
     assetStore.ensureHydrated()
