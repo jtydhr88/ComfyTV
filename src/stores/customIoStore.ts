@@ -24,9 +24,10 @@ export const useCustomIoStore = defineStore('comfytv-custom-io', () => {
   const inflight = new Map<string, Promise<CustomIoEntry>>()
 
   function entry(label: string): CustomIoEntry {
-    return (entries[label] ??= {
+    entries[label] ??= {
       label, config: null, io: emptyCustomIo(), loading: false, error: null, version: 0,
-    })
+    }
+    return entries[label]
   }
 
   async function load(label: string, force = false): Promise<CustomIoEntry> {
