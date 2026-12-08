@@ -56,6 +56,7 @@ describe('useFontLibrary', () => {
     await flushPromises()
     expect(listResources).toHaveBeenCalledWith('font')
     expect(values(api)).toEqual(BUILTIN)
+    expect(api.fontOptions.value.map((o) => o.label)).toEqual(['Inter', 'Noto SC', 'YaHei', 'Arial'])
   })
 
   it('lists uploaded renderable fonts first by resource name', async () => {

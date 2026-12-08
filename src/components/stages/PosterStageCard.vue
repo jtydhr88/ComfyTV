@@ -14,7 +14,7 @@
       </div>
       <div class="ctv:w-40 ctv:min-w-0">
         <ComfyTVSelect
-          :model-value="sizePresetLabel"
+          :model-value="sizePreset"
           :options="sizeOptions"
           @update:model-value="onSizePreset(String($event))"
         />
@@ -246,22 +246,22 @@ const templateOptions = computed(() =>
   ps.templates.value.map(tp => ({ value: tp.name, label: tp.label || tp.name })))
 
 const fontOptions = computed(() =>
-  [SYSTEM_FONT, ...fonts.value].map(f => ({ value: f, label: f })))
+  [SYSTEM_FONT, ...fonts.value].map(f => ({ value: f, label: f === SYSTEM_FONT ? t('poster.systemFont') : f })))
 
 const sizeTick = ref(0)
 const sizeCustom = computed(() => {
   void sizeTick.value
   return `${t('poster.sizeCustom')} ${ps.posterWidth()}×${ps.posterHeight()}`
 })
-const sizePresetLabel = computed(() => {
+const sizePreset = computed(() => {
   void sizeTick.value
   const w = ps.posterWidth()
   const h = ps.posterHeight()
-  return SIZE_PRESETS.find(p => p.w === w && p.h === h)?.label ?? sizeCustom.value
+  return SIZE_PRESETS.find(p => p.w === w && p.h === h)?.key ?? sizeCustom.value
 })
 const sizeOptions = computed(() => {
-  const opts = SIZE_PRESETS.map(p => ({ value: p.label, label: p.label }))
-  if (!SIZE_PRESETS.some(p => p.label === sizePresetLabel.value)) {
+  const opts = SIZE_PRESETS.map(p => ({ value: p.key, label: `${t(`poster.${p.key}`)} ${p.w}×${p.h}` }))
+  if (!SIZE_PRESETS.some(p => p.key === sizePreset.value)) {
     opts.unshift({ value: sizeCustom.value, label: sizeCustom.value })
   }
   return opts
@@ -422,8 +422,8 @@ function onAdd(type: string) {
   drawOverlay()
 }
 
-function onSizePreset(label: string) {
-  ps.applySizePreset(label)
+function onSizePreset(key: string) {
+  ps.applySizePreset(key)
   sizeTick.value++
   void nextTick(rescale)
 }

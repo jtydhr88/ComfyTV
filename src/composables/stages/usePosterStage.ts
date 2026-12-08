@@ -266,8 +266,8 @@ export function usePosterStage(node: LGraphNode, state: () => StageState) {
     scheduleRefresh(0)
   }
 
-  function applySizePreset(label: string) {
-    const p = SIZE_PRESETS.find(x => x.label === label)
+  function applySizePreset(key: string) {
+    const p = SIZE_PRESETS.find(x => x.key === key)
     if (p) writePosterSize(p.w, p.h)
   }
 

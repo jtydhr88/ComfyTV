@@ -157,7 +157,7 @@ describe('newElementDef', () => {
 
   it('creates text by default', () => {
     expect(newElementDef('text', 't1')).toMatchObject({
-      id: 't1', type: 'text', font: 'body', font_size: 36, align: 'left',
+      id: 't1', type: 'text', text: 'New text', font: 'body', font_size: 36, align: 'left',
     })
   })
 })
@@ -484,7 +484,7 @@ describe('usePosterStage', () => {
   it('applySizePreset writes matching dimensions', () => {
     const { node, poster } = setup()
     const p = SIZE_PRESETS[4]!
-    poster.applySizePreset(p.label)
+    poster.applySizePreset(p.key)
     expect(widgetValue(node, 'width')).toBe(p.w)
     expect(widgetValue(node, 'height')).toBe(p.h)
     node.graph.change.mockClear()

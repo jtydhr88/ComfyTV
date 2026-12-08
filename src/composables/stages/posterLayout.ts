@@ -1,3 +1,4 @@
+import { t } from '@/i18n'
 import { clamp, type DragMode, type Rect } from '@/widgets/poster/geometry'
 
 export interface PosterElement {
@@ -28,12 +29,12 @@ export const DEFAULT_COLORS: Record<string, string> = {
 }
 
 export const SIZE_PRESETS = [
-  { label: 'A4 竖 1240×1754', w: 1240, h: 1754 },
-  { label: 'A3 竖 1754×2480', w: 1754, h: 2480 },
-  { label: '方形 1240×1240', w: 1240, h: 1240 },
-  { label: '竖屏 9:16 1080×1920', w: 1080, h: 1920 },
-  { label: '宽屏 16:9 1920×1080', w: 1920, h: 1080 },
-  { label: '海报 2:3 1240×1860', w: 1240, h: 1860 },
+  { key: 'sizePresetA4', w: 1240, h: 1754 },
+  { key: 'sizePresetA3', w: 1754, h: 2480 },
+  { key: 'sizePresetSquare', w: 1240, h: 1240 },
+  { key: 'sizePresetPortrait', w: 1080, h: 1920 },
+  { key: 'sizePresetWide', w: 1920, h: 1080 },
+  { key: 'sizePresetPoster', w: 1240, h: 1860 },
 ]
 
 export const HANDLE = 7
@@ -79,7 +80,7 @@ export function newElementDef(type: string, id: string): PosterElement {
   if (type === 'shape') {
     return { ...base, type: 'shape', shape: 'rect', h: 0.1, stroke: 'accent', stroke_width: 3 }
   }
-  return { ...base, type: 'text', text: '新文本', font: 'body', font_size: 36, align: 'left' }
+  return { ...base, type: 'text', text: t('poster.newText'), font: 'body', font_size: 36, align: 'left' }
 }
 
 export function applyDrag(

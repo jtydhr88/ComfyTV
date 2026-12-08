@@ -1,11 +1,12 @@
 import { computed, onMounted, ref, watch } from 'vue'
 
 import { listResources } from '@/api'
+import { t } from '@/i18n'
 
-const BUILTIN_FONTS = [
+const builtinFonts = () => [
   { value: 'Inter-Regular', label: 'Inter' },
   { value: 'NotoSansSC-Regular', label: 'Noto SC' },
-  { value: 'msyh', label: '雅黑' },
+  { value: 'msyh', label: t('fx.fontYaHei') },
   { value: 'arial', label: 'Arial' },
 ]
 
@@ -38,7 +39,7 @@ export function useFontLibrary() {
     const names = Object.keys(uploaded.value).sort()
     return [
       ...names.map((name) => ({ value: name, label: name })),
-      ...BUILTIN_FONTS.filter((f) => !names.includes(f.value)),
+      ...builtinFonts().filter((f) => !names.includes(f.value)),
     ].map((f) => ({ ...f, image: thumb(f.value, f.label, uploaded.value[f.value]) }))
   })
 
