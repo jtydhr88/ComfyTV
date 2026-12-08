@@ -1,6 +1,6 @@
 {
   "name": "comfytv",
-  "version": "1.18.4",
+  "version": "1.18.5",
   "private": true,
   "license": "MIT",
   "description": "LibTV-style Canvas pipeline for ComfyUI",
