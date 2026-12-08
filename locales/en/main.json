@@ -458,7 +458,7 @@
     "reset": "Reset to default",
     "on": "On",
     "off": "Off",
-    "status": { "checking": "Checking…", "online": "Connected", "offline": "Offline" },
+    "status": { "checking": "Checking…", "online": "Connected", "offline": "Offline", "idle": "Not connected" },
     "blender": {
       "section": "Blender bridge"
     },

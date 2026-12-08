@@ -11,7 +11,7 @@ import { fetchEagleStatus } from '@/api/eagle'
 import { agentProviders, refreshAgentStatus } from '@/agent/status'
 
 type Values = Record<string, SettingValue>
-export type ProbeState = 'checking' | 'online' | 'offline'
+export type ProbeState = 'checking' | 'online' | 'offline' | 'idle'
 
 export interface ModelSuggestion {
   value: string
@@ -35,6 +35,7 @@ const MASTER: Record<string, string> = {
   collab: 'enable-collab',
 }
 const MASTER_KEYS = new Set(Object.values(MASTER))
+const COLLAPSED_BY_DEFAULT = new Set(['blender'])
 const HIDDEN_KEYS = new Set(['skills-disabled', 'bot-provider', 'bot-run-mode'])
 const AGENT_TOGGLE_KEYS = new Set(['enable-mcp', 'enable-bot'])
 const MODEL_KEY_PREFIX = 'bot-model-'
@@ -180,7 +181,8 @@ export function useSettingsPanel(
     const stored = collapsedStore.value[id]
     if (stored !== undefined) return stored
     const m = MASTER[id]
-    return m !== undefined && values.value[m] !== true
+    if (m === undefined) return COLLAPSED_BY_DEFAULT.has(id)
+    return values.value[m] !== true
   }
 
   function toggleCollapsed(id: string): void {
@@ -206,7 +208,7 @@ export function useSettingsPanel(
       } catch {
         ok = false
       }
-      probes.value = { ...probes.value, [id]: ok ? 'online' : 'offline' }
+      probes.value = { ...probes.value, [id]: ok ? 'online' : m ? 'offline' : 'idle' }
     }))
   }
 

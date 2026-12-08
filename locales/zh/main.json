@@ -458,7 +458,7 @@
     "reset": "恢复默认",
     "on": "开",
     "off": "关",
-    "status": { "checking": "检测中…", "online": "已连接", "offline": "未连接" },
+    "status": { "checking": "检测中…", "online": "已连接", "offline": "未连接", "idle": "未连接" },
     "blender": {
       "section": "Blender 桥接"
     },

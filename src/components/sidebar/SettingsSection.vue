@@ -47,6 +47,7 @@ const probeDotClass: Record<ProbeState, string> = {
   checking: 'ctv:bg-muted-foreground/40',
   online: 'ctv:bg-emerald-400',
   offline: 'ctv:bg-destructive-background',
+  idle: 'ctv:bg-muted-foreground/40',
 }
 
 const headBtnClass = 'ctv:flex-1 ctv:min-w-0 ctv:flex ctv:items-center ctv:gap-1.5 ctv:py-0 ctv:px-0 ctv:cursor-pointer '
