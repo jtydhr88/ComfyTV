@@ -68135,7 +68135,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-BReEHKlO.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-Bcpq1UjP.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95828,7 +95828,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-D9W9MiMZ.mjs"),
+      loader: () => import("./AgentPanelRoot-CenqP84v.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185676,7 +185676,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-BReEHKlO.mjs");
+const spark = () => import("./spark.module-Bcpq1UjP.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192323,7 +192323,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-Zv0R9s5o.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-C2iwGXuu.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -247586,6 +247586,304 @@ function playTone(ctx, dest, midi, on, off, amp, wave) {
   osc.start(on);
   osc.stop(off + 0.02);
 }
+function useScorePlayback(roll, isPercPart, scrollEl) {
+  let audioCtx = null;
+  let noiseBuf = null;
+  function noise2() {
+    noiseBuf ?? (noiseBuf = makeNoiseBuffer(audioCtx));
+    return noiseBuf;
+  }
+  function drumHit(midi, when, dest, vel = 0.8) {
+    playDrum(audioCtx, dest, midi, when, vel / 0.8, noise2());
+  }
+  function beep(midi) {
+    try {
+      audioCtx = audioCtx ?? new AudioContext();
+      const now2 = audioCtx.currentTime;
+      if (isPercPart.value) {
+        drumHit(midi, now2 + 0.01, audioCtx.destination);
+        return;
+      }
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
+      gain.gain.setValueAtTime(0.12, now2);
+      gain.gain.exponentialRampToValueAtTime(1e-4, now2 + 0.22);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now2);
+      osc.stop(now2 + 0.25);
+    } catch {
+    }
+  }
+  const playing = /* @__PURE__ */ ref(false);
+  const playBeat = /* @__PURE__ */ ref(0);
+  let playMaster = null;
+  let playStartTime = 0;
+  let playRaf = 0;
+  let playEndBeat = 0;
+  const PART_WAVES = ["triangle", "square", "sawtooth", "sine"];
+  function stopPlayback() {
+    playing.value = false;
+    cancelAnimationFrame(playRaf);
+    if (playMaster) {
+      try {
+        playMaster.disconnect();
+      } catch {
+      }
+      playMaster = null;
+    }
+  }
+  function playTick() {
+    if (!playing.value || !audioCtx) return;
+    const beat = (audioCtx.currentTime - playStartTime) * roll.tempo.value / 60;
+    playBeat.value = Math.max(0, beat);
+    const x = roll.beatToX(playBeat.value);
+    const scroller = scrollEl.value;
+    if (scroller && (x < scroller.scrollLeft || x > scroller.scrollLeft + scroller.clientWidth - 48)) {
+      scroller.scrollLeft = Math.max(0, x - 48);
+    }
+    if (beat > playEndBeat + 1) {
+      stopPlayback();
+      return;
+    }
+    playRaf = requestAnimationFrame(playTick);
+  }
+  function togglePlay() {
+    if (playing.value) {
+      stopPlayback();
+      return;
+    }
+    try {
+      audioCtx = audioCtx ?? new AudioContext();
+    } catch {
+      return;
+    }
+    const secPerBeat = 60 / roll.tempo.value;
+    playEndBeat = 0;
+    playMaster = audioCtx.createGain();
+    playMaster.gain.value = 0.9;
+    playMaster.connect(audioCtx.destination);
+    const t0 = audioCtx.currentTime + 0.08;
+    roll.parts.forEach((part, pi) => {
+      const wave = PART_WAVES[pi % PART_WAVES.length];
+      for (const n of part.notes) {
+        const on = t0 + n.start * secPerBeat;
+        playEndBeat = Math.max(playEndBeat, n.start + n.dur);
+        if (part.percussion) {
+          drumHit(n.midi, on, playMaster, n.vel);
+          continue;
+        }
+        const off = on + Math.max(0.05, n.dur * secPerBeat);
+        const amp = 0.125 * (n.vel ?? 0.8);
+        playTone(audioCtx, playMaster, n.midi, on, off, amp, wave);
+      }
+    });
+    if (playEndBeat === 0) {
+      stopPlayback();
+      return;
+    }
+    playStartTime = t0;
+    playBeat.value = 0;
+    playing.value = true;
+    playRaf = requestAnimationFrame(playTick);
+  }
+  function dispose() {
+    stopPlayback();
+    try {
+      void (audioCtx == null ? void 0 : audioCtx.close());
+    } catch {
+    }
+  }
+  return { playing, playBeat, beep, togglePlay, dispose };
+}
+function useScoreRollPointer(opts) {
+  const { roll, mode, contentEl, scrollLeft, beep } = opts;
+  let drag = null;
+  let dragEl = null;
+  function onDragMove(e) {
+    if (!drag) return;
+    const zoom = drag.zoom ?? 1;
+    if (drag.type === "marquee") {
+      updateMarquee(e, zoom);
+      return;
+    }
+    if (drag.type === "vel") {
+      paintVelocity(e, zoom);
+      return;
+    }
+    const dBeat = (e.clientX - drag.startX) / zoom / roll.pxPerBeat.value;
+    if (drag.type === "move") {
+      const dMidi = -Math.round((e.clientY - drag.startY) / zoom / NOTE_HEIGHT$1);
+      roll.dragBy(dMidi, dBeat);
+    } else if (drag.type === "resize") {
+      roll.resizeBy(drag.id, dBeat);
+    } else {
+      roll.resizeLeftBy(drag.id, dBeat);
+    }
+  }
+  function onDragEnd() {
+    if (drag && drag.type !== "marquee" && drag.type !== "vel") roll.endDrag();
+    marquee.value = null;
+    drag = null;
+    if (dragEl) {
+      dragEl.removeEventListener("pointermove", onDragMove);
+      dragEl.removeEventListener("pointerup", onDragEnd);
+      dragEl.removeEventListener("pointercancel", onDragEnd);
+      dragEl = null;
+    }
+  }
+  function startDrag(state2, e) {
+    onDragEnd();
+    drag = { ...state2, zoom: rollZoom() };
+    const el2 = e.currentTarget;
+    if (!el2) return;
+    dragEl = el2;
+    try {
+      el2.setPointerCapture(e.pointerId);
+    } catch {
+    }
+    el2.addEventListener("pointermove", onDragMove);
+    el2.addEventListener("pointerup", onDragEnd);
+    el2.addEventListener("pointercancel", onDragEnd);
+  }
+  function rollZoom() {
+    const el2 = contentEl.value;
+    if (!el2) return 1;
+    const rect = el2.getBoundingClientRect();
+    return rect.width > 0 && el2.clientWidth > 0 ? rect.width / el2.clientWidth : 1;
+  }
+  function gridPos(e) {
+    const el2 = contentEl.value;
+    if (!el2) return { beat: 0, midi: 60 };
+    const rect = el2.getBoundingClientRect();
+    const zoom = rollZoom();
+    const x = (e.clientX - rect.left) / zoom;
+    const y = (e.clientY - rect.top) / zoom;
+    return { beat: roll.xToBeat(x), midi: roll.yToMidi(y) };
+  }
+  const marquee = /* @__PURE__ */ ref(null);
+  const marqueeStyle = computed(() => {
+    const m = marquee.value;
+    if (!m) return {};
+    return {
+      left: Math.min(m.x0, m.x1) + "px",
+      top: Math.min(m.y0, m.y1) + "px",
+      width: Math.abs(m.x1 - m.x0) + "px",
+      height: Math.abs(m.y1 - m.y0) + "px"
+    };
+  });
+  function contentPos(e, zoom) {
+    const el2 = contentEl.value;
+    if (!el2) return { x: 0, y: 0 };
+    const rect = el2.getBoundingClientRect();
+    const z2 = zoom ?? rollZoom();
+    return { x: (e.clientX - rect.left) / z2, y: (e.clientY - rect.top) / z2 };
+  }
+  function updateMarquee(e, zoom) {
+    const m = marquee.value;
+    if (!m) return;
+    const p2 = contentPos(e, zoom);
+    m.x1 = p2.x;
+    m.y1 = p2.y;
+    roll.selectInRect(
+      roll.xToBeat(Math.min(m.x0, m.x1)),
+      roll.xToBeat(Math.max(m.x0, m.x1)),
+      roll.yToMidi(Math.max(m.y0, m.y1)),
+      roll.yToMidi(Math.min(m.y0, m.y1)),
+      m.additive
+    );
+  }
+  const laneEl = /* @__PURE__ */ ref(null);
+  function paintVelocity(e, zoom) {
+    const el2 = laneEl.value;
+    if (!el2) return;
+    const rect = el2.getBoundingClientRect();
+    const z2 = zoom ?? rollZoom();
+    const x = (e.clientX - rect.left) / z2 + scrollLeft.value;
+    const y = (e.clientY - rect.top) / z2;
+    const beat = roll.xToBeat(x);
+    const vel = Math.max(0.05, Math.min(1, 1 - y / 44));
+    for (const n of roll.current.value.notes) {
+      if (n.start <= beat && beat < n.start + n.dur) {
+        roll.setNoteVelocity(n.id, vel);
+      }
+    }
+  }
+  function onVelDown(e) {
+    if (e.button !== 0) return;
+    roll.beginVelocityEdit();
+    paintVelocity(e);
+    startDrag({ type: "vel", id: -1, startX: e.clientX, startY: e.clientY }, e);
+  }
+  function onGridDown(e) {
+    if (e.button !== 0) return;
+    if (mode.value === "draw") {
+      const { beat, midi } = gridPos(e);
+      const id = roll.addNote(midi, beat);
+      beep(midi);
+      roll.beginResize(id, false);
+      startDrag({ type: "resize", id, startX: e.clientX, startY: e.clientY }, e);
+    } else if (mode.value === "step") {
+      const { beat } = gridPos(e);
+      roll.stepSetCursor(beat);
+    } else {
+      if (!e.shiftKey) roll.clearSelection();
+      const p2 = contentPos(e);
+      marquee.value = {
+        x0: p2.x,
+        y0: p2.y,
+        x1: p2.x,
+        y1: p2.y,
+        additive: e.shiftKey
+      };
+      startDrag(
+        { type: "marquee", id: -1, startX: e.clientX, startY: e.clientY },
+        e
+      );
+    }
+  }
+  function onNoteDown(id, midi, e) {
+    if (e.button !== 0) return;
+    roll.selectOne(id, e.shiftKey);
+    if (!e.shiftKey) {
+      beep(midi);
+      roll.beginDrag();
+      startDrag({ type: "move", id, startX: e.clientX, startY: e.clientY }, e);
+    }
+  }
+  function onHandleDown(id, e) {
+    if (e.button !== 0) return;
+    roll.selectOne(id);
+    roll.beginResize(id);
+    startDrag({ type: "resize", id, startX: e.clientX, startY: e.clientY }, e);
+  }
+  function onLeftHandleDown(id, e) {
+    if (e.button !== 0) return;
+    roll.selectOne(id);
+    roll.beginResize(id);
+    startDrag(
+      { type: "resize-left", id, startX: e.clientX, startY: e.clientY },
+      e
+    );
+  }
+  function onNoteDblClick(id) {
+    roll.selectOne(id);
+    roll.deleteSelected();
+  }
+  return {
+    marquee,
+    marqueeStyle,
+    laneEl,
+    onDragEnd,
+    onVelDown,
+    onGridDown,
+    onNoteDown,
+    onHandleDown,
+    onLeftHandleDown,
+    onNoteDblClick
+  };
+}
 const BLACK = /* @__PURE__ */ new Set([1, 3, 6, 8, 10]);
 function buildPianoKeys(noteHeight, perc) {
   const out = [];
@@ -247728,279 +248026,19 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
       });
       return out;
     });
-    let audioCtx = null;
-    let noiseBuf = null;
-    function noise2() {
-      noiseBuf ?? (noiseBuf = makeNoiseBuffer(audioCtx));
-      return noiseBuf;
-    }
-    function drumHit(midi, when, dest, vel = 0.8) {
-      playDrum(audioCtx, dest, midi, when, vel / 0.8, noise2());
-    }
-    function beep(midi) {
-      try {
-        audioCtx = audioCtx ?? new AudioContext();
-        const now2 = audioCtx.currentTime;
-        if (isPercPart.value) {
-          drumHit(midi, now2 + 0.01, audioCtx.destination);
-          return;
-        }
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = "triangle";
-        osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12);
-        gain.gain.setValueAtTime(0.12, now2);
-        gain.gain.exponentialRampToValueAtTime(1e-4, now2 + 0.22);
-        osc.connect(gain).connect(audioCtx.destination);
-        osc.start(now2);
-        osc.stop(now2 + 0.25);
-      } catch {
-      }
-    }
-    const playing = /* @__PURE__ */ ref(false);
-    const playBeat = /* @__PURE__ */ ref(0);
-    let playMaster = null;
-    let playStartTime = 0;
-    let playRaf = 0;
-    let playEndBeat = 0;
-    const PART_WAVES = ["triangle", "square", "sawtooth", "sine"];
-    function stopPlayback() {
-      playing.value = false;
-      cancelAnimationFrame(playRaf);
-      if (playMaster) {
-        try {
-          playMaster.disconnect();
-        } catch {
-        }
-        playMaster = null;
-      }
-    }
-    function playTick() {
-      if (!playing.value || !audioCtx) return;
-      const beat = (audioCtx.currentTime - playStartTime) * roll.tempo.value / 60;
-      playBeat.value = Math.max(0, beat);
-      const x = roll.beatToX(playBeat.value);
-      const scroller = scrollEl.value;
-      if (scroller && (x < scroller.scrollLeft || x > scroller.scrollLeft + scroller.clientWidth - 48)) {
-        scroller.scrollLeft = Math.max(0, x - 48);
-      }
-      if (beat > playEndBeat + 1) {
-        stopPlayback();
-        return;
-      }
-      playRaf = requestAnimationFrame(playTick);
-    }
-    function togglePlay() {
-      if (playing.value) {
-        stopPlayback();
-        return;
-      }
-      try {
-        audioCtx = audioCtx ?? new AudioContext();
-      } catch {
-        return;
-      }
-      const secPerBeat = 60 / roll.tempo.value;
-      playEndBeat = 0;
-      playMaster = audioCtx.createGain();
-      playMaster.gain.value = 0.9;
-      playMaster.connect(audioCtx.destination);
-      const t0 = audioCtx.currentTime + 0.08;
-      roll.parts.forEach((part, pi) => {
-        const wave = PART_WAVES[pi % PART_WAVES.length];
-        for (const n of part.notes) {
-          const on = t0 + n.start * secPerBeat;
-          playEndBeat = Math.max(playEndBeat, n.start + n.dur);
-          if (part.percussion) {
-            drumHit(n.midi, on, playMaster, n.vel);
-            continue;
-          }
-          const off = on + Math.max(0.05, n.dur * secPerBeat);
-          const amp = 0.125 * (n.vel ?? 0.8);
-          playTone(audioCtx, playMaster, n.midi, on, off, amp, wave);
-        }
-      });
-      if (playEndBeat === 0) {
-        stopPlayback();
-        return;
-      }
-      playStartTime = t0;
-      playBeat.value = 0;
-      playing.value = true;
-      playRaf = requestAnimationFrame(playTick);
-    }
-    let drag = null;
-    let dragEl = null;
-    function onDragMove(e) {
-      if (!drag) return;
-      const zoom = drag.zoom ?? 1;
-      if (drag.type === "marquee") {
-        updateMarquee(e, zoom);
-        return;
-      }
-      if (drag.type === "vel") {
-        paintVelocity(e, zoom);
-        return;
-      }
-      const dBeat = (e.clientX - drag.startX) / zoom / roll.pxPerBeat.value;
-      if (drag.type === "move") {
-        const dMidi = -Math.round((e.clientY - drag.startY) / zoom / NOTE_HEIGHT$1);
-        roll.dragBy(dMidi, dBeat);
-      } else if (drag.type === "resize") {
-        roll.resizeBy(drag.id, dBeat);
-      } else {
-        roll.resizeLeftBy(drag.id, dBeat);
-      }
-    }
-    function onDragEnd() {
-      if (drag && drag.type !== "marquee" && drag.type !== "vel") roll.endDrag();
-      marquee.value = null;
-      drag = null;
-      if (dragEl) {
-        dragEl.removeEventListener("pointermove", onDragMove);
-        dragEl.removeEventListener("pointerup", onDragEnd);
-        dragEl.removeEventListener("pointercancel", onDragEnd);
-        dragEl = null;
-      }
-    }
-    function startDrag(state2, e) {
-      onDragEnd();
-      drag = { ...state2, zoom: rollZoom() };
-      const el2 = e.currentTarget;
-      if (!el2) return;
-      dragEl = el2;
-      try {
-        el2.setPointerCapture(e.pointerId);
-      } catch {
-      }
-      el2.addEventListener("pointermove", onDragMove);
-      el2.addEventListener("pointerup", onDragEnd);
-      el2.addEventListener("pointercancel", onDragEnd);
-    }
-    function rollZoom() {
-      const el2 = contentEl.value;
-      if (!el2) return 1;
-      const rect = el2.getBoundingClientRect();
-      return rect.width > 0 && el2.clientWidth > 0 ? rect.width / el2.clientWidth : 1;
-    }
-    function gridPos(e) {
-      const el2 = contentEl.value;
-      if (!el2) return { beat: 0, midi: 60 };
-      const rect = el2.getBoundingClientRect();
-      const zoom = rollZoom();
-      const x = (e.clientX - rect.left) / zoom;
-      const y = (e.clientY - rect.top) / zoom;
-      return { beat: roll.xToBeat(x), midi: roll.yToMidi(y) };
-    }
-    const marquee = /* @__PURE__ */ ref(null);
-    const marqueeStyle = computed(() => {
-      const m = marquee.value;
-      if (!m) return {};
-      return {
-        left: Math.min(m.x0, m.x1) + "px",
-        top: Math.min(m.y0, m.y1) + "px",
-        width: Math.abs(m.x1 - m.x0) + "px",
-        height: Math.abs(m.y1 - m.y0) + "px"
-      };
-    });
-    function contentPos(e, zoom) {
-      const el2 = contentEl.value;
-      if (!el2) return { x: 0, y: 0 };
-      const rect = el2.getBoundingClientRect();
-      const z2 = zoom ?? rollZoom();
-      return { x: (e.clientX - rect.left) / z2, y: (e.clientY - rect.top) / z2 };
-    }
-    function updateMarquee(e, zoom) {
-      const m = marquee.value;
-      if (!m) return;
-      const p2 = contentPos(e, zoom);
-      m.x1 = p2.x;
-      m.y1 = p2.y;
-      roll.selectInRect(
-        roll.xToBeat(Math.min(m.x0, m.x1)),
-        roll.xToBeat(Math.max(m.x0, m.x1)),
-        roll.yToMidi(Math.max(m.y0, m.y1)),
-        roll.yToMidi(Math.min(m.y0, m.y1)),
-        m.additive
-      );
-    }
-    const laneEl = /* @__PURE__ */ ref(null);
-    function paintVelocity(e, zoom) {
-      const el2 = laneEl.value;
-      if (!el2) return;
-      const rect = el2.getBoundingClientRect();
-      const z2 = zoom ?? rollZoom();
-      const x = (e.clientX - rect.left) / z2 + scrollLeft.value;
-      const y = (e.clientY - rect.top) / z2;
-      const beat = roll.xToBeat(x);
-      const vel = Math.max(0.05, Math.min(1, 1 - y / 44));
-      for (const n of roll.current.value.notes) {
-        if (n.start <= beat && beat < n.start + n.dur) {
-          roll.setNoteVelocity(n.id, vel);
-        }
-      }
-    }
-    function onVelDown(e) {
-      if (e.button !== 0) return;
-      roll.beginVelocityEdit();
-      paintVelocity(e);
-      startDrag({ type: "vel", id: -1, startX: e.clientX, startY: e.clientY }, e);
-    }
-    function onGridDown(e) {
-      if (e.button !== 0) return;
-      if (mode.value === "draw") {
-        const { beat, midi } = gridPos(e);
-        const id = roll.addNote(midi, beat);
-        beep(midi);
-        roll.beginResize(id, false);
-        startDrag({ type: "resize", id, startX: e.clientX, startY: e.clientY }, e);
-      } else if (mode.value === "step") {
-        const { beat } = gridPos(e);
-        roll.stepSetCursor(beat);
-      } else {
-        if (!e.shiftKey) roll.clearSelection();
-        const p2 = contentPos(e);
-        marquee.value = {
-          x0: p2.x,
-          y0: p2.y,
-          x1: p2.x,
-          y1: p2.y,
-          additive: e.shiftKey
-        };
-        startDrag(
-          { type: "marquee", id: -1, startX: e.clientX, startY: e.clientY },
-          e
-        );
-      }
-    }
-    function onNoteDown(id, midi, e) {
-      if (e.button !== 0) return;
-      roll.selectOne(id, e.shiftKey);
-      if (!e.shiftKey) {
-        beep(midi);
-        roll.beginDrag();
-        startDrag({ type: "move", id, startX: e.clientX, startY: e.clientY }, e);
-      }
-    }
-    function onHandleDown(id, e) {
-      if (e.button !== 0) return;
-      roll.selectOne(id);
-      roll.beginResize(id);
-      startDrag({ type: "resize", id, startX: e.clientX, startY: e.clientY }, e);
-    }
-    function onLeftHandleDown(id, e) {
-      if (e.button !== 0) return;
-      roll.selectOne(id);
-      roll.beginResize(id);
-      startDrag(
-        { type: "resize-left", id, startX: e.clientX, startY: e.clientY },
-        e
-      );
-    }
-    function onNoteDblClick(id) {
-      roll.selectOne(id);
-      roll.deleteSelected();
-    }
+    const { playing, playBeat, beep, togglePlay, dispose: disposePlayback } = useScorePlayback(roll, isPercPart, scrollEl);
+    const {
+      marquee,
+      marqueeStyle,
+      laneEl,
+      onDragEnd,
+      onVelDown,
+      onGridDown,
+      onNoteDown,
+      onHandleDown,
+      onLeftHandleDown,
+      onNoteDblClick
+    } = useScoreRollPointer({ roll, mode, contentEl, scrollLeft, beep });
     const STEP_DURS = [
       { beats: 4, label: "1", key: "7" },
       { beats: 2, label: "1/2", key: "6" },
@@ -248118,25 +248156,21 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
     }
     onBeforeUnmount(() => {
       onDragEnd();
-      stopPlayback();
-      try {
-        void (audioCtx == null ? void 0 : audioCtx.close());
-      } catch {
-      }
+      disposePlayback();
     });
     return (_ctx, _cache2) => {
       return openBlock(), createElementBlock("div", {
         class: "ctv:flex ctv:flex-col ctv:gap-1.5 ctv:w-full ctv:grow",
-        onContextmenu: _cache2[25] || (_cache2[25] = withModifiers(() => {
+        onContextmenu: _cache2[28] || (_cache2[28] = withModifiers(() => {
         }, ["stop", "prevent"]))
       }, [
         createBaseVNode("div", {
           class: "ctv:flex ctv:shrink-0 ctv:items-center ctv:gap-1.5 ctv:text-2xs ctv:flex-wrap",
-          onPointerdown: _cache2[11] || (_cache2[11] = withModifiers(() => {
+          onPointerdown: _cache2[12] || (_cache2[12] = withModifiers(() => {
           }, ["stop"])),
-          onPointermove: _cache2[12] || (_cache2[12] = withModifiers(() => {
+          onPointermove: _cache2[13] || (_cache2[13] = withModifiers(() => {
           }, ["stop"])),
-          onPointerup: _cache2[13] || (_cache2[13] = withModifiers(() => {
+          onPointerup: _cache2[14] || (_cache2[14] = withModifiers(() => {
           }, ["stop"]))
         }, [
           createBaseVNode("button", {
@@ -248177,25 +248211,26 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
           createBaseVNode("button", {
             type: "button",
             class: normalizeClass(btn$1),
-            title: playing.value ? _ctx.$t("videoTrim.pause") : _ctx.$t("videoCrop.play"),
-            onClick: togglePlay
+            title: unref(playing) ? _ctx.$t("videoTrim.pause") : _ctx.$t("videoCrop.play"),
+            onClick: _cache2[4] || (_cache2[4] = //@ts-ignore
+            (...args) => unref(togglePlay) && unref(togglePlay)(...args))
           }, [
             createBaseVNode("i", {
-              class: normalizeClass(["pi", playing.value ? "pi-stop" : "pi-play"])
+              class: normalizeClass(["pi", unref(playing) ? "pi-stop" : "pi-play"])
             }, null, 2)
           ], 8, _hoisted_2$x),
           createBaseVNode("span", _hoisted_3$v, toDisplayString$1(_ctx.$t("music.snap")), 1),
           withDirectives(createBaseVNode("select", {
-            "onUpdate:modelValue": _cache2[4] || (_cache2[4] = ($event) => unref(roll).snap.value = $event),
+            "onUpdate:modelValue": _cache2[5] || (_cache2[5] = ($event) => unref(roll).snap.value = $event),
             class: normalizeClass(sel$1)
-          }, [..._cache2[26] || (_cache2[26] = [
+          }, [..._cache2[29] || (_cache2[29] = [
             createStaticVNode('<option value="1/4">1/4</option><option value="1/8">1/8</option><option value="1/16">1/16</option><option value="1/32">1/32</option><option value="free">free</option>', 5)
           ])], 512), [
             [vModelSelect, unref(roll).snap.value]
           ]),
           createBaseVNode("span", _hoisted_4$s, toDisplayString$1(_ctx.$t("music.tempo")), 1),
           withDirectives(createBaseVNode("input", {
-            "onUpdate:modelValue": _cache2[5] || (_cache2[5] = ($event) => unref(roll).tempo.value = $event),
+            "onUpdate:modelValue": _cache2[6] || (_cache2[6] = ($event) => unref(roll).tempo.value = $event),
             type: "number",
             min: "20",
             max: "400",
@@ -248210,7 +248245,7 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
           ]),
           createBaseVNode("span", _hoisted_5$r, toDisplayString$1(_ctx.$t("music.timeSig")), 1),
           withDirectives(createBaseVNode("select", {
-            "onUpdate:modelValue": _cache2[6] || (_cache2[6] = ($event) => unref(roll).beatsPerBar.value = $event),
+            "onUpdate:modelValue": _cache2[7] || (_cache2[7] = ($event) => unref(roll).beatsPerBar.value = $event),
             class: normalizeClass(sel$1)
           }, [
             (openBlock(), createElementBlock(Fragment$1, null, renderList(12, (n) => {
@@ -248227,9 +248262,9 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
               { number: true }
             ]
           ]),
-          _cache2[27] || (_cache2[27] = createBaseVNode("span", { class: "ctv:text-muted-foreground" }, "/", -1)),
+          _cache2[30] || (_cache2[30] = createBaseVNode("span", { class: "ctv:text-muted-foreground" }, "/", -1)),
           withDirectives(createBaseVNode("select", {
-            "onUpdate:modelValue": _cache2[7] || (_cache2[7] = ($event) => unref(roll).beatType.value = $event),
+            "onUpdate:modelValue": _cache2[8] || (_cache2[8] = ($event) => unref(roll).beatType.value = $event),
             class: normalizeClass(sel$1)
           }, [
             (openBlock(), createElementBlock(Fragment$1, null, renderList([2, 4, 8], (n) => {
@@ -248248,7 +248283,7 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
           ]),
           createBaseVNode("span", _hoisted_8$i, toDisplayString$1(_ctx.$t("music.bars")), 1),
           withDirectives(createBaseVNode("input", {
-            "onUpdate:modelValue": _cache2[8] || (_cache2[8] = ($event) => unref(roll).bars.value = $event),
+            "onUpdate:modelValue": _cache2[9] || (_cache2[9] = ($event) => unref(roll).bars.value = $event),
             type: "number",
             min: "1",
             max: "256",
@@ -248265,12 +248300,12 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
             type: "button",
             class: normalizeClass(btn$1),
             title: _ctx.$t("music.undo"),
-            onClick: _cache2[9] || (_cache2[9] = ($event) => unref(roll).undo())
+            onClick: _cache2[10] || (_cache2[10] = ($event) => unref(roll).undo())
           }, "↩", 8, _hoisted_9$i),
           createBaseVNode("button", {
             type: "button",
             class: normalizeClass(btn$1),
-            onClick: _cache2[10] || (_cache2[10] = ($event) => unref(roll).clearAll())
+            onClick: _cache2[11] || (_cache2[11] = ($event) => unref(roll).clearAll())
           }, toDisplayString$1(_ctx.$t("music.clearPart")), 1),
           wiredScore.value ? (openBlock(), createElementBlock("button", {
             key: 1,
@@ -248282,11 +248317,11 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
         ], 32),
         createBaseVNode("div", {
           class: "ctv:flex ctv:shrink-0 ctv:items-center ctv:gap-1 ctv:text-2xs",
-          onPointerdown: _cache2[19] || (_cache2[19] = withModifiers(() => {
+          onPointerdown: _cache2[20] || (_cache2[20] = withModifiers(() => {
           }, ["stop"])),
-          onPointermove: _cache2[20] || (_cache2[20] = withModifiers(() => {
+          onPointermove: _cache2[21] || (_cache2[21] = withModifiers(() => {
           }, ["stop"])),
-          onPointerup: _cache2[21] || (_cache2[21] = withModifiers(() => {
+          onPointerup: _cache2[22] || (_cache2[22] = withModifiers(() => {
           }, ["stop"]))
         }, [
           createBaseVNode("span", _hoisted_11$e, toDisplayString$1(_ctx.$t("music.part")), 1),
@@ -248305,27 +248340,27 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
             type: "button",
             class: normalizeClass(btn$1),
             title: _ctx.$t("music.addPart"),
-            onClick: _cache2[14] || (_cache2[14] = ($event) => unref(roll).addPart())
+            onClick: _cache2[15] || (_cache2[15] = ($event) => unref(roll).addPart())
           }, "＋", 8, _hoisted_13$d)) : createCommentVNode("", true),
           unref(roll).parts.length > 1 ? (openBlock(), createElementBlock("button", {
             key: 1,
             type: "button",
             class: normalizeClass(btn$1),
             title: _ctx.$t("music.removePart"),
-            onClick: _cache2[15] || (_cache2[15] = ($event) => unref(roll).removePart(unref(roll).activePart.value))
+            onClick: _cache2[16] || (_cache2[16] = ($event) => unref(roll).removePart(unref(roll).activePart.value))
           }, "−", 8, _hoisted_14$9)) : createCommentVNode("", true),
           createBaseVNode("button", {
             type: "button",
             class: normalizeClass([btn$1, unref(roll).current.value.percussion ? btnOn$1 : ""]),
             title: _ctx.$t("music.percussion"),
-            onClick: _cache2[16] || (_cache2[16] = ($event) => unref(roll).current.value.percussion = !unref(roll).current.value.percussion)
+            onClick: _cache2[17] || (_cache2[17] = ($event) => unref(roll).current.value.percussion = !unref(roll).current.value.percussion)
           }, "🥁", 10, _hoisted_15$9),
           !unref(roll).current.value.percussion ? (openBlock(), createElementBlock(Fragment$1, { key: 2 }, [
             createBaseVNode("span", _hoisted_16$9, toDisplayString$1(_ctx.$t("music.instrument")), 1),
             createBaseVNode("select", {
               value: unref(roll).current.value.program ?? "piano",
               class: normalizeClass(sel$1),
-              onChange: _cache2[17] || (_cache2[17] = ($event) => unref(roll).current.value.program = $event.target.value)
+              onChange: _cache2[18] || (_cache2[18] = ($event) => unref(roll).current.value.program = $event.target.value)
             }, [
               (openBlock(true), createElementBlock(Fragment$1, null, renderList(unref(GM_NAMES), (g2) => {
                 return openBlock(), createElementBlock("option", {
@@ -248339,7 +248374,7 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
             type: "button",
             class: normalizeClass(btn$1),
             title: _ctx.$t("music.quantize"),
-            onClick: _cache2[18] || (_cache2[18] = ($event) => unref(roll).quantizeSelected())
+            onClick: _cache2[19] || (_cache2[19] = ($event) => unref(roll).quantizeSelected())
           }, "Q", 8, _hoisted_19$7),
           importError.value ? (openBlock(), createElementBlock("span", _hoisted_20$7, toDisplayString$1(importError.value), 1)) : importNote.value ? (openBlock(), createElementBlock("span", _hoisted_21$6, toDisplayString$1(importNote.value), 1)) : createCommentVNode("", true)
         ], 32),
@@ -248351,11 +248386,11 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
             tabindex: "0",
             "data-capture-wheel": "true",
             onPointerenter: focusRoll,
-            onPointerdown: _cache2[22] || (_cache2[22] = withModifiers(() => {
+            onPointerdown: _cache2[25] || (_cache2[25] = withModifiers(() => {
             }, ["stop"])),
-            onPointermove: _cache2[23] || (_cache2[23] = withModifiers(() => {
+            onPointermove: _cache2[26] || (_cache2[26] = withModifiers(() => {
             }, ["stop"])),
-            onPointerup: _cache2[24] || (_cache2[24] = withModifiers(() => {
+            onPointerup: _cache2[27] || (_cache2[27] = withModifiers(() => {
             }, ["stop"])),
             onKeydown,
             onWheel: withModifiers(onWheel2, ["stop"])
@@ -248373,7 +248408,7 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
                     key: k2.midi,
                     class: normalizeClass(["ctv:absolute ctv:inset-x-0 ctv:flex ctv:items-center ctv:justify-end ctv:pr-1 ctv:cursor-pointer ctv:border-b ctv:border-white/5", k2.black ? "ctv:bg-black/50" : "ctv:bg-white/10"]),
                     style: normalizeStyle({ top: k2.y + "px", height: unref(NOTE_HEIGHT$1) + "px" }),
-                    onClick: ($event) => beep(k2.midi)
+                    onClick: ($event) => unref(beep)(k2.midi)
                   }, [
                     k2.label ? (openBlock(), createElementBlock("span", _hoisted_24$4, toDisplayString$1(k2.label), 1)) : createCommentVNode("", true)
                   ], 14, _hoisted_23$4);
@@ -248406,17 +248441,18 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
                   ref: contentEl,
                   class: "ctv:relative",
                   style: normalizeStyle(gridStyle.value),
-                  onPointerdown: onGridDown
+                  onPointerdown: _cache2[23] || (_cache2[23] = //@ts-ignore
+                  (...args) => unref(onGridDown) && unref(onGridDown)(...args))
                 }, [
                   mode.value === "step" ? (openBlock(), createElementBlock("div", {
                     key: 0,
                     class: "ctv:absolute ctv:inset-y-0 ctv:w-0.5 ctv:bg-warning-background/80 ctv:pointer-events-none ctv:z-20",
                     style: normalizeStyle({ left: unref(roll).beatToX(unref(roll).stepCursor.value) + "px" })
                   }, null, 4)) : createCommentVNode("", true),
-                  playing.value ? (openBlock(), createElementBlock("div", {
+                  unref(playing) ? (openBlock(), createElementBlock("div", {
                     key: 1,
                     class: "ctv:absolute ctv:inset-y-0 ctv:w-0.5 ctv:bg-success-background ctv:pointer-events-none ctv:z-20",
-                    style: normalizeStyle({ left: unref(roll).beatToX(playBeat.value) + "px" })
+                    style: normalizeStyle({ left: unref(roll).beatToX(unref(playBeat)) + "px" })
                   }, null, 4)) : createCommentVNode("", true),
                   (openBlock(true), createElementBlock(Fragment$1, null, renderList(ghostBlocks.value, (g2) => {
                     return openBlock(), createElementBlock("div", {
@@ -248425,26 +248461,26 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
                       style: normalizeStyle({ left: g2.x + "px", top: g2.y + "px", width: g2.w + "px", height: g2.h + "px" })
                     }, null, 4);
                   }), 128)),
-                  marquee.value ? (openBlock(), createElementBlock("div", {
+                  unref(marquee) ? (openBlock(), createElementBlock("div", {
                     key: 2,
                     class: "ctv:absolute ctv:border ctv:border-warning-background ctv:bg-warning-background/10 ctv:pointer-events-none ctv:z-30",
-                    style: normalizeStyle(marqueeStyle.value)
+                    style: normalizeStyle(unref(marqueeStyle))
                   }, null, 4)) : createCommentVNode("", true),
                   (openBlock(true), createElementBlock(Fragment$1, null, renderList(noteBlocks.value, (n) => {
                     return openBlock(), createElementBlock("div", {
                       key: n.id,
                       class: normalizeClass(["ctv:absolute ctv:rounded-xs ctv:cursor-grab ctv:border", n.selected ? "ctv:bg-warning-background ctv:border-white/80 ctv:z-10" : "ctv:bg-primary-background ctv:border-white/25"]),
                       style: normalizeStyle({ left: n.x + "px", top: n.y + "px", width: n.w + "px", height: n.h + "px" }),
-                      onPointerdown: withModifiers(($event) => onNoteDown(n.id, n.midi, $event), ["stop"]),
-                      onDblclick: withModifiers(($event) => onNoteDblClick(n.id), ["stop"])
+                      onPointerdown: withModifiers(($event) => unref(onNoteDown)(n.id, n.midi, $event), ["stop"]),
+                      onDblclick: withModifiers(($event) => unref(onNoteDblClick)(n.id), ["stop"])
                     }, [
                       createBaseVNode("div", {
                         class: "ctv:absolute ctv:inset-y-0 ctv:left-0 ctv:w-1.5 ctv:cursor-ew-resize",
-                        onPointerdown: withModifiers(($event) => onLeftHandleDown(n.id, $event), ["stop"])
+                        onPointerdown: withModifiers(($event) => unref(onLeftHandleDown)(n.id, $event), ["stop"])
                       }, null, 40, _hoisted_28$3),
                       createBaseVNode("div", {
                         class: "ctv:absolute ctv:inset-y-0 ctv:right-0 ctv:w-1.5 ctv:cursor-ew-resize",
-                        onPointerdown: withModifiers(($event) => onHandleDown(n.id, $event), ["stop"])
+                        onPointerdown: withModifiers(($event) => unref(onHandleDown)(n.id, $event), ["stop"])
                       }, null, 40, _hoisted_29$2)
                     ], 46, _hoisted_27$3);
                   }), 128))
@@ -248455,7 +248491,8 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
                 ref: laneEl,
                 class: "ctv:relative ctv:h-11 ctv:shrink-0 ctv:overflow-hidden ctv:border-t ctv:border-white/15 ctv:bg-black/40 ctv:cursor-ns-resize",
                 title: _ctx.$t("music.velocity"),
-                onPointerdown: onVelDown
+                onPointerdown: _cache2[24] || (_cache2[24] = //@ts-ignore
+                (...args) => unref(onVelDown) && unref(onVelDown)(...args))
               }, [
                 createBaseVNode("span", _hoisted_31$2, toDisplayString$1(_ctx.$t("music.velocity")), 1),
                 createBaseVNode("div", {
@@ -254530,9 +254567,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-Bsg9fLh3.mjs")).applyDirector(cmd);
+      return (await import("./host-P4O5rG88.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-DjaYgCBv.mjs")).directorCode(cmd);
+      return (await import("./plugin-BLGX8xJt.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -265861,4 +265898,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-ChfhJ-Wl.mjs.map
+//# sourceMappingURL=main-DGxAyEuD.mjs.map

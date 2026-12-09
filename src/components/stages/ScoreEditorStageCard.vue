@@ -228,11 +228,12 @@ import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { usePianoRoll, NOTE_HEIGHT, KEY_WIDTH } from '@/composables/stages/usePianoRoll'
+import { useScorePlayback } from '@/composables/stages/useScorePlayback'
+import { useScoreRollPointer } from '@/composables/stages/useScoreRollPointer'
 import { useStrWidget } from '@/composables/widgets/useWidgetModel'
 import { importScoreEditor } from '@/api'
 import { askText } from '@/composables/dialog/useTextInputDialog'
 import { GM_NAMES } from '@/constants/gmPrograms'
-import { makeNoiseBuffer, playDrum, playTone } from '@/composables/stages/midiSynth'
 import { buildPianoKeys, blackRowsGradient } from '@/composables/stages/pianoRollView'
 import { useI18n } from 'vue-i18n'
 
@@ -322,308 +323,13 @@ const ghostBlocks = computed(() => {
   return out
 })
 
-let audioCtx: AudioContext | null = null
-let noiseBuf: AudioBuffer | null = null
+const { playing, playBeat, beep, togglePlay, dispose: disposePlayback } =
+  useScorePlayback(roll, isPercPart, scrollEl)
 
-function noise(): AudioBuffer {
-  noiseBuf ??= makeNoiseBuffer(audioCtx!)
-  return noiseBuf
-}
-
-function drumHit(midi: number, when: number, dest: AudioNode, vel = 0.8): void {
-  playDrum(audioCtx!, dest, midi, when, vel / 0.8, noise())
-}
-
-function beep(midi: number): void {
-  try {
-    audioCtx = audioCtx ?? new AudioContext()
-    const now = audioCtx.currentTime
-    if (isPercPart.value) {
-      drumHit(midi, now + 0.01, audioCtx.destination)
-      return
-    }
-    const osc = audioCtx.createOscillator()
-    const gain = audioCtx.createGain()
-    osc.type = 'triangle'
-    osc.frequency.value = 440 * Math.pow(2, (midi - 69) / 12)
-    gain.gain.setValueAtTime(0.12, now)
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.22)
-    osc.connect(gain).connect(audioCtx.destination)
-    osc.start(now)
-    osc.stop(now + 0.25)
-  } catch {}
-}
-
-const playing = ref(false)
-const playBeat = ref(0)
-let playMaster: GainNode | null = null
-let playStartTime = 0
-let playRaf = 0
-let playEndBeat = 0
-
-const PART_WAVES: OscillatorType[] = ['triangle', 'square', 'sawtooth', 'sine']
-
-function stopPlayback(): void {
-  playing.value = false
-  cancelAnimationFrame(playRaf)
-  if (playMaster) {
-    try {
-      playMaster.disconnect()
-    } catch {}
-    playMaster = null
-  }
-}
-
-function playTick(): void {
-  if (!playing.value || !audioCtx) return
-  const beat = (audioCtx.currentTime - playStartTime)
-    * roll.tempo.value / 60
-  playBeat.value = Math.max(0, beat)
-  const x = roll.beatToX(playBeat.value)
-  const scroller = scrollEl.value
-  if (scroller && (x < scroller.scrollLeft
-    || x > scroller.scrollLeft + scroller.clientWidth - 48)) {
-    scroller.scrollLeft = Math.max(0, x - 48)
-  }
-  if (beat > playEndBeat + 1) {
-    stopPlayback()
-    return
-  }
-  playRaf = requestAnimationFrame(playTick)
-}
-
-function togglePlay(): void {
-  if (playing.value) {
-    stopPlayback()
-    return
-  }
-  try {
-    audioCtx = audioCtx ?? new AudioContext()
-  } catch {
-    return
-  }
-  const secPerBeat = 60 / roll.tempo.value
-  playEndBeat = 0
-  playMaster = audioCtx.createGain()
-  playMaster.gain.value = 0.9
-  playMaster.connect(audioCtx.destination)
-  const t0 = audioCtx.currentTime + 0.08
-  roll.parts.forEach((part, pi) => {
-    const wave = PART_WAVES[pi % PART_WAVES.length]
-    for (const n of part.notes) {
-      const on = t0 + n.start * secPerBeat
-      playEndBeat = Math.max(playEndBeat, n.start + n.dur)
-      if (part.percussion) {
-        drumHit(n.midi, on, playMaster!, n.vel)
-        continue
-      }
-      const off = on + Math.max(0.05, n.dur * secPerBeat)
-      const amp = 0.125 * (n.vel ?? 0.8)
-      playTone(audioCtx!, playMaster!, n.midi, on, off, amp, wave)
-    }
-  })
-  if (playEndBeat === 0) {
-    stopPlayback()
-    return
-  }
-  playStartTime = t0
-  playBeat.value = 0
-  playing.value = true
-  playRaf = requestAnimationFrame(playTick)
-}
-
-interface DragState {
-  type: 'move' | 'resize' | 'resize-left' | 'marquee' | 'vel'
-  id: number
-  startX: number
-  startY: number
-  zoom?: number
-}
-
-let drag: DragState | null = null
-let dragEl: HTMLElement | null = null
-
-function onDragMove(e: PointerEvent): void {
-  if (!drag) return
-  const zoom = drag.zoom ?? 1
-  if (drag.type === 'marquee') {
-    updateMarquee(e, zoom)
-    return
-  }
-  if (drag.type === 'vel') {
-    paintVelocity(e, zoom)
-    return
-  }
-  const dBeat = (e.clientX - drag.startX) / zoom / roll.pxPerBeat.value
-  if (drag.type === 'move') {
-    const dMidi = -Math.round((e.clientY - drag.startY) / zoom / NOTE_HEIGHT)
-    roll.dragBy(dMidi, dBeat)
-  } else if (drag.type === 'resize') {
-    roll.resizeBy(drag.id, dBeat)
-  } else {
-    roll.resizeLeftBy(drag.id, dBeat)
-  }
-}
-
-function onDragEnd(): void {
-  if (drag && drag.type !== 'marquee' && drag.type !== 'vel') roll.endDrag()
-  marquee.value = null
-  drag = null
-  if (dragEl) {
-    dragEl.removeEventListener('pointermove', onDragMove)
-    dragEl.removeEventListener('pointerup', onDragEnd)
-    dragEl.removeEventListener('pointercancel', onDragEnd)
-    dragEl = null
-  }
-}
-
-function startDrag(state: DragState, e: PointerEvent): void {
-  onDragEnd()
-  drag = { ...state, zoom: rollZoom() }
-  const el = e.currentTarget as HTMLElement | null
-  if (!el) return
-  dragEl = el
-  try {
-    el.setPointerCapture(e.pointerId)
-  } catch {}
-  el.addEventListener('pointermove', onDragMove)
-  el.addEventListener('pointerup', onDragEnd)
-  el.addEventListener('pointercancel', onDragEnd)
-}
-
-function rollZoom(): number {
-  const el = contentEl.value
-  if (!el) return 1
-  const rect = el.getBoundingClientRect()
-  return rect.width > 0 && el.clientWidth > 0
-    ? rect.width / el.clientWidth
-    : 1
-}
-
-function gridPos(e: PointerEvent): { beat: number; midi: number } {
-  const el = contentEl.value
-  if (!el) return { beat: 0, midi: 60 }
-  const rect = el.getBoundingClientRect()
-  const zoom = rollZoom()
-  const x = (e.clientX - rect.left) / zoom
-  const y = (e.clientY - rect.top) / zoom
-  return { beat: roll.xToBeat(x), midi: roll.yToMidi(y) }
-}
-
-const marquee = ref<{
-  x0: number; y0: number; x1: number; y1: number; additive: boolean
-} | null>(null)
-
-const marqueeStyle = computed(() => {
-  const m = marquee.value
-  if (!m) return {}
-  return {
-    left: Math.min(m.x0, m.x1) + 'px',
-    top: Math.min(m.y0, m.y1) + 'px',
-    width: Math.abs(m.x1 - m.x0) + 'px',
-    height: Math.abs(m.y1 - m.y0) + 'px',
-  }
-})
-
-function contentPos(e: PointerEvent, zoom?: number): { x: number; y: number } {
-  const el = contentEl.value
-  if (!el) return { x: 0, y: 0 }
-  const rect = el.getBoundingClientRect()
-  const z = zoom ?? rollZoom()
-  return { x: (e.clientX - rect.left) / z, y: (e.clientY - rect.top) / z }
-}
-
-function updateMarquee(e: PointerEvent, zoom: number): void {
-  const m = marquee.value
-  if (!m) return
-  const p = contentPos(e, zoom)
-  m.x1 = p.x
-  m.y1 = p.y
-  roll.selectInRect(
-    roll.xToBeat(Math.min(m.x0, m.x1)),
-    roll.xToBeat(Math.max(m.x0, m.x1)),
-    roll.yToMidi(Math.max(m.y0, m.y1)),
-    roll.yToMidi(Math.min(m.y0, m.y1)),
-    m.additive,
-  )
-}
-
-const laneEl = ref<HTMLElement | null>(null)
-
-function paintVelocity(e: PointerEvent, zoom?: number): void {
-  const el = laneEl.value
-  if (!el) return
-  const rect = el.getBoundingClientRect()
-  const z = zoom ?? rollZoom()
-  const x = (e.clientX - rect.left) / z + scrollLeft.value
-  const y = (e.clientY - rect.top) / z
-  const beat = roll.xToBeat(x)
-  const vel = Math.max(0.05, Math.min(1, 1 - y / 44))
-  for (const n of roll.current.value.notes) {
-    if (n.start <= beat && beat < n.start + n.dur) {
-      roll.setNoteVelocity(n.id, vel)
-    }
-  }
-}
-
-function onVelDown(e: PointerEvent): void {
-  if (e.button !== 0) return
-  roll.beginVelocityEdit()
-  paintVelocity(e)
-  startDrag({ type: 'vel', id: -1, startX: e.clientX, startY: e.clientY }, e)
-}
-
-function onGridDown(e: PointerEvent): void {
-  if (e.button !== 0) return
-  if (mode.value === 'draw') {
-    const { beat, midi } = gridPos(e)
-    const id = roll.addNote(midi, beat)
-    beep(midi)
-    roll.beginResize(id, false)
-    startDrag({ type: 'resize', id, startX: e.clientX, startY: e.clientY }, e)
-  } else if (mode.value === 'step') {
-    const { beat } = gridPos(e)
-    roll.stepSetCursor(beat)
-  } else {
-    if (!e.shiftKey) roll.clearSelection()
-    const p = contentPos(e)
-    marquee.value = {
-      x0: p.x, y0: p.y, x1: p.x, y1: p.y, additive: e.shiftKey,
-    }
-    startDrag(
-      { type: 'marquee', id: -1, startX: e.clientX, startY: e.clientY }, e)
-  }
-}
-
-function onNoteDown(id: number, midi: number, e: PointerEvent): void {
-  if (e.button !== 0) return
-  roll.selectOne(id, e.shiftKey)
-  if (!e.shiftKey) {
-    beep(midi)
-    roll.beginDrag()
-    startDrag({ type: 'move', id, startX: e.clientX, startY: e.clientY }, e)
-  }
-}
-
-function onHandleDown(id: number, e: PointerEvent): void {
-  if (e.button !== 0) return
-  roll.selectOne(id)
-  roll.beginResize(id)
-  startDrag({ type: 'resize', id, startX: e.clientX, startY: e.clientY }, e)
-}
-
-function onLeftHandleDown(id: number, e: PointerEvent): void {
-  if (e.button !== 0) return
-  roll.selectOne(id)
-  roll.beginResize(id)
-  startDrag(
-    { type: 'resize-left', id, startX: e.clientX, startY: e.clientY }, e)
-}
-
-function onNoteDblClick(id: number): void {
-  roll.selectOne(id)
-  roll.deleteSelected()
-}
+const {
+  marquee, marqueeStyle, laneEl, onDragEnd, onVelDown, onGridDown, onNoteDown, onHandleDown,
+  onLeftHandleDown, onNoteDblClick,
+} = useScoreRollPointer({ roll, mode, contentEl, scrollLeft, beep })
 
 const STEP_DURS = [
   { beats: 4, label: '1', key: '7' },
@@ -750,9 +456,6 @@ async function doImport(): Promise<void> {
 
 onBeforeUnmount(() => {
   onDragEnd()
-  stopPlayback()
-  try {
-    void audioCtx?.close()
-  } catch {}
+  disposePlayback()
 })
 </script>
