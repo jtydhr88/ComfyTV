@@ -230,9 +230,9 @@ def _batch_files(outputs: dict, node_id: str, only_node: bool) -> list[dict]:
     files = list(_save_files_from(outputs.get(node_id) or {}))
     if only_node:
         return files
-    for nid, out in outputs.items():
-        if nid != node_id:
-            files.extend(it for it in _save_files_from(out) if it.get("type") != "temp")
+    others = [it for nid, out in outputs.items() if nid != node_id for it in _save_files_from(out)]
+    skip_temp = any(it.get("type") != "temp" for it in files + others)
+    files.extend(it for it in others if not skip_temp or it.get("type") != "temp")
     return files
 
 
