@@ -2943,7 +2943,8 @@
     "edgeMirror": "镜像",
     "edgeBlank": "留黑",
     "edgeOriginal": "原画面",
-    "edgeClamp": "延伸边缘"
+    "edgeClamp": "延伸边缘",
+    "smoothingFrames": "平滑 (帧)"
   },
   "afx": {
     "custom": "自定义",

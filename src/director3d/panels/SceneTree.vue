@@ -35,7 +35,7 @@ import { computed, h, ref } from 'vue'
 
 import { t } from '@/director3d/host/i18n'
 import { IconChevron, IconCube, IconSearch, type Icon } from '@/director3d/host/icons'
-import { panoramaOf, patchEntity, removePanorama } from '@/director3d/edit'
+import { patchEntity, removePanorama, usePanorama } from '@/director3d/edit'
 import { IconCameraSmall, IconCone, IconCylinder, IconEmpty, IconGroup, IconLight, IconPersonSmall, IconSphere, IconTorus } from '@/director3d/icons'
 import type { EntityKind, Group } from '@/director3d/model'
 import { expandGroups } from '@/director3d/selection'
@@ -90,7 +90,7 @@ const loose = computed(() => {
   return rows.value.filter((r) => !grouped.has(r.id) && match(r))
 })
 
-const panorama = computed(() => (c.value && nodeId.value ? panoramaOf(c.value, nodeId.value) : ''))
+const panorama = usePanorama(() => c.value, () => nodeId.value)
 
 function click(e: MouseEvent, id: string) {
   const { selected, select } = state.value

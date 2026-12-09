@@ -1,6 +1,7 @@
 import { useTimeoutFn } from '@vueuse/core'
 
 import { app, type LGraphNode } from '@/lib/comfyApp'
+import { useStageStore } from '@/stores/stageStore'
 
 import type { Composition, DirectorPanorama } from '../model'
 import { seedGeneration } from './generation'
@@ -57,7 +58,7 @@ export interface ReelEdge { source: string; target: string }
 type AnyNode = LGraphNode & {
   properties: Record<string, unknown>
   widgets?: { name: string; value: unknown; callback?: (v: unknown) => void }[]
-  inputs?: { link: number | null; type?: unknown }[]
+  inputs?: { name?: string; link: number | null; type?: unknown }[]
   outputs?: { links: number[] | null; type?: unknown }[]
   connect: (slot: number, target: LGraphNode, targetSlot: number) => unknown
   disconnectInput: (slot: number) => unknown
@@ -226,6 +227,16 @@ export function kindNode<K extends Kind>(id: string, kind: K): NodeOf<K> | undef
 export const feedsDownstream = (id: string, slot: number): boolean => !!graph().getNodeById(id)?.outputs?.[slot]?.links?.length
 
 export const currentOutput = (node: ReelNode): string | undefined => node.data.outputs?.[0]
+
+export function wiredStageInput(id: string, slot: string): { url: string; nodeId: string } | null {
+  const node = graph().getNodeById(id)
+  const link = node?.inputs?.find((i) => i.name === slot)?.link
+  if (!node || link == null) return null
+  const url = useStageStore().getStage(node)?.inputs.find((i) => i.slot === slot && i.source === 'upstream')?.content
+  const links = graph().links
+  const row = links instanceof Map ? links.get(link) : links[link]
+  return url && row ? { url, nodeId: String(row.origin_id) } : null
+}
 
 export const upstream = (id: string): ReelNode[] =>
   allEdges().filter((e) => e.target === id).map((e) => nodeById(e.source)).filter((n): n is ReelNode => !!n)

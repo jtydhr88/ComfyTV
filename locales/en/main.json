@@ -2943,7 +2943,8 @@
     "edgeMirror": "mirror",
     "edgeBlank": "blank",
     "edgeOriginal": "original",
-    "edgeClamp": "clamp"
+    "edgeClamp": "clamp",
+    "smoothingFrames": "Smoothing (frames)"
   },
   "afx": {
     "custom": "Custom",

@@ -10,8 +10,8 @@
       @pointermove.stop
       @pointerup.stop
     >
-      <FxSlider v-model="smoothing" label="Smoothing (frames)" :min="1" :max="120" :step="1" :decimals="0" :reset-to="15" />
-      <FxSlider v-model="strength" label="Strength" :min="0" :max="1" :step="0.01" :reset-to="1" />
+      <FxSlider v-model="smoothing" :label="$t('fx.smoothingFrames')" :min="1" :max="120" :step="1" :decimals="0" :reset-to="15" />
+      <FxSlider v-model="strength" :label="$t('fx.strength')" :min="0" :max="1" :step="0.01" :reset-to="1" />
       <div class="ctv:text-2xs ctv:text-muted-foreground ctv:leading-snug">
         {{ $t('fx.stab360Hint') }}
       </div>

@@ -11,8 +11,8 @@ class Director3DStage(io.ComfyNode):
             inputs=[
                 _project_id_input(),
                 _parent_output_id_input(),
-                COMFYTV_IMAGE.Input("panorama", optional=True,
-                                    tooltip="A 360° panorama used as the scene's backdrop."),
+                io.MultiType.Input("panorama", [COMFYTV_IMAGE, COMFYTV_PANORAMA], optional=True,
+                                   tooltip="A 360° panorama used as the scene's backdrop."),
                 io.String.Input("cover", default="",
                                 socketless=True, extra_dict={"hidden": True},
                                 tooltip="Internal — /view URL of the scene's cover picture."),

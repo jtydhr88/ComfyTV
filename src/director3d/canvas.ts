@@ -2,7 +2,7 @@ import { uploadFile } from '@/director3d/host/api'
 import { t } from '@/director3d/host/i18n'
 import { sizeFor } from '@/director3d/host/reel'
 import { besideSource } from '@/director3d/host/reel'
-import { currentOutput, kindNode, nodeById, upstream, useReel, type NodeOf } from '@/director3d/host/reel'
+import { currentOutput, kindNode, nodeById, upstream, useReel, wiredStageInput, type NodeOf } from '@/director3d/host/reel'
 import { shotSize, type DirectorEngine, type ShotSource } from '@/director3d/engine'
 import { isSceneEmpty, normalizeComposition, type Camera, type Composition, type Screenshot } from '@/director3d/model'
 import { starterComposition } from '@/director3d/ops'
@@ -16,7 +16,7 @@ export const compositionOf = (node: NodeOf<'director3d'>): Composition => (node.
 
 export function connectedPanorama(nodeId: string): { url: string; nodeId: string } | null {
   const image = upstream(nodeId).find((n) => n.type === 'image' && currentOutput(n))
-  return image ? { url: currentOutput(image)!, nodeId: image.id } : null
+  return image ? { url: currentOutput(image)!, nodeId: image.id } : wiredStageInput(nodeId, 'panorama')
 }
 
 export function saveComposition(nodeId: string, composition: Composition) {

@@ -1,6 +1,8 @@
 import * as THREE from 'three'
+import { computed, onScopeDispose, ref } from 'vue'
 
 import { t } from '@/director3d/host/i18n'
+import { useReel } from '@/director3d/host/reel'
 import { connectedPanorama, unlinkPanorama } from '@/director3d/canvas'
 import { cameraPose, followAnchor, followOffsetFor, resolvedPosition, rotationOf } from '@/director3d/cameraPose'
 import type { TransformChange } from '@/director3d/engine'
@@ -147,6 +149,17 @@ export function setFollowMode(id: string, followViewMode: Camera['followViewMode
 }
 
 export const panoramaOf = (c: Composition, nodeId: string) => c.environment.panoramaUrl || connectedPanorama(nodeId)?.url || ''
+
+export function usePanorama(composition: () => Composition | null | undefined, nodeId: () => string | null | undefined) {
+  const graphChanges = ref(0)
+  onScopeDispose(useReel.subscribe(() => { graphChanges.value++ }))
+  return computed(() => {
+    void graphChanges.value
+    const c = composition()
+    const id = nodeId()
+    return c && id ? panoramaOf(c, id) : ''
+  })
+}
 
 export function removePanorama(nodeId: string) {
   unlinkPanorama(nodeId)

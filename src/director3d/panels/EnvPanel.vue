@@ -54,7 +54,7 @@ import { computed } from 'vue'
 import { t } from '@/director3d/host/i18n'
 import { IconTrash } from '@/director3d/host/icons'
 import { setLighting } from '@/director3d/commands'
-import { commit, panoramaOf, removePanorama } from '@/director3d/edit'
+import { commit, removePanorama, usePanorama } from '@/director3d/edit'
 import type { Environment, Vec3 } from '@/director3d/model'
 import { Field, SliderRow, TextField, Toggle, Vec3Field } from '@/director3d/panels/fields'
 import LightingSection from '@/director3d/panels/LightingSection.vue'
@@ -65,7 +65,7 @@ const state = useDirector()
 const composition = computed(() => state.value.composition)
 const nodeId = computed(() => state.value.nodeId)
 const env = computed(() => composition.value!.environment)
-const panorama = computed(() => panoramaOf(composition.value!, nodeId.value!))
+const panorama = usePanorama(() => composition.value, () => nodeId.value)
 
 const read = (e: Event) => (e.target as HTMLInputElement).value
 const set = (patch: Partial<Environment>, transient = false) => commit({ ...scene(), environment: { ...scene().environment, ...patch } }, transient)
