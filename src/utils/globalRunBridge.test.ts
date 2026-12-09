@@ -148,7 +148,35 @@ describe('installGlobalRunBridge (end-to-end via api.queuePrompt)', () => {
     expect(toast).not.toHaveBeenCalled()
   })
 
-  it('per-node Run (partialExecutionTargets) passes through untouched', async () => {
+  it('Run selected output nodes runs a selected stage through its own card instead of re-running upstream', async () => {
+    const { app, origQueue, store, toast } = makeApp()
+    const onRunRequest = vi.fn()
+    app.graph.getNodeById(1).__comfytvStageApi = { onRunRequest }
+    installGlobalRunBridge(app, deps(store, toast))
+
+    const res = await app.api.queuePrompt(0, bridgeGraph(), { partialExecutionTargets: ['1'] })
+
+    expect(onRunRequest).toHaveBeenCalledTimes(1)
+    expect(origQueue).not.toHaveBeenCalled()
+    expect(res.prompt_id).toBe('')
+  })
+
+  it('Run selected output nodes still queues the selected native nodes', async () => {
+    const { app, origQueue, store, toast } = makeApp()
+    const onRunRequest = vi.fn()
+    app.graph.getNodeById(1).__comfytvStageApi = { onRunRequest }
+    installGlobalRunBridge(app, deps(store, toast))
+
+    const data = bridgeGraph()
+    await app.api.queuePrompt(0, data, { partialExecutionTargets: ['1', '4'] })
+
+    expect(onRunRequest).toHaveBeenCalledTimes(1)
+    expect(origQueue.mock.calls[0][1]).toBe(data)
+    expect(origQueue.mock.calls[0][2].partialExecutionTargets).toEqual(['4'])
+    expect(toast).not.toHaveBeenCalled()
+  })
+
+  it('a selected stage without a mounted card passes through untouched', async () => {
     const { app, origQueue, store, toast } = makeApp()
     installGlobalRunBridge(app, deps(store, toast))
 
@@ -156,7 +184,7 @@ describe('installGlobalRunBridge (end-to-end via api.queuePrompt)', () => {
     await app.api.queuePrompt(0, data, { partialExecutionTargets: ['1'] })
 
     expect(origQueue.mock.calls[0][1]).toBe(data)
-    expect(Object.keys(origQueue.mock.calls[0][1].output).sort()).toEqual(['1', '3', '4'])
+    expect(origQueue.mock.calls[0][2].partialExecutionTargets).toEqual(['1'])
     expect(toast).not.toHaveBeenCalled()
   })
 

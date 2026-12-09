@@ -67,6 +67,16 @@ export interface InstallGlobalRunBridgeDeps {
   t: (key: string, params?: Record<string, unknown>) => string
 }
 
+function runStageCard(app: any, output: Record<string, any>, id: string): boolean {
+  const ct = String(output[id]?.class_type ?? '')
+  if (!isComfyTVClass(ct) || isOutBridgeClass(ct)) return false
+  const node = app.graph?.getNodeById?.(Number(id)) ?? app.graph?.getNodeById?.(id)
+  const run = node?.__comfytvStageApi?.onRunRequest
+  if (typeof run !== 'function') return false
+  void run()
+  return true
+}
+
 export function installGlobalRunBridge(app: any, deps: InstallGlobalRunBridgeDeps): boolean {
   if (app.__comfytvQueuePatched || typeof app.api?.queuePrompt !== 'function') return false
   app.__comfytvQueuePatched = true
@@ -77,7 +87,13 @@ export function installGlobalRunBridge(app: any, deps: InstallGlobalRunBridgeDep
       if (data && typeof data === 'object') delete data.__comfytvOwnRun
       return origQueue(number, data, options)
     }
-    const isGlobalRun = !options?.partialExecutionTargets?.length
+    const targets: string[] = options?.partialExecutionTargets ?? []
+    if (targets.length && data?.output) {
+      const rest = targets.filter(id => !runStageCard(app, data.output, String(id)))
+      if (!rest.length) return { prompt_id: '', number, node_errors: {} }
+      options = { ...options, partialExecutionTargets: rest }
+    }
+    const isGlobalRun = !targets.length
     if (isGlobalRun && data?.output) {
       const store = deps.resolveStore()
       const getSnapshot = (originId: string, slot: number) => {
