@@ -25,7 +25,7 @@ export function useHoverFocus(target: Ref<HTMLElement | null>) {
     const active = document.activeElement as HTMLElement | null
     if (held && active && target.value?.contains(active)) {
       if (previous?.isConnected && previous !== document.body) previous.focus({ preventScroll: true })
-      else active.blur()
+      if (target.value?.contains(document.activeElement)) active.blur()
     }
     held = false
     previous = null
