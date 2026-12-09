@@ -395,6 +395,7 @@ function toggleMenu(): void {
   menuStyle.value = menuPanelStyle(rect, window.innerWidth, window.innerHeight)
   query.value = ''
   menuOpen.value = true
+  void loader.refreshFiles()
   void nextTick(() => searchEl.value?.focus())
 }
 

@@ -24,6 +24,7 @@ vi.mock('@/composables/stages/useLoaderFileDrop', () => ({
   useLoaderFileDrop: vi.fn(),
 }))
 
+import { app } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
 import {
   baseName,
@@ -233,29 +234,44 @@ describe('useModelLoader', () => {
   })
 
   it('uploads files into input/3d, registers and selects the last one', async () => {
-    mocks.uploadBlobNamed.mockResolvedValue({ name: 'new.glb', subfolder: 'comfytv/3d', type: 'input', url: '/u' })
+    mocks.uploadBlobNamed.mockResolvedValue({ name: 'new.glb', subfolder: '3d', type: 'input', url: '/u' })
     const { loader, node } = makeLoader()
     loader.init()
     const file = new File(['glb'], 'new.glb')
     await loader.uploadModelFiles([file])
-    expect(mocks.uploadBlobNamed).toHaveBeenCalledWith(file, { subfolder: 'comfytv/3d', filename: 'new.glb' })
-    expect(loader.selected.value).toBe('comfytv/3d/new.glb')
-    expect(loader.files.value).toContain('comfytv/3d/new.glb')
+    expect(mocks.uploadBlobNamed).toHaveBeenCalledWith(file, { subfolder: '3d', filename: 'new.glb' })
+    expect(loader.selected.value).toBe('3d/new.glb')
+    expect(loader.files.value).toContain('3d/new.glb')
     const w = node.widgets.find((x: FakeWidget) => x.name === 'model')
-    expect(w.options.values).toContain('comfytv/3d/new.glb')
+    expect(w.options.values).toContain('3d/new.glb')
     expect(loader.uploading.value).toBe(false)
+  })
+
+  it('refreshFiles lists what the server finds in input/3d now', async () => {
+    const fetchApi = (app as any).api.fetchApi as ReturnType<typeof vi.fn>
+    fetchApi.mockResolvedValueOnce(new Response(JSON.stringify({
+      'ComfyTV.ModelLoaderStage': { input: { optional: { model: ['COMBO', { options: ['3d/fox-figure.glb', '3d/alpha.glb'] }] } } },
+    })))
+    const node = makeNode({ value: '3d/gone.glb' })
+    node.comfyClass = 'ComfyTV.ModelLoaderStage'
+    const { loader } = makeLoader({ node })
+    loader.init()
+    await loader.refreshFiles()
+    expect(fetchApi).toHaveBeenCalledWith('/object_info/ComfyTV.ModelLoaderStage')
+    expect(loader.files.value).toEqual(['3d/alpha.glb', '3d/fox-figure.glb', '3d/gone.glb'])
+    expect(node.widgets[0].options.values).toEqual(['3d/fox-figure.glb', '3d/alpha.glb'])
   })
 
   it('converts convertible files to GLB before uploading', async () => {
     mocks.isConvertibleModelFile.mockReturnValue(true)
     const converted = new File(['glb'], 'mesh.glb')
     mocks.convertModelFileToGlb.mockResolvedValue(converted)
-    mocks.uploadBlobNamed.mockResolvedValue({ name: 'mesh.glb', subfolder: 'comfytv/3d', type: 'input', url: '/u' })
+    mocks.uploadBlobNamed.mockResolvedValue({ name: 'mesh.glb', subfolder: '3d', type: 'input', url: '/u' })
     const { loader } = makeLoader()
     const source = new File(['obj'], 'mesh.obj')
     await loader.uploadModelFiles([source])
     expect(mocks.convertModelFileToGlb).toHaveBeenCalledWith(source)
-    expect(mocks.uploadBlobNamed).toHaveBeenCalledWith(converted, { subfolder: 'comfytv/3d', filename: 'mesh.glb' })
+    expect(mocks.uploadBlobNamed).toHaveBeenCalledWith(converted, { subfolder: '3d', filename: 'mesh.glb' })
   })
 
   it('surfaces upload failures and toasts', async () => {

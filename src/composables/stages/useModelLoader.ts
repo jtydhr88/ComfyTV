@@ -1,6 +1,6 @@
 import { computed, ref, watch } from 'vue'
 
-import type { LGraphNode } from '@/lib/comfyApp'
+import { app, type LGraphNode } from '@/lib/comfyApp'
 import type { ResolvedInput, StageState } from '@/stores/stageStore'
 import { toastLoaderUploadFailed } from '@/composables/stages/useLoaderFileDrop'
 import { uploadBlobNamed, uploadCanvas } from '@/utils/uploadCanvas'
@@ -186,6 +186,22 @@ export function useModelLoader(node: LGraphNode, opts: UseModelLoaderOptions) {
     if (Array.isArray(values) && !values.includes(path)) values.push(path)
   }
 
+  async function refreshFiles(): Promise<void> {
+    const cls = String((node as any).comfyClass ?? '')
+    try {
+      const resp = await (app as any).api.fetchApi(`/object_info/${encodeURIComponent(cls)}`)
+      const options = (await resp.json())?.[cls]?.input?.optional?.model?.[1]?.options
+      if (!Array.isArray(options)) return
+      const w = getWidget(node, 'model') as any
+      if (Array.isArray(w?.options?.values)) w.options.values.splice(0, w.options.values.length, ...options)
+      const next = options.filter((v: unknown): v is string => typeof v === 'string' && !!v)
+      if (selected.value && !next.includes(selected.value)) next.push(selected.value)
+      files.value = next.sort()
+    } catch (e) {
+      console.warn('[ComfyTV/model-loader] file list refresh failed', e)
+    }
+  }
+
   async function uploadModelFiles(picked: File[]): Promise<void> {
     if (!picked.length || uploading.value) return
     uploading.value = true
@@ -194,7 +210,7 @@ export function useModelLoader(node: LGraphNode, opts: UseModelLoaderOptions) {
       let lastPath = ''
       for (const file of picked) {
         const toUpload = isConvertibleModelFile(file.name) ? await convertModelFileToGlb(file) : file
-        const uploaded = await uploadBlobNamed(toUpload, { subfolder: 'comfytv/3d', filename: toUpload.name })
+        const uploaded = await uploadBlobNamed(toUpload, { subfolder: '3d', filename: toUpload.name })
         lastPath = uploaded.subfolder
           ? `${uploaded.subfolder}/${uploaded.name}`
           : uploaded.name
@@ -284,6 +300,7 @@ export function useModelLoader(node: LGraphNode, opts: UseModelLoaderOptions) {
     unbind,
     onPick,
     registerFile,
+    refreshFiles,
     uploadModelFiles,
     onPickFiles,
     scheduleCapture,
