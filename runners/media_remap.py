@@ -5,9 +5,8 @@ from .media import (
     localize, fresh_output_path, path_to_view_url, get_video_info,
     trim_video, concat_videos,
 )
-from .media_filter import (
-    filter_video, xfade_videos, make_progress, XFADE_TRANSITIONS,
-)
+from .media_filter import filter_video, make_progress
+from .video_transition import xfade_videos, XFADE_TRANSITIONS
 from .keyframes import KeyframeCurve
 
 _OUT_TB = Fraction(1, 90000)

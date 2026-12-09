@@ -1,5 +1,5 @@
 from ._common import *  # noqa: F401, F403
-from ...runners.media_filter import xfade_videos, XFADE_TRANSITIONS
+from ...runners.video_transition import xfade_videos, XFADE_TRANSITIONS
 from ...runners.media_remap import time_remap, frame_hold, render_sequence
 from ...runners.luma_maps import LUMA_MAP_KINDS
 

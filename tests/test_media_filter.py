@@ -89,16 +89,16 @@ class TestFilterVideo:
 
 class TestFilterAudio:
     def test_wav_out(self, clip_av):
-        from ComfyTV.runners import media_filter as mf
-        out = mf.filter_audio(clip_av, [('afade', 't=in:d=0.3')])
+        from ComfyTV.runners import audio_filter as af
+        out = af.filter_audio(clip_av, [('afade', 't=in:d=0.3')])
         assert out.startswith('/view?')
         assert 'wav' in out
 
 
 class TestXfade:
     def test_fade_two_clips(self, clip_av, clip_b):
-        from ComfyTV.runners import media, media_filter as mf
-        out = mf.xfade_videos(clip_av, clip_b, transition='fade', duration=0.5)
+        from ComfyTV.runners import media, video_transition as vt
+        out = vt.xfade_videos(clip_av, clip_b, transition='fade', duration=0.5)
         info = media.get_video_info(out)
         # duration ≈ dur_a + dur_b - overlap = 2.0 + 1.5 - 0.5 = 3.0
         assert 2.6 <= info['duration'] <= 3.4
@@ -106,9 +106,9 @@ class TestXfade:
         assert info['has_audio'] is True
 
     def test_unknown_transition(self, clip_av, clip_b):
-        from ComfyTV.runners import media_filter as mf
+        from ComfyTV.runners import video_transition as vt
         with pytest.raises(RuntimeError, match="unknown transition"):
-            mf.xfade_videos(clip_av, clip_b, transition='sparkle')
+            vt.xfade_videos(clip_av, clip_b, transition='sparkle')
 
 
 class TestXfadeColorFidelity:
@@ -144,7 +144,7 @@ class TestXfadeColorFidelity:
                     yuv[n + n // 4:].astype(np.float64).mean())
 
     def test_chroma_survives_repeated_transitions(self):
-        from ComfyTV.runners import media, media_filter as mf
+        from ComfyTV.runners import media, video_transition as vt
         import folder_paths
         src_dir = Path(folder_paths.get_output_directory()) / 'filter-src'
         src_dir.mkdir(parents=True, exist_ok=True)
@@ -153,8 +153,8 @@ class TestXfadeColorFidelity:
             self._write_tagged_clip(p)
         src = media.path_to_view_url(p)
         u0, v0 = self._head_chroma(src)
-        gen1 = mf.xfade_videos(src, src, transition='fade', duration=0.3)
-        gen2 = mf.xfade_videos(gen1, gen1, transition='fade', duration=0.3)
+        gen1 = vt.xfade_videos(src, src, transition='fade', duration=0.3)
+        gen2 = vt.xfade_videos(gen1, gen1, transition='fade', duration=0.3)
         u2, v2 = self._head_chroma(gen2)
         assert abs(u2 - u0) < 1.0, (u0, u2)
         assert abs(v2 - v0) < 1.0, (v0, v2)

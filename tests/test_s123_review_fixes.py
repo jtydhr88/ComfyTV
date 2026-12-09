@@ -213,7 +213,7 @@ class TestA8PaintMemory:
 
 class TestBGuards:
     def test_atempo_zero_raises(self):
-        from ComfyTV.runners.media_filter import atempo_specs
+        from ComfyTV.runners.audio_filter import atempo_specs
         with pytest.raises(ValueError, match="positive"):
             atempo_specs(0)
         with pytest.raises(ValueError, match="positive"):

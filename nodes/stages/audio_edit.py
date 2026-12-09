@@ -1,5 +1,5 @@
 from ._common import *  # noqa: F401, F403
-from ...runners.media_filter import crossfade_audios, duck_audio, AFADE_CURVES
+from ...runners.audio_filter import crossfade_audios, duck_audio, AFADE_CURVES
 from ...runners.audio_dsp import (
     mix_audios, segment_export, trim_audio, split_audio,
 )

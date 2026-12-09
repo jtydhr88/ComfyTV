@@ -179,14 +179,14 @@ class TestCrossfade:
 
 class TestAnalyzeRunner:
     def test_volumedetect_lines(self, clip):
-        from ComfyTV.runners.media_filter import analyze_audio
+        from ComfyTV.runners.audio_filter import analyze_audio
         lines = analyze_audio(clip, [('volumedetect', None)])
         joined = '\n'.join(lines)
         assert 'mean_volume' in joined
         assert 'max_volume' in joined
 
     def test_ebur128_summary(self, clip):
-        from ComfyTV.runners.media_filter import analyze_audio
+        from ComfyTV.runners.audio_filter import analyze_audio
         lines = analyze_audio(clip, [('ebur128', 'peak=true')])
         joined = '\n'.join(lines)
         assert 'LUFS' in joined
@@ -637,7 +637,7 @@ class TestCompliance:
 class TestLoudnessNormalize:
     def test_sample_peak_target(self, clip, monkeypatch):
         from ComfyTV.nodes.stages import audio_process
-        from ComfyTV.runners.media_filter import analyze_audio
+        from ComfyTV.runners.audio_filter import analyze_audio
         captured = {}
 
         def _fake_emit(_cls, *, project_id, payload_str, **kwargs):

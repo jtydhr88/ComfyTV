@@ -445,7 +445,7 @@ def speed_video(view_url: str, factor: float, reverse: bool = False,
             arr = _decode_audio_to_array(src)
             if factor != 1.0 and arr.shape[1] > 1:
                 if pitch_compensate:
-                    from .media_filter import process_audio_array, atempo_specs
+                    from .audio_filter import process_audio_array, atempo_specs
                     arr = process_audio_array(arr, atempo_specs(factor))
                 else:
                     n_out = max(1, int(round(arr.shape[1] / factor)))

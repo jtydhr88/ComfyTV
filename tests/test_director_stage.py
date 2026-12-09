@@ -138,13 +138,13 @@ def director_env(monkeypatch, tmp_path):
         return f"/view?filename=xfade{len(xfades)}.mp4"
 
     import ComfyTV.runners.media as media
-    import ComfyTV.runners.media_filter as media_filter
+    import ComfyTV.runners.video_transition as video_transition
     import ComfyTV.runners._media_paths as mp
     monkeypatch.setattr(dstage, "invoke_runner", fake_invoke)
     monkeypatch.setattr(dstage, "_mention_style_for", lambda label: "")
     monkeypatch.setattr(media, "concat_videos", fake_concat)
     monkeypatch.setattr(media, "extract_frame", fake_extract)
-    monkeypatch.setattr(media_filter, "xfade_videos", fake_xfade)
+    monkeypatch.setattr(video_transition, "xfade_videos", fake_xfade)
 
     real_file = tmp_path / "clip.mp4"
     real_file.write_bytes(b"x")

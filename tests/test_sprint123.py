@@ -176,7 +176,7 @@ class TestUVRemap:
 
 class TestPitchPreserve:
     def test_atempo_specs(self):
-        from ComfyTV.runners.media_filter import atempo_specs
+        from ComfyTV.runners.audio_filter import atempo_specs
         for factor in (0.25, 0.5, 1.0, 2.0, 4.0, 7.3):
             specs = atempo_specs(factor)
             prod = 1.0
@@ -187,7 +187,7 @@ class TestPitchPreserve:
             assert prod == pytest.approx(factor, rel=1e-4)
 
     def test_process_audio_array_tempo(self):
-        from ComfyTV.runners.media_filter import process_audio_array, atempo_specs
+        from ComfyTV.runners.audio_filter import process_audio_array, atempo_specs
         t = np.arange(44100, dtype=np.float32) / 44100
         tone = np.stack([np.sin(2 * np.pi * 440 * t)] * 2) * 0.3
         out = process_audio_array(tone, atempo_specs(2.0))

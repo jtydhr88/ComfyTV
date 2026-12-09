@@ -1,5 +1,5 @@
 from ._common import *  # noqa: F401, F403
-from ...runners.media_filter import filter_audio
+from ...runners.audio_filter import filter_audio
 from ...runners.audio_dsp import echo_feedback, convolve_ir
 
 from .common.fx_helpers import (  # noqa: F401

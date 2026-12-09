@@ -1,5 +1,5 @@
 from ._common import *  # noqa: F401, F403
-from ...runners.media_filter import analyze_audio, audio_image
+from ...runners.audio_filter import analyze_audio, audio_image
 from ...runners.audio_dsp import (
     evaluate_loudness_compliance, render_waveform_image,
     render_spectrogram_image, ess_sweep, deconvolve_ir,

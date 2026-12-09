@@ -47,7 +47,7 @@ def _clip_refs(clip: dict) -> dict:
 
 
 def _clip_transition(clip: dict) -> tuple[str, float]:
-    from ...runners.media_filter import XFADE_TRANSITIONS
+    from ...runners.video_transition import XFADE_TRANSITIONS
     tr = str(clip.get('transition') or 'cut')
     if tr not in XFADE_TRANSITIONS:
         tr = 'cut'
@@ -144,7 +144,7 @@ def _clip_images(refs: dict, chained_frame: str, chain_mode: str) -> list:
 
 def _assemble_with_transitions(urls: list, boundaries: list, progress=None) -> str:
     from ...runners.media import concat_videos
-    from ...runners.media_filter import xfade_videos
+    from ...runners.video_transition import xfade_videos
 
     if len(urls) == 1:
         return urls[0]
