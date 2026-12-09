@@ -85,3 +85,19 @@ def test_load_image_tensor_zero_mask_when_no_alpha(tmp_path, monkeypatch):
     _img_t, mask_t = _load_image_tensor("/view?filename=rgb.png&type=temp")
     assert tuple(mask_t.shape) == (1, 3, 4)
     assert torch.count_nonzero(mask_t).item() == 0
+
+
+
+def test_into_bridge_images_land_in_the_bridge_folder(monkeypatch):
+    from ComfyTV.nodes import bridges
+    seen = {}
+
+    def fake_save(images, prefix):
+        seen["prefix"] = prefix
+        return [{"filename": "ComfyTV_bridge_00001_.png", "subfolder": "comfytv/bridge", "type": "output"}]
+
+    monkeypatch.setattr(bridges, "_save_images_to_disk", fake_save)
+    monkeypatch.setattr(bridges, "_stage_emit_auto", lambda cls, **kw: kw["payload_str"])
+    url = bridges.BridgeToImage.execute(image=torch.zeros((1, 4, 4, 3)))
+    assert seen["prefix"] == "comfytv/bridge/ComfyTV_bridge"
+    assert "subfolder=comfytv%2Fbridge" in url

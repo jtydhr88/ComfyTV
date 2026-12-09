@@ -32,7 +32,7 @@ def _view_url(filename: str, subfolder: str, type_: str) -> str:
     return f"/view?{qs}"
 
 
-def _save_images_to_disk(images: torch.Tensor, prefix: str = "ComfyTV/bridge") -> list[dict]:
+def _save_images_to_disk(images: torch.Tensor, prefix: str = "comfytv/bridge/ComfyTV_bridge") -> list[dict]:
     output_dir = folder_paths.get_output_directory()
     h, w = int(images[0].shape[0]), int(images[0].shape[1])
     full_folder, filename, counter, subfolder, _ = folder_paths.get_save_image_path(
@@ -49,7 +49,7 @@ def _save_images_to_disk(images: torch.Tensor, prefix: str = "ComfyTV/bridge") -
     return saved
 
 
-def _save_video_to_disk(video, prefix: str = "ComfyTV/bridge") -> dict:
+def _save_video_to_disk(video, prefix: str = "comfytv/bridge/ComfyTV_bridge") -> dict:
     from comfy_api.latest import Types  # type: ignore[attr-defined]
 
     width, height = video.get_dimensions()
@@ -70,7 +70,7 @@ def _save_video_to_disk(video, prefix: str = "ComfyTV/bridge") -> dict:
     return {"filename": file, "subfolder": subfolder, "type": "output"}
 
 
-def _save_audio_to_disk(audio: dict, prefix: str = "ComfyTV/bridge") -> dict:
+def _save_audio_to_disk(audio: dict, prefix: str = "comfytv/bridge/ComfyTV_bridge") -> dict:
     import torchaudio
 
     waveform: torch.Tensor = audio["waveform"]
@@ -124,7 +124,7 @@ class BridgeToImage(io.ComfyNode):
     def execute(cls, force_run_token=0, project_id="", parent_output_id=0, image=None):
         if image is None or len(image) == 0:
             raise RuntimeError("BridgeToImage: no input image wired")
-        saved = _save_images_to_disk(image[:1], prefix="ComfyTV/bridge")
+        saved = _save_images_to_disk(image[:1], prefix="comfytv/bridge/ComfyTV_bridge")
         url = _first_save_to_url(saved)
         return _stage_emit_auto(
             cls, project_id=project_id, payload_str=url,
@@ -158,7 +158,7 @@ class BridgeToImages(io.ComfyNode):
                 images=None, selected_index=1):
         if images is None or len(images) == 0:
             raise RuntimeError("BridgeToImages: no input images wired")
-        saved = _save_images_to_disk(images, prefix="ComfyTV/bridge")
+        saved = _save_images_to_disk(images, prefix="comfytv/bridge/ComfyTV_bridge")
         payload = json.dumps({
             "images": [
                 {
@@ -201,7 +201,7 @@ class BridgeToVideo(io.ComfyNode):
     def execute(cls, force_run_token=0, project_id="", parent_output_id=0, video=None):
         if video is None:
             raise RuntimeError("BridgeToVideo: no input video wired")
-        saved = _save_video_to_disk(video, prefix="ComfyTV/bridge")
+        saved = _save_video_to_disk(video, prefix="comfytv/bridge/ComfyTV_bridge")
         url = _first_save_to_url(saved)
         return _stage_emit_auto(
             cls, project_id=project_id, payload_str=url,
@@ -259,7 +259,7 @@ class BridgeToAudio(io.ComfyNode):
     def execute(cls, force_run_token=0, project_id="", parent_output_id=0, audio=None):
         if audio is None:
             raise RuntimeError("BridgeToAudio: no input audio wired")
-        saved = _save_audio_to_disk(audio, prefix="ComfyTV/bridge")
+        saved = _save_audio_to_disk(audio, prefix="comfytv/bridge/ComfyTV_bridge")
         url = _first_save_to_url(saved)
         return _stage_emit_auto(
             cls, project_id=project_id, payload_str=url,
