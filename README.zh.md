@@ -24,7 +24,7 @@ ComfyTV 把 ComfyUI 变成一个**类 TapNow / LibTV 型的画布式应用**—�
 - **内置多库**：项目级**资产库**（图/视频/音频/3D 模型）、**资源库**（LUT、字体、SoundFont）和可复用的**提示词片段**——都住在[九页签侧边栏](docs/sidebar.zh.md)里，且都能在任意提示词里用 `@` 引用。
 - **Eagle 当档案馆**：接入本机 [Eagle](https://eagle.cool)——在侧边栏浏览、搜索 Eagle 库，条目直接拖上画布，还可自动把每次渲染按项目归档进 Eagle，批注里带完整生成溯源（工作流/prompt/参数）。[指南 →](docs/eagle.zh.md)
 - **节点内富编辑器**：很多 stage 在节点里内嵌真正的编辑器——图层编辑器、故事板工作台、钢琴卷帘、3D 视口、示波器等；多数视频特效带实时预览。
-- **Agent 原生**：内嵌 [Bot](docs/bot.zh.md)、45 工具的 [MCP 服务](docs/mcp.zh.md)、可安装的 [Agent Skills](docs/skills.zh.md)——见下方 Agents 一节。
+- **Agent 原生**：内嵌 [Bot](docs/bot.zh.md)、51 工具的 [MCP 服务](docs/mcp.zh.md)、可安装的 [Agent Skills](docs/skills.zh.md)——见下方 Agents 一节。
 - **双皮肤**：经典节点壳之外,还有实验性的内容优先 **V2 皮肤**（亮暗双色）,设置里一键切换。
 
 ## 内容一览
@@ -108,7 +108,7 @@ git clone https://github.com/jtydhr88/ComfyTV
 | [custom-workflows.zh.md](docs/custom-workflows.zh.md) | 把你自己的 ComfyUI 工作流以 JSON 形式接进来（不改 Python） |
 | [sidebar-config-editor.zh.md](docs/sidebar-config-editor.zh.md) | 用侧边栏 GUI 编辑 stage 输入到工作流节点的绑定 |
 | [bridges.zh.md](docs/bridges.zh.md) | 通过 Bridge 节点接入第三方 ComfyUI 插件（mesh2motion、IPAdapter 等） |
-| [mcp.zh.md](docs/mcp.zh.md) | MCP 端点：45 个 agent 工具、客户端接入、关键套路 |
+| [mcp.zh.md](docs/mcp.zh.md) | MCP 端点：51 个 agent 工具、客户端接入、关键套路 |
 | [bot.zh.md](docs/bot.zh.md) | 内嵌侧边栏聊天代理：provider、附件、技能 |
 | [skills.zh.md](docs/skills.zh.md) | Agent Skills：格式、管理、怎么写自己的 |
 
@@ -120,7 +120,7 @@ ComfyTV 天生就是给 AI agent 和人一起用的。三块能力,都在**设�
 
 **ComfyTV Bot** —— 内嵌在侧边栏的聊天代理（✨）。说出你要什么,它就搭节点、跑工作流、等渲染、用真视觉看结果并迭代。驱动的是你本机已装的 agent CLI——**Claude Code、Codex、Qwen Code**——或任何 OpenAI 兼容的**本地 LLM 服务**;绝不存任何 API key。支持图/视频/音频附件、按 provider 选模型、对话持久化。[指南 →](docs/bot.zh.md)
 
-**MCP 服务** —— 内置的 [MCP](https://modelcontextprotocol.io) 端点 `/comfytv/mcp`,共 **45 个工具**：读实时画布、建/跑/等 stage、亲眼检查结果（`view_image` 返回真像素）、编辑**原生 ComfyUI 图**（`graph_edit` / `graph_run`——任何插件的任何节点）、管理工作流绑定。跑在 ComfyUI 服务进程里,零额外安装：
+**MCP 服务** —— 内置的 [MCP](https://modelcontextprotocol.io) 端点 `/comfytv/mcp`,共 **51 个工具**：读实时画布、建/跑/等 stage、亲眼检查结果（`view_image` 返回真像素）、编辑**原生 ComfyUI 图**（`graph_edit` / `graph_run`——任何插件的任何节点）、管理工作流绑定。跑在 ComfyUI 服务进程里,零额外安装：
 
 ```
 claude mcp add --transport http comfytv http://127.0.0.1:8188/comfytv/mcp
