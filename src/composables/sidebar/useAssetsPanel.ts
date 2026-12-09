@@ -184,9 +184,8 @@ export function useAssetsPanel(isActive: () => boolean | undefined) {
   async function onSendToEagle(asset: Asset) {
     try {
       const res = await sendToEagle({ payload_url: asset.payload_url, name: asset.name })
-      toast('success', res.sent
-        ? t('eagle.send.sent', { name: asset.name })
-        : t('eagle.send.queued', { n: res.pending_count }))
+      if (res.sent) toast('success', t('eagle.send.sent', { name: asset.name }))
+      else toast('info', t('eagle.send.queued', { n: res.pending_count }))
     } catch (e) {
       toast('error', t('eagle.send.failed'), String(e))
     }
