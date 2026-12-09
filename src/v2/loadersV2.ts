@@ -5,14 +5,13 @@ import { useStageNode } from '@/composables/stages/useStageNode'
 import { uploadLoaderFiles } from '@/composables/stages/useStageLoaderDrop'
 import { t } from '@/i18n'
 import { type ComfyNode } from '@/lib/comfyApp'
-import { attachOutputToolbar } from '@/v2/outputToolbar'
+import { attachModelLoaderToolbar, attachOutputToolbar } from '@/v2/outputToolbar'
 import { bindNodeDrag } from '@/v2/nodeDrag'
 import { bindShellChrome } from '@/v2/shellChrome'
 import { createNodeScope, ensureMinSize, ICON_GRIP } from '@/v2/shellCommon'
 import { installV2ShellCss } from '@/v2/shellCss'
 import { V2_SHELLS } from '@/v2/registry'
 import AssetLoaderV2 from '@/v2/AssetLoaderV2.vue'
-import LoaderActionsV2 from '@/v2/LoaderActionsV2.vue'
 import MediaCornerV2 from '@/v2/MediaCornerV2.vue'
 import MediaPreviewV2 from '@/v2/MediaPreviewV2.vue'
 import { bindWheelCapture } from '@/v2/wheelCapture'
@@ -129,24 +128,16 @@ function nodeTitle(node: ComfyNode): string {
   return String((node.constructor as any)?.title ?? node.comfyClass ?? '')
 }
 
-function attachLoaderToolbar(opts: {
-  node: ComfyNode
-  card: HTMLElement
-  mediaKind: 'image' | 'video' | 'audio' | 'model' | 'text'
-  state: StageState
-  onAction: (id: string, context?: any) => void
-  islands: ReturnType<typeof createIslandGroup>
-}) {
-  const { node, card, mediaKind, state, onAction, islands } = opts
+function attachLoaderToolbar(
+  node: ComfyNode,
+  card: HTMLElement,
+  mediaKind: 'image' | 'video' | 'audio' | 'model' | 'text',
+  state: StageState,
+  onAction: (id: string, context?: any) => void,
+) {
   if (mediaKind === 'text') return
-  if (mediaKind !== 'model') {
-    attachOutputToolbar(node, card, mediaKind, state, onAction)
-    return
-  }
-  const bar = document.createElement('div')
-  bar.className = 'v2-toolbar'
-  card.appendChild(bar)
-  islands.mount(bar, LoaderActionsV2, { state, onAction })
+  if (mediaKind === 'model') attachModelLoaderToolbar(node, card, state, onAction)
+  else attachOutputToolbar(node, card, mediaKind, state, onAction)
 }
 
 interface PlainLoaderCfg {
@@ -210,7 +201,7 @@ function makePlainLoader(cfg: PlainLoaderCfg) {
     islands.mount(cornerAnchor, MediaCornerV2, {
       state: stageState, source: 'batch', mediaType: cfg.kind, onAction,
     })
-    attachLoaderToolbar({ node, card, mediaKind: cfg.kind, state: stageState, onAction, islands })
+    attachLoaderToolbar(node, card, cfg.kind, stageState, onAction)
 
     if (cfg.kind !== 'image') mediaAnchor.style.pointerEvents = 'auto'
 
@@ -323,7 +314,6 @@ function attachAssetLoader(node: ComfyNode, kind: StageKind, variant: StageVaria
   const scope = createNodeScope(node)
 
   const embedIslands = createIslandGroup()
-  const toolbarIslands = createIslandGroup()
   const mountApps = () => {
     embedIslands.unmountAll()
     embedIslands.mount(embedAnchor, AssetLoaderV2, { node, state: stageState, onAction })
@@ -331,9 +321,7 @@ function attachAssetLoader(node: ComfyNode, kind: StageKind, variant: StageVaria
   mountApps()
 
   const mediaKind = ASSET_LOADER_MEDIA[node.comfyClass ?? ''] ?? 'image'
-  attachLoaderToolbar({
-    node, card, mediaKind, state: stageState, onAction, islands: toolbarIslands,
-  })
+  attachLoaderToolbar(node, card, mediaKind, stageState, onAction)
 
   const prevConfigure = anyNode.onConfigure
   anyNode.onConfigure = function (...args: unknown[]) {
@@ -344,7 +332,6 @@ function attachAssetLoader(node: ComfyNode, kind: StageKind, variant: StageVaria
   const prevRemoved = anyNode.onRemoved
   anyNode.onRemoved = function (...args: unknown[]) {
     embedIslands.unmountAll()
-    toolbarIslands.unmountAll()
     prevRemoved?.apply(this, args)
   }
 

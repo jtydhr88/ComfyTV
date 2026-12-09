@@ -114,6 +114,7 @@ const CONFIGS: Record<string, FxShellConfig> = {
   'ComfyTV.ModelLoaderStage': {
     titleKey: 'v2.rich.modelLoader', icon: ICON_MODELLOAD,
     card: markRaw(ModelLoaderCard), hasRun: false, plain: true, hostClass: 'v2-fx-modelload', minH: 520,
+    modelLoaderToolbar: true,
   },
   'ComfyTV.MeshPrimitiveStage': {
     titleKey: 'v2.rich.meshPrimitive', icon: ICON_MESHPRIM,

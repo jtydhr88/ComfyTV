@@ -1,7 +1,10 @@
+import type { Component } from 'vue'
+
 import type { ComfyNode } from '@/lib/comfyApp'
 import { attachImageToolbar, isImageOutputKind } from '@/v2/imageToolbar'
 import { createIslandGroup } from '@/v2/islands'
 import { el } from '@/v2/shellCommon'
+import LoaderActionsV2 from '@/v2/LoaderActionsV2.vue'
 import MediaToolbarV2, { type MediaToolbarFlavor } from '@/v2/MediaToolbarV2.vue'
 import type { StageKind, StageState } from '@/stores/stageStore'
 
@@ -33,11 +36,23 @@ export function attachOutputToolbar(
     ? (opts.video ?? 'video')
     : isAudioOutputKind(kind) ? 'audio' : null
   if (!flavor) return null
+  return mountToolbar(node, card, MediaToolbarV2, { state, flavor, onAction })
+}
 
+export function attachModelLoaderToolbar(
+  node: ComfyNode,
+  card: HTMLElement,
+  state: StageState,
+  onAction: (actionId: string, context?: any) => void,
+) {
+  return mountToolbar(node, card, LoaderActionsV2, { state, onAction })
+}
+
+function mountToolbar(node: ComfyNode, card: HTMLElement, comp: Component, props: Record<string, unknown>) {
   const bar = el('div', 'v2-toolbar')
   card.appendChild(bar)
   const islands = createIslandGroup()
-  islands.mount(bar, MediaToolbarV2, { state, flavor, onAction })
+  islands.mount(bar, comp, props)
 
   const anyNode = node as any
   const prevRemoved = anyNode.onRemoved
