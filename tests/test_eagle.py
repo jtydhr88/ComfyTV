@@ -411,6 +411,17 @@ class TestAnnotation:
         assert "project: Default" in text
         assert eagle.annotation_for_url("/view?filename=none.png") == ""
 
+    def test_annotation_for_uploaded_asset(self, reset_db):
+        from ComfyTV import storage
+        from ComfyTV.runners import eagle
+        url = "/view?filename=ref.png&subfolder=comfytv%2Fassets&type=input"
+        storage.create_asset(name="ref", payload_url=url, media_type="image",
+                             source="upload")
+        lines = eagle.annotation_for_url(url).splitlines()
+        assert lines[0].startswith("ComfyTV · Asset Library")
+        assert lines[1:] == ["source: upload", "asset: ref",
+                             "file: comfytv/assets/ref.png"]
+
 
 class TestAutoSend:
     def _prep(self, library, *, auto=True):

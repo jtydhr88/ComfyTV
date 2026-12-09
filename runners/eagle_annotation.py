@@ -1,4 +1,5 @@
 import json
+import urllib.parse
 from typing import Any
 
 import nodes as comfy_nodes
@@ -32,6 +33,20 @@ def format_annotation(*, stage_class: str = "", project_name: str = "",
     return text[:ANNOTATION_MAX_CHARS]
 
 
+def _asset_annotation(asset: dict, payload_url: str) -> str:
+    query = urllib.parse.parse_qs(urllib.parse.urlsplit(payload_url).query)
+    filename = "/".join(x for x in (
+        (query.get("subfolder") or [""])[0], (query.get("filename") or [""])[0]) if x)
+    header = " · ".join(x for x in (
+        "ComfyTV", "Asset Library", (asset.get("created_at") or "")[:19]) if x)
+    lines = [header, f"source: {asset.get('source') or 'upload'}"]
+    if asset.get("name"):
+        lines.append(f"asset: {asset['name']}")
+    if filename:
+        lines.append(f"file: {filename}")
+    return "\n".join(lines)[:ANNOTATION_MAX_CHARS]
+
+
 def annotation_for_url(payload_url: str) -> str:
     from .. import storage
     try:
@@ -39,7 +54,11 @@ def annotation_for_url(payload_url: str) -> str:
     except Exception:
         return ""
     if not row:
-        return ""
+        try:
+            asset = storage.find_asset_by_payload_url(payload_url)
+        except Exception:
+            return ""
+        return _asset_annotation(asset, payload_url) if asset else ""
     project = None
     try:
         project = storage.get_project(row.get("project_id") or "")
