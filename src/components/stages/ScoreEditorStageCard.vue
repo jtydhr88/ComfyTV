@@ -102,7 +102,9 @@
       class="ctv:absolute ctv:inset-0 ctv:flex ctv:rounded ctv:border ctv:border-border-subtle ctv:overflow-hidden ctv:bg-black/40 ctv:outline-none"
       tabindex="0"
       data-capture-wheel="true"
-      @pointerdown.stop @pointermove.stop="focusRoll" @pointerup.stop
+      data-hover-focus
+      @pointerdown.capture="claimRoll" @pointerdown.stop @pointermove.stop="focusRoll" @pointerup.stop
+      @pointerleave="releaseRoll"
       @keydown="onKeydown"
       @wheel.stop="onWheel"
     >
@@ -234,7 +236,7 @@ import { askText } from '@/composables/dialog/useTextInputDialog'
 import { GM_NAMES } from '@/constants/gmPrograms'
 import { buildPianoKeys, blackRowsGradient } from '@/composables/stages/pianoRollView'
 import { useI18n } from 'vue-i18n'
-import { isTextEntry } from '@/v2/wheelCapture'
+import { useHoverFocus } from '@/v2/wheelCapture'
 
 const props = defineProps<{
   state: StageState
@@ -422,11 +424,7 @@ function onScroll(): void {
   scrollLeft.value = scrollEl.value?.scrollLeft ?? 0
 }
 
-function focusRoll(): void {
-  const el = scrollEl.value
-  if (!el || el.contains(document.activeElement) || isTextEntry(document.activeElement)) return
-  el.focus({ preventScroll: true })
-}
+const { focusRoll, claimRoll, releaseRoll } = useHoverFocus(scrollEl)
 
 const wiredScore = computed(() =>
   pickSourceImageUrl(props.state.inputs, 'score') ?? '')

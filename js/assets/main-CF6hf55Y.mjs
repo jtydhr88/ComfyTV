@@ -68140,7 +68140,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-D1mK4Z74.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-DZmrccsG.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95833,7 +95833,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-DK-aXQcZ.mjs"),
+      loader: () => import("./AgentPanelRoot-DDtkxHP6.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185759,7 +185759,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-D1mK4Z74.mjs");
+const spark = () => import("./spark.module-DZmrccsG.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192406,7 +192406,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-CC8a7ltC.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-DSbgynhw.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -247996,7 +247996,33 @@ function blackRowsGradient(noteHeight) {
 const SCROLLABLE_OVERFLOW = /(auto|scroll|overlay)/;
 function isTextEntry(el2) {
   if (!el2) return false;
-  return el2.tagName === "TEXTAREA" || el2.tagName === "INPUT" || el2.isContentEditable;
+  return el2.tagName === "TEXTAREA" || el2.tagName === "INPUT" || el2.tagName === "SELECT" || el2.isContentEditable;
+}
+function useHoverFocus(target) {
+  let held = false;
+  let previous = null;
+  function focusRoll() {
+    const el2 = target.value;
+    if (!el2 || el2.contains(document.activeElement) || isTextEntry(document.activeElement)) return;
+    previous = document.activeElement;
+    el2.focus({ preventScroll: true });
+    held = true;
+  }
+  function claimRoll() {
+    held = false;
+    previous = null;
+  }
+  function releaseRoll() {
+    var _a2;
+    const active2 = document.activeElement;
+    if (held && active2 && ((_a2 = target.value) == null ? void 0 : _a2.contains(active2))) {
+      if ((previous == null ? void 0 : previous.isConnected) && previous !== document.body) previous.focus({ preventScroll: true });
+      else active2.blur();
+    }
+    held = false;
+    previous = null;
+  }
+  return { focusRoll, claimRoll, releaseRoll };
 }
 function findScrollable(start2, root) {
   let el2 = start2;
@@ -248010,7 +248036,8 @@ function findScrollable(start2, root) {
 function bindWheelCapture(root) {
   let held = null;
   root.addEventListener("pointerover", (e) => {
-    const el2 = findScrollable(e.target, root);
+    const target = e.target;
+    const el2 = target.closest("[data-hover-focus]") ? null : findScrollable(target, root);
     if (held && held !== el2 && document.activeElement === held) held.blur();
     held = null;
     if (!el2) return;
@@ -248246,11 +248273,7 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
       scrollTop.value = ((_a2 = scrollEl.value) == null ? void 0 : _a2.scrollTop) ?? 0;
       scrollLeft.value = ((_b2 = scrollEl.value) == null ? void 0 : _b2.scrollLeft) ?? 0;
     }
-    function focusRoll() {
-      const el2 = scrollEl.value;
-      if (!el2 || el2.contains(document.activeElement) || isTextEntry(document.activeElement)) return;
-      el2.focus({ preventScroll: true });
-    }
+    const { focusRoll, claimRoll, releaseRoll } = useHoverFocus(scrollEl);
     const wiredScore = computed(() => pickSourceImageUrl(props.state.inputs, "score") ?? "");
     const importBusy = /* @__PURE__ */ ref(false);
     const importError = /* @__PURE__ */ ref("");
@@ -248280,7 +248303,7 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache2) => {
       return openBlock(), createElementBlock("div", {
         class: "ctv:flex ctv:flex-col ctv:gap-1.5 ctv:w-full ctv:grow",
-        onContextmenu: _cache2[27] || (_cache2[27] = withModifiers(() => {
+        onContextmenu: _cache2[30] || (_cache2[30] = withModifiers(() => {
         }, ["stop", "prevent"]))
       }, [
         createBaseVNode("div", {
@@ -248342,7 +248365,7 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
           withDirectives(createBaseVNode("select", {
             "onUpdate:modelValue": _cache2[5] || (_cache2[5] = ($event) => unref(roll).snap.value = $event),
             class: normalizeClass(sel$1)
-          }, [..._cache2[28] || (_cache2[28] = [
+          }, [..._cache2[31] || (_cache2[31] = [
             createStaticVNode('<option value="1/4">1/4</option><option value="1/8">1/8</option><option value="1/16">1/16</option><option value="1/32">1/32</option><option value="free">free</option>', 5)
           ])], 512), [
             [vModelSelect, unref(roll).snap.value]
@@ -248381,7 +248404,7 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
               { number: true }
             ]
           ]),
-          _cache2[29] || (_cache2[29] = createBaseVNode("span", { class: "ctv:text-muted-foreground" }, "/", -1)),
+          _cache2[32] || (_cache2[32] = createBaseVNode("span", { class: "ctv:text-muted-foreground" }, "/", -1)),
           withDirectives(createBaseVNode("select", {
             "onUpdate:modelValue": _cache2[8] || (_cache2[8] = ($event) => unref(roll).beatType.value = $event),
             class: normalizeClass(sel$1)
@@ -248502,11 +248525,20 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
             class: "ctv:absolute ctv:inset-0 ctv:flex ctv:rounded ctv:border ctv:border-border-subtle ctv:overflow-hidden ctv:bg-black/40 ctv:outline-none",
             tabindex: "0",
             "data-capture-wheel": "true",
-            onPointerdown: _cache2[25] || (_cache2[25] = withModifiers(() => {
+            "data-hover-focus": "",
+            onPointerdownCapture: _cache2[25] || (_cache2[25] = //@ts-ignore
+            (...args) => unref(claimRoll) && unref(claimRoll)(...args)),
+            onPointerdown: _cache2[26] || (_cache2[26] = withModifiers(() => {
             }, ["stop"])),
-            onPointermove: withModifiers(focusRoll, ["stop"]),
-            onPointerup: _cache2[26] || (_cache2[26] = withModifiers(() => {
+            onPointermove: _cache2[27] || (_cache2[27] = withModifiers(
+              //@ts-ignore
+              (...args) => unref(focusRoll) && unref(focusRoll)(...args),
+              ["stop"]
+            )),
+            onPointerup: _cache2[28] || (_cache2[28] = withModifiers(() => {
             }, ["stop"])),
+            onPointerleave: _cache2[29] || (_cache2[29] = //@ts-ignore
+            (...args) => unref(releaseRoll) && unref(releaseRoll)(...args)),
             onKeydown,
             onWheel: withModifiers(onWheel2, ["stop"])
           }, [
@@ -249296,11 +249328,7 @@ function useMidiRollPointer(opts) {
     scrollTop.value = ((_a2 = scrollEl.value) == null ? void 0 : _a2.scrollTop) ?? 0;
     scrollLeft.value = ((_b2 = scrollEl.value) == null ? void 0 : _b2.scrollLeft) ?? 0;
   }
-  function focusRoll() {
-    const el2 = scrollEl.value;
-    if (!el2 || el2.contains(document.activeElement) || isTextEntry(document.activeElement)) return;
-    el2.focus({ preventScroll: true });
-  }
+  const { focusRoll, claimRoll, releaseRoll } = useHoverFocus(scrollEl);
   return {
     marquee,
     marqueeStyle,
@@ -249315,7 +249343,9 @@ function useMidiRollPointer(opts) {
     onKeydown,
     onWheel: onWheel2,
     onScroll,
-    focusRoll
+    focusRoll,
+    claimRoll,
+    releaseRoll
   };
 }
 const _hoisted_1$A = ["title"];
@@ -249507,7 +249537,9 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
       onKeydown,
       onWheel: onWheel2,
       onScroll,
-      focusRoll
+      focusRoll,
+      claimRoll,
+      releaseRoll
     } = useMidiRollPointer({ roll, mode, contentEl, scrollEl, scrollTop, scrollLeft, beep });
     const wiredMidi = computed(() => pickSourceImageUrl(props.state.inputs, "midi") ?? "");
     const importBusy = /* @__PURE__ */ ref(false);
@@ -249544,7 +249576,7 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache2) => {
       return openBlock(), createElementBlock("div", {
         class: "ctv:flex ctv:flex-col ctv:gap-1.5 ctv:w-full ctv:grow",
-        onContextmenu: _cache2[24] || (_cache2[24] = withModifiers(() => {
+        onContextmenu: _cache2[26] || (_cache2[26] = withModifiers(() => {
         }, ["stop", "prevent"]))
       }, [
         createBaseVNode("div", {
@@ -249581,7 +249613,7 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
           withDirectives(createBaseVNode("select", {
             "onUpdate:modelValue": _cache2[3] || (_cache2[3] = ($event) => unref(roll).snap.value = $event),
             class: normalizeClass(sel)
-          }, [..._cache2[25] || (_cache2[25] = [
+          }, [..._cache2[27] || (_cache2[27] = [
             createStaticVNode('<option value="free">free</option><option value="10ms">10ms</option><option value="50ms">50ms</option><option value="100ms">100ms</option><option value="250ms">250ms</option><option value="1s">1s</option>', 6)
           ])], 512), [
             [vModelSelect, unref(roll).snap.value]
@@ -249697,18 +249729,23 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
             class: "ctv:absolute ctv:inset-0 ctv:flex ctv:rounded ctv:border ctv:border-border-subtle ctv:overflow-hidden ctv:bg-black/40 ctv:outline-none",
             tabindex: "0",
             "data-capture-wheel": "true",
-            onPointerdown: _cache2[19] || (_cache2[19] = withModifiers(() => {
+            "data-hover-focus": "",
+            onPointerdownCapture: _cache2[19] || (_cache2[19] = //@ts-ignore
+            (...args) => unref(claimRoll) && unref(claimRoll)(...args)),
+            onPointerdown: _cache2[20] || (_cache2[20] = withModifiers(() => {
             }, ["stop"])),
-            onPointermove: _cache2[20] || (_cache2[20] = withModifiers(
+            onPointermove: _cache2[21] || (_cache2[21] = withModifiers(
               //@ts-ignore
               (...args) => unref(focusRoll) && unref(focusRoll)(...args),
               ["stop"]
             )),
-            onPointerup: _cache2[21] || (_cache2[21] = withModifiers(() => {
+            onPointerup: _cache2[22] || (_cache2[22] = withModifiers(() => {
             }, ["stop"])),
-            onKeydown: _cache2[22] || (_cache2[22] = //@ts-ignore
+            onPointerleave: _cache2[23] || (_cache2[23] = //@ts-ignore
+            (...args) => unref(releaseRoll) && unref(releaseRoll)(...args)),
+            onKeydown: _cache2[24] || (_cache2[24] = //@ts-ignore
             (...args) => unref(onKeydown) && unref(onKeydown)(...args)),
-            onWheel: _cache2[23] || (_cache2[23] = withModifiers(
+            onWheel: _cache2[25] || (_cache2[25] = withModifiers(
               //@ts-ignore
               (...args) => unref(onWheel2) && unref(onWheel2)(...args),
               ["stop"]
@@ -254688,9 +254725,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-CauA0_GJ.mjs")).applyDirector(cmd);
+      return (await import("./host-DhABVVEL.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-24mLIvK8.mjs")).directorCode(cmd);
+      return (await import("./plugin-D08UeYxC.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -265958,4 +265995,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-QSr3Ii6Q.mjs.map
+//# sourceMappingURL=main-CF6hf55Y.mjs.map

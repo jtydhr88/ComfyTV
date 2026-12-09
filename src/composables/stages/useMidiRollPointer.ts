@@ -1,6 +1,6 @@
 import { computed, ref, type Ref } from 'vue'
 import { NOTE_HEIGHT, MIN_PX_PER_SEC, MAX_PX_PER_SEC, type useMidiEditor } from '@/composables/stages/useMidiEditor'
-import { isTextEntry } from '@/v2/wheelCapture'
+import { useHoverFocus } from '@/v2/wheelCapture'
 
 interface DragState {
   type: 'move' | 'resize' | 'resize-left' | 'marquee' | 'vel'
@@ -226,14 +226,10 @@ export function useMidiRollPointer(opts: {
     scrollLeft.value = scrollEl.value?.scrollLeft ?? 0
   }
 
-  function focusRoll(): void {
-    const el = scrollEl.value
-    if (!el || el.contains(document.activeElement) || isTextEntry(document.activeElement)) return
-    el.focus({ preventScroll: true })
-  }
+  const { focusRoll, claimRoll, releaseRoll } = useHoverFocus(scrollEl)
 
   return {
     marquee, marqueeStyle, laneEl, onDragEnd, onVelDown, onGridDown, onNoteDown, onHandleDown,
-    onLeftHandleDown, onNoteDblClick, onKeydown, onWheel, onScroll, focusRoll,
+    onLeftHandleDown, onNoteDblClick, onKeydown, onWheel, onScroll, focusRoll, claimRoll, releaseRoll,
   }
 }

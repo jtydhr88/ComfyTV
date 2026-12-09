@@ -100,7 +100,9 @@
       class="ctv:absolute ctv:inset-0 ctv:flex ctv:rounded ctv:border ctv:border-border-subtle ctv:overflow-hidden ctv:bg-black/40 ctv:outline-none"
       tabindex="0"
       data-capture-wheel="true"
-      @pointerdown.stop @pointermove.stop="focusRoll" @pointerup.stop
+      data-hover-focus
+      @pointerdown.capture="claimRoll" @pointerdown.stop @pointermove.stop="focusRoll" @pointerup.stop
+      @pointerleave="releaseRoll"
       @keydown="onKeydown"
       @wheel.stop="onWheel"
     >
@@ -389,7 +391,7 @@ const { playing, playSec, beep, togglePlay, dispose: disposePlayback } =
 
 const {
   marquee, marqueeStyle, laneEl, onDragEnd, onVelDown, onGridDown, onNoteDown, onHandleDown,
-  onLeftHandleDown, onNoteDblClick, onKeydown, onWheel, onScroll, focusRoll,
+  onLeftHandleDown, onNoteDblClick, onKeydown, onWheel, onScroll, focusRoll, claimRoll, releaseRoll,
 } = useMidiRollPointer({ roll, mode, contentEl, scrollEl, scrollTop, scrollLeft, beep })
 
 const wiredMidi = computed(() =>
