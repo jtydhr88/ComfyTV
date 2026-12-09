@@ -15,6 +15,7 @@ import {
 import type { EagleFolder, EagleItem, EagleStatus } from '@/api/schemas'
 import { openLightbox } from '@/composables/useLightbox'
 import { app } from '@/lib/comfyApp'
+import { mediaTypeOfExt } from '@/utils/mediaFileTypes'
 
 const PAGE_SIZE = 100
 const PENDING_POLL_MS = 4000
@@ -25,6 +26,13 @@ function toast(severity: string, summary: string, detail = ''): void {
 
 function message(e: unknown): string {
   return e instanceof Error ? e.message : String(e)
+}
+
+export function eagleItemTooltip(item: EagleItem): string {
+  const dims = item.width && item.height && mediaTypeOfExt(item.ext) !== 'audio'
+    ? `${item.width}×${item.height}` : ''
+  const score = item.score != null ? `score ${(item.score * 100).toFixed(0)}%` : ''
+  return [item.name, dims, item.tags.join(', '), score].filter(Boolean).join('\n')
 }
 
 export function useEaglePanel(isActive: () => boolean | undefined) {

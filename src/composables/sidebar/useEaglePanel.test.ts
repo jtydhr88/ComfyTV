@@ -26,7 +26,7 @@ vi.mock('@/lib/comfyApp', () => ({
 }))
 
 import { ApiError } from '@/api'
-import { useEaglePanel } from './useEaglePanel'
+import { eagleItemTooltip, useEaglePanel } from './useEaglePanel'
 
 const STATUS_API = {
   enabled: true, mode: 'api', online: true, version: '4.0.0',
@@ -230,5 +230,14 @@ describe('useEaglePanel', () => {
     await flushAll()
     expect(p.error.value).toContain('nope')
     expect(p.items.value).toEqual([])
+  })
+})
+
+describe('eagleItemTooltip', () => {
+  it('shows dimensions for images but not for audio', () => {
+    const img = { ...item('A', 'shot'), width: 640, height: 480 }
+    expect(eagleItemTooltip(img)).toBe('shot\n640×480')
+    const audio = { ...item('B', 'theme'), ext: 'mp3', width: 280, height: 140 }
+    expect(eagleItemTooltip(audio)).toBe('theme')
   })
 })

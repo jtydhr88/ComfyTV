@@ -125,7 +125,7 @@
           <div
             class="ctv:group ctv:relative ctv:flex ctv:flex-col ctv:overflow-hidden ctv:rounded-lg
                    ctv:bg-secondary-background ctv:border ctv:border-border-subtle ctv:cursor-pointer"
-            :title="itemTooltip(item.eagleItem)"
+            :title="eagleItemTooltip(item.eagleItem)"
             :draggable="mediaKind(item.eagleItem) !== null"
             @dragstart="onCardDragStart(item.eagleItem, $event)"
             @click="onCardClick(item.eagleItem)"
@@ -229,7 +229,7 @@ import type { EagleItem } from '@/api/schemas'
 import VirtualGrid from '@/components/widgets/VirtualGrid.vue'
 import { EAGLE_DRAG_MIME } from '@/composables/sidebar/assetCanvasDrop'
 import { useAudioPreview } from '@/composables/sidebar/useAudioPreview'
-import { useEaglePanel } from '@/composables/sidebar/useEaglePanel'
+import { eagleItemTooltip, useEaglePanel } from '@/composables/sidebar/useEaglePanel'
 import { mediaTypeOfExt } from '@/utils/mediaFileTypes'
 
 const props = defineProps<{ active?: boolean }>()
@@ -322,12 +322,6 @@ const statusTooltip = computed(() => {
     s.pinned_library ? `pinned: ${s.pinned_library}` : '',
   ].filter(Boolean).join('\n')
 })
-
-function itemTooltip(item: EagleItem): string {
-  const dims = item.width && item.height ? `${item.width}×${item.height}` : ''
-  const score = item.score != null ? `score ${(item.score * 100).toFixed(0)}%` : ''
-  return [item.name, dims, item.tags.join(', '), score].filter(Boolean).join('\n')
-}
 
 function chipClass(active: boolean) {
   return [
