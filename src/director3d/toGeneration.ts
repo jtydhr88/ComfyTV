@@ -3,7 +3,7 @@ import { sizeFor } from '@/director3d/host/reel'
 import { freeNear } from '@/director3d/host/reel'
 import { nodeById, useReel } from '@/director3d/host/reel'
 import { AUTO_RATIO, VIDEO_DURATIONS } from '@/director3d/host/generation'
-import { defaultSettings } from '@/director3d/host/generation'
+import { defaultSettings, fitGeneration } from '@/director3d/host/generation'
 import { uploadFile } from '@/director3d/host/api'
 import { t } from '@/director3d/host/i18n'
 import { sendShotToCanvas, uploadShot } from '@/director3d/canvas'
@@ -40,6 +40,7 @@ async function renderFrom(sourceId: string, aspect: number): Promise<string> {
   const [w, h] = sizeFor(aspect)
   const sheet = sized(addNode('image', freeNear({ x: source.position.x, y: source.position.y + h + OUTLINE_GAP }, w, h, sourceId), { outputs: [outline], name: t('d3g.outlineName'), aspect }), aspect)
   link(sheet, render)
+  fitGeneration(render, { image: 2 })
   return render
 }
 
@@ -79,6 +80,7 @@ export async function motionReference(engine: DirectorEngine, nodeId: string, c:
     const render = await renderFrom(shot, aspect)
     const video = videoFrom(render, aspect, seconds)
     useReel.getState().link(depthId, video)
+    fitGeneration(video, { image: 1, video: 1 })
     return { depth: depthId, shot, render, video }
   } finally {
     depth.dispose()

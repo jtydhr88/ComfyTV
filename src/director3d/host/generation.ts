@@ -1,4 +1,5 @@
-import type { LGraphNode } from '@/lib/comfyApp'
+import { fitWorkflow } from '@/composables/stages/fitWorkflow'
+import { app, type LGraphNode } from '@/lib/comfyApp'
 import { useStageStore } from '@/stores/stageStore'
 import { writeWidget } from '@/utils/widget'
 
@@ -17,6 +18,11 @@ function ratioLabel(node: LGraphNode, aspect: number): string | undefined {
     const [w, h] = label.split(':').map(Number)
     return w > 0 && h > 0 && Math.abs(w / h - aspect) < 0.01
   })
+}
+
+export function fitGeneration(id: string, need: Parameters<typeof fitWorkflow>[1]) {
+  const node = app.graph?.getNodeById(id) as LGraphNode | null | undefined
+  if (node) void fitWorkflow(node, need)
 }
 
 export function seedGeneration(node: LGraphNode, { prompt, settings, aspect }: Seed) {

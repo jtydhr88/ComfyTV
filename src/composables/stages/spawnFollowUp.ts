@@ -7,6 +7,7 @@ import { useAssetStore } from '@/stores/assetStore'
 import { createAssetLoaderNode } from '@/composables/stages/assetLoaderNode'
 import { app } from '@/lib/comfyApp'
 import { findFreePos } from '@/composables/stages/placeFree'
+import { fitWorkflow } from '@/composables/stages/fitWorkflow'
 import { extractFilenameFromUrl } from '@/utils/download'
 
 const STAGE_CLASS_BY_KIND: Record<StageKind, string> = {
@@ -259,7 +260,10 @@ type SpawnHandler = (srcNode: any, context?: ImagePickContext) => void
 
 function makeImageActionHandlers(srcSlot: number): Record<string, SpawnHandler> {
   return {
-    'panorama':   src => spawnConsumingNode(src, 'ComfyTV.PanoramaStage',   'image', srcSlot),
+    'panorama':   src => {
+      const node = spawnConsumingNode(src, 'ComfyTV.PanoramaStage', 'image', srcSlot)
+      if (node) void fitWorkflow(node, { image: 1 })
+    },
     'multiangle': src => spawnConsumingNode(src, 'ComfyTV.MultiangleStage', 'image', srcSlot),
     'relight':    src => spawnRelightPair(src, srcSlot),
     'material':   src => spawnConsumingNode(src, 'ComfyTV.MaterialStage',   'image', srcSlot),
