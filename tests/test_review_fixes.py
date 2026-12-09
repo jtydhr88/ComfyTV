@@ -130,8 +130,6 @@ class TestA3A8CompositeGeometry:
 
 
     def test_transparent_webm_fg_keeps_its_alpha(self):
-        """Chroma key writes VP9 with alpha_mode=1, which ffmpeg's own vp9
-        decoder reports as yuv420p; the transparent half must show the bg."""
         import folder_paths
         from ComfyTV.runners import media
         from ComfyTV.runners.media_torch import composite_videos
