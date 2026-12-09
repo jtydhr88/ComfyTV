@@ -39,7 +39,7 @@ translationSourceHash: "4d05684a6458be91"
 | `← ComfyTV Video` | COMFYTV_VIDEO | VIDEO  |
 | `← ComfyTV Audio` | COMFYTV_AUDIO | AUDIO  |
 
-`← ComfyTV Mask` 把图片的 alpha 通道读成 mask——把 Cutout 或画笔的结果喂给原生 inpaint 节点时很好用。
+`← ComfyTV Mask` 把图片的 alpha 通道读成 mask——把 Cutout 或画笔的结果喂给原生 inpaint 节点时很好用。和原生「加载图像」的遮罩一样，取的是 1 − alpha：透明的地方是 1（白），不透明的主体是 0，所以抠图结果接进来遮住的是背景。想选中主体，就再接一个「反转遮罩」。
 
 ## 常见用法
 
@@ -67,10 +67,10 @@ translationSourceHash: "4d05684a6458be91"
 
 ## 文件位置
 
-入桥写到 ComfyUI 的 output 目录下 `output/ComfyTV/bridge/…`:
+入桥写到 ComfyUI 的 output 目录下 `output/comfytv/bridge/…`:
 
 | 桥 | 格式 | 子文件夹 |
 |---|---|---|
-| Image / Images | PNG(每帧一张) | `output/ComfyTV/bridge/` |
-| Video          | MP4(自动选 codec) | `output/ComfyTV/bridge/` |
-| Audio          | WAV(通用,不依赖编码器) | `output/ComfyTV/bridge/` |
+| Image / Images | PNG(每帧一张) | `output/comfytv/bridge/` |
+| Video          | MP4(自动选 codec) | `output/comfytv/bridge/` |
+| Audio          | WAV(通用,不依赖编码器) | `output/comfytv/bridge/` |

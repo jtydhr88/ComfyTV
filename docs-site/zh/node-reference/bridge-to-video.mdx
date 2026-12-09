@@ -1,6 +1,6 @@
 ---
 title: "→ ComfyTV 视频 (Bridge To Video)"
-description: "**入桥**：ComfyUI **VIDEO** 对象（如 **mesh2motion**）→ **COMFYTV_VIDEO** URL；**▶ 运行** 写入 `output/ComfyTV/bridge/*.mp4`。"
+description: "**入桥**：ComfyUI **VIDEO** 对象（如 **mesh2motion**）→ **COMFYTV_VIDEO** URL；**▶ 运行** 写入 `output/comfytv/bridge/*.mp4`。"
 sidebarTitle: "→ ComfyTV 视频"
 translationSourceHash: "cdaf71081ccb585e"
 ---
@@ -24,7 +24,7 @@ translationSourceHash: "cdaf71081ccb585e"
 
 ## 工作原理
 
-- **Stage** + **▶ 运行**；`_save_video_to_disk`，前缀 `ComfyTV/bridge`。
+- **Stage** + **▶ 运行**；`_save_video_to_disk`，前缀 `comfytv/bridge`。
 - 容器/codec：`VideoContainer("auto")` / `VideoCodec("auto")`。
 - 快照持久化；下游 Run 不重编码，「除非」你重 Run 入桥。
 
@@ -95,13 +95,13 @@ A：`Create Video` 设 fps → **→ ComfyTV Video**。
 A：不能。无 Run 则无 COMFYTV 快照。
 
 **Q：mp4 路径？**  
-A：`output/ComfyTV/bridge/ComfyTV_bridge_xxxxx_.mp4`。
+A：`output/comfytv/bridge/ComfyTV_bridge_xxxxx_.mp4`。
 
 **Q：mesh2motion 完整例子？**  
 A：`[mesh2motion] VIDEO → [→ ComfyTV Video] Run → [Video Clip] → [Demux]`；若只有 IMAGE 序列则 `Create Video → → ComfyTV Video`。
 
 **Q：bridge mp4 会堆积吗？**  
-A：每次 Run 入桥生成新文件名；旧文件仍在 `output/ComfyTV/bridge/`，可自行清理磁盘。
+A：每次 Run 入桥生成新文件名；旧文件仍在 `output/comfytv/bridge/`，可自行清理磁盘。
 
 ## 相关节点
 

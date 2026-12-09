@@ -4,7 +4,7 @@
 
 ## What this node does
 
-When upstream outputs **multiple IMAGE** frames (IPAdapter multi-ref, grids, frame sequences not yet VIDEO), **→ ComfyTV Image** keeps only index 0. **→ ComfyTV Images** saves **every frame** under `output/ComfyTV/bridge/`, builds ComfyTV batch JSON (index, label, image_url), and exposes **image** for **selected_index**.
+When upstream outputs **multiple IMAGE** frames (IPAdapter multi-ref, grids, frame sequences not yet VIDEO), **→ ComfyTV Image** keeps only index 0. **→ ComfyTV Images** saves **every frame** under `output/comfytv/bridge/`, builds ComfyTV batch JSON (index, label, image_url), and exposes **image** for **selected_index**.
 
 Typical: plugin IMAGE batch → **→ ComfyTV Images** → **Image Picker** → edit one.
 
@@ -85,7 +85,7 @@ A: Yes — like **→ ComfyTV Image** plus **images** JSON.
 A: VIDEO object → **→ ComfyTV Video**; IMAGE frames only → **Images** or **Create Video**.
 
 **Q: Files?**  
-A: Each under `output/ComfyTV/bridge/`.
+A: Each under `output/comfytv/bridge/`.
 
 ## Related nodes
 

@@ -1,6 +1,6 @@
 # → ComfyTV 音频 (Bridge To Audio)
 
-> **入桥**：ComfyUI **AUDIO** dict → **COMFYTV_AUDIO** wav URL；**▶ 运行** 写入 `output/ComfyTV/bridge/*.wav`。
+> **入桥**：ComfyUI **AUDIO** dict → **COMFYTV_AUDIO** wav URL；**▶ 运行** 写入 `output/comfytv/bridge/*.wav`。
 
 ## 这个节点是做什么的
 
@@ -83,20 +83,20 @@ A：**Run** = ComfyTV stage / 入桥写入快照（本节点必须 Run）；**Qu
 A：不需要。Demux 已在 ComfyTV 体系内。桥只用于 **原生 AUDIO**。
 
 **Q：wav 在哪？**  
-A：`output/ComfyTV/bridge/*.wav`。
+A：`output/comfytv/bridge/*.wav`。
 
 **Q：采样率会变吗？**  
 A：保留源 **sample_rate**。
 
 ## 写入位置（与图像/视频入桥相同）
 
-Run 后文件在 ComfyUI **`output/ComfyTV/bridge/`**：
+Run 后文件在 ComfyUI **`output/comfytv/bridge/`**：
 
 | 类型 | 格式 |
 |---|---|
 | Audio | `.wav`（torchaudio，通用） |
 
-URL 形如 `/view?filename=ComfyTV_bridge_00001_.wav&subfolder=ComfyTV/bridge&type=output`，下游 COMFYTV stage 与 **Demux** 输出用法相同。
+URL 形如 `/view?filename=ComfyTV_bridge_00001_.wav&subfolder=comfytv/bridge&type=output`，下游 COMFYTV stage 与 **Demux** 输出用法相同。
 
 ## 相关节点
 

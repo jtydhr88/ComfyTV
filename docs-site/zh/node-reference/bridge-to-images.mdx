@@ -7,7 +7,7 @@ translationSourceHash: "f105e11a1db676a0"
 
 ## 这个节点是做什么的
 
-当上游一次输出 **多张 IMAGE**（IPAdapter 多参考、九宫格、动画帧序列尚未打包成 VIDEO）时，**→ ComfyTV Image** 只保留第 1 张。**→ ComfyTV Images** 把 **每一帧** 写入 `output/ComfyTV/bridge/`，组装成 ComfyTV 批量 JSON（含 index、label、image_url），并附带 **selected_index** 对应的单张 **image** 口。
+当上游一次输出 **多张 IMAGE**（IPAdapter 多参考、九宫格、动画帧序列尚未打包成 VIDEO）时，**→ ComfyTV Image** 只保留第 1 张。**→ ComfyTV Images** 把 **每一帧** 写入 `output/comfytv/bridge/`，组装成 ComfyTV 批量 JSON（含 index、label、image_url），并附带 **selected_index** 对应的单张 **image** 口。
 
 典型链路：插件 IMAGE batch → **→ ComfyTV Images** → **Image Picker** 挑选 → 单张编辑。
 
@@ -21,7 +21,7 @@ translationSourceHash: "f105e11a1db676a0"
 
 ## 工作原理
 
-- **Stage** + **▶ 运行**：`_save_images_to_disk` 逐张 PNG → `ComfyTV/bridge/`。
+- **Stage** + **▶ 运行**：`_save_images_to_disk` 逐张 PNG → `comfytv/bridge/`。
 - JSON 形如 `{"images":[{"index":"1","label":"#1","image_url":"/view?…"}, …]}`。
 - **selected_index**（从 1 起）决定 **image** 输出口；与 **Image Picker** 联动。
 
@@ -96,7 +96,7 @@ A：可以，等同 **→ ComfyTV Image** 但多一个 **images** JSON 口。
 A：有 VIDEO 对象 → **→ ComfyTV Video**；只有 IMAGE 帧 → **Images** 或 **Create Video**。
 
 **Q：Run 后文件在哪？**  
-A：每张 `output/ComfyTV/bridge/ComfyTV_bridge_xxxxx_.png`。
+A：每张 `output/comfytv/bridge/ComfyTV_bridge_xxxxx_.png`。
 
 **Q：batch 很大 Run 很慢？**  
 A：每张 PNG 顺序写入 bridge；极大 batch 可考虑 **Create Video** 再 **→ ComfyTV Video**。

@@ -1,6 +1,6 @@
 # → ComfyTV 图像 (Bridge To Image)
 
-> **入桥**：把 ComfyUI 原生 **IMAGE** 内存图像（任意插件输出）转成 ComfyTV 的 **COMFYTV_IMAGE** URL 快照；须点 **▶ 运行** 写入 `output/ComfyTV/bridge/` 并持久化到项目。
+> **入桥**：把 ComfyUI 原生 **IMAGE** 内存图像（任意插件输出）转成 ComfyTV 的 **COMFYTV_IMAGE** URL 快照；须点 **▶ 运行** 写入 `output/comfytv/bridge/` 并持久化到项目。
 
 ## 这个节点是做什么的
 
@@ -24,7 +24,7 @@ ComfyTV stage 之间传递的是 **URL 快照**（`/view?filename=…` 字符串
 
 - ComfyTV **Stage** 各自 **▶ 运行**，不 Queue 整图；快照让下游只读 URL，不必重跑昂贵上游。
 - **入桥本身也是 Stage**：有 Run 按钮。Run = 执行上游链路（若尚未执行）+ **写 PNG + 注册快照**。
-- 文件路径：`ComfyUI/output/ComfyTV/bridge/ComfyTV_bridge_xxxxx_.png`（见 [`bridges.py`](https://github.com/jtydhr88/ComfyTV/blob/main/nodes/bridges.py) `_save_images_to_disk`）。
+- 文件路径：`ComfyUI/output/comfytv/bridge/ComfyTV_bridge_xxxxx_.png`（见 [`bridges.py`](https://github.com/jtydhr88/ComfyTV/blob/main/nodes/bridges.py) `_save_images_to_disk`）。
 - 下游 ComfyTV stage 再 Run 时 **直接用桥的快照**，不会自动重跑 IPAdapter，「除非」你再次 Run 入桥。
 
 ## 类型说明（ComfyTV 与 ComfyUI 原生类型）
@@ -105,7 +105,7 @@ A：用 **→ ComfyTV Images**；或只桥接第一张。
 A：用 **→ ComfyTV Video**；若只有 IMAGE 序列，先 **Create Video (fps)**。
 
 **Q：文件在哪？**  
-A：`output/ComfyTV/bridge/*.png`。
+A：`output/comfytv/bridge/*.png`。
 
 ## 相关节点
 

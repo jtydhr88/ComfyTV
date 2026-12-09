@@ -38,7 +38,7 @@ The reverse direction also exists: 5 out-bridge nodes turn a ComfyTV snapshot ba
 | `← ComfyTV Video` | COMFYTV_VIDEO | VIDEO  |
 | `← ComfyTV Audio` | COMFYTV_AUDIO | AUDIO  |
 
-`← ComfyTV Mask` reads the image's alpha channel as a mask — handy for feeding a Cutout or painter result into native inpainting nodes.
+`← ComfyTV Mask` reads the image's alpha channel as a mask — handy for feeding a Cutout or painter result into native inpainting nodes. Like the native Load Image mask, the mask is 1 − alpha: transparent areas become 1 (white) and the opaque subject becomes 0, so a Cutout result masks the background. Add an Invert Mask node if you want the subject selected.
 
 ## Common patterns
 
@@ -66,10 +66,10 @@ Any ComfyUI node that outputs STRING (a prompt enhancer, a captioner, a custom L
 
 ## File locations
 
-Into-bridges write to ComfyUI's output directory under `output/ComfyTV/bridge/…`:
+Into-bridges write to ComfyUI's output directory under `output/comfytv/bridge/…`:
 
 | Bridge | Format | Subfolder |
 |---|---|---|
-| Image / Images | PNG (one per frame) | `output/ComfyTV/bridge/` |
-| Video          | MP4 (auto codec)    | `output/ComfyTV/bridge/` |
-| Audio          | WAV (universal, no codec deps) | `output/ComfyTV/bridge/` |
+| Image / Images | PNG (one per frame) | `output/comfytv/bridge/` |
+| Video          | MP4 (auto codec)    | `output/comfytv/bridge/` |
+| Audio          | WAV (universal, no codec deps) | `output/comfytv/bridge/` |

@@ -1,6 +1,6 @@
 # → ComfyTV Audio
 
-> **Into-bridge**: ComfyUI **AUDIO** dict → **COMFYTV_AUDIO** wav URL. **▶ Run** writes `output/ComfyTV/bridge/*.wav`.
+> **Into-bridge**: ComfyUI **AUDIO** dict → **COMFYTV_AUDIO** wav URL. **▶ Run** writes `output/comfytv/bridge/*.wav`.
 
 ## What this node does
 
@@ -75,7 +75,7 @@ A: **Run** = ComfyTV stage / into-bridge snapshot (required for this node); **Qu
 A: No bridge needed — Demux is already ComfyTV. Bridge is for **native AUDIO**.
 
 **Q: wav location?**  
-A: `output/ComfyTV/bridge/*.wav`.
+A: `output/comfytv/bridge/*.wav`.
 
 **Q: Sample rate changed?**  
 A: Preserves source **sample_rate**.
