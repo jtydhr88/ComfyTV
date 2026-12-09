@@ -106,8 +106,12 @@ async def probe(*, fresh: bool = False) -> dict:
 
     if status["api_version"] == "v2":
         try:
-            status["ai_ready"] = bool(await _request(
-                "GET", "/api/v2/aiSearch/isReady", timeout=PROBE_TIMEOUT_S))
+            ready = await _request("GET", "/api/v2/aiSearch/isReady",
+                                   timeout=PROBE_TIMEOUT_S)
+            sync = await _request("GET", "/api/v2/aiSearch/getSyncStatus",
+                                  timeout=PROBE_TIMEOUT_S)
+            synced = ((sync or {}).get("sync") or {}).get("totalSyncedItems")
+            status["ai_ready"] = ready is True and isinstance(synced, int) and synced > 0
         except Exception:
             status["ai_ready"] = False
 
@@ -228,7 +232,7 @@ async def ai_search(status: dict, *, text: str = "",
                              json_body={"itemId": item_id, "limit": limit})
     else:
         raw = await _request("POST", "/api/v2/aiSearch/searchByText",
-                             json_body={"text": text, "limit": limit})
+                             json_body={"query": text, "limit": limit})
     entries = raw.get("data") if isinstance(raw, dict) else raw
     out: list[dict] = []
     for entry in entries or []:

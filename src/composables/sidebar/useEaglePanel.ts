@@ -2,6 +2,7 @@ import { computed, ref, watch } from 'vue'
 import { watchDebounced } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
+import { ApiError } from '@/api'
 import {
   eagleFileUrl,
   fetchEagleFolders,
@@ -99,7 +100,9 @@ export function useEaglePanel(isActive: () => boolean | undefined) {
       }
     } catch (e) {
       items.value = []
-      error.value = message(e)
+      const aiFailed = (similarTo.value || aiActive.value)
+        && e instanceof ApiError && e.status === 409
+      error.value = aiFailed ? t('eagle.ai.unavailable') : message(e)
     } finally {
       loading.value = false
     }

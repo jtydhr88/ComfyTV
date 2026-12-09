@@ -403,7 +403,8 @@
     },
     "ai": {
       "label": "AI",
-      "tooltip": "AI semantic search (needs Eagle's AI Search plugin): search by meaning, not by name"
+      "tooltip": "AI semantic search (needs Eagle's AI Search plugin): search by meaning, not by name",
+      "unavailable": "AI search is unavailable: install Eagle's AI Search plugin and let it finish indexing this library."
     },
     "similar": {
       "action": "Find similar",

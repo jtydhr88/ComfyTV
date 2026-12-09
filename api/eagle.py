@@ -28,6 +28,12 @@ def _disabled_response() -> web.Response:
     return web.json_response({"error": "eagle integration is disabled"}, status=403)
 
 
+def _ai_unavailable() -> web.Response:
+    return web.json_response(
+        {"error": "AI search needs Eagle's AI Search plugin with an indexed library",
+         "code": "ai_unavailable"}, status=409)
+
+
 def _autoflush() -> None:
     task = asyncio.get_running_loop().create_task(eagle.flush_pending())
     _background_tasks.add(task)
@@ -67,12 +73,10 @@ async def eagle_items(request: web.Request) -> web.Response:
         try:
             items = await eagle.ai_search(status, text=keyword, limit=limit)
         except eagle.EagleUnavailable:
-            return web.json_response(
-                {"error": "AI search needs Eagle's AI Search plugin running"},
-                status=409)
+            return _ai_unavailable()
         except Exception as e:
-            _log.exception("[ComfyTV/eagle] ai search failed")
-            return web.json_response({"error": str(e)}, status=502)
+            _log.warning("[ComfyTV/eagle] ai search failed: %s", e)
+            return _ai_unavailable()
         exts = eagle_lib.MEDIA_EXTS.get(media_type)
         items = [i for i in items
                  if (not folder or folder in i["folders"])
@@ -107,12 +111,10 @@ async def eagle_similar(request: web.Request) -> web.Response:
     try:
         items = await eagle.ai_search(status, item_id=item_id, limit=limit)
     except eagle.EagleUnavailable:
-        return web.json_response(
-            {"error": "AI search needs Eagle's AI Search plugin running"},
-            status=409)
+        return _ai_unavailable()
     except Exception as e:
-        _log.exception("[ComfyTV/eagle] similar search failed")
-        return web.json_response({"error": str(e)}, status=502)
+        _log.warning("[ComfyTV/eagle] similar search failed: %s", e)
+        return _ai_unavailable()
     return web.json_response({"items": items, "mode": status["mode"],
                               "total": len(items)})
 

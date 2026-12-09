@@ -403,7 +403,8 @@
     },
     "ai": {
       "label": "AI",
-      "tooltip": "AI 语义搜索(需要 Eagle 的 AI Search 插件):按含义搜图而非按名称"
+      "tooltip": "AI 语义搜索(需要 Eagle 的 AI Search 插件):按含义搜图而非按名称",
+      "unavailable": "AI 搜索用不了：先在 Eagle 里安装 AI Search 插件，等它把这个库索引完再试。"
     },
     "similar": {
       "action": "找相似",

@@ -25,6 +25,7 @@ vi.mock('@/lib/comfyApp', () => ({
   app: { extensionManager: { toast: { add: (...a: unknown[]) => toastAdd(...a) } } },
 }))
 
+import { ApiError } from '@/api'
 import { useEaglePanel } from './useEaglePanel'
 
 const STATUS_API = {
@@ -179,6 +180,17 @@ describe('useEaglePanel', () => {
     await p.findSimilar(item('A'))
     expect(toastAdd).toHaveBeenCalledWith(expect.objectContaining({ severity: 'error' }))
     expect(p.similarTo.value).toBeNull()
+  })
+
+  it('shows a translated hint when AI search is unavailable', async () => {
+    fetchEagleStatus.mockResolvedValue({ ...STATUS_API, ai_ready: true })
+    const p = useEaglePanel(() => true)
+    await flushAll()
+    fetchEagleItems.mockRejectedValue(new ApiError('/comfytv/eagle/items', 409, '{}'))
+    p.keyword.value = 'boat'
+    p.aiMode.value = true
+    await flushAll()
+    expect(p.error.value).toBe('eagle.ai.unavailable')
   })
 
   it('surfaces list errors', async () => {
