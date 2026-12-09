@@ -68,6 +68,17 @@
       {{ $t('splitPart.hint') }}
     </div>
 
+    <ValuePreview
+      v-if="state.output"
+      class="ctv:shrink-0 ctv:max-h-60 ctv:overflow-y-auto"
+      :type="state.outputType"
+      :content="state.output"
+      click-mode="pick"
+      :selected-index="state.pickedIndex"
+      @item-click="onAction('pick-item', $event)"
+      @load-asset="onAction('load-asset', $event)"
+    />
+
     <StageCard
       class="ctv:h-auto! ctv:grow-0 ctv:shrink-0"
       :state="state"
@@ -77,6 +88,7 @@
       :on-disconnect="onDisconnect"
       :on-action="onAction"
       hide-context
+      hide-output
     />
   </div>
 </template>
@@ -85,8 +97,9 @@
 import type { LGraphNode } from '@/lib/comfyApp'
 import PartAnnotationCanvas from '@/components/widgets/PartAnnotationCanvas.vue'
 import StageCard from '@/components/stages/StageCard.vue'
+import ValuePreview from '@/components/stages/ValuePreview.vue'
 import { useSplitPartPrompts } from '@/composables/stages/useSplitPartPrompts'
-import type { StageState } from '@/stores/stageStore'
+import type { ImagePickContext, StageState } from '@/stores/stageStore'
 import { partColor } from '@/widgets/splitpart/types'
 
 const props = defineProps<{
@@ -94,7 +107,7 @@ const props = defineProps<{
   onRunRequest: () => void
   onCancelRequest: () => void
   onDisconnect: (slot: string) => void
-  onAction: (id: string) => void
+  onAction: (id: string, context?: ImagePickContext) => void
   node: LGraphNode
 }>()
 
