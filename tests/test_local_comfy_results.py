@@ -65,7 +65,7 @@ class TestSplitRunnerId:
 
 # ─── _extract_result ─────────────────────────────────────────────────────────
 
-class _FakeExecutor:
+class _FakeRun:
     def __init__(self, history_outputs):
         self.history_result = {"outputs": history_outputs}
 
@@ -73,89 +73,89 @@ class _FakeExecutor:
 @pytest.mark.asyncio
 class TestExtractResult:
     async def test_ui_save_url(self):
-        ex = _FakeExecutor({
+        ex = _FakeRun({
             "9": {"images": [
                 {"filename": "out.png", "subfolder": "", "type": "output"},
             ]},
         })
-        url = await lc._extract_result(ex, {"type": "ui_save_url", "node": "9"})
+        url = await lc._extract_result(ex, None, {"type": "ui_save_url", "node": "9"})
         assert "filename=out.png" in url
 
     async def test_ui_save_url_no_files_raises(self):
-        ex = _FakeExecutor({"9": {}})
+        ex = _FakeRun({"9": {}})
         with pytest.raises(RuntimeError, match="produced no files"):
-            await lc._extract_result(ex, {"type": "ui_save_url", "node": "9"})
+            await lc._extract_result(ex, None, {"type": "ui_save_url", "node": "9"})
 
     async def test_ui_save_url_audio_node(self):
         # Confirm the audio key path inside _save_files_from is reached.
-        ex = _FakeExecutor({
+        ex = _FakeRun({
             "59": {"audio": [
                 {"filename": "song.mp3", "subfolder": "", "type": "output"},
             ]},
         })
-        url = await lc._extract_result(ex, {"type": "ui_save_url", "node": "59"})
+        url = await lc._extract_result(ex, None, {"type": "ui_save_url", "node": "59"})
         assert "filename=song.mp3" in url
 
     async def test_ui_save_batch(self):
-        ex = _FakeExecutor({
+        ex = _FakeRun({
             "9": {"images": [
                 {"filename": "a.png", "subfolder": "", "type": "output"},
                 {"filename": "b.png", "subfolder": "", "type": "output"},
             ]},
         })
-        payload = await lc._extract_result(ex, {"type": "ui_save_batch", "node": "9"})
+        payload = await lc._extract_result(ex, None, {"type": "ui_save_batch", "node": "9"})
         data = json.loads(payload)
         assert len(data["images"]) == 2
         assert data["images"][0]["label"] == "#1"
         assert "filename=a.png" in data["images"][0]["image_url"]
 
     async def test_ui_save_batch_aggregates_multiple_save_nodes(self):
-        ex = _FakeExecutor({
+        ex = _FakeRun({
             "9":  {"images": [{"filename": "a.png", "subfolder": "", "type": "output"}]},
             "10": {"images": [{"filename": "b.png", "subfolder": "", "type": "output"}]},
         })
-        payload = await lc._extract_result(ex, {"type": "ui_save_batch", "node": "9"})
+        payload = await lc._extract_result(ex, None, {"type": "ui_save_batch", "node": "9"})
         data = json.loads(payload)
         assert len(data["images"]) == 2
 
     async def test_ui_save_batch_skips_other_nodes_temp_previews(self):
-        ex = _FakeExecutor({
+        ex = _FakeRun({
             "9":  {"images": [{"filename": "a.png", "subfolder": "", "type": "output"}]},
             "12": {"images": [{"filename": "p.png", "subfolder": "", "type": "temp"}]},
         })
-        payload = await lc._extract_result(ex, {"type": "ui_save_batch", "node": "9"})
+        payload = await lc._extract_result(ex, None, {"type": "ui_save_batch", "node": "9"})
         assert [i["image_url"] for i in json.loads(payload)["images"]] == [
             "/view?filename=a.png&subfolder=&type=output",
         ]
 
     async def test_ui_save_batch_keeps_chosen_preview_node(self):
-        ex = _FakeExecutor({
+        ex = _FakeRun({
             "12": {"images": [{"filename": "p.png", "subfolder": "", "type": "temp"}]},
         })
-        payload = await lc._extract_result(ex, {"type": "ui_save_batch", "node": "12"})
+        payload = await lc._extract_result(ex, None, {"type": "ui_save_batch", "node": "12"})
         assert len(json.loads(payload)["images"]) == 1
 
     async def test_ui_save_batch_keeps_all_previews_without_save_node(self):
-        ex = _FakeExecutor({
+        ex = _FakeRun({
             "12": {"images": [{"filename": "p.png", "subfolder": "", "type": "temp"}]},
             "13": {"images": [{"filename": "q.png", "subfolder": "", "type": "temp"}]},
         })
-        payload = await lc._extract_result(ex, {"type": "ui_save_batch", "node": "12"})
+        payload = await lc._extract_result(ex, None, {"type": "ui_save_batch", "node": "12"})
         assert len(json.loads(payload)["images"]) == 2
 
     async def test_ui_save_batch_no_files_raises(self):
-        ex = _FakeExecutor({"9": {}})
+        ex = _FakeRun({"9": {}})
         with pytest.raises(RuntimeError, match="produced no image files"):
-            await lc._extract_result(ex, {"type": "ui_save_batch", "node": "9"})
+            await lc._extract_result(ex, None, {"type": "ui_save_batch", "node": "9"})
 
     async def test_missing_node_raises(self):
         with pytest.raises(RuntimeError, match="result.node is required"):
-            await lc._extract_result(_FakeExecutor({}), {"type": "ui_save_url"})
+            await lc._extract_result(_FakeRun({}), None, {"type": "ui_save_url"})
 
     async def test_unsupported_type_raises(self):
-        ex = _FakeExecutor({})
+        ex = _FakeRun({})
         with pytest.raises(RuntimeError, match="unsupported result.type"):
-            await lc._extract_result(ex, {"type": "weird", "node": "9"})
+            await lc._extract_result(ex, None, {"type": "weird", "node": "9"})
 
 
 # ─── _output_node_ids ────────────────────────────────────────────────────────
