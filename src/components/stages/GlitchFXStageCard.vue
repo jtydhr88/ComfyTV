@@ -10,11 +10,11 @@
       @pointermove.stop
       @pointerup.stop
     >
-      <FxSlider v-model="chance" label="Frequency" :min="0" :max="1" :step="0.01" :reset-to="0.5" />
-      <FxSlider v-model="blockH" label="Block Height" :min="0.01" :max="1" :step="0.01" :reset-to="0.2" />
-      <FxSlider v-model="shift" label="Shift" :min="0.01" :max="1" :step="0.01" :reset-to="0.2" />
-      <FxSlider v-model="colorIntensity" label="Color Damage" :min="0" :max="4" :step="1" :decimals="0" :reset-to="3" />
-      <FxSlider v-model="seed" label="Seed" :min="0" :max="9999" :step="1" :decimals="0" :reset-to="7" />
+      <FxSlider v-model="chance" :label="$t('cardText.glitch.frequency')" :min="0" :max="1" :step="0.01" :reset-to="0.5" />
+      <FxSlider v-model="blockH" :label="$t('cardText.glitch.blockHeight')" :min="0.01" :max="1" :step="0.01" :reset-to="0.2" />
+      <FxSlider v-model="shift" :label="$t('cardText.glitch.shift')" :min="0.01" :max="1" :step="0.01" :reset-to="0.2" />
+      <FxSlider v-model="colorIntensity" :label="$t('cardText.glitch.colorDamage')" :min="0" :max="4" :step="1" :decimals="0" :reset-to="3" />
+      <FxSlider v-model="seed" :label="$t('cardText.seed')" :min="0" :max="9999" :step="1" :decimals="0" :reset-to="7" />
 
       <FxClipPreviewPanel :preview="preview" :enabled="!!sourceVideoUrl" />
     </div>

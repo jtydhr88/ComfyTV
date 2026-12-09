@@ -23,9 +23,9 @@
       </div>
 
       <FxChips v-model="field" :options="FIELD_OPTS" />
-      <FxSlider v-model="rate" label="Keys / s" :min="1" :max="60" :step="1" :decimals="0" :reset-to="10" />
-      <FxSlider v-if="!hasVideo" v-model="duration" label="Duration" :min="0.5" :max="120" :step="0.5" :reset-to="5" />
-      <FxSlider v-model="seed" label="Seed" :min="0" :max="9999" :step="1" :decimals="0" :reset-to="0" />
+      <FxSlider v-model="rate" :label="$t('cardText.keysPerSec')" :min="1" :max="60" :step="1" :decimals="0" :reset-to="10" />
+      <FxSlider v-if="!hasVideo" v-model="duration" :label="$t('fx.duration')" :min="0.5" :max="120" :step="0.5" :reset-to="5" />
+      <FxSlider v-model="seed" :label="$t('cardText.seed')" :min="0" :max="9999" :step="1" :decimals="0" :reset-to="0" />
 
       <div class="ctv:text-2xs ctv:text-muted-foreground ctv:leading-snug">
         {{ $t('fx.expressionHint') }}
@@ -50,6 +50,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
@@ -69,8 +70,9 @@ const props = defineProps<{
   node: LGraphNode
 }>()
 
-const FIELD_OPTS = ['v', 'scale', 'opacity', 'x', 'y', 'rotation']
-  .map(v => ({ value: v, label: v }))
+const { t } = useI18n()
+const FIELD_OPTS = computed(() => ['v', 'scale', 'opacity', 'x', 'y', 'rotation']
+  .map(v => ({ value: v, label: t(`cardText.target.${v}`) })))
 
 const hasVideo = computed(() => !!pickSourceImageUrl(props.state.inputs, 'video'))
 const expression = useStrWidget(props.node, 'expression', 'sin(t*2)*10')

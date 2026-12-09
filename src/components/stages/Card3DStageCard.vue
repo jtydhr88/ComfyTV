@@ -10,14 +10,14 @@
       @pointermove.stop
       @pointerup.stop
     >
-      <FxSlider v-model="rx" label="Rotate X" :min="-89" :max="89" :step="0.5" :reset-to="0" />
-      <FxSlider v-model="ry" label="Rotate Y" :min="-89" :max="89" :step="0.5" :reset-to="0" />
-      <FxSlider v-model="rz" label="Rotate Z" :min="-180" :max="180" :step="0.5" :reset-to="0" />
-      <FxSlider v-model="tx" label="Move X" :min="-4" :max="4" :step="0.01" :reset-to="0" />
-      <FxSlider v-model="ty" label="Move Y" :min="-4" :max="4" :step="0.01" :reset-to="0" />
-      <FxSlider v-model="tz" label="Distance" :min="-0.95" :max="6" :step="0.01" :reset-to="0" />
-      <FxSlider v-model="fov" label="FOV" :min="5" :max="140" :step="1" :decimals="0" :reset-to="40" />
-      <FxSlider v-model="cardScale" label="Card Scale" :min="0.05" :max="8" :step="0.01" :reset-to="1" />
+      <FxSlider v-model="rx" :label="$t('cardText.card3d.rotateX')" :min="-89" :max="89" :step="0.5" :reset-to="0" />
+      <FxSlider v-model="ry" :label="$t('cardText.card3d.rotateY')" :min="-89" :max="89" :step="0.5" :reset-to="0" />
+      <FxSlider v-model="rz" :label="$t('cardText.card3d.rotateZ')" :min="-180" :max="180" :step="0.5" :reset-to="0" />
+      <FxSlider v-model="tx" :label="$t('cardText.card3d.moveX')" :min="-4" :max="4" :step="0.01" :reset-to="0" />
+      <FxSlider v-model="ty" :label="$t('cardText.card3d.moveY')" :min="-4" :max="4" :step="0.01" :reset-to="0" />
+      <FxSlider v-model="tz" :label="$t('cardText.card3d.distance')" :min="-0.95" :max="6" :step="0.01" :reset-to="0" />
+      <FxSlider v-model="fov" :label="$t('cardText.card3d.fov')" :min="5" :max="140" :step="1" :decimals="0" :reset-to="40" />
+      <FxSlider v-model="cardScale" :label="$t('cardText.card3d.cardScale')" :min="0.05" :max="8" :step="0.01" :reset-to="1" />
 
       <FxClipPreviewPanel :preview="preview" :enabled="!!sourceVideoUrl" />
     </div>

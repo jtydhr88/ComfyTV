@@ -13,14 +13,14 @@
       <FxChips v-model="mode" :options="MODES" />
 
       <template v-if="mode === 'hold'">
-        <FxSlider v-model="holdFrame" label="Hold frame" :min="0" :max="10000" :step="1" :decimals="0" :reset-to="0" />
-        <FxSlider v-model="holdIncrement" label="Increment" :min="0" :max="1000" :step="1" :decimals="0" :reset-to="0" />
+        <FxSlider v-model="holdFrame" :label="$t('cardText.timeRemap.holdFrame')" :min="0" :max="10000" :step="1" :decimals="0" :reset-to="0" />
+        <FxSlider v-model="holdIncrement" :label="$t('cardText.timeRemap.increment')" :min="0" :max="1000" :step="1" :decimals="0" :reset-to="0" />
         <div class="ctv:text-3xs ctv:text-muted-foreground ctv:tracking-wide">
-          0 = freeze on the frame · N = advance every N frames
+          {{ $t('cardText.timeRemap.holdHint') }}
         </div>
       </template>
 
-      <FxSlider v-if="mode === 'speed'" v-model="speed" label="Speed ×" :min="0.05" :max="8" :step="0.05" :reset-to="1" />
+      <FxSlider v-if="mode === 'speed'" v-model="speed" :label="$t('cardText.timeRemap.speed')" :min="0.05" :max="8" :step="0.05" :reset-to="1" />
 
       <KeyframeTimeline
         v-if="mode === 'speed'"
@@ -47,9 +47,9 @@
         >{{ $t('fx.delKey') }}</button>
       </div>
 
-      <FxSlider v-if="mode === 'speed'" v-model="smoothFps" label="Smooth fps" :min="0" :max="120" :step="1" :decimals="0" :reset-to="0" />
+      <FxSlider v-if="mode === 'speed'" v-model="smoothFps" :label="$t('cardText.timeRemap.smoothFps')" :min="0" :max="120" :step="1" :decimals="0" :reset-to="0" />
       <div v-if="mode === 'speed'" class="ctv:text-3xs ctv:text-muted-foreground ctv:tracking-wide">
-        0 = off · >0 = optical-flow pre-interpolation (slow)
+        {{ $t('cardText.timeRemap.smoothHint') }}
       </div>
     </div>
 
@@ -57,7 +57,7 @@
       <span v-if="!sourceVideoUrl" class="ctv:text-muted-foreground">{{ $t('videoTrim.noInputVideo') }}</span>
       <span v-else-if="state.running" class="ctv:text-muted-foreground">{{ $t('fx.processing') }}</span>
       <span v-else-if="state.output" class="ctv:text-success-background">{{ $t('fx.done') }}</span>
-      <span v-else-if="mode === 'speed' && keys.length === 0" class="ctv:text-muted-foreground">Add speed keyframes on the timeline</span>
+      <span v-else-if="mode === 'speed' && keys.length === 0" class="ctv:text-muted-foreground">{{ $t('cardText.timeRemap.addSpeedKeys') }}</span>
       <span v-else class="ctv:text-muted-foreground">{{ $t('fx.adjustThenRun') }}</span>
     </div>
 
@@ -74,6 +74,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
@@ -108,10 +109,11 @@ const mode = useStrWidget(props.node, 'mode', 'speed')
 const holdFrame = useNumWidget(props.node, 'hold_frame', 0)
 const holdIncrement = useNumWidget(props.node, 'hold_increment', 0)
 
-const MODES = [
-  { value: 'speed', label: 'Speed ramp' },
-  { value: 'hold', label: 'Frame hold' },
-]
+const { t } = useI18n()
+const MODES = computed(() => [
+  { value: 'speed', label: t('cardText.timeRemap.speedRamp') },
+  { value: 'hold', label: t('cardText.timeRemap.frameHold') },
+])
 
 const speed = ref(1)
 const duration = ref(0)

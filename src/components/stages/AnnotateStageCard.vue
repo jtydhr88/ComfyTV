@@ -21,20 +21,20 @@
         <FxSlider v-model="h" label="H" :min="0.01" :max="1" :step="0.01" :reset-to="0.5" />
         <div class="ctv:flex ctv:items-center ctv:gap-2 ctv:text-2xs ctv:text-muted-foreground">
           <input type="color" v-model="color" class="ctv:w-8 ctv:h-5 ctv:p-0 ctv:border-0 ctv:cursor-pointer ctv:bg-transparent" />
-          Color
+          {{ $t('fx.colorLbl') }}
         </div>
-        <FxSlider v-model="thickness" label="Thickness" :min="1" :max="40" :step="1" :decimals="0" :reset-to="3" />
-        <FxSlider v-model="opacity" label="Opacity" :min="0" :max="1" :step="0.01" :reset-to="1" />
+        <FxSlider v-model="thickness" :label="$t('cardText.annotate.thickness')" :min="1" :max="40" :step="1" :decimals="0" :reset-to="3" />
+        <FxSlider v-model="opacity" :label="$t('fx.opacity')" :min="0" :max="1" :step="0.01" :reset-to="1" />
       </template>
 
       <template v-else-if="mode === 'fillborders'">
         <FxChips v-model="borderMode" :options="BORDER_MODES" />
-        <FxSlider v-model="borderPx" label="Border (px)" :min="0" :max="512" :step="1" :decimals="0" :reset-to="32" />
+        <FxSlider v-model="borderPx" :label="$t('cardText.annotate.border')" :min="0" :max="512" :step="1" :decimals="0" :reset-to="32" />
       </template>
 
       <template v-else>
-        <FxSlider v-model="scrollH" label="Horizontal" :min="-1" :max="1" :step="0.01" :reset-to="0" />
-        <FxSlider v-model="scrollV" label="Vertical" :min="-1" :max="1" :step="0.01" :reset-to="0" />
+        <FxSlider v-model="scrollH" :label="$t('cardText.annotate.horizontal')" :min="-1" :max="1" :step="0.01" :reset-to="0" />
+        <FxSlider v-model="scrollV" :label="$t('cardText.annotate.vertical')" :min="-1" :max="1" :step="0.01" :reset-to="0" />
       </template>
     </div>
 
@@ -58,6 +58,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
@@ -77,12 +78,13 @@ const props = defineProps<{
   node: LGraphNode
 }>()
 
-const MODES = [
-  { value: 'box', label: 'Box' },
-  { value: 'grid', label: 'Grid' },
-  { value: 'fillborders', label: 'Fill borders' },
-  { value: 'scroll', label: 'Scroll' },
-]
+const { t } = useI18n()
+const MODES = computed(() => [
+  { value: 'box', label: t('cardText.annotate.box') },
+  { value: 'grid', label: t('cardText.annotate.grid') },
+  { value: 'fillborders', label: t('cardText.annotate.fillBorders') },
+  { value: 'scroll', label: t('cardText.annotate.scroll') },
+])
 const BORDER_MODES = ['smear', 'mirror', 'fixed', 'reflect', 'wrap', 'fade']
   .map(v => ({ value: v, label: v }))
 

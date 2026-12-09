@@ -89,7 +89,7 @@
             <span
               v-if="!expandedGroups.has(grp.id) && grp.names.includes(transition)"
               class="ctv:ml-auto ctv:text-2xs ctv:text-primary-background ctv:font-mono"
-            >{{ transition }}</span>
+            >{{ $t(`cardText.transition.${transition}`) }}</span>
           </button>
           <div v-show="expandedGroups.has(grp.id)" class="ctv:grid ctv:grid-cols-3 ctv:gap-1">
             <button
@@ -104,7 +104,7 @@
               @click="transition = name"
             >
               <component :is="getTransitionIcon(name)" class="ctv:size-3 ctv:shrink-0" />
-              <span class="ctv:truncate">{{ name }}</span>
+              <span class="ctv:truncate">{{ $t(`cardText.transition.${name}`) }}</span>
             </button>
           </div>
         </div>

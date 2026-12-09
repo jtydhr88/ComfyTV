@@ -7,11 +7,11 @@
       <FxChips
         v-model="scope"
         :options="[
-          { value: 'waveform', label: 'Waveform' },
-          { value: 'waveform_parade', label: 'Parade' },
-          { value: 'vectorscope', label: 'Vector' },
-          { value: 'histogram', label: 'Histogram' },
-          { value: 'cie', label: 'CIE' },
+          { value: 'waveform', label: $t('cardText.scopes.waveform') },
+          { value: 'waveform_parade', label: $t('cardText.scopes.parade') },
+          { value: 'vectorscope', label: $t('cardText.scopes.vector') },
+          { value: 'histogram', label: $t('cardText.scopes.histogram') },
+          { value: 'cie', label: $t('cardText.scopes.cie') },
         ]"
       />
 

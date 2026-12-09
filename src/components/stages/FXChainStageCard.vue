@@ -78,6 +78,10 @@
       <FxChips v-model="outColorspace" :options="CS_TARGETS" />
     </div>
 
+    <div v-if="!sourceVideoUrl" class="ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide ctv:text-muted-foreground">
+      {{ $t('videoTrim.noInputVideo') }}
+    </div>
+
     <StageCard
       :state="state"
       :node="node"
