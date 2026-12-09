@@ -20,7 +20,7 @@
         {{ $t('afx.mirHint') }}
       </div>
       <div v-if="labelCount" class="ctv:text-2xs ctv:text-success-background">
-        {{ labelCount }} {{ mode }}
+        {{ labelCount }} {{ $t(`afx.${mode}`) }}
       </div>
     </div>
 
@@ -44,6 +44,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
@@ -62,8 +63,9 @@ const props = defineProps<{
   node: LGraphNode
 }>()
 
-const FIELD_OPTS = ['v', 'scale', 'opacity', 'x', 'y', 'rotation']
-  .map(v => ({ value: v, label: v }))
+const { t } = useI18n()
+const FIELD_OPTS = computed(() => ['v', 'scale', 'opacity', 'x', 'y', 'rotation']
+  .map(v => ({ value: v, label: t(`cardText.target.${v}`) })))
 
 const sourceUrl = computed(() =>
   pickSourceImageUrl(props.state.inputs, 'audio') || pickSourceImageUrl(props.state.inputs, 'video'))

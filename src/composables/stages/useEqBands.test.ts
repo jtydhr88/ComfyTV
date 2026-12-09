@@ -29,7 +29,7 @@ describe('parseEqBands / serializeEqBands', () => {
 
 describe('QUICK_BANDS', () => {
   it('keeps the five quick presets', () => {
-    expect(QUICK_BANDS.map(b => b.band.type)).toEqual([
+    expect(QUICK_BANDS.map(b => b.type)).toEqual([
       'peak', 'highpass', 'lowpass', 'lowshelf', 'highshelf',
     ])
   })

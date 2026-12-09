@@ -2893,7 +2893,24 @@
     "display_name": "STMap 生成"
   },
   "ComfyTV_AudioStemSplitStage": {
-    "display_name": "音源分轨"
+    "display_name": "音源分轨",
+    "outputs": {
+      "0": {
+        "name": "人声"
+      },
+      "1": {
+        "name": "伴奏"
+      },
+      "2": {
+        "name": "鼓"
+      },
+      "3": {
+        "name": "贝斯"
+      },
+      "4": {
+        "name": "其他"
+      }
+    }
   },
   "ComfyTV_AudioNoiseReductionStage": {
     "display_name": "谱门控降噪"

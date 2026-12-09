@@ -4,12 +4,12 @@ import type { EqBand } from '@/composables/widgets/fx/eqMath'
 import { useStrWidget } from '@/composables/widgets/useWidgetModel'
 import type { LGraphNode } from '@/lib/comfyApp'
 
-export const QUICK_BANDS: { label: string; band: EqBand }[] = [
-  { label: '+Peak', band: { type: 'peak', f: 1000, g: 3, q: 1 } },
-  { label: '+HPF', band: { type: 'highpass', f: 80, g: 0, q: 0.7 } },
-  { label: '+LPF', band: { type: 'lowpass', f: 12000, g: 0, q: 0.7 } },
-  { label: '+LoShelf', band: { type: 'lowshelf', f: 150, g: 3, q: 0.7 } },
-  { label: '+HiShelf', band: { type: 'highshelf', f: 8000, g: 3, q: 0.7 } },
+export const QUICK_BANDS: EqBand[] = [
+  { type: 'peak', f: 1000, g: 3, q: 1 },
+  { type: 'highpass', f: 80, g: 0, q: 0.7 },
+  { type: 'lowpass', f: 12000, g: 0, q: 0.7 },
+  { type: 'lowshelf', f: 150, g: 3, q: 0.7 },
+  { type: 'highshelf', f: 8000, g: 3, q: 0.7 },
 ]
 
 export function parseEqBands(raw: string): EqBand[] {

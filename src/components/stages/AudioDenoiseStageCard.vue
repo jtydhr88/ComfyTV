@@ -7,9 +7,9 @@
       <FxChips
         v-model="method"
         :options="[
-          { value: 'afftdn', label: 'FFT' },
-          { value: 'anlmdn', label: 'NLM' },
-          { value: 'silenceremove', label: 'Trim Silence' },
+          { value: 'afftdn', label: $t('cardText.audioDenoise.fft') },
+          { value: 'anlmdn', label: $t('cardText.audioDenoise.nlm') },
+          { value: 'silenceremove', label: $t('cardText.audioDenoise.trimSilence') },
         ]"
       />
 

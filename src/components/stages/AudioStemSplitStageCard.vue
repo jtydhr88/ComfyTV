@@ -10,7 +10,7 @@
         <span
           v-for="stem in STEMS" :key="stem"
           class="ctv:px-1.5 ctv:py-0.5 ctv:rounded ctv:border ctv:border-border-subtle ctv:bg-secondary-background ctv:text-2xs ctv:text-muted-foreground"
-        >{{ stem }}</span>
+        >{{ $t(`cardText.stems.${stem}`) }}</span>
       </div>
     </div>
 

@@ -11,13 +11,13 @@
 
       <div class="ctv:flex ctv:items-center ctv:gap-1">
         <button
-          v-for="btn in QUICK_BANDS" :key="btn.label"
+          v-for="band in QUICK_BANDS" :key="band.type"
           type="button"
           class="ctv:flex-1 ctv:py-0.5 ctv:text-2xs ctv:rounded ctv:cursor-pointer ctv:border
                  ctv:bg-secondary-background ctv:border-border-subtle ctv:text-base-foreground
                  ctv:hover:border-primary-background"
-          @click="addBand(btn.band)"
-        >{{ btn.label }}</button>
+          @click="addBand(band)"
+        >{{ $t(`cardText.audioEq.add.${band.type}`) }}</button>
         <button
           type="button"
           class="ctv:flex-1 ctv:py-0.5 ctv:text-2xs ctv:rounded ctv:cursor-pointer ctv:border
@@ -32,7 +32,7 @@
           v-for="(b, i) in bands" :key="i"
           class="ctv:flex ctv:items-center ctv:gap-1.5 ctv:text-2xs ctv:font-mono ctv:text-muted-foreground"
         >
-          <span class="ctv:w-14">{{ b.type }}</span>
+          <span class="ctv:w-14">{{ $t(`cardText.audioEq.type.${b.type}`) }}</span>
           <span class="ctv:w-12 ctv:text-right">{{ b.f >= 1000 ? (b.f / 1000).toFixed(1) + 'k' : b.f }}Hz</span>
           <span class="ctv:w-12 ctv:text-right">{{ b.g >= 0 ? '+' : '' }}{{ b.g.toFixed(1) }}dB</span>
           <span class="ctv:w-10 ctv:text-right">Q{{ b.q.toFixed(1) }}</span>

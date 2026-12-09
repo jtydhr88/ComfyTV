@@ -8,7 +8,7 @@
         v-model="mode"
         :options="[
           { value: 'ebu_r128', label: 'EBU R128' },
-          { value: 'dynamic', label: 'Dynamic' },
+          { value: 'dynamic', label: $t('cardText.audioLoudness.dynamic') },
           { value: 'normalize', label: $t('afx.normalize') },
         ]"
       />

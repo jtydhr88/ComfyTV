@@ -8,21 +8,21 @@
     >
       <FxChips v-model="band" :options="BANDS" />
       <template v-if="band === 'custom'">
-        <FxSlider v-model="freqLo" label="Freq low" :min="10" :max="16000" :step="10" :decimals="0" :reset-to="40" unit="Hz" />
-        <FxSlider v-model="freqHi" label="Freq high" :min="20" :max="16000" :step="10" :decimals="0" :reset-to="200" unit="Hz" />
+        <FxSlider v-model="freqLo" :label="$t('cardText.audioReactive.freqLow')" :min="10" :max="16000" :step="10" :decimals="0" :reset-to="40" unit="Hz" />
+        <FxSlider v-model="freqHi" :label="$t('cardText.audioReactive.freqHigh')" :min="20" :max="16000" :step="10" :decimals="0" :reset-to="200" unit="Hz" />
       </template>
-      <FxSlider v-model="attack" label="Attack" :min="0.001" :max="1" :step="0.001" :reset-to="0.02" unit="s" />
-      <FxSlider v-model="release" label="Release" :min="0.01" :max="2" :step="0.01" :reset-to="0.25" unit="s" />
-      <FxSlider v-model="rate" label="Keys / s" :min="1" :max="60" :step="1" :decimals="0" :reset-to="10" />
-      <FxSlider v-model="minValue" label="Min value" :min="-10" :max="10" :step="0.05" :reset-to="0" />
-      <FxSlider v-model="maxValue" label="Max value" :min="-10" :max="10" :step="0.05" :reset-to="1" />
-      <FxSlider v-model="gain" label="Gain" :min="0.1" :max="8" :step="0.1" :reset-to="1" />
+      <FxSlider v-model="attack" :label="$t('fx.attack')" :min="0.001" :max="1" :step="0.001" :reset-to="0.02" unit="s" />
+      <FxSlider v-model="release" :label="$t('fx.release')" :min="0.01" :max="2" :step="0.01" :reset-to="0.25" unit="s" />
+      <FxSlider v-model="rate" :label="$t('cardText.keysPerSec')" :min="1" :max="60" :step="1" :decimals="0" :reset-to="10" />
+      <FxSlider v-model="minValue" :label="$t('cardText.audioReactive.minValue')" :min="-10" :max="10" :step="0.05" :reset-to="0" />
+      <FxSlider v-model="maxValue" :label="$t('cardText.audioReactive.maxValue')" :min="-10" :max="10" :step="0.05" :reset-to="1" />
+      <FxSlider v-model="gain" :label="$t('cardText.audioReactive.gain')" :min="0.1" :max="8" :step="0.1" :reset-to="1" />
       <FxChips v-model="field" :options="FIELDS" />
-      <div class="ctv:text-2xs ctv:text-muted-foreground">Outputs keyframes — wire into Transform's track input.</div>
+      <div class="ctv:text-2xs ctv:text-muted-foreground">{{ $t('cardText.audioReactive.hint') }}</div>
     </div>
 
     <div class="ctv:text-2xs ctv:text-center ctv:py-0.5 ctv:tracking-wide">
-      <span v-if="!hasSource" class="ctv:text-muted-foreground">Wire an audio (or video) input</span>
+      <span v-if="!hasSource" class="ctv:text-muted-foreground">{{ $t('fx.needsAudioOrVideo') }}</span>
       <span v-else-if="state.running" class="ctv:text-muted-foreground">{{ $t('fx.processing') }}</span>
       <span v-else-if="state.output" class="ctv:text-success-background">{{ $t('fx.done') }}</span>
       <span v-else class="ctv:text-muted-foreground">{{ $t('fx.adjustThenRun') }}</span>
@@ -41,6 +41,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
@@ -58,8 +59,11 @@ const props = defineProps<{
   node: LGraphNode
 }>()
 
-const BANDS = ['bass', 'mid', 'high', 'full', 'custom'].map(v => ({ value: v, label: v }))
-const FIELDS = ['v', 'scale', 'opacity', 'x', 'y', 'rotation'].map(v => ({ value: v, label: v }))
+const { t } = useI18n()
+const BANDS = computed(() => ['bass', 'mid', 'high', 'full', 'custom']
+  .map(v => ({ value: v, label: t(`cardText.audioReactive.band.${v}`) })))
+const FIELDS = computed(() => ['v', 'scale', 'opacity', 'x', 'y', 'rotation']
+  .map(v => ({ value: v, label: t(`cardText.target.${v}`) })))
 
 const hasSource = computed(() =>
   Boolean(pickSourceImageUrl(props.state.inputs, 'audio') || pickSourceImageUrl(props.state.inputs, 'video')))
