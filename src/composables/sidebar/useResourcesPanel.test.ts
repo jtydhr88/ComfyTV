@@ -13,7 +13,8 @@ vi.mock('@/api', () => ({
   deleteResource: (...a: any[]) => deleteResource(...a),
 }))
 
-vi.mock('vue-i18n', () => ({
+vi.mock('vue-i18n', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('vue-i18n')>()),
   useI18n: () => ({
     t: (key: string, args?: Record<string, unknown>) =>
       args ? `${key}:${JSON.stringify(args)}` : key,
