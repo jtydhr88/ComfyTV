@@ -68135,7 +68135,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-fqB7AFtn.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-Ba3rK5nO.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95828,7 +95828,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-nJcApHpk.mjs"),
+      loader: () => import("./AgentPanelRoot-1n_738SM.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -97061,7 +97061,6 @@ function resultTypesForKind(kind) {
   return ["ui_save_url"];
 }
 function isResultNodeCandidate(node, kind) {
-  if (node.is_output == null && node.out_type == null) return true;
   if (node.is_output) return true;
   if (!kind || TEXT_RESULT_KINDS.has(kind)) return node.out_type === "STRING";
   return false;
@@ -97078,10 +97077,14 @@ function buildResultNodeOptions(guiNodes, autoLabel, kind, keepId) {
   }
   for (const n of nodes) {
     const id = String(n.id);
-    const title = n.title && n.title !== n.type ? `${n.title} ` : "";
-    out.push({ value: id, label: `${title}(${n.type}) #${id}` });
+    out.push({ value: id, label: `${guiNodeTitle(n)} #${id}` });
   }
   return out;
+}
+function guiNodeTitle(n) {
+  var _a2, _b2, _c;
+  if (n.title && n.title !== n.type) return n.title;
+  return ((_c = (_b2 = (_a2 = window.LiteGraph) == null ? void 0 : _a2.registered_node_types) == null ? void 0 : _b2[n.type]) == null ? void 0 : _c.title) || n.type;
 }
 function isOutputRow(w) {
   return w.widget_type === "OUTPUT";
@@ -185734,7 +185737,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-fqB7AFtn.mjs");
+const spark = () => import("./spark.module-Ba3rK5nO.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192381,7 +192384,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-8uF1UzZ4.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-DOXJPjd3.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -254627,9 +254630,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-CDknbAHX.mjs")).applyDirector(cmd);
+      return (await import("./host-NPai7gTy.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-COlTM4EM.mjs")).directorCode(cmd);
+      return (await import("./plugin-pyTS1t61.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -265932,4 +265935,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-CH8SL8Pk.mjs.map
+//# sourceMappingURL=main-BGgAHps3.mjs.map

@@ -80,7 +80,6 @@ export function resultTypesForKind(kind: string | null | undefined): ResultType[
 }
 
 export function isResultNodeCandidate(node: GuiNode, kind: string | null | undefined): boolean {
-  if (node.is_output == null && node.out_type == null) return true
   if (node.is_output) return true
   if (!kind || TEXT_RESULT_KINDS.has(kind)) return node.out_type === 'STRING'
   return false
@@ -103,10 +102,14 @@ export function buildResultNodeOptions(
   }
   for (const n of nodes) {
     const id = String(n.id)
-    const title = n.title && n.title !== n.type ? `${n.title} ` : ''
-    out.push({ value: id, label: `${title}(${n.type}) #${id}` })
+    out.push({ value: id, label: `${guiNodeTitle(n)} #${id}` })
   }
   return out
+}
+
+function guiNodeTitle(n: GuiNode): string {
+  if (n.title && n.title !== n.type) return n.title
+  return (window as any).LiteGraph?.registered_node_types?.[n.type]?.title || n.type
 }
 
 export function isOutputRow(w: ExposedWidget): boolean {

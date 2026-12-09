@@ -253,12 +253,20 @@ describe('buildResultNodeOptions', () => {
     )
     expect(opts[0]).toEqual({ value: AUTO_RESULT_NODE, label: '(auto-detect)' })
     expect(AUTO_RESULT_NODE).not.toBe('')
-    expect(opts[1]).toEqual({ value: '3', label: 'Global Context (PreviewAny) #3' })
+    expect(opts[1]).toEqual({ value: '3', label: 'Global Context #3' })
   })
 
-  it('omits the title when it equals the node type', () => {
-    const opts = buildResultNodeOptions([{ id: '5', type: 'SaveText', title: 'SaveText' }], 'auto')
-    expect(opts[1].label).toBe('(SaveText) #5')
+  it('falls back to the registered node title, then the type', () => {
+    ;(window as any).LiteGraph = { registered_node_types: { SaveImage: { title: 'Save Image' } } }
+    try {
+      const opts = buildResultNodeOptions([
+        { id: '9', type: 'SaveImage', title: null },
+        { id: '5', type: 'SaveText', title: 'SaveText' },
+      ], 'auto')
+      expect(opts.slice(1).map(o => o.label)).toEqual(['Save Image #9', 'SaveText #5'])
+    } finally {
+      delete (window as any).LiteGraph
+    }
   })
 
   it('handles missing gui nodes', () => {
@@ -304,8 +312,9 @@ describe('isResultNodeCandidate', () => {
     expect(isResultNodeCandidate({ id: '5', type: 'VAEDecode', out_type: 'IMAGE', is_output: false }, 'image')).toBe(false)
   })
 
-  it('keeps nodes whose class could not be resolved (subgraph interiors)', () => {
-    expect(isResultNodeCandidate({ id: '1:2', type: 'Whatever', is_output: null, out_type: null }, 'text')).toBe(true)
+  it('drops nodes that are not known output nodes', () => {
+    expect(isResultNodeCandidate({ id: '57', type: 'f2fdebf6', title: 'Z-Image', is_output: false, out_type: null }, 'image')).toBe(false)
+    expect(isResultNodeCandidate({ id: '3', type: 'Whatever', is_output: null, out_type: null }, 'image')).toBe(false)
   })
 })
 

@@ -258,6 +258,18 @@ class TestExtractGuiView:
         by_id = {n["id"]: n["in_type"] for n in wdb._extract_gui_view(str(p))["gui_nodes"]}
         assert by_id == {"9": "IMAGE", "10": "MESH,FILE_3D", "11": None}
 
+    def test_subgraph_instance_named_and_not_output(self, tmp_path):
+        p = tmp_path / "wf.json"
+        p.write_text(json.dumps({
+            "nodes": [
+                {"id": 57, "type": "f2fdebf6-dfaf"},
+                {"id": 58, "type": "f2fdebf6-dfaf", "title": "Mine"},
+            ],
+            "definitions": {"subgraphs": [{"id": "f2fdebf6-dfaf", "name": "Text to Image", "nodes": []}]},
+        }))
+        nodes = wdb._extract_gui_view(str(p))["gui_nodes"]
+        assert [(n["title"], n["is_output"]) for n in nodes] == [("Text to Image", False), ("Mine", False)]
+
     def test_empty_path(self):
         assert wdb._extract_gui_view("") == {}
 

@@ -356,6 +356,11 @@ def _extract_gui_view(file_path: str) -> dict:
     if not isinstance(doc, dict) or not isinstance(doc.get("nodes"), list):
         return {}
 
+    subgraph_names = {
+        str(sg.get("id")): sg.get("name")
+        for sg in (doc.get("definitions") or {}).get("subgraphs") or []
+        if isinstance(sg, dict)
+    }
     gui_nodes  = []
     gui_notes  = []
     for n in doc["nodes"]:
@@ -372,11 +377,16 @@ def _extract_gui_view(file_path: str) -> dict:
                 "text": text,
             })
             continue
-        is_output, out_type = _node_output_meta(ntype)
+        title = n.get("title")
+        if ntype in subgraph_names:
+            is_output, out_type = False, None
+            title = title or subgraph_names[ntype]
+        else:
+            is_output, out_type = _node_output_meta(ntype)
         gui_nodes.append({
             "id":        str(nid) if nid is not None else "",
             "type":      ntype,
-            "title":     n.get("title"),
+            "title":     title,
             "pos":       n.get("pos"),
             "color":     n.get("color"),
             "bgcolor":   n.get("bgcolor"),
