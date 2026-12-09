@@ -52,6 +52,7 @@ export function addWorkflowUploadButton(node: any, wfWidget: any, kind: string):
     i18n.global.t('workflow.uploadButton'),
     null,
     () => { void doUpload(node, wfWidget, kind) },
+    { serialize: false },
   )
   btn.__comfytvUpload = true
   btn.serialize = false
@@ -70,6 +71,7 @@ export function addWorkflowUploadButton(node: any, wfWidget: any, kind: string):
         },
       })
     },
+    { serialize: false },
   )
   linkBtn.__comfytvLink = true
   linkBtn.serialize = false

@@ -21,8 +21,8 @@ function makeNode() {
   const widgets: any[] = []
   const node: any = {
     widgets,
-    addWidget(type: string, name: string, value: unknown, callback: any) {
-      const w: any = { type, name, value, callback }
+    addWidget(type: string, name: string, value: unknown, callback: any, options: any = {}) {
+      const w: any = { type, name, value, callback, options }
       widgets.push(w)
       return w
     },
@@ -57,6 +57,7 @@ describe('addWorkflowUploadButton', () => {
     expect(names[0]).toBe('workflow')
     expect(node.widgets[1].__comfytvUpload).toBe(true)
     expect(node.widgets[1].serialize).toBe(false)
+    expect(node.widgets[1].options.serialize).toBe(false)
   })
 
   it('adds a link button right after the upload button', () => {
@@ -66,6 +67,7 @@ describe('addWorkflowUploadButton', () => {
     const upIdx = node.widgets.findIndex((w: any) => w.__comfytvUpload)
     expect(node.widgets[upIdx + 1].__comfytvLink).toBe(true)
     expect(node.widgets[upIdx + 1].serialize).toBe(false)
+    expect(node.widgets[upIdx + 1].options.serialize).toBe(false)
   })
 
   it('link button opens the native-workflow picker for this kind', () => {
