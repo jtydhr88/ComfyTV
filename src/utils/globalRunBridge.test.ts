@@ -230,6 +230,28 @@ describe('installGlobalRunBridge (end-to-end via api.queuePrompt)', () => {
     expect(origQueue.mock.calls[0][2].partialExecutionTargets).toEqual(['1'])
   })
 
+  it('a selected loader feeding a selected stage sends the whole selection to the native queue', async () => {
+    const { app, origQueue, store, toast, graphNodes } = makeApp()
+    const runLoader = vi.fn()
+    const runEdit = vi.fn()
+    graphNodes['1'].__comfytvStageApi = { onRunRequest: runLoader, variant: 'loader' }
+    graphNodes['2'] = { id: 2, __comfytvStageApi: { onRunRequest: runEdit } }
+    installGlobalRunBridge(app, deps(store, toast))
+
+    const data = {
+      output: {
+        '1': { class_type: 'ComfyTV.LayerEditorStage', inputs: {} },
+        '2': { class_type: 'ComfyTV.ImageEditStage', inputs: { image: ['1', 0] } },
+      },
+    }
+    await app.api.queuePrompt(0, data, { partialExecutionTargets: ['1', '2'] })
+
+    expect(runLoader).not.toHaveBeenCalled()
+    expect(runEdit).not.toHaveBeenCalled()
+    expect(origQueue).toHaveBeenCalledTimes(1)
+    expect(origQueue.mock.calls[0][2].partialExecutionTargets).toEqual(['1', '2'])
+  })
+
   it('a batch count above one runs each selected card once while its run is pending', async () => {
     const { app, origQueue, store, toast } = makeApp()
     let finish!: () => void

@@ -98,7 +98,7 @@ export function installGlobalRunBridge(app: any, deps: InstallGlobalRunBridgeDep
   const cardRuns = new Map<string, Promise<unknown>>()
   const runCard = (id: string, run: () => unknown) => {
     if (cardRuns.has(id)) return
-    cardRuns.set(id, Promise.resolve(run()).finally(() => cardRuns.delete(id)))
+    cardRuns.set(id, Promise.resolve(run()).finally(() => cardRuns.delete(id)).catch(() => {}))
   }
 
   const origQueue = app.api.queuePrompt.bind(app.api)
@@ -115,7 +115,7 @@ export function installGlobalRunBridge(app: any, deps: InstallGlobalRunBridgeDep
         if (run) cards.set(id, run)
       }
       const upstream = upstreamIds(data.output, targets)
-      if (cards.size && ![...cards.keys()].some(id => upstream.has(id))) {
+      if (cards.size && !targets.some(id => upstream.has(id))) {
         for (const [id, run] of cards) runCard(id, run)
         const rest = targets.filter(id => !cards.has(id))
         if (!rest.length) return { prompt_id: '', number, node_errors: {} }
