@@ -100,8 +100,7 @@
       class="ctv:absolute ctv:inset-0 ctv:flex ctv:rounded ctv:border ctv:border-border-subtle ctv:overflow-hidden ctv:bg-black/40 ctv:outline-none"
       tabindex="0"
       data-capture-wheel="true"
-      @pointerenter="focusRoll"
-      @pointerdown.stop @pointermove.stop @pointerup.stop
+      @pointerdown.stop @pointermove.stop="focusRoll" @pointerup.stop
       @keydown="onKeydown"
       @wheel.stop="onWheel"
     >
@@ -132,7 +131,7 @@
           </div>
         </div>
 
-        <div ref="scrollEl" class="ctv-scroll-thin ctv:flex-1 ctv:min-h-0 ctv:overflow-auto ctv:outline-none" @scroll="onScroll">
+        <div ref="scrollEl" class="ctv-scroll-thin ctv:flex-1 ctv:min-h-0 ctv:overflow-auto ctv:outline-none" tabindex="-1" @scroll="onScroll">
           <div
             ref="contentEl"
             class="ctv:relative"

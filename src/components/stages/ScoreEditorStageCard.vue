@@ -6,7 +6,7 @@
     >
       <button type="button" :class="[btn, mode === 'draw' ? btnOn : '']" @click="mode = 'draw'">{{ $t('music.draw') }}</button>
       <button type="button" :class="[btn, mode === 'select' ? btnOn : '']" @click="mode = 'select'">{{ $t('music.select') }}</button>
-      <button type="button" :class="[btn, mode === 'step' ? btnOn : '']" @click="mode = 'step'; rollEl?.focus()">{{ $t('music.step') }}</button>
+      <button type="button" :class="[btn, mode === 'step' ? btnOn : '']" @click="mode = 'step'; scrollEl?.focus()">{{ $t('music.step') }}</button>
       <template v-if="mode === 'step'">
         <button
           v-for="d in STEP_DURS"
@@ -99,12 +99,10 @@
 
     <div class="ctv:relative ctv:flex-1 ctv:min-h-0">
     <div
-      ref="rollEl"
       class="ctv:absolute ctv:inset-0 ctv:flex ctv:rounded ctv:border ctv:border-border-subtle ctv:overflow-hidden ctv:bg-black/40 ctv:outline-none"
       tabindex="0"
       data-capture-wheel="true"
-      @pointerenter="focusRoll"
-      @pointerdown.stop @pointermove.stop @pointerup.stop
+      @pointerdown.stop @pointermove.stop="focusRoll" @pointerup.stop
       @keydown="onKeydown"
       @wheel.stop="onWheel"
     >
@@ -135,7 +133,7 @@
           </div>
         </div>
 
-        <div ref="scrollEl" class="ctv-scroll-thin ctv:flex-1 ctv:min-h-0 ctv:overflow-auto ctv:outline-none" @scroll="onScroll">
+        <div ref="scrollEl" class="ctv-scroll-thin ctv:flex-1 ctv:min-h-0 ctv:overflow-auto ctv:outline-none" tabindex="-1" @scroll="onScroll">
           <div
             ref="contentEl"
             class="ctv:relative"
@@ -236,6 +234,7 @@ import { askText } from '@/composables/dialog/useTextInputDialog'
 import { GM_NAMES } from '@/constants/gmPrograms'
 import { buildPianoKeys, blackRowsGradient } from '@/composables/stages/pianoRollView'
 import { useI18n } from 'vue-i18n'
+import { isTextEntry } from '@/v2/wheelCapture'
 
 const props = defineProps<{
   state: StageState
@@ -256,7 +255,6 @@ const notesJson = useStrWidget(props.node, 'notes_json', '')
 const roll = usePianoRoll({ widget: notesJson })
 
 const mode = ref<'draw' | 'select' | 'step'>('draw')
-const rollEl = ref<HTMLElement | null>(null)
 const scrollEl = ref<HTMLElement | null>(null)
 const contentEl = ref<HTMLElement | null>(null)
 const scrollTop = ref(0)
@@ -424,8 +422,10 @@ function onScroll(): void {
   scrollLeft.value = scrollEl.value?.scrollLeft ?? 0
 }
 
-function focusRoll(e: PointerEvent): void {
-  (e.currentTarget as HTMLElement | null)?.focus?.()
+function focusRoll(): void {
+  const el = scrollEl.value
+  if (!el || el.contains(document.activeElement) || isTextEntry(document.activeElement)) return
+  el.focus({ preventScroll: true })
 }
 
 const wiredScore = computed(() =>

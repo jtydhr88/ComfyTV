@@ -1,5 +1,6 @@
 import { computed, ref, type Ref } from 'vue'
 import { NOTE_HEIGHT, MIN_PX_PER_SEC, MAX_PX_PER_SEC, type useMidiEditor } from '@/composables/stages/useMidiEditor'
+import { isTextEntry } from '@/v2/wheelCapture'
 
 interface DragState {
   type: 'move' | 'resize' | 'resize-left' | 'marquee' | 'vel'
@@ -225,8 +226,10 @@ export function useMidiRollPointer(opts: {
     scrollLeft.value = scrollEl.value?.scrollLeft ?? 0
   }
 
-  function focusRoll(e: PointerEvent): void {
-    (e.currentTarget as HTMLElement | null)?.focus?.()
+  function focusRoll(): void {
+    const el = scrollEl.value
+    if (!el || el.contains(document.activeElement) || isTextEntry(document.activeElement)) return
+    el.focus({ preventScroll: true })
   }
 
   return {
