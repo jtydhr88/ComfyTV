@@ -63,6 +63,8 @@ export async function missingNodesMessage(kind: string, label: string): Promise<
     : t('stage.missingNodesAnyPack', { label, nodes })
 }
 
+const WORKFLOW_ONLY_WHEN_WIRED = new Set(['material'])
+
 const kindName = (kind: Kind) => t(`validator.kind.${kind}`)
 
 function slotKind(type: string | undefined | null): Kind | null {
@@ -142,6 +144,8 @@ export async function validateNode(
       }
     }
   }
+
+  if (WORKFLOW_ONLY_WHEN_WIRED.has(stageKind)) return out
 
   if (nodeAcceptsMedia(node, 'image')) {
     const required = requiredSlotsOf(entry, 'image')

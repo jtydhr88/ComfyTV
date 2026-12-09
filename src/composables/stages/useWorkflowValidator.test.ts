@@ -116,6 +116,16 @@ describe('validateNode', () => {
     expect(w.image?.status).toBe('required_but_missing')
   })
 
+  it('does not ask a material card for an image, since it only estimates from a wired one', async () => {
+    const { validateNode } = await loadModuleWithInfo(info)
+    const node = makeNode({
+      comfyClass: 'ComfyTV.MaterialStage',
+      widgets: [{ name: 'workflow', value: 'SD1.5 I2I' }],
+      inputs: [{ name: 'image', type: 'COMFYTV_IMAGE', link: null }],
+    })
+    expect(await validateNode(node, 'material')).toEqual({})
+  })
+
   it('does not flag when image is wired and required', async () => {
     const { validateNode } = await loadModuleWithInfo(info)
     const node = makeNode({
