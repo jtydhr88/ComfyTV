@@ -89,7 +89,7 @@ A：保留 wav 文件原始 sample_rate。
 | ComfyTV Demux 音轨 → 原生 VHS 特效 | **← ComfyTV Audio**（Queue） |
 | Demux 音轨 → ComfyTV Video Stage IA2V | **无需桥**，直接 COMFYTV_AUDIO 连线 |
 
-wav 文件位置：`output/ComfyTV/bridge/`（与图像/视频入桥同目录）。
+wav 文件位置：`output/comfytv/bridge/`（与图像/视频入桥同目录）。
 
 **Q：立体声会保留吗？**  
 A：torchaudio 加载 wav 保留声道数；下游原生节点需支持对应 channel layout。

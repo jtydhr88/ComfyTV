@@ -98,7 +98,7 @@ A：**Text Stage** 自己调 LLM workflow 生成；入桥只 **转发** 已有 S
 A：可链多个 **→ ComfyTV Text**，各自 Run，再全部接到 Image Stage **texts**（多上下文）。
 
 **Q：会写 bridge 文件夹吗？**  
-A：**不会**。文本快照只在项目 lineage 里；图像/视频/音频入桥才写 `output/ComfyTV/bridge/`。
+A：**不会**。文本快照只在项目 lineage 里；图像/视频/音频入桥才写 `output/comfytv/bridge/`。
 
 ## 相关节点
 

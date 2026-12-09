@@ -1,6 +1,6 @@
 # → ComfyTV Video
 
-> **Into-bridge**: ComfyUI **VIDEO** object (e.g. **mesh2motion**) → **COMFYTV_VIDEO** URL. **▶ Run** writes `output/ComfyTV/bridge/*.mp4`.
+> **Into-bridge**: ComfyUI **VIDEO** object (e.g. **mesh2motion**) → **COMFYTV_VIDEO** URL. **▶ Run** writes `output/comfytv/bridge/*.mp4`.
 
 ## What this node does
 
@@ -21,7 +21,7 @@ IMAGE frame sequence without VIDEO: **Create Video (fps)** first, then this brid
 
 ## How it works
 
-- **Stage** + **▶ Run**; `_save_video_to_disk`, prefix `ComfyTV/bridge`.
+- **Stage** + **▶ Run**; `_save_video_to_disk`, prefix `comfytv/bridge`.
 - Container/codec auto.
 - Snapshot persists; downstream does not re-encode until you re-run bridge.
 
@@ -84,7 +84,7 @@ A: **Create Video (fps)** → **→ ComfyTV Video**.
 A: No snapshot without Run.
 
 **Q: mp4 path?**  
-A: `output/ComfyTV/bridge/ComfyTV_bridge_xxxxx_.mp4`.
+A: `output/comfytv/bridge/ComfyTV_bridge_xxxxx_.mp4`.
 
 ## Related nodes
 

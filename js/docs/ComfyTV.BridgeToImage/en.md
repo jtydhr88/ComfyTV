@@ -1,6 +1,6 @@
 # → ComfyTV Image
 
-> **Into-bridge**: convert native ComfyUI **IMAGE** tensor (any plugin) to a **COMFYTV_IMAGE** URL snapshot. Click **▶ Run** to write `output/ComfyTV/bridge/` and persist in the project.
+> **Into-bridge**: convert native ComfyUI **IMAGE** tensor (any plugin) to a **COMFYTV_IMAGE** URL snapshot. Click **▶ Run** to write `output/comfytv/bridge/` and persist in the project.
 
 ## What this node does
 
@@ -24,7 +24,7 @@ ComfyTV stages pass **URL snapshots** (`/view?filename=…` strings), not GPU te
 
 - ComfyTV **Stages** run individually via **▶ Run**; snapshots let downstream read URLs without re-running expensive upstream.
 - **Into-bridges are Stages** with Run. Run = execute upstream (if needed) + **write PNG + register snapshot**.
-- Files: `ComfyUI/output/ComfyTV/bridge/ComfyTV_bridge_xxxxx_.png` ([`bridges.py`](https://github.com/jtydhr88/ComfyTV/blob/main/nodes/bridges.py)).
+- Files: `ComfyUI/output/comfytv/bridge/ComfyTV_bridge_xxxxx_.png` ([`bridges.py`](https://github.com/jtydhr88/ComfyTV/blob/main/nodes/bridges.py)).
 - Downstream ComfyTV stages use the bridge snapshot until you **Re-run the into-bridge**.
 
 ## Types (COMFYTV_* vs native) — essential
@@ -97,7 +97,7 @@ A: **→ ComfyTV Images**; or bridge first frame only.
 A: **→ ComfyTV Video**; IMAGE sequence → **Create Video (fps)** first.
 
 **Q: File location?**  
-A: `output/ComfyTV/bridge/*.png`.
+A: `output/comfytv/bridge/*.png`.
 
 ## Related nodes
 

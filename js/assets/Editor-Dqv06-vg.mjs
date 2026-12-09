@@ -1,10 +1,10 @@
 var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-import { dX as sampleComposition, bT as bezierPointsOf, e7 as shapePoints, dd as makePath, aL as NO_TARGET, bv as Vector3, bZ as cameraPose, eI as useDirector, bB as addCamera, d_ as scene, bC as addCharacter, bF as addProp, bE as addEmptyObject, ev as unlinkPanorama, ex as updateEntity, cB as findEntity, dU as resolvedPosition, aY as Quaternion, dV as rotationOf, cD as followAnchor, e1 as selectedRefs, e5 as setFollow, cE as followOffsetFor, cz as facingYaw, n as DEFAULT_CAMERA_POSITION, f8 as vec$2, bD as addCrowd, c6 as connectedPanorama, f1 as useTimeline, eh as t, cy as expandGroups, ay as MAIN_CAMERA_ID, dN as removeEntities, eu as ungroup, cL as groupEntities, d5 as leadOf, cu as duplicateEntity, D as DEFAULT_CAMERA_LOOK_AT, es as trackPath, bH as anchorRatio, cK as groundMoves, cH as gaitAngles, bU as blendAngles, cI as gaitSway, eb as showView, cn as defineComponent, dx as onMounted, fa as watch, eL as useEventListener, dB as openBlock, cb as createBlock, ca as createBaseVNode, df as mergeProps, fi as withModifiers, dQ as renderSlot, ew as unref, bi as Teleport, cc as createCommentVNode, dM as ref, c5 as computed, ce as createElementBlock, R as Fragment, ci as createVNode, a7 as IconHelp, fe as withCtx, ek as toDisplayString, du as normalizeStyle, dP as renderList, a1 as IconClose, dp as nextTick, cT as icon, bJ as api, d4 as kindNode, eY as useReel, ds as normalizeComposition, bM as app, d9 as loadModelPaths, fh as withModelPaths, f9 as viewUrl, bI as annotated, ey as uploadFile, cU as imageDims, bV as bodyPreset, dm as newId, c0 as cloneAngles, o as DEFAULT_JOINT_ANGLES, e as BODIES, aT as PROP_ASSETS, c8 as create, eq as toastError, ch as createTextVNode, dr as normalizeClass, ff as withDirectives, f7 as vModelText, C as CAMERA_PRESETS, cN as h, b9 as ShaderMaterial, f as Box3, bf as Sphere, l as Color, d8 as loadImage, b_ as canvasBlob, bt as VIDEO_DURATIONS, e3 as sendShotToCanvas, dq as nodeById, dc as mainCamera, eA as uploadShot, cp as derive, er as toolPrompt, cF as freeNear, ea as shotSize, c as AUTO_RATIO, ec as sizeFor, cl as defaultSettings, aq as LIGHT_DEFAULTS, c_ as isLight, b$ as clearOfLights, cC as focusOn, eD as upstream, aC as MODEL_FORMATS, b5 as SPLAT_FORMATS, e_ as useSplat, _ as IconChevron, Z as IconCheck, d1 as isRef, $ as IconChevronRight, ak as IconUpload, T as GEOMETRY_ASSETS, a3 as IconCube, ao as LIBRARY_ASSETS, ap as LIGHT_ASSETS, b as ASPECTS, eT as useIntervalFn, da as loadNamed, a8 as IconHistory, ag as IconSpark, ez as uploadPanorama, d$ as sceneRevision, eC as upsertKey, ef as summarizeScene, aG as Matrix4, M as Euler, f2 as useTimeoutFn, di as newCameraTrack, az as MAIN_CAMERA_TRACK_ID, aA as MAX_DURATION, as as Line3, eR as useId, dT as resolveDynamicComponent, a0 as IconCircle, aD as MathUtils, a as ANCHOR_MODES, e4 as setAnchorMode, dW as sameTime, e9 as shotFov, a9 as IconImage$1, al as IconVideo, ai as IconTrash, af as IconShot, aR as POSE_IDS, aS as POSE_SECTIONS, aQ as POSES, cg as createSlots, p as DEFAULT_LIGHTING, ck as curveOf, cw as ease, b4 as SPEED_PRESETS, cx as entityOf, dO as render, a4 as IconEye, a5 as IconEyeOff, a2 as IconCopy, aj as IconUngroup, ae as IconSearch, dl as newComposition, e0 as seatPlace, eX as useRafFn, cq as disposeObject, aI as Mesh, bg as SphereGeometry, aJ as MeshBasicMaterial, dH as polyline, W as HELPER_LAYER, at as LineBasicMaterial, ar as Line, h as BufferGeometry, V as Group, aB as MAX_PENCIL_POINTS, b2 as Raycaster, e6 as shallowRef, d6 as lineSpot, ed as splitAt, dg as moveHandle, aV as Plane, fc as watchEffect, eZ as useResizeObserver, dz as onUnmounted, dw as onBeforeUnmount, cr as dockHeight, ac as IconPlus, f5 as useWindowSize, e2 as send, ah as IconStop, X as IconArrowUp, c7 as coverShot, bP as attempt, dZ as saveCover, a6 as IconGrid, ad as IconRotate, x as DirectorEngine, bO as assets, dG as pickSelection, eg as switchView, ab as IconPanel, aa as IconLayers, Y as IconAspect, dY as saveComposition } from "./main-C662oIYa.mjs";
-import { j as groupCenter, k as isClosed, w as replaceTrack, L as withTimeline, H as tracksOf, h as ensureTrack, F as trackFor, x as retime, r as pathKeys, s as placeAt, t as positionTimes, m as keyable, l as keyTimes, y as setKey, e as deleteKey, f as deleteKeysAt, P as Playback, u as recordAnimation, B as shortSide, b as addChild, o as moveAnchor, C as CAMERA_MOVES, c as applyCameraMove, z as setSpeedCurve, n as lookThroughTimeline, A as ASPECT_RATIOS, E as EXPORT_SIDES, G as trackKind, q as newTrack, p as moveKey, g as deleteProperty, v as removeTrack, i as exportSize, J as videoToCanvas, a as ExportError, I as useLookThrough, D as shownView, K as watchPreview } from "./cameraMoves-Bft3PZ_e.mjs";
-import { usePlugin, isTrusted, syncPlugin, setTrusted, closePlugin } from "./plugin-pEOtbJQE.mjs";
-import { c as comfyToolLabel } from "./toolNames-Bgc-4567.mjs";
+import { dY as sampleComposition, bT as bezierPointsOf, e8 as shapePoints, de as makePath, aL as NO_TARGET, bv as Vector3, bZ as cameraPose, eJ as useDirector, bB as addCamera, d$ as scene, bC as addCharacter, bF as addProp, bE as addEmptyObject, dz as onScopeDispose, eZ as useReel, c5 as computed, ew as unlinkPanorama, ey as updateEntity, cB as findEntity, dV as resolvedPosition, aY as Quaternion, dW as rotationOf, cE as followAnchor, e2 as selectedRefs, e6 as setFollow, cF as followOffsetFor, cz as facingYaw, n as DEFAULT_CAMERA_POSITION, f9 as vec$2, bD as addCrowd, dN as ref, c6 as connectedPanorama, f2 as useTimeline, ei as t, cy as expandGroups, ay as MAIN_CAMERA_ID, dO as removeEntities, ev as ungroup, cM as groupEntities, d6 as leadOf, cu as duplicateEntity, D as DEFAULT_CAMERA_LOOK_AT, et as trackPath, bH as anchorRatio, cL as groundMoves, cI as gaitAngles, bU as blendAngles, cJ as gaitSway, ec as showView, cn as defineComponent, dy as onMounted, fb as watch, eM as useEventListener, dC as openBlock, cb as createBlock, ca as createBaseVNode, dg as mergeProps, fj as withModifiers, dR as renderSlot, ex as unref, bi as Teleport, cc as createCommentVNode, ce as createElementBlock, R as Fragment, ci as createVNode, a7 as IconHelp, ff as withCtx, el as toDisplayString, dv as normalizeStyle, dQ as renderList, a1 as IconClose, dq as nextTick, cU as icon, bJ as api, d5 as kindNode, dt as normalizeComposition, bM as app, da as loadModelPaths, fi as withModelPaths, fa as viewUrl, bI as annotated, ez as uploadFile, cV as imageDims, bV as bodyPreset, dn as newId, c0 as cloneAngles, o as DEFAULT_JOINT_ANGLES, e as BODIES, aT as PROP_ASSETS, c8 as create, er as toastError, ch as createTextVNode, ds as normalizeClass, fg as withDirectives, f8 as vModelText, C as CAMERA_PRESETS, cO as h, b9 as ShaderMaterial, f as Box3, bf as Sphere, l as Color, d9 as loadImage, b_ as canvasBlob, bt as VIDEO_DURATIONS, e4 as sendShotToCanvas, dr as nodeById, dd as mainCamera, eB as uploadShot, cC as fitGeneration, cp as derive, es as toolPrompt, cG as freeNear, eb as shotSize, c as AUTO_RATIO, ed as sizeFor, cl as defaultSettings, aq as LIGHT_DEFAULTS, c$ as isLight, b$ as clearOfLights, cD as focusOn, eE as upstream, aC as MODEL_FORMATS, b5 as SPLAT_FORMATS, e$ as useSplat, _ as IconChevron, Z as IconCheck, d2 as isRef, $ as IconChevronRight, ak as IconUpload, T as GEOMETRY_ASSETS, a3 as IconCube, ao as LIBRARY_ASSETS, ap as LIGHT_ASSETS, b as ASPECTS, eU as useIntervalFn, db as loadNamed, a8 as IconHistory, ag as IconSpark, eA as uploadPanorama, e0 as sceneRevision, eD as upsertKey, eg as summarizeScene, aG as Matrix4, M as Euler, f3 as useTimeoutFn, dj as newCameraTrack, az as MAIN_CAMERA_TRACK_ID, aA as MAX_DURATION, as as Line3, eS as useId, dU as resolveDynamicComponent, a0 as IconCircle, aD as MathUtils, a as ANCHOR_MODES, e5 as setAnchorMode, dX as sameTime, ea as shotFov, a9 as IconImage$1, al as IconVideo, ai as IconTrash, af as IconShot, aR as POSE_IDS, aS as POSE_SECTIONS, aQ as POSES, cg as createSlots, p as DEFAULT_LIGHTING, ck as curveOf, cw as ease, b4 as SPEED_PRESETS, cx as entityOf, dP as render, a4 as IconEye, a5 as IconEyeOff, a2 as IconCopy, aj as IconUngroup, ae as IconSearch, dm as newComposition, e1 as seatPlace, eY as useRafFn, cq as disposeObject, aI as Mesh, bg as SphereGeometry, aJ as MeshBasicMaterial, dI as polyline, W as HELPER_LAYER, at as LineBasicMaterial, ar as Line, h as BufferGeometry, V as Group, aB as MAX_PENCIL_POINTS, b2 as Raycaster, e7 as shallowRef, d7 as lineSpot, ee as splitAt, dh as moveHandle, aV as Plane, fd as watchEffect, e_ as useResizeObserver, dA as onUnmounted, dx as onBeforeUnmount, cr as dockHeight, ac as IconPlus, f6 as useWindowSize, e3 as send, ah as IconStop, X as IconArrowUp, c7 as coverShot, bP as attempt, d_ as saveCover, a6 as IconGrid, ad as IconRotate, x as DirectorEngine, bO as assets, dH as pickSelection, eh as switchView, ab as IconPanel, aa as IconLayers, Y as IconAspect, dZ as saveComposition } from "./main-DmZDwp1t.mjs";
+import { j as groupCenter, k as isClosed, w as replaceTrack, L as withTimeline, H as tracksOf, h as ensureTrack, F as trackFor, x as retime, r as pathKeys, s as placeAt, t as positionTimes, m as keyable, l as keyTimes, y as setKey, e as deleteKey, f as deleteKeysAt, P as Playback, u as recordAnimation, B as shortSide, b as addChild, o as moveAnchor, C as CAMERA_MOVES, c as applyCameraMove, z as setSpeedCurve, n as lookThroughTimeline, A as ASPECT_RATIOS, E as EXPORT_SIDES, G as trackKind, q as newTrack, p as moveKey, g as deleteProperty, v as removeTrack, i as exportSize, J as videoToCanvas, a as ExportError, I as useLookThrough, D as shownView, K as watchPreview } from "./cameraMoves-CbGD0ak0.mjs";
+import { usePlugin, isTrusted, syncPlugin, setTrusted, closePlugin } from "./plugin-B0uju377.mjs";
+import { c as comfyToolLabel } from "./toolNames-DAbsJ_wP.mjs";
 const STEPS = 32;
 function trailKeys(ref2) {
   const all = ref2.kind === "character" ? ref2.track.transformKeyframes : ref2.track.keyframes;
@@ -362,6 +362,18 @@ const panoramaOf = (c, nodeId) => {
   var _a;
   return c.environment.panoramaUrl || ((_a = connectedPanorama(nodeId)) == null ? void 0 : _a.url) || "";
 };
+function usePanorama(composition, nodeId) {
+  const graphChanges = ref(0);
+  onScopeDispose(useReel.subscribe(() => {
+    graphChanges.value++;
+  }));
+  return computed(() => {
+    void graphChanges.value;
+    const c = composition();
+    const id = nodeId();
+    return c && id ? panoramaOf(c, id) : "";
+  });
+}
 function removePanorama(nodeId) {
   unlinkPanorama(nodeId);
   const c = scene();
@@ -1927,6 +1939,7 @@ async function renderFrom(sourceId, aspect) {
   const [w, h2] = sizeFor(aspect);
   const sheet = sized(addNode("image", freeNear({ x: source.position.x, y: source.position.y + h2 + OUTLINE_GAP }, w, h2, sourceId), { outputs: [outline], name: t("d3g.outlineName"), aspect }), aspect);
   link(sheet, render2);
+  fitGeneration(render2, { image: 2 });
   return render2;
 }
 function videoFrom(sourceId, aspect, duration = VIDEO_DURATIONS[0]) {
@@ -1960,6 +1973,7 @@ async function motionReference(engine, nodeId, c, fps, onProgress) {
     const render2 = await renderFrom(shot, aspect);
     const video = videoFrom(render2, aspect, seconds);
     useReel.getState().link(depthId, video);
+    fitGeneration(video, { image: 1, video: 1 });
     return { depth: depthId, shot, render: render2, video };
   } finally {
     depth.dispose();
@@ -6104,7 +6118,7 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
     const composition = computed(() => state.value.composition);
     const nodeId = computed(() => state.value.nodeId);
     const env = computed(() => composition.value.environment);
-    const panorama = computed(() => panoramaOf(composition.value, nodeId.value));
+    const panorama = usePanorama(() => composition.value, () => nodeId.value);
     const read = (e) => e.target.value;
     const set = (patch, transient = false) => commit({ ...scene(), environment: { ...scene().environment, ...patch } }, transient);
     const hex = (v) => /^#?([0-9a-f]{3}|[0-9a-f]{6})$/i.test(v) ? v.startsWith("#") ? v : `#${v}` : null;
@@ -6147,8 +6161,8 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
             label: unref(t)("d3.connectedPanorama")
           }, {
             default: withCtx(() => [
-              panorama.value ? (openBlock(), createElementBlock("div", _hoisted_4$c, [
-                createBaseVNode("img", { src: panorama.value }, null, 8, _hoisted_5$b),
+              unref(panorama) ? (openBlock(), createElementBlock("div", _hoisted_4$c, [
+                createBaseVNode("img", { src: unref(panorama) }, null, 8, _hoisted_5$b),
                 createBaseVNode("button", {
                   title: unref(t)("d3.unlinkPanorama"),
                   onClick: _cache[3] || (_cache[3] = ($event) => unref(removePanorama)(nodeId.value))
@@ -6219,7 +6233,7 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
         createVNode(_sfc_main$x, {
           "node-id": nodeId.value,
           environment: env.value,
-          panorama: panorama.value,
+          panorama: unref(panorama),
           onChange: set
         }, null, 8, ["node-id", "environment", "panorama"]),
         createBaseVNode("div", _hoisted_12$3, [
@@ -7031,7 +7045,7 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
       const grouped = new Set((((_a = c.value) == null ? void 0 : _a.characterGroups) ?? []).flatMap((g) => g.members.map((m) => m.id)));
       return rows.value.filter((r) => !grouped.has(r.id) && match(r));
     });
-    const panorama = computed(() => c.value && nodeId.value ? panoramaOf(c.value, nodeId.value) : "");
+    const panorama = usePanorama(() => c.value, () => nodeId.value);
     function click(e, id) {
       const { selected, select } = state.value;
       if (e.shiftKey || e.ctrlKey || e.metaKey) select(selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id]);
@@ -7070,8 +7084,8 @@ const _sfc_main$l = /* @__PURE__ */ defineComponent({
           ]),
           createVNode(unref(IconSearch))
         ]),
-        panorama.value ? (openBlock(), createElementBlock("div", _hoisted_4$9, [
-          createBaseVNode("img", { src: panorama.value }, null, 8, _hoisted_5$8),
+        unref(panorama) ? (openBlock(), createElementBlock("div", _hoisted_4$9, [
+          createBaseVNode("img", { src: unref(panorama) }, null, 8, _hoisted_5$8),
           createBaseVNode("button", {
             onClick: _cache[1] || (_cache[1] = ($event) => unref(removePanorama)(nodeId.value))
           }, toDisplayString(unref(t)("d3.unlinkPanorama")), 1)
@@ -9758,4 +9772,4 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
 export {
   _sfc_main as default
 };
-//# sourceMappingURL=Editor-sm9Kl27Q.mjs.map
+//# sourceMappingURL=Editor-Dqv06-vg.mjs.map
