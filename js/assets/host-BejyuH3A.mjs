@@ -1,8 +1,8 @@
 var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
-import { di as newCamera, D as DEFAULT_CAMERA_LOOK_AT, dc as lookAtRotation, bV as bodyPreset, n as DEFAULT_CAMERA_POSITION, c0 as cloneAngles, aQ as POSES, o as DEFAULT_JOINT_ANGLES, eD as upsertKey, e8 as shapePoints, dn as newId, dd as mainCamera, dj as newCameraTrack, ei as t, dY as sampleComposition, az as MAIN_CAMERA_TRACK_ID, i as CHARACTER_COLORS, b3 as SEATS$1, e1 as seatPlace, ay as MAIN_CAMERA_ID, dO as removeEntities, ej as timelineTimes, e0 as sceneRevision, d3 as isSceneEmpty, eg as summarizeScene, dr as nodeById, cj as currentOutput, eZ as useReel, dt as normalizeComposition, d5 as kindNode, x as DirectorEngine, dm as newComposition, eJ as useDirector, cH as freeSpot, ez as uploadFile, eb as shotSize, B as BASE } from "./main-P29AL1JU.mjs";
-import { d as cameraMove, B as shortSide, A as ASPECT_RATIOS, P as Playback, u as recordAnimation, J as videoToCanvas, b as addChild } from "./cameraMoves-D9z5FGqd.mjs";
+import { di as newCamera, D as DEFAULT_CAMERA_LOOK_AT, dc as lookAtRotation, bV as bodyPreset, n as DEFAULT_CAMERA_POSITION, c0 as cloneAngles, aQ as POSES, o as DEFAULT_JOINT_ANGLES, eD as upsertKey, e8 as shapePoints, dn as newId, dd as mainCamera, dj as newCameraTrack, ei as t, dY as sampleComposition, az as MAIN_CAMERA_TRACK_ID, i as CHARACTER_COLORS, b3 as SEATS$1, e1 as seatPlace, ay as MAIN_CAMERA_ID, dO as removeEntities, ej as timelineTimes, e0 as sceneRevision, d3 as isSceneEmpty, eg as summarizeScene, dr as nodeById, cj as currentOutput, eZ as useReel, dt as normalizeComposition, d5 as kindNode, x as DirectorEngine, dm as newComposition, eJ as useDirector, cH as freeSpot, ez as uploadFile, eb as shotSize, B as BASE } from "./main-xfWlry8R.mjs";
+import { d as cameraMove, B as shortSide, A as ASPECT_RATIOS, P as Playback, u as recordAnimation, J as videoToCanvas, b as addChild } from "./cameraMoves-DCHaDZi-.mjs";
 const DISTANCE = { closeup: 1.6, close: 2.6, medium: 4, full: 6, long: 9 };
 const SHOT_FOV = { closeup: 35, close: 42, medium: 50, full: 55, long: 62 };
 const LOOK_KINDS = /* @__PURE__ */ new Set(["character", "prop", "emptyObject", "group"]);
@@ -1130,4 +1130,4 @@ async function applyDirector({ base_revision, commands, target_node }) {
 export {
   applyDirector
 };
-//# sourceMappingURL=host-BKPZjIJM.mjs.map
+//# sourceMappingURL=host-BejyuH3A.mjs.map

@@ -61,6 +61,20 @@ class TestAnnotationSource:
         text = eagle.format_annotation(stage_class="ImageStage", project_name="Default")
         assert text.splitlines() == ["ComfyTV · Image Stage", "project: Default"]
 
+    async def test_annotation_follows_ui_locale(self, client, monkeypatch):
+        import nodes
+        from ComfyTV.runners import eagle
+        monkeypatch.setitem(nodes.NODE_DISPLAY_NAME_MAPPINGS,
+                            "ComfyTV.ImageStage", "Image Stage")
+        try:
+            r = await client.post("/comfytv/eagle/ui_locale", json={"locale": "zh"})
+            assert r.status == 200
+            assert eagle.format_annotation(stage_class="ImageStage").startswith("ComfyTV · 图像阶段")
+            await client.post("/comfytv/eagle/ui_locale", json={"locale": "../en"})
+            assert eagle.format_annotation(stage_class="ImageStage") == "ComfyTV · Image Stage"
+        finally:
+            eagle.set_ui_locale("en")
+
     def test_annotation_for_uploaded_asset(self, reset_db):
         from ComfyTV import storage
         from ComfyTV.runners import eagle

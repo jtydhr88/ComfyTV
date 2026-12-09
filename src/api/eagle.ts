@@ -69,6 +69,10 @@ export function sendToEagle(body: {
   return apiSend('/comfytv/eagle/send', 'POST', EagleSendResultSchema, body)
 }
 
+export function postEagleUiLocale(locale: string): Promise<z.infer<typeof OkSchema>> {
+  return apiSend('/comfytv/eagle/ui_locale', 'POST', OkSchema, { locale })
+}
+
 export function flushEagle(): Promise<EagleFlushResult> {
   return apiSend('/comfytv/eagle/flush', 'POST', EagleFlushResultSchema)
 }
