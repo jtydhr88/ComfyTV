@@ -350,15 +350,14 @@ def composite_videos(bg_url: str, fg_url: str, *, operator='over',
     fg_src = localize(fg_url)
     fg_container = av.open(str(fg_src))
     fg_stream = fg_container.streams.video[0]
-    fg_has_alpha = 'a' in (fg_stream.codec_context.pix_fmt or '')
-    if fg_has_alpha:
-        try:
-            fg_stream.codec_context.options = {}
-            alt = av.CodecContext.create('libvpx-vp9', 'r')
-            del alt
-        except Exception:
-            pass
-    fg_iter = fg_container.decode(fg_stream)
+    vp9_alpha = (fg_stream.codec_context.name == 'vp9'
+                 and str({k.lower(): v for k, v in fg_stream.metadata.items()}.get('alpha_mode')) == '1')
+    fg_has_alpha = vp9_alpha or 'a' in (fg_stream.codec_context.pix_fmt or '')
+    if vp9_alpha:
+        fg_decoder = av.CodecContext.create('libvpx-vp9', 'r')
+        fg_iter = (f for p in fg_container.demux(fg_stream) for f in fg_decoder.decode(p))
+    else:
+        fg_iter = fg_container.decode(fg_stream)
     fg_frame = None
     fg_t = -1.0
     fg_done = False

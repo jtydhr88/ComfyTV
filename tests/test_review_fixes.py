@@ -129,6 +129,38 @@ class TestA3A8CompositeGeometry:
         assert mid[60, 120, 1] > 150 and mid[60, 120, 0] < 100  # green at right
 
 
+    def test_transparent_webm_fg_keeps_its_alpha(self):
+        """Chroma key writes VP9 with alpha_mode=1, which ffmpeg's own vp9
+        decoder reports as yuv420p; the transparent half must show the bg."""
+        import folder_paths
+        from ComfyTV.runners import media
+        from ComfyTV.runners.media_torch import composite_videos
+        d = Path(folder_paths.get_output_directory()) / 'fix-src'
+        d.mkdir(parents=True, exist_ok=True)
+        bg_p, fg_p = d / 'bg_black3.mp4', d / 'fg_half_alpha.webm'
+        if not bg_p.exists():
+            self._solid_clip(bg_p, 160, 120, (0, 0, 0))
+        if not fg_p.exists():
+            with av.open(str(fg_p), 'w') as outc:
+                v = outc.add_stream('libvpx-vp9', rate=12)
+                v.width, v.height, v.pix_fmt = 160, 120, 'yuva420p'
+                arr = np.zeros((120, 160, 4), dtype=np.uint8)
+                arr[..., :3] = 255
+                arr[:, :80, 3] = 255
+                for i in range(8):
+                    f = av.VideoFrame.from_ndarray(arr, format='rgba')
+                    f.pts = i
+                    f.time_base = Fraction(1, 12)
+                    for pkt in v.encode(f):
+                        outc.mux(pkt)
+                for pkt in v.encode():
+                    outc.mux(pkt)
+        mid = self._mid_frame(composite_videos(media.path_to_view_url(bg_p),
+                                               media.path_to_view_url(fg_p)))
+        assert mid[60, 40].mean() > 200
+        assert mid[60, 120].mean() < 40
+
+
 class TestA4AngleRange:
     def test_outlier_pairs_dont_zero_rotation(self):
         """Two wild angle outliers per side must be trimmed by the range
