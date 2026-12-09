@@ -10,9 +10,11 @@
 
 <script setup lang="ts">
 import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
 
 const props = defineProps<{ wsUrl: string }>()
 const emit = defineEmits<{ status: [text: string] }>()
+const { t } = useI18n()
 
 const canvasRef = ref<HTMLCanvasElement | null>(null)
 
@@ -72,11 +74,11 @@ function drawVideoFrame(frame: VideoFrame) {
 }
 
 function initDecoder(): VideoDecoder | null {
-  if (typeof VideoDecoder === 'undefined') { emit('status', 'no WebCodecs — JPEG only'); return null }
+  if (typeof VideoDecoder === 'undefined') { emit('status', t('cardText.blender.noWebCodecs')); return null }
   try {
     return new VideoDecoder({
       output: drawVideoFrame,
-      error: (e) => emit('status', `decode error: ${e.message}`),
+      error: (e) => emit('status', t('cardText.blender.decodeError', { msg: e.message })),
     })
   } catch {
     return null
@@ -170,7 +172,7 @@ function onFrame(data: ArrayBuffer) {
         })
         emit('status', `H264 ${codec}`)
       } catch (e) {
-        emit('status', `configure failed: ${(e as Error).message}`)
+        emit('status', t('cardText.blender.configureFailed', { msg: (e as Error).message }))
         return
       }
     }
@@ -210,7 +212,7 @@ function onFrame(data: ArrayBuffer) {
     }))
     frameTimestamp += 16667
   } catch (e) {
-    emit('status', `decode failed: ${(e as Error).message}`)
+    emit('status', t('cardText.blender.decodeFailed', { msg: (e as Error).message }))
   }
 }
 
@@ -225,7 +227,7 @@ function connect() {
   }
   ws.binaryType = 'arraybuffer'
   ws.onopen = () => {
-    emit('status', 'connected')
+    emit('status', t('cardText.blender.connected'))
     frameTimestamp = 0
     lastSpsKey = ''
     decoder = initDecoder()
@@ -233,7 +235,7 @@ function connect() {
     send({ type: 'mousemove', x: 1, y: 1 })
   }
   ws.onclose = () => {
-    emit('status', 'disconnected — reconnecting')
+    emit('status', t('cardText.blender.reconnecting'))
     if (decoder) { try { decoder.close() } catch {} decoder = null }
     scheduleReconnect()
   }

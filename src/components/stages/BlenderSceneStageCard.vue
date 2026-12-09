@@ -15,21 +15,21 @@
           v-if="status?.online"
           class="ctv:grow ctv:min-w-0 ctv:truncate ctv:text-left ctv:text-muted-foreground"
         >
-          Blender {{ status.blender_version }} · {{ streamNote }} · live scene
+          Blender {{ status.blender_version }} · {{ streamNote }} · {{ $t('cardText.blender.liveScene') }}
         </span>
         <span v-else class="ctv:grow ctv:min-w-0 ctv:truncate ctv:text-left ctv:text-muted-foreground">
-          waiting for the Blender bridge
+          {{ $t('cardText.blender.waiting') }}
         </span>
         <select
           v-if="status?.online && modelAssets.length > 0"
           value=""
           :class="addSelectClass"
-          aria-label="Add model from assets"
-          title="Add a model from the asset library to the scene"
+          :aria-label="$t('cardText.blender.addModelAria')"
+          :title="$t('cardText.blender.addModelTitle')"
           @pointerdown.stop
           @change="onAddAssetModel"
         >
-          <option value="" disabled>+ model</option>
+          <option value="" disabled>{{ $t('cardText.blender.addModel') }}</option>
           <option v-for="asset in modelAssets" :key="asset.id" :value="String(asset.id)">
             {{ asset.name || `#${asset.id}` }}
           </option>
@@ -37,7 +37,7 @@
         <button
           type="button"
           :class="iconToolBtnClass"
-          :title="fullscreen ? 'Exit full size (Esc)' : 'View in full size'"
+          :title="fullscreen ? $t('cardText.blender.exitFull') : $t('cardText.blender.viewFull')"
           @pointerdown.stop
           @click.stop="toggleFullscreen"
         >
@@ -61,7 +61,7 @@
           class="ctv:absolute ctv:inset-0 ctv:flex ctv:flex-col ctv:items-center ctv:justify-center ctv:gap-2 ctv:text-sm ctv:opacity-70"
         >
           <span class="ctv:inline-block ctv:w-2.5 ctv:h-2.5 ctv:rounded-full ctv:bg-red-500" />
-          <span>Blender offline — launch blender-for-comfytv.bat</span>
+          <span>{{ $t('cardText.blender.offline') }}</span>
         </div>
       </div>
     </div>
@@ -70,6 +70,7 @@
 
 <script setup lang="ts">
 import { computed, onMounted, onUnmounted, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
 import IconMaximize from '~icons/lucide/maximize-2'
 import IconMinimize from '~icons/lucide/minimize-2'
 import type { LGraphNode } from '@/lib/comfyApp'
@@ -89,8 +90,9 @@ defineProps<{
   node: LGraphNode
 }>()
 
+const { t } = useI18n()
 const status = ref<BlenderStatus | null>(null)
-const streamNote = ref('connecting')
+const streamNote = ref(t('cardText.blender.connecting'))
 let timer: ReturnType<typeof setInterval> | null = null
 
 const { fullscreen, toggleFullscreen, onFullscreenKeydown } = useScene3dFullscreen()
@@ -127,12 +129,13 @@ async function onAddAssetModel(event: Event) {
   select.value = ''
   const asset = modelAssets.value.find((entry) => entry.id === assetId)
   if (!asset?.payload_url) return
-  streamNote.value = `importing ${asset.name || 'model'}…`
+  const name = asset.name || t('cardText.blender.model')
+  streamNote.value = t('cardText.blender.importing', { name })
   try {
     await addModelToScene(asset.payload_url)
-    streamNote.value = `${asset.name || 'model'} added to the ComfyTV collection`
+    streamNote.value = t('cardText.blender.added', { name })
   } catch {
-    streamNote.value = 'import failed — is Blender still running?'
+    streamNote.value = t('cardText.blender.importFailed')
   }
 }
 

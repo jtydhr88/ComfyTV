@@ -12,7 +12,7 @@
         @pointerdown.stop
         @change="onPickCamera"
       >
-        <option value="">(scene's active camera)</option>
+        <option value="">{{ $t('cardText.blender.activeCamera') }}</option>
         <option v-for="cam in cameras" :key="cam.name" :value="cam.name">
           {{ cam.name }}{{ cam.active ? ' ●' : '' }} · {{ Math.round(cam.lens) }}mm
         </option>
@@ -20,25 +20,25 @@
       <select
         class="ctv:bg-node-background ctv:rounded ctv:px-1.5 ctv:py-0.5 ctv:text-xs"
         :value="shading"
-        title="clay: Workbench driving render for AI stages · full: the scene's own engine (F12)"
+        :title="$t('cardText.blender.shadingTitle')"
         @pointerdown.stop
         @change="onPickShading"
       >
-        <option value="clay">clay</option>
-        <option value="full">full</option>
+        <option value="clay">{{ $t('cardText.blender.clay') }}</option>
+        <option value="full">{{ $t('cardText.blender.full') }}</option>
       </select>
     </div>
 
     <div v-if="scene" class="ctv-mt ctv-mt-status ctv:opacity-70">
       {{ scene.resolution_x }}×{{ scene.resolution_y }}
-      · {{ scene.samples ?? '?' }} samples
+      · {{ $t('cardText.blender.samples', { n: scene.samples ?? '?' }) }}
       <template v-if="isAnimation">
-        · frames {{ scene.frame_start }}–{{ scene.frame_end }} @ {{ scene.fps }}fps
+        · {{ $t('cardText.blender.frames', { start: scene.frame_start, end: scene.frame_end, fps: scene.fps }) }}
       </template>
-      · set in Blender
+      · {{ $t('cardText.blender.setInBlender') }}
     </div>
     <div v-else-if="!online" class="ctv-mt ctv-mt-status">
-      Blender offline — launch blender-for-comfytv.bat
+      {{ $t('cardText.blender.offline') }}
     </div>
 
     <StageCard
