@@ -6,6 +6,11 @@ import {
   presetLabelKey,
   presetTooltipKey,
 } from './actionLabels'
+import { AUDIO_CHANGE_PRESETS } from './audioChangePresets'
+import { IMAGE_EDIT_PRESETS } from './imageEditPresets'
+import { IMAGE_VARIANT_PRESETS } from './imagePresets'
+import { VIDEO_CHANGE_PRESETS } from './videoChangePresets'
+import { i18n } from '@/i18n'
 
 describe('actionLabels', () => {
   it('actionNamespace maps image-picker → image', () => {
@@ -30,5 +35,14 @@ describe('actionLabels', () => {
   it('presetTooltipKey builds key from category + id', () => {
     expect(presetTooltipKey('imageEdit', 'denoise'))
       .toBe('presets.imageEdit.denoise.tooltip')
+  })
+})
+
+describe('preset labels', () => {
+  it('every follow-up preset has a label and tooltip in both locales', () => {
+    const missing = [...IMAGE_VARIANT_PRESETS, ...IMAGE_EDIT_PRESETS, ...VIDEO_CHANGE_PRESETS, ...AUDIO_CHANGE_PRESETS]
+      .flatMap(p => [presetLabelKey(p.category, p.id), presetTooltipKey(p.category, p.id)])
+      .flatMap(key => (['en', 'zh'] as const).filter(l => !i18n.global.te(key, l)).map(l => `${l} ${key}`))
+    expect(missing).toEqual([])
   })
 })

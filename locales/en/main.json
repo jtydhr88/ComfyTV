@@ -1573,6 +1573,50 @@
       "fx-chain": {
         "label": "FX Chain",
         "tooltip": "Chain multiple FX specs into one render pass"
+      },
+      "cdl": {
+        "label": "CDL Grade",
+        "tooltip": "ASC CDL slope / offset / power grade"
+      },
+      "histogram-eq": {
+        "label": "Histogram Equalize",
+        "tooltip": "Spread the tones across the full range"
+      },
+      "video-360": {
+        "label": "360 Projection",
+        "tooltip": "Reproject 360° video between equirect, cubemap and flat views"
+      },
+      "shape-mask": {
+        "label": "Shape Mask",
+        "tooltip": "Mask the video with a rectangle or ellipse"
+      },
+      "lens-distort": {
+        "label": "Lens Distort",
+        "tooltip": "Add or remove barrel and pincushion distortion"
+      },
+      "chroma-ab": {
+        "label": "Chromatic Aberration",
+        "tooltip": "Shift the color channels apart at the edges"
+      },
+      "lens-flare": {
+        "label": "Lens Flare",
+        "tooltip": "Add a lens flare"
+      },
+      "particles": {
+        "label": "Particles",
+        "tooltip": "Overlay snow, rain, sparks and other particles"
+      },
+      "z-defocus": {
+        "label": "Z Defocus",
+        "tooltip": "Depth-based bokeh blur"
+      },
+      "face-blur": {
+        "label": "Face Blur",
+        "tooltip": "Find faces and blur or pixelate them"
+      },
+      "spot-remover": {
+        "label": "Spot Remover",
+        "tooltip": "Paint out small blemishes and specks"
       }
     },
     "audioChange": {

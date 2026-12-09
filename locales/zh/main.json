@@ -1573,6 +1573,50 @@
       "fx-chain": {
         "label": "特效链",
         "tooltip": "将多个特效串成一次渲染"
+      },
+      "cdl": {
+        "label": "CDL 调色",
+        "tooltip": "ASC CDL 斜率 / 偏移 / 幂次调色"
+      },
+      "histogram-eq": {
+        "label": "直方图均衡",
+        "tooltip": "把明暗分布拉满整个亮度范围"
+      },
+      "video-360": {
+        "label": "360 投影",
+        "tooltip": "在等距柱状、立方体贴图和平面视角之间转换 360° 视频"
+      },
+      "shape-mask": {
+        "label": "形状蒙版",
+        "tooltip": "用矩形或椭圆给视频加蒙版"
+      },
+      "lens-distort": {
+        "label": "镜头畸变",
+        "tooltip": "加上或去掉桶形、枕形畸变"
+      },
+      "chroma-ab": {
+        "label": "色差",
+        "tooltip": "让画面边缘的颜色通道错开"
+      },
+      "lens-flare": {
+        "label": "镜头光晕",
+        "tooltip": "给画面加镜头光晕"
+      },
+      "particles": {
+        "label": "粒子",
+        "tooltip": "叠加雪、雨、火花等粒子"
+      },
+      "z-defocus": {
+        "label": "深度散景",
+        "tooltip": "按深度做景深虚化"
+      },
+      "face-blur": {
+        "label": "人脸打码",
+        "tooltip": "找出人脸，模糊或打马赛克"
+      },
+      "spot-remover": {
+        "label": "瑕疵移除",
+        "tooltip": "去掉画面上的小斑点和瑕疵"
       }
     },
     "audioChange": {
