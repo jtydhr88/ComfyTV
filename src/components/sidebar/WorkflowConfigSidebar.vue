@@ -151,6 +151,10 @@
               @update:model-value="onResultTypeChange($event as string)"
             />
           </div>
+          <div v-if="autoResultTypeLabel" class="ctv:grid ctv:grid-cols-[42px_1fr] ctv:items-center ctv:gap-1.5">
+            <span class="ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground">{{ $t('configSidebar.resultType.label') }}</span>
+            <span class="auto-result-type ctv:text-2xs ctv:px-2 ctv:py-1 ctv:text-muted-foreground">{{ autoResultTypeLabel }}</span>
+          </div>
           <p class="ctv:m-0 ctv:text-2xs ctv:italic ctv:text-muted-foreground/60">
             {{ hasResultNode ? $t('configSidebar.resultHintSet') : $t('configSidebar.resultHintAuto') }}
           </p>
@@ -253,6 +257,7 @@ const {
   resultType,
   resultNodeOptions,
   resultTypeOptions,
+  autoResultTypeLabel,
   onResultNodeChange,
   onResultTypeChange,
 } = useResultMeta(config, postMeta, t)

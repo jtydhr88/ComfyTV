@@ -45,6 +45,10 @@ export function useResultMeta(
       selectedResultNode.value,
     ),
   )
+  const autoResultTypeLabel = computed(() => {
+    const type = hasResultNode.value ? null : config.value?.auto_result?.type
+    return type ? t(RESULT_TYPE_LABEL_KEY[type] ?? type) : null
+  })
   const resultTypeOptions = computed(() => {
     const values = [...allowedResultTypes.value] as string[]
     const cur = config.value?.result_type
@@ -71,6 +75,7 @@ export function useResultMeta(
     resultType,
     resultNodeOptions,
     resultTypeOptions,
+    autoResultTypeLabel,
     onResultNodeChange,
     onResultTypeChange,
   }

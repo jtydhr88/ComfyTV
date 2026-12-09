@@ -6,6 +6,7 @@ from typing import Any, Optional
 from sqlalchemy import select
 
 from ... import db
+from .._workflow_mutate import _auto_detect_result
 from .._workflow_resolve import OUTPUT_BINDING_PREFIX
 from .bindings import drop_stale_api
 
@@ -437,6 +438,12 @@ def get_workflow_config(kind: str, label: str) -> Optional[dict]:
         gui_view = _extract_gui_view(row.file_path)
 
         exposed = _exposed_widgets(row.id, row.file_path, list(bindings), api_obj)
+        auto_result = None
+        if api_obj:
+            try:
+                auto_result = _auto_detect_result(api_obj, row.kind)
+            except RuntimeError:
+                pass
         return {
             "id":          row.id,
             "kind":        row.kind,
@@ -455,6 +462,7 @@ def get_workflow_config(kind: str, label: str) -> Optional[dict]:
             "description": row.description,
             "result_type": row.result_type,
             "result_node": row.result_node,
+            "auto_result": auto_result,
             "sizing":      json.loads(row.sizing_json) if row.sizing_json else {},
             "prune_when_missing":
                 json.loads(row.prune_when_missing_json)

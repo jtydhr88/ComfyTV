@@ -17046,6 +17046,7 @@ const WorkflowConfigSchema = object({
   gui_nodes: array(GuiNodeSchema).optional(),
   result_type: string().nullable().optional(),
   result_node: string().nullable().optional(),
+  auto_result: object({ type: string(), node: string() }).nullable().optional(),
   meta: record(string(), unknown()).optional()
 }).passthrough();
 const CustomIoSaveResultSchema = object({
@@ -68135,7 +68136,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-Ba3rK5nO.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-DP9Zi6BB.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95828,7 +95829,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-1n_738SM.mjs"),
+      loader: () => import("./AgentPanelRoot-BCOurI3r.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -97502,6 +97503,11 @@ function useResultMeta(config2, postMeta, t2) {
       );
     }
   );
+  const autoResultTypeLabel = computed(() => {
+    var _a2, _b2;
+    const type = hasResultNode.value ? null : (_b2 = (_a2 = config2.value) == null ? void 0 : _a2.auto_result) == null ? void 0 : _b2.type;
+    return type ? t2(RESULT_TYPE_LABEL_KEY[type] ?? type) : null;
+  });
   const resultTypeOptions = computed(() => {
     var _a2;
     const values = [...allowedResultTypes.value];
@@ -97526,6 +97532,7 @@ function useResultMeta(config2, postMeta, t2) {
     resultType,
     resultNodeOptions,
     resultTypeOptions,
+    autoResultTypeLabel,
     onResultNodeChange,
     onResultTypeChange
   };
@@ -98706,23 +98713,29 @@ const _hoisted_37$4 = {
   class: "ctv:grid ctv:grid-cols-[42px_1fr] ctv:items-center ctv:gap-1.5"
 };
 const _hoisted_38$4 = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
-const _hoisted_39$4 = { class: "ctv:m-0 ctv:text-2xs ctv:italic ctv:text-muted-foreground/60" };
-const _hoisted_40$3 = { key: 6 };
-const _hoisted_41$3 = { class: "ctv:flex ctv:flex-col ctv:gap-1.5 ctv:px-1" };
-const _hoisted_42$2 = { class: "ctv:grid ctv:grid-cols-[42px_1fr] ctv:items-center ctv:gap-1.5" };
-const _hoisted_43$2 = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
-const _hoisted_44$2 = { class: "ctv:m-0 ctv:text-2xs ctv:italic ctv:text-muted-foreground/60" };
-const _hoisted_45$2 = { key: 7 };
-const _hoisted_46$2 = { class: "ctv:m-0 ctv:text-xs ctv:whitespace-pre-wrap ctv:text-muted-foreground" };
-const _hoisted_47$2 = { class: "ctv:mt-4 ctv:pt-2.5 ctv:pb-3.5 ctv:px-3 ctv:flex ctv:flex-col ctv:gap-1 ctv:border-t ctv:border-border-subtle" };
-const _hoisted_48$2 = ["disabled", "title"];
-const _hoisted_49$2 = ["disabled", "title"];
-const _hoisted_50$1 = ["disabled", "title"];
-const _hoisted_51$1 = {
+const _hoisted_39$4 = {
+  key: 1,
+  class: "ctv:grid ctv:grid-cols-[42px_1fr] ctv:items-center ctv:gap-1.5"
+};
+const _hoisted_40$3 = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_41$3 = { class: "auto-result-type ctv:text-2xs ctv:px-2 ctv:py-1 ctv:text-muted-foreground" };
+const _hoisted_42$2 = { class: "ctv:m-0 ctv:text-2xs ctv:italic ctv:text-muted-foreground/60" };
+const _hoisted_43$2 = { key: 6 };
+const _hoisted_44$2 = { class: "ctv:flex ctv:flex-col ctv:gap-1.5 ctv:px-1" };
+const _hoisted_45$2 = { class: "ctv:grid ctv:grid-cols-[42px_1fr] ctv:items-center ctv:gap-1.5" };
+const _hoisted_46$2 = { class: "ctv:text-3xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground" };
+const _hoisted_47$2 = { class: "ctv:m-0 ctv:text-2xs ctv:italic ctv:text-muted-foreground/60" };
+const _hoisted_48$2 = { key: 7 };
+const _hoisted_49$2 = { class: "ctv:m-0 ctv:text-xs ctv:whitespace-pre-wrap ctv:text-muted-foreground" };
+const _hoisted_50$1 = { class: "ctv:mt-4 ctv:pt-2.5 ctv:pb-3.5 ctv:px-3 ctv:flex ctv:flex-col ctv:gap-1 ctv:border-t ctv:border-border-subtle" };
+const _hoisted_51$1 = ["disabled", "title"];
+const _hoisted_52$1 = ["disabled", "title"];
+const _hoisted_53 = ["disabled", "title"];
+const _hoisted_54 = {
   key: 0,
   class: "ctv:text-xs ctv:text-destructive-background"
 };
-const _hoisted_52$1 = {
+const _hoisted_55 = {
   key: 1,
   class: "ctv:text-xs ctv:text-destructive-background"
 };
@@ -98772,6 +98785,7 @@ const _sfc_main$4v = /* @__PURE__ */ defineComponent({
       resultType,
       resultNodeOptions,
       resultTypeOptions,
+      autoResultTypeLabel,
       onResultNodeChange,
       onResultTypeChange
     } = useResultMeta(config2, postMeta, t2);
@@ -98966,32 +98980,36 @@ const _sfc_main$4v = /* @__PURE__ */ defineComponent({
                   "onUpdate:modelValue": _cache2[5] || (_cache2[5] = ($event) => unref(onResultTypeChange)($event))
                 }, null, 8, ["model-value", "options"])
               ])) : createCommentVNode("", true),
-              createBaseVNode("p", _hoisted_39$4, toDisplayString$1(unref(hasResultNode) ? _ctx.$t("configSidebar.resultHintSet") : _ctx.$t("configSidebar.resultHintAuto")), 1)
+              unref(autoResultTypeLabel) ? (openBlock(), createElementBlock("div", _hoisted_39$4, [
+                createBaseVNode("span", _hoisted_40$3, toDisplayString$1(_ctx.$t("configSidebar.resultType.label")), 1),
+                createBaseVNode("span", _hoisted_41$3, toDisplayString$1(unref(autoResultTypeLabel)), 1)
+              ])) : createCommentVNode("", true),
+              createBaseVNode("p", _hoisted_42$2, toDisplayString$1(unref(hasResultNode) ? _ctx.$t("configSidebar.resultHintSet") : _ctx.$t("configSidebar.resultHintAuto")), 1)
             ])
           ])) : createCommentVNode("", true),
-          unref(config2).has_api ? (openBlock(), createElementBlock("section", _hoisted_40$3, [
+          unref(config2).has_api ? (openBlock(), createElementBlock("section", _hoisted_43$2, [
             createBaseVNode("h3", {
               class: normalizeClass(sectionHeading)
             }, toDisplayString$1(_ctx.$t("configSidebar.section.properties")), 1),
-            createBaseVNode("div", _hoisted_41$3, [
-              createBaseVNode("div", _hoisted_42$2, [
-                createBaseVNode("span", _hoisted_43$2, toDisplayString$1(_ctx.$t("configSidebar.mentionStyle.label")), 1),
+            createBaseVNode("div", _hoisted_44$2, [
+              createBaseVNode("div", _hoisted_45$2, [
+                createBaseVNode("span", _hoisted_46$2, toDisplayString$1(_ctx.$t("configSidebar.mentionStyle.label")), 1),
                 createVNode(_sfc_main$4L, {
                   "model-value": mentionStyleModel.value,
                   options: mentionStyleOptions.value,
                   "onUpdate:modelValue": _cache2[6] || (_cache2[6] = ($event) => onMentionStyleChange($event))
                 }, null, 8, ["model-value", "options"])
               ]),
-              createBaseVNode("p", _hoisted_44$2, toDisplayString$1(_ctx.$t("configSidebar.mentionStyle.hint")), 1)
+              createBaseVNode("p", _hoisted_47$2, toDisplayString$1(_ctx.$t("configSidebar.mentionStyle.hint")), 1)
             ])
           ])) : createCommentVNode("", true),
-          unref(config2).description ? (openBlock(), createElementBlock("section", _hoisted_45$2, [
+          unref(config2).description ? (openBlock(), createElementBlock("section", _hoisted_48$2, [
             createBaseVNode("h3", {
               class: normalizeClass(sectionHeading)
             }, toDisplayString$1(_ctx.$t("configSidebar.section.description")), 1),
-            createBaseVNode("p", _hoisted_46$2, toDisplayString$1(unref(config2).description), 1)
+            createBaseVNode("p", _hoisted_49$2, toDisplayString$1(unref(config2).description), 1)
           ])) : createCommentVNode("", true),
-          createBaseVNode("div", _hoisted_47$2, [
+          createBaseVNode("div", _hoisted_50$1, [
             createBaseVNode("button", {
               class: normalizeClass(exportBtn),
               disabled: !unref(config2).has_api || unref(exportBusy),
@@ -99001,7 +99019,7 @@ const _sfc_main$4v = /* @__PURE__ */ defineComponent({
             }, [
               _cache2[12] || (_cache2[12] = createBaseVNode("i", { class: "pi pi-download" }, null, -1)),
               createTextVNode(" " + toDisplayString$1(_ctx.$t("configSidebar.exportPreset")), 1)
-            ], 8, _hoisted_48$2),
+            ], 8, _hoisted_51$1),
             createBaseVNode("button", {
               class: normalizeClass(exportBtn),
               disabled: unref(config2).file_exists === false || unref(openInComfyBusy),
@@ -99011,16 +99029,16 @@ const _sfc_main$4v = /* @__PURE__ */ defineComponent({
             }, [
               _cache2[13] || (_cache2[13] = createBaseVNode("i", { class: "pi pi-external-link" }, null, -1)),
               createTextVNode(" " + toDisplayString$1(_ctx.$t("openInComfy.open")), 1)
-            ], 8, _hoisted_49$2),
+            ], 8, _hoisted_52$1),
             createBaseVNode("button", {
               class: normalizeClass(resetBtn),
               disabled: unref(resetBusy),
               title: _ctx.$t("configSidebar.resetToPresetTooltip"),
               onClick: _cache2[9] || (_cache2[9] = //@ts-ignore
               (...args) => unref(onResetToPreset) && unref(onResetToPreset)(...args))
-            }, toDisplayString$1(_ctx.$t("configSidebar.resetToPreset")), 9, _hoisted_50$1),
-            unref(exportError) ? (openBlock(), createElementBlock("span", _hoisted_51$1, toDisplayString$1(unref(exportError)), 1)) : createCommentVNode("", true),
-            unref(resetError) ? (openBlock(), createElementBlock("span", _hoisted_52$1, toDisplayString$1(unref(resetError)), 1)) : createCommentVNode("", true)
+            }, toDisplayString$1(_ctx.$t("configSidebar.resetToPreset")), 9, _hoisted_53),
+            unref(exportError) ? (openBlock(), createElementBlock("span", _hoisted_54, toDisplayString$1(unref(exportError)), 1)) : createCommentVNode("", true),
+            unref(resetError) ? (openBlock(), createElementBlock("span", _hoisted_55, toDisplayString$1(unref(resetError)), 1)) : createCommentVNode("", true)
           ])
         ])) : (openBlock(), createElementBlock("div", {
           key: 4,
@@ -185737,7 +185755,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-Ba3rK5nO.mjs");
+const spark = () => import("./spark.module-DP9Zi6BB.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192384,7 +192402,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-DOXJPjd3.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-DzaAmWXV.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -254630,9 +254648,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-NPai7gTy.mjs")).applyDirector(cmd);
+      return (await import("./host-DMb0sNfO.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-pyTS1t61.mjs")).directorCode(cmd);
+      return (await import("./plugin-B6cLRQZe.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -265935,4 +265953,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-BGgAHps3.mjs.map
+//# sourceMappingURL=main-CZo_XOBV.mjs.map

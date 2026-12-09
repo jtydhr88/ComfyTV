@@ -111,6 +111,16 @@ describe('useResultMeta', () => {
     expect(meta.resultType.value).toBe('ui_save_batch')
   })
 
+  it('labels the auto-detected type only while auto-detect is in effect', () => {
+    const config = ref<ConfigPayload | null>(makeConfig({
+      kind: 'image', auto_result: { type: 'ui_save_batch', node: '9' },
+    }))
+    const meta = useResultMeta(config, vi.fn(), t)
+    expect(meta.autoResultTypeLabel.value).toBe('configSidebar.resultType.batch')
+    config.value = makeConfig({ kind: 'image', result_node: '9', auto_result: { type: 'ui_save_batch', node: '9' } })
+    expect(meta.autoResultTypeLabel.value).toBeNull()
+  })
+
   it('onResultNodeChange posts null meta for the auto option', () => {
     const postMeta = vi.fn(async () => {})
     const config = ref<ConfigPayload | null>(makeConfig())

@@ -170,6 +170,7 @@ export const WorkflowConfigSchema = z.object({
   gui_nodes: z.array(GuiNodeSchema).optional(),
   result_type: z.string().nullable().optional(),
   result_node: z.string().nullable().optional(),
+  auto_result: z.object({ type: z.string(), node: z.string() }).nullable().optional(),
   meta: z.record(z.string(), z.unknown()).optional(),
 }).passthrough()
 export type WorkflowConfig = z.infer<typeof WorkflowConfigSchema>

@@ -35,6 +35,7 @@ export interface ConfigPayload {
   gui_nodes?: GuiNode[]
   result_type?: string | null
   result_node?: string | null
+  auto_result?: { type: string; node: string } | null
   meta?: Record<string, unknown>
 }
 

@@ -46,6 +46,23 @@ class TestWorkflowCRUD:
         assert cfg["sizing"] == {"base": 512, "snap": 8}
         assert cfg["inputs"]["3"]["seed"]["from"] == "option:seed"
 
+    def test_config_reports_auto_detected_result(self, reset_db, tmp_path, monkeypatch):
+        from pathlib import Path
+        wdir = tmp_path / "workflows"
+        make_workflow(wdir, "sd15", "image", preset={"label": "SD 1.5"})
+        monkeypatch.setattr(wdb.seed, "_WORKFLOWS_DIR", Path(wdir))
+        wdb.seed_workflows_from_disk(("image",))
+        assert wdb.get_workflow_config("image", "SD 1.5")["auto_result"] is None
+        api = {
+            "4": {"class_type": "PreviewImage", "inputs": {}},
+            "9": {"class_type": "SaveImage", "inputs": {}},
+        }
+        mtime = (wdir / "image" / "sd15.json").stat().st_mtime
+        assert wdb.set_api_json("image", "SD 1.5", api, mtime)
+        assert wdb.get_workflow_config("image", "SD 1.5")["auto_result"] == {
+            "type": "ui_save_batch", "node": "9",
+        }
+
     def test_get_workflow_for_invoke_reconverts_edited_file(
             self, reset_db, tmp_path, monkeypatch):
         import os
