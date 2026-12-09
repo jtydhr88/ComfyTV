@@ -1,4 +1,4 @@
-import { cT as i18n } from "./main-CF6hf55Y.mjs";
+import { cT as i18n } from "./main-CVSc8O8p.mjs";
 function upperFirst(str) {
   return str.substring(0, 1).toUpperCase() + str.substring(1);
 }
@@ -10,4 +10,4 @@ function comfyToolLabel(name) {
 export {
   comfyToolLabel as c
 };
-//# sourceMappingURL=toolNames-Cy-0TohD.mjs.map
+//# sourceMappingURL=toolNames-Q-kf2wCN.mjs.map

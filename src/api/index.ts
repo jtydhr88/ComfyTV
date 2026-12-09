@@ -334,10 +334,6 @@ export function fetchSettings(): Promise<z.infer<typeof ListSettingsSchema>> {
   return apiFetch('/comfytv/settings', ListSettingsSchema)
 }
 
-export function postUiLocale(locale: string): Promise<z.infer<typeof OkSchema>> {
-  return apiSend('/comfytv/ui_locale', 'POST', OkSchema, { locale })
-}
-
 export function saveSettings(
   values: Record<string, SettingValue>,
 ): Promise<z.infer<typeof MutateSettingsSchema>> {

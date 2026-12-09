@@ -29,7 +29,6 @@ import { useExecutionStore } from '@/stores/executionStore'
 import { useSelectionStore } from '@/stores/selectionStore'
 import { installAssetCanvasDrop } from '@/composables/sidebar/assetCanvasDrop'
 import { i18n } from '@/i18n'
-import { postUiLocale } from '@/api'
 
 import './tailwind.css'
 import './style.css'
@@ -78,7 +77,6 @@ setActivePinia(pinia)
 loadStageMeta()
 
 const v2Ready = hydrateV2Flag()
-void postUiLocale(i18n.global.locale.value).catch(e => console.warn('[ComfyTV] ui locale sync failed', e))
 
 installPlaybackArbiter()
 installCameraMotionLod()

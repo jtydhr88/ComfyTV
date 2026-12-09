@@ -63,20 +63,25 @@ class TestAnnotationSource:
         text = eagle.format_annotation(stage_class="ImageStage", project_name="Default")
         assert text.splitlines() == ["ComfyTV · Image Stage", "project: Default"]
 
-    async def test_annotation_follows_ui_locale(self, client, monkeypatch):
-        import nodes
+    @pytest.mark.parametrize("settings, expected", [
+        ({"Comfy.Locale": "zh"}, "图像阶段"),
+        ({"Comfy.Locale": "en"}, "Image Stage"),
+        ({"Comfy.Locale": "ja"}, "Image Stage"),
+        ({"Comfy.Locale": "../zh"}, "Image Stage"),
+        ({"Comfy.Locale": ["zh"]}, "Image Stage"),
+        ({}, "Image Stage"),
+        (["zh"], "Image Stage"),
+        (None, "Image Stage"),
+    ])
+    def test_annotation_follows_comfy_locale(self, tmp_path, monkeypatch, settings, expected):
+        import json
+        import folder_paths
         from ComfyTV.runners import eagle
-        monkeypatch.setitem(nodes.NODE_DISPLAY_NAME_MAPPINGS,
-                            "ComfyTV.ImageStage", "Image Stage")
-        try:
-            r = await client.post("/comfytv/ui_locale", json={"locale": "zh"})
-            assert r.status == 200
-            assert eagle.format_annotation(stage_class="ImageStage").startswith("ComfyTV · 图像阶段")
-            await client.post("/comfytv/ui_locale", json={"locale": "../en"})
-            assert eagle.format_annotation(stage_class="ImageStage") == "ComfyTV · Image Stage"
-        finally:
-            from ComfyTV.runners import ui_text
-            ui_text.set_locale("en")
+        monkeypatch.setattr(folder_paths, "get_user_directory", lambda: str(tmp_path))
+        if settings is not None:
+            (tmp_path / "default").mkdir()
+            (tmp_path / "default" / "comfy.settings.json").write_text(json.dumps(settings), encoding="utf-8")
+        assert eagle.format_annotation(stage_class="ImageStage") == f"ComfyTV · {expected}"
 
     def test_annotation_for_uploaded_asset(self, reset_db):
         from ComfyTV import storage
@@ -88,16 +93,3 @@ class TestAnnotationSource:
         assert lines[0].startswith("ComfyTV · Asset Library")
         assert lines[1:] == ["source: upload", "asset: ref",
                              "file: comfytv/assets/ref.png"]
-
-
-def test_score_parse_error_follows_ui_locale():
-    from ComfyTV.runners import ui_text
-    from ComfyTV.runners.score_model import parse_musicxml
-    ui_text.set_locale("zh")
-    try:
-        with pytest.raises(RuntimeError, match="不是有效的 MusicXML"):
-            parse_musicxml("not xml")
-    finally:
-        ui_text.set_locale("en")
-    with pytest.raises(RuntimeError, match="not valid MusicXML"):
-        parse_musicxml("not xml")

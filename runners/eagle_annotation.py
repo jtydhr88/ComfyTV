@@ -1,19 +1,42 @@
+import functools
 import json
 import urllib.parse
+from pathlib import Path
 from typing import Any
 
+import folder_paths
 import nodes as comfy_nodes
 
-from . import ui_text
-
 ANNOTATION_MAX_CHARS = 4000
+_LOCALES_DIR = Path(__file__).resolve().parent.parent / "locales"
+
+
+def _ui_locale() -> str:
+    try:
+        with open(Path(folder_paths.get_user_directory()) / "default" / "comfy.settings.json", encoding="utf-8") as f:
+            settings = json.load(f)
+    except (OSError, ValueError):
+        return "en"
+    locale = settings.get("Comfy.Locale") if isinstance(settings, dict) else None
+    if isinstance(locale, str) and locale in {p.name for p in _LOCALES_DIR.iterdir() if p.is_dir()}:
+        return locale
+    return "en"
+
+
+@functools.lru_cache(maxsize=None)
+def _node_defs(locale: str) -> dict:
+    with open(_LOCALES_DIR / locale / "nodeDefs.json", encoding="utf-8") as f:
+        return json.load(f)
 
 
 def stage_display_name(stage_class: str) -> str:
     if not stage_class:
         return ""
+    entry = _node_defs(_ui_locale()).get(f"ComfyTV_{stage_class}")
+    if isinstance(entry, dict) and entry.get("display_name"):
+        return entry["display_name"]
     names = getattr(comfy_nodes, "NODE_DISPLAY_NAME_MAPPINGS", {})
-    return ui_text.node_name(stage_class) or names.get(f"ComfyTV.{stage_class}") or stage_class
+    return names.get(f"ComfyTV.{stage_class}") or stage_class
 
 
 def format_annotation(*, stage_class: str = "", project_name: str = "",

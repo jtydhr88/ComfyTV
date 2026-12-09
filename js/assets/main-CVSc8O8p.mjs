@@ -17701,9 +17701,6 @@ function deleteSkill(name) {
 function fetchSettings() {
   return apiFetch("/comfytv/settings", ListSettingsSchema);
 }
-function postUiLocale(locale) {
-  return apiSend("/comfytv/ui_locale", "POST", OkSchema$2, { locale });
-}
 function saveSettings(values) {
   return apiSend("/comfytv/settings", "PUT", MutateSettingsSchema, { values });
 }
@@ -17960,7 +17957,6 @@ const index = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.definePropert
   listWorkflowOverview,
   midiEnsure,
   midiEvents,
-  postUiLocale,
   proxyEnsure,
   pullServerWorkflow,
   remoteRun,
@@ -68140,7 +68136,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-DZmrccsG.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-5mGQM_pT.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95833,7 +95829,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-DDtkxHP6.mjs"),
+      loader: () => import("./AgentPanelRoot-BPtHLmyk.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185759,7 +185755,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-DZmrccsG.mjs");
+const spark = () => import("./spark.module-5mGQM_pT.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192406,7 +192402,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-DSbgynhw.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-0UGcaVT9.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -254725,9 +254721,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-DhABVVEL.mjs")).applyDirector(cmd);
+      return (await import("./host-BOd0XwXG.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-D08UeYxC.mjs")).directorCode(cmd);
+      return (await import("./plugin-CwcXvf9p.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -265284,7 +265280,6 @@ const pinia = createPinia();
 setActivePinia(pinia);
 loadStageMeta();
 const v2Ready = hydrateV2Flag();
-void postUiLocale(i18n.global.locale.value).catch((e) => console.warn("[ComfyTV] ui locale sync failed", e));
 installPlaybackArbiter();
 installCameraMotionLod();
 installV2Lod();
@@ -265995,4 +265990,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-CF6hf55Y.mjs.map
+//# sourceMappingURL=main-CVSc8O8p.mjs.map
