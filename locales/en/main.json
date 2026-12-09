@@ -2382,6 +2382,12 @@
     "configSidebarTooltip": "ComfyTV — workflow config & asset library",
     "botSidebarTooltip": "ComfyTV Bot - chat with an agent that drives the canvas"
   },
+  "serverToast": {
+    "panoramaNot21": {
+      "summary": "Panorama is not 2:1",
+      "detail": "The panorama came back {w}×{h}, not the 2:1 frame the sphere viewer needs. It was letterboxed to {W}×{H}; the black band marks the part of the sphere the workflow did not cover."
+    }
+  },
   "valuePreview": {
     "moreShots": "+ {n} more",
     "emptyTimeline": "empty timeline",

@@ -8,10 +8,10 @@ EQUIRECT_ASPECT = 2.0
 ASPECT_TOLERANCE = 0.02
 
 
-def ensure_equirect(view_url: str) -> tuple[str, str | None]:
+def ensure_equirect(view_url: str) -> tuple[str, dict | None]:
     """Pad a panorama to a 2:1 frame so the sphere viewer maps it correctly.
 
-    Returns (url, note); url is unchanged (and note None) when the image is
+    Returns (url, sizes); url is unchanged (and sizes None) when the image is
     already 2:1 or cannot be read."""
     try:
         from PIL import Image
@@ -32,7 +32,4 @@ def ensure_equirect(view_url: str) -> tuple[str, str | None]:
     except Exception as e:  # noqa: BLE001
         _log.info("[ComfyTV/panorama] 2:1 check skipped for %s: %s", view_url, e)
         return view_url, None
-    note = (f"panorama came back {w}x{h} ({aspect:.3f}:1), not the 2:1 equirectangular "
-            f"frame the sphere viewer needs — letterboxed to {W}x{H}; the black band "
-            f"marks the part of the sphere the workflow did not cover")
-    return path_to_view_url(out), note
+    return path_to_view_url(out), {"w": w, "h": h, "W": W, "H": H}

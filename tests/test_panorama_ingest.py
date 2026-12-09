@@ -28,8 +28,8 @@ def test_wider_than_input_gets_letterboxed_to_two_to_one(out_dir):
     from ComfyTV.runners._media_paths import localize
     from ComfyTV.runners.panorama_ingest import ensure_equirect
     url = _png(out_dir / "narrow.png", 1392, 752)
-    out, note = ensure_equirect(url)
-    assert out != url and "letterboxed to 1504x752" in note
+    out, sizes = ensure_equirect(url)
+    assert out != url and sizes == {"w": 1392, "h": 752, "W": 1504, "H": 752}
     with Image.open(localize(out)) as im:
         assert im.size == (1504, 752)
         assert im.getpixel((0, 376)) == (0, 0, 0)

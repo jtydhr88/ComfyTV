@@ -2382,6 +2382,12 @@
     "configSidebarTooltip": "ComfyTV — 工作流配置与素材库",
     "botSidebarTooltip": "ComfyTV Bot——能直接操作画布的聊天代理"
   },
+  "serverToast": {
+    "panoramaNot21": {
+      "summary": "全景图不是 2:1",
+      "detail": "全景图出来是 {w}×{h}，不是球面查看器要的 2:1，已经补上黑边到 {W}×{H}。黑边是工作流没有画到的那部分球面。"
+    }
+  },
   "valuePreview": {
     "moreShots": "+ 还有 {n} 个",
     "emptyTimeline": "空时间轴",

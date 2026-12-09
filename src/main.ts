@@ -262,10 +262,12 @@ const extension: ComfyExtension = {
     try {
       a.api?.addEventListener?.('comfytv-toast', (event: any) => {
         const d = event?.detail ?? event ?? {}
+        const key = d.key ? `serverToast.${d.key}` : ''
+        const translated = key && i18n.global.te(`${key}.summary`)
         a.extensionManager?.toast?.add?.({
           severity: d.severity || 'warn',
-          summary:  d.summary  || 'ComfyTV',
-          detail:   d.detail   || '',
+          summary:  translated ? i18n.global.t(`${key}.summary`, d.params ?? {}) : d.summary || 'ComfyTV',
+          detail:   translated ? i18n.global.t(`${key}.detail`, d.params ?? {}) : d.detail || '',
           life:     d.life     || 8000,
         })
       })
