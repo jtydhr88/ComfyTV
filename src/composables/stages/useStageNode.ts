@@ -78,6 +78,7 @@ export function useStageNode(
       }))
       .then((map: SlotWarningMap) => {
         node._comfytvSlotWarnings = map
+        state.slotWarnings = [...new Set(Object.values(map).map(w => w.message))]
         applySlotWarnings(node)
         ;(app as any)?.graph?.setDirtyCanvas?.(true, true)
       })

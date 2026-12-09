@@ -72,6 +72,7 @@ export interface StageState {
   progress?: { value: number; max: number; text?: string } | null
   livePreview?: string | null
   error?: { message: string; type?: string; traceback?: string } | null
+  slotWarnings?: string[]
    outputId?: number | null
    durationMs?: number | null
    preparingWorkflow?: boolean

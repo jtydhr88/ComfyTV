@@ -115,6 +115,14 @@ describe('StageCard — base states', () => {
     expect(screen.getByText(/BackendCrash:/)).toBeInTheDocument()
   })
 
+  it('lists the workflow slot warnings on the card', () => {
+    const { container } = renderCard(makeState({
+      slotWarnings: ['wf only consumes 1 image input'],
+    }))
+    expect(container.querySelector('.slot-warnings')).toBeInTheDocument()
+    expect(screen.getByText(/only consumes 1 image input/)).toBeInTheDocument()
+  })
+
   it('shows a Cancelled banner with the dedicated styling', () => {
     const { container } = renderCard(makeState({
       error: { message: 'user cancelled', type: 'Cancelled' },

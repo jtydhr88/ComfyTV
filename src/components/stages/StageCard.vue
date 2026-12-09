@@ -107,6 +107,14 @@
       </div>
     </section>
 
+    <div
+      v-if="showSlotWarnings"
+      class="slot-warnings ctv:flex ctv:flex-col ctv:gap-0.5 ctv:py-1 ctv:px-1.5 ctv:rounded ctv:text-2xs
+             ctv:bg-warning-background/10 ctv:border ctv:border-warning-background/40 ctv:text-warning-background"
+    >
+      <div v-for="(w, i) in state.slotWarnings" :key="i"><i class="pi pi-exclamation-triangle" /> {{ w }}</div>
+    </div>
+
     <div v-if="state.error"
          :class="[
            'error-row ctv:flex ctv:items-start ctv:gap-1.5 ctv:py-1.5 ctv:px-2 ctv:rounded-sm ctv:text-[11px] ctv:leading-snug ctv:border',
@@ -314,6 +322,8 @@ import {
   presetTooltipKey,
 } from '@/composables/stages/actionLabels'
 import type { LGraphNode } from '@/lib/comfyApp'
+import { isV2Enabled } from '@/v2/flagV2'
+import { V2_SHELLS } from '@/v2/registry'
 import { isPoolPickerKind, useStageStore, type InputSource, type StageState, type ImagePickContext } from '@/stores/stageStore'
 import {
   actionBtnClass, clearBtn, clearConfirmBtn, contextToggle, presetBtnClass, runBtnClass as runBtnClassFor,
@@ -355,6 +365,10 @@ const {
 } = useStageCard(() => props.state, props.onAction, (s) => slotNameOf(props.node, s))
 
 const isPicker = computed(() => isPoolPickerKind(props.state.kind))
+
+const showSlotWarnings = computed(() =>
+  !!props.state.slotWarnings?.length
+  && !(isV2Enabled() && props.node && V2_SHELLS[props.node.comfyClass ?? '']))
 
 const {
   hasAppendToggle, poolAppendOn, togglePoolAppend, outputBatchPinnable, poolPinnable, pinBatch,
