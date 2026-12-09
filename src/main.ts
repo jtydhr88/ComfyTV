@@ -25,8 +25,6 @@ import {
 import { useStageStore, type StageKind, type StageVariant } from '@/stores/stageStore'
 import { useProjectStore } from '@/stores/projectStore'
 import { useEntryStore } from '@/stores/entryStore'
-import { useDialogStore } from '@/stores/dialogStore'
-import EntryManagerPanel from '@/components/dialog/EntryManagerPanel.vue'
 import { useExecutionStore } from '@/stores/executionStore'
 import { useSelectionStore } from '@/stores/selectionStore'
 import { installAssetCanvasDrop } from '@/composables/sidebar/assetCanvasDrop'
@@ -224,33 +222,6 @@ const extension: ComfyExtension = {
   name: 'ComfyTV',
 
   topbarBadges: [execTopbarBadge, collabTopbarBadge],
-
-  actionBarButtons: [{
-    icon: 'icon-[lucide--at-sign]',
-    label: 'ComfyTV',
-    tooltip: i18n.global.t('menu.entriesButtonTooltip'),
-    onClick: () => {
-      useDialogStore().show({
-        title: i18n.global.t('menu.entriesTitle'),
-        component: EntryManagerPanel,
-        width: '900px',
-      })
-    },
-  }],
-
-  commands: [
-    {
-      id: 'ComfyTV.openEntryManager',
-      label: i18n.global.t('menu.openEntryManager'),
-      function: () => {
-        useDialogStore().show({
-          title: i18n.global.t('menu.entriesTitle'),
-          component: EntryManagerPanel,
-          width: '480px',
-        })
-      },
-    },
-  ],
 
   setup() {
     checkThemeTokens()

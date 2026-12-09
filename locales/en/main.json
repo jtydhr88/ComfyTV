@@ -2203,8 +2203,6 @@
   },
   "entries": {
     "title": "Entries",
-    "movedNotice": "Entry management has moved to the ComfyTV left sidebar — open the \"Entries\" tab there.",
-    "movedNoticeDeprecation": "This dialog will be removed in the next release.",
     "import": "Import",
     "importTooltip": "Import entries from a JSON backup — rows identical to an existing entry are skipped, everything else is added as new",
     "export": "Export",
@@ -2380,9 +2378,6 @@
     "emptyCanvas": "No stages on the shared canvas yet."
   },
   "menu": {
-    "openEntryManager": "ComfyTV — open entry manager",
-    "entriesTitle": "ComfyTV Entries",
-    "entriesButtonTooltip": "ComfyTV — entries (fragments / characters / …)",
     "configSidebarTooltip": "ComfyTV — workflow config & asset library",
     "botSidebarTooltip": "ComfyTV Bot - chat with an agent that drives the canvas"
   },

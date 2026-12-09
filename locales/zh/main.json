@@ -2203,8 +2203,6 @@
   },
   "entries": {
     "title": "条目",
-    "movedNotice": "条目管理已移到 ComfyTV 左侧边栏的「条目」tab。",
-    "movedNoticeDeprecation": "此弹窗将在下个版本移除。",
     "import": "导入",
     "importTooltip": "从 JSON 备份导入词条——与现有词条完全相同的跳过,其余一律新增",
     "export": "导出",
@@ -2380,9 +2378,6 @@
     "emptyCanvas": "共享画布上还没有 stage。"
   },
   "menu": {
-    "openEntryManager": "ComfyTV — 打开条目管理",
-    "entriesTitle": "ComfyTV 条目",
-    "entriesButtonTooltip": "ComfyTV — 条目(片段 / 角色 / …)",
     "configSidebarTooltip": "ComfyTV — 工作流配置与素材库",
     "botSidebarTooltip": "ComfyTV Bot——能直接操作画布的聊天代理"
   },
