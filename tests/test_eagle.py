@@ -389,6 +389,14 @@ class TestAnnotation:
         assert 'nested: {"a": 1}' in text
         assert "empty" not in text
 
+    def test_format_annotation_uses_node_display_name(self, monkeypatch):
+        import nodes
+        from ComfyTV.runners import eagle
+        monkeypatch.setitem(nodes.NODE_DISPLAY_NAME_MAPPINGS,
+                            "ComfyTV.ImageStage", "Image Stage")
+        text = eagle.format_annotation(stage_class="ImageStage", project_name="Default")
+        assert text.splitlines() == ["ComfyTV · Image Stage", "project: Default"]
+
     def test_annotation_for_url_recovers_params(self, reset_db):
         from ComfyTV import storage
         from ComfyTV.runners import eagle
