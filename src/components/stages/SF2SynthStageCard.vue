@@ -119,7 +119,7 @@ const props = defineProps<{
 
 const btn = 'ctv:inline-flex ctv:items-center ctv:gap-1 ctv:py-1 ctv:px-2.5 ctv:rounded-lg ctv:border ctv:border-border-subtle ctv:bg-secondary-background ctv:text-base-foreground ctv:cursor-pointer ctv:hover:border-primary-background/60'
 
-import { GM_NAMES } from '@/constants/gmPrograms'
+import { GM_NAMES, gmNameForProgram } from '@/constants/gmPrograms'
 
 const perfRaw = computed(() =>
   pickSourceImageUrl(props.state.inputs, 'performance') ?? '')
@@ -170,7 +170,7 @@ function parseRows(raw: string): ChannelRow[] {
     const obj = JSON.parse(raw) as Record<string, unknown>
     if (!obj || typeof obj !== 'object') return []
     return Object.entries(obj)
-      .map(([k, v]) => ({ ch: Number(k), program: String(v) }))
+      .map(([k, v]) => ({ ch: Number(k), program: typeof v === 'number' ? gmNameForProgram(v) ?? '' : String(v) }))
       .filter((r) => Number.isInteger(r.ch) && CHANNELS.includes(r.ch)
         && GM_NAMES.includes(r.program))
       .sort((a, b) => a.ch - b.ch)
@@ -181,15 +181,21 @@ function parseRows(raw: string): ChannelRow[] {
 
 const channelRows = ref<ChannelRow[]>(parseRows(channelPrograms.value))
 
-watch(channelRows, (rows) => {
-  if (!rows.length) {
-    channelPrograms.value = ''
-    return
-  }
+function serializeRows(rows: ChannelRow[]): string {
+  if (!rows.length) return ''
   const obj: Record<string, string> = {}
   for (const r of rows) obj[String(r.ch)] = r.program
-  channelPrograms.value = JSON.stringify(obj)
+  return JSON.stringify(obj)
+}
+
+watch(channelRows, (rows) => {
+  const next = serializeRows(rows)
+  if (next !== channelPrograms.value) channelPrograms.value = next
 }, { deep: true })
+
+watch(channelPrograms, (raw) => {
+  if (raw !== serializeRows(channelRows.value)) channelRows.value = parseRows(raw)
+})
 
 function addRow(): void {
   const used = new Set(channelRows.value.map((r) => r.ch))
