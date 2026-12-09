@@ -115,6 +115,6 @@ class LocalComfyUIRunner(Runner):
                   self.id, sub_prompt_id[:8], len(workflow))
 
         execute_outputs = _execute_node_ids(workflow, result_meta)
-        executor = await _run_subprompt(workflow, sub_prompt_id,
-                                        execute_outputs=execute_outputs)
-        return await _extract_result(executor, result_meta)
+        run, caches = await _run_subprompt(workflow, sub_prompt_id,
+                                           execute_outputs=execute_outputs)
+        return await _extract_result(run, caches, result_meta)

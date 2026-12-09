@@ -43,8 +43,8 @@ class NestedWorkflowError(RuntimeError):
         self.inner_traceback = ''.join(tb) if isinstance(tb, list) else (tb or None)
 
 
-def last_execution_error(executor) -> dict | None:
-    for event, data in reversed(list(getattr(executor, 'status_messages', None) or [])):
+def last_execution_error(run) -> dict | None:
+    for event, data in reversed(run.status_messages):
         if event == 'execution_error' and isinstance(data, dict):
             return data
     return None
@@ -193,7 +193,7 @@ async def _run_subprompt(sub_prompt: dict, sub_prompt_id: str,
 
         server.send_sync = wrapped_send_sync
         try:
-            await loop.run_in_executor(
+            run = await loop.run_in_executor(
                 None,
                 lambda: executor.execute(
                     sub_prompt, sub_prompt_id,
@@ -208,9 +208,9 @@ async def _run_subprompt(sub_prompt: dict, sub_prompt_id: str,
             if outer_registry is not None:
                 _progress_mod.global_progress_registry = outer_registry
 
-        if not executor.success:
-            raise NestedWorkflowError(sub_prompt_id, last_execution_error(executor))
-        return executor
+        if not run.success:
+            raise NestedWorkflowError(sub_prompt_id, last_execution_error(run))
+        return run, executor.caches
 
 
 _SAVE_UI_KEYS = ("images", "audio", "videos", "gifs", "video", "3d")
@@ -236,7 +236,7 @@ def _batch_files(outputs: dict, node_id: str, only_node: bool) -> list[dict]:
     return files
 
 
-async def _extract_result(executor, result_meta: dict) -> str:
+async def _extract_result(run, caches, result_meta: dict) -> str:
     rtype = result_meta.get("type")
     node_id = result_meta.get("node")
     if not node_id:
@@ -245,7 +245,7 @@ async def _extract_result(executor, result_meta: dict) -> str:
         )
 
     if rtype == "ui_save_url":
-        outputs = (executor.history_result or {}).get("outputs", {})
+        outputs = run.history_result.get("outputs", {})
         items = _save_files_from(outputs.get(node_id) or {})
         if not items:
             raise RuntimeError(f"save node {node_id!r} produced no files")
@@ -257,7 +257,7 @@ async def _extract_result(executor, result_meta: dict) -> str:
         )
 
     if rtype == "ui_save_batch":
-        outputs = (executor.history_result or {}).get("outputs", {})
+        outputs = run.history_result.get("outputs", {})
         files = _batch_files(outputs, node_id, bool(result_meta.get("only_node")))
         if not files:
             raise RuntimeError("workflow produced no image files")
@@ -279,11 +279,11 @@ async def _extract_result(executor, result_meta: dict) -> str:
         multi: dict[str, str] = {}
         for sub in result_meta.get("outputs") or []:
             key = str(sub.get("id") or sub.get("kind") or sub.get("node"))
-            multi[key] = await _extract_result(executor, sub)
+            multi[key] = await _extract_result(run, caches, sub)
         return json.dumps({"multi": multi})
 
     if rtype == "graph_output_first":
-        entry = await executor.caches.outputs.get(node_id)
+        entry = await caches.outputs.get(node_id)
         if entry is None or not getattr(entry, "outputs", None):
             raise RuntimeError(f"node {node_id!r} produced no graph output")
         slot = entry.outputs[0]
