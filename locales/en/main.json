@@ -2990,6 +2990,233 @@
     "edgeClamp": "clamp",
     "smoothingFrames": "Smoothing (frames)"
   },
+  "cardText": {
+    "seed": "Seed",
+    "keysPerSec": "Keys / s",
+    "annotate": {
+      "box": "Box",
+      "grid": "Grid",
+      "fillBorders": "Fill borders",
+      "scroll": "Scroll",
+      "thickness": "Thickness",
+      "border": "Border (px)",
+      "horizontal": "Horizontal",
+      "vertical": "Vertical"
+    },
+    "card3d": {
+      "rotateX": "Rotate X",
+      "rotateY": "Rotate Y",
+      "rotateZ": "Rotate Z",
+      "moveX": "Move X",
+      "moveY": "Move Y",
+      "distance": "Distance",
+      "fov": "FOV",
+      "cardScale": "Card Scale"
+    },
+    "timeRemap": {
+      "speedRamp": "Speed ramp",
+      "frameHold": "Frame hold",
+      "holdFrame": "Hold frame",
+      "increment": "Increment",
+      "holdHint": "0 = freeze on the frame · N = advance every N frames",
+      "speed": "Speed ×",
+      "smoothFps": "Smooth fps",
+      "smoothHint": "0 = off · >0 = optical-flow pre-interpolation (slow)",
+      "addSpeedKeys": "Add speed keyframes on the timeline"
+    },
+    "glitch": {
+      "frequency": "Frequency",
+      "blockHeight": "Block Height",
+      "shift": "Shift",
+      "colorDamage": "Color Damage"
+    },
+    "scopes": {
+      "waveform": "Waveform",
+      "parade": "Parade",
+      "vector": "Vector",
+      "histogram": "Histogram",
+      "cie": "CIE"
+    },
+    "transition": {
+      "fade": "fade",
+      "dissolve": "dissolve",
+      "fadeblack": "fadeblack",
+      "fadewhite": "fadewhite",
+      "fadegrays": "fadegrays",
+      "fadefast": "fadefast",
+      "fadeslow": "fadeslow",
+      "wipeleft": "wipeleft",
+      "wiperight": "wiperight",
+      "wipeup": "wipeup",
+      "wipedown": "wipedown",
+      "wipetl": "wipetl",
+      "wipetr": "wipetr",
+      "wipebl": "wipebl",
+      "wipebr": "wipebr",
+      "slideleft": "slideleft",
+      "slideright": "slideright",
+      "slideup": "slideup",
+      "slidedown": "slidedown",
+      "smoothleft": "smoothleft",
+      "smoothright": "smoothright",
+      "smoothup": "smoothup",
+      "smoothdown": "smoothdown",
+      "circlecrop": "circlecrop",
+      "rectcrop": "rectcrop",
+      "circleopen": "circleopen",
+      "circleclose": "circleclose",
+      "vertopen": "vertopen",
+      "vertclose": "vertclose",
+      "horzopen": "horzopen",
+      "horzclose": "horzclose",
+      "diagtl": "diagtl",
+      "diagtr": "diagtr",
+      "diagbl": "diagbl",
+      "diagbr": "diagbr",
+      "hlslice": "hlslice",
+      "hrslice": "hrslice",
+      "vuslice": "vuslice",
+      "vdslice": "vdslice",
+      "coverleft": "coverleft",
+      "coverright": "coverright",
+      "coverup": "coverup",
+      "coverdown": "coverdown",
+      "revealleft": "revealleft",
+      "revealright": "revealright",
+      "revealup": "revealup",
+      "revealdown": "revealdown",
+      "hlwind": "hlwind",
+      "hrwind": "hrwind",
+      "vuwind": "vuwind",
+      "vdwind": "vdwind",
+      "squeezeh": "squeezeh",
+      "squeezev": "squeezev",
+      "zoomin": "zoomin",
+      "distance": "distance",
+      "pixelize": "pixelize",
+      "radial": "radial",
+      "hblur": "hblur"
+    },
+    "scoreToMidi": {
+      "profile": {
+        "keyboard": "keyboard",
+        "strings": "strings",
+        "winds": "winds",
+        "voice": "voice"
+      },
+      "easing": {
+        "normal": "normal",
+        "ease_in": "ease in",
+        "ease_out": "ease out",
+        "ease_in_out": "ease in out",
+        "exponential": "exponential"
+      }
+    },
+    "chordAccomp": {
+      "pattern": {
+        "block": "block",
+        "pad": "pad",
+        "broken": "broken",
+        "alberti": "alberti",
+        "strum": "strum"
+      },
+      "voicing": {
+        "close": "close",
+        "drop_2": "drop 2",
+        "three_note": "three note",
+        "four_note": "four note",
+        "root_only": "root only"
+      }
+    },
+    "score": {
+      "untitled": "Untitled Score"
+    },
+    "audioDuck": {
+      "voiceGain": "Voice Gain"
+    },
+    "audioReactive": {
+      "band": {
+        "bass": "bass",
+        "mid": "mid",
+        "high": "high",
+        "full": "full",
+        "custom": "custom"
+      },
+      "freqLow": "Freq low",
+      "freqHigh": "Freq high",
+      "minValue": "Min value",
+      "maxValue": "Max value",
+      "gain": "Gain",
+      "hint": "Outputs keyframes — wire into Transform's track input."
+    },
+    "target": {
+      "v": "v",
+      "scale": "scale",
+      "opacity": "opacity",
+      "x": "x",
+      "y": "y",
+      "rotation": "rotation"
+    },
+    "audioDenoise": {
+      "fft": "FFT",
+      "nlm": "NLM",
+      "trimSilence": "Trim Silence"
+    },
+    "audioLoudness": {
+      "dynamic": "Dynamic"
+    },
+    "audioEq": {
+      "add": {
+        "peak": "+Peak",
+        "highpass": "+HPF",
+        "lowpass": "+LPF",
+        "lowshelf": "+LoShelf",
+        "highshelf": "+HiShelf"
+      },
+      "type": {
+        "peak": "peak",
+        "highpass": "highpass",
+        "lowpass": "lowpass",
+        "lowshelf": "lowshelf",
+        "highshelf": "highshelf"
+      }
+    },
+    "stems": {
+      "vocals": "vocals",
+      "accompaniment": "accompaniment",
+      "drums": "drums",
+      "bass": "bass",
+      "other": "other"
+    },
+    "blender": {
+      "activeCamera": "(scene's active camera)",
+      "shadingTitle": "clay: Workbench driving render for AI stages · full: the scene's own engine (F12)",
+      "clay": "clay",
+      "full": "full",
+      "samples": "{n} samples",
+      "frames": "frames {start}–{end} {'@'} {fps}fps",
+      "setInBlender": "set in Blender",
+      "offline": "Blender offline — launch blender-for-comfytv.bat",
+      "waiting": "waiting for the Blender bridge",
+      "liveScene": "live scene",
+      "addModel": "+ model",
+      "addModelAria": "Add model from assets",
+      "addModelTitle": "Add a model from the asset library to the scene",
+      "viewFull": "View in full size",
+      "exitFull": "Exit full size (Esc)",
+      "model": "model",
+      "importing": "importing {name}…",
+      "added": "{name} added to the ComfyTV collection",
+      "importFailed": "import failed — is Blender still running?",
+      "connecting": "connecting",
+      "connected": "connected",
+      "reconnecting": "disconnected — reconnecting",
+      "noWebCodecs": "no WebCodecs — JPEG only",
+      "decodeError": "decode error: {msg}",
+      "configureFailed": "configure failed: {msg}",
+      "decodeFailed": "decode failed: {msg}"
+    }
+  },
   "afx": {
     "custom": "Custom",
     "compliance": "Platform compliance",
