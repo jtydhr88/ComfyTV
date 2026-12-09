@@ -9,6 +9,8 @@ AioHTTPTestCase-style fixtures.
 from __future__ import annotations
 
 import json
+from urllib.parse import quote
+
 import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestClient, TestServer
@@ -508,14 +510,20 @@ class TestWorkflowConfigRoutes:
         resp = await client.get("/comfytv/workflows/preset",
                                 params={"kind": "image", "label": "Fancy Workflow"})
         assert resp.status == 200
-        # Content-Disposition + filename slugified from label
         cd = resp.headers.get("Content-Disposition", "")
         assert 'attachment' in cd
-        assert "fancy-workflow_preset.json" in cd
+        assert "filename*=UTF-8''x_preset.json" in cd
         body = await resp.json()
         assert body["label"] == "Fancy Workflow"
         assert body["description"] == "test desc"
         assert body["inputs"]["3"]["seed"]["from"] == "option:seed"
+
+    async def test_export_preset_named_after_workflow_file(self, client, tmp_path, monkeypatch):
+        await self._seed_one(monkeypatch, tmp_path, name="文生图", preset={"label": "Z-Image 文生图"})
+        resp = await client.get("/comfytv/workflows/preset",
+                                params={"kind": "image", "label": "Z-Image 文生图"})
+        assert resp.status == 200
+        assert f"filename*=UTF-8''{quote('文生图_preset.json')}" in resp.headers["Content-Disposition"]
 
     async def test_export_preset_missing_params(self, client):
         resp = await client.get("/comfytv/workflows/preset")

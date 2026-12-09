@@ -1,6 +1,7 @@
 import asyncio
 import json
-import re
+from pathlib import Path
+from urllib.parse import quote
 
 from aiohttp import web
 
@@ -89,14 +90,13 @@ async def workflow_export_preset(request: web.Request) -> web.Response:
     preset = workflow_db.build_preset(kind, label)
     if preset is None:
         return web.json_response({"error": "workflow not found"}, status=404)
-    slug = re.sub(r'[^a-z0-9]+', '-', label.lower()).strip('-') or "workflow"
-    filename = f"{slug}_preset.json"
+    filename = f"{Path(workflow_db.get_workflow_state(kind, label)['file_path']).stem}_preset.json"
     body = json.dumps(preset, indent=2, ensure_ascii=False)
     return web.Response(
         text=body,
         content_type="application/json",
         headers={
-            "Content-Disposition": f'attachment; filename="{filename}"',
+            "Content-Disposition": f"attachment; filename*=UTF-8''{quote(filename)}",
         },
     )
 
