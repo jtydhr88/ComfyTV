@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-import test_eagle
+import test_eagle_v2
 from test_eagle import client, eagle_env, library  # noqa: F401
 
 
@@ -13,7 +13,7 @@ async def _probe_with(monkeypatch, fake):
 
 class TestAiSearch:
     async def test_ai_not_ready_until_library_indexed(self, eagle_env, monkeypatch, library):
-        base = test_eagle.TestV2._v2_fake(library, ai_ready=True)
+        base = test_eagle_v2.TestV2._v2_fake(library, ai_ready=True)
 
         async def _fake_request(method, path, **kw):
             if path == "/api/v2/aiSearch/getSyncStatus":
@@ -24,7 +24,7 @@ class TestAiSearch:
 
     async def test_text_search_sends_query(self, eagle_env, monkeypatch, library):
         from ComfyTV.runners import eagle
-        base = test_eagle.TestV2._v2_fake(library, ai_ready=True)
+        base = test_eagle_v2.TestV2._v2_fake(library, ai_ready=True)
         bodies = []
 
         async def _fake_request(method, path, *, json_body=None, **kw):
