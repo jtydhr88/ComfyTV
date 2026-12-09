@@ -27,7 +27,7 @@
         class="ctv:shrink-0 ctv:flex ctv:items-center ctv:gap-2 ctv:my-1.5 ctv:mx-2.5 ctv:py-1.5 ctv:px-2 ctv:rounded
                ctv:bg-amber-500/10 ctv:border ctv:border-amber-500/40 ctv:text-amber-500"
       >
-        <span class="ctv:flex-1">{{ $t('eagle.pendingBanner', { n: pendingCount }) }}</span>
+        <span class="ctv:flex-1">{{ $t(mode === 'api' ? 'eagle.pendingBannerOnline' : 'eagle.pendingBanner', { n: pendingCount }) }}</span>
         <button :class="chipBtnClass" :disabled="flushing || mode !== 'api'" @click="flush">
           {{ flushing ? $t('eagle.flushing') : $t('eagle.flushNow') }}
         </button>

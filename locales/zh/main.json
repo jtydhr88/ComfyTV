@@ -386,6 +386,7 @@
     "loadMore": "加载更多",
     "disabledHint": "Eagle 集成未启用。到「设置」页打开「启用 Eagle 集成」,并钉死 ComfyTV 专用的 .library 路径。",
     "pendingBanner": "有 {n} 条待发送到 Eagle(等待打开钉死的库)",
+    "pendingBannerOnline": "有 {n} 条待发送到 Eagle，正在补发…",
     "flushNow": "立即补发",
     "flushing": "补发中…",
     "mode": {

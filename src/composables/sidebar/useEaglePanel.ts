@@ -1,5 +1,5 @@
 import { computed, ref, watch } from 'vue'
-import { watchDebounced } from '@vueuse/core'
+import { useIntervalFn, watchDebounced } from '@vueuse/core'
 import { useI18n } from 'vue-i18n'
 
 import { ApiError } from '@/api'
@@ -17,6 +17,7 @@ import { openLightbox } from '@/composables/useLightbox'
 import { app } from '@/lib/comfyApp'
 
 const PAGE_SIZE = 100
+const PENDING_POLL_MS = 4000
 
 function toast(severity: string, summary: string, detail = ''): void {
   ;(app as any)?.extensionManager?.toast?.add?.({ severity, summary, detail, life: 5000 })
@@ -180,6 +181,7 @@ export function useEaglePanel(isActive: () => boolean | undefined) {
       if (res.sent > 0) toast('success', t('eagle.flush.done', { n: res.sent }))
       if (res.failed > 0) toast('error', t('eagle.flush.failed', { n: res.failed }))
       await refreshStatus(true)
+      if (res.sent > 0) await reload()
     } catch (e) {
       toast('error', t('eagle.flush.failed', { n: '?' }), message(e))
     } finally {
@@ -198,6 +200,12 @@ export function useEaglePanel(isActive: () => boolean | undefined) {
   watch(isActive, (active) => {
     if (active) void refresh()
   }, { immediate: true })
+  useIntervalFn(() => {
+    if (isActive() && pendingCount.value > 0 && !flushing.value) void refreshStatus()
+  }, PENDING_POLL_MS)
+  watch(pendingCount, (now, before) => {
+    if (now < before && !flushing.value && isActive()) void reload()
+  })
 
   return {
     status,

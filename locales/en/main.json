@@ -386,6 +386,7 @@
     "loadMore": "Load more",
     "disabledHint": "Eagle integration is disabled. Turn on “Enable Eagle integration” in Settings and pin the ComfyTV .library path.",
     "pendingBanner": "{n} item(s) queued for Eagle (waiting for the pinned library to open)",
+    "pendingBannerOnline": "{n} item(s) queued for Eagle, sending now",
     "flushNow": "Send now",
     "flushing": "Sending…",
     "mode": {
