@@ -12,6 +12,7 @@ vi.mock('@/composables/stages/stageActions', () => ({
 
 import {
   contextSummaryOf,
+  slotNameOf,
   formatSlot,
   parsePoolCount,
   poolPreviewTypeOf,
@@ -71,10 +72,14 @@ describe('slotCategory / contextSummaryOf', () => {
     expect(slotCategory('a.b-c')).toBe('b-c')
   })
 
-  it('summarizes counts with naive pluralization', () => {
+  it('summarizes counts per input kind', () => {
     expect(contextSummaryOf(['images.image0', 'images.image1', 'texts.text0']))
-      .toBe('2 images · 1 text')
+      .toBe('image ×2 · text')
     expect(contextSummaryOf([])).toBe('')
+  })
+
+  it('names plain inputs with the given label', () => {
+    expect(contextSummaryOf(['text'], (s) => (s === 'text' ? '文本' : s))).toBe('文本')
   })
 })
 
@@ -196,7 +201,7 @@ describe('useStageCard — run gating + inputs', () => {
       { slot: 'images.image1', source: 'upstream-pending' },
       { slot: 'texts.text0', source: 'empty' },
     ] }), vi.fn())
-    expect(c.contextSummary.value).toBe('2 images')
+    expect(c.contextSummary.value).toBe('image ×2')
     expect(c.poolPreviewType.value).toBe('COMFYTV_IMAGES')
   })
 
@@ -207,5 +212,14 @@ describe('useStageCard — run gating + inputs', () => {
     st.value = state({ pool: JSON.stringify({ images: [] }) })
     await nextTick()
     expect(c.confirmingClear.value).toBe(false)
+  })
+})
+
+describe('slotNameOf', () => {
+  it('uses the localized input name of a plain input', () => {
+    const node = { inputs: [{ name: 'text', localized_name: '文本' }] }
+    expect(slotNameOf(node, 'text')).toBe('文本')
+    expect(slotNameOf(node, 'images.image1')).toBe('image #1')
+    expect(slotNameOf(undefined, 'audio')).toBe('audio')
   })
 })

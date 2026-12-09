@@ -87,7 +87,7 @@
               : 'ctv:border-border-default',
           ]"
           :style="tileSlotColor(inp) ? { borderColor: tileSlotColor(inp)! } : undefined"
-          :title="`${formatSlot(inp.slot)} — ${sourceLabel(inp.source)}`"
+          :title="`${slotNameOf(node, inp.slot)} — ${sourceLabel(inp.source)}`"
         >
           <ValuePreview
             compact
@@ -97,7 +97,7 @@
           />
           <span class="ctv:absolute ctv:bottom-0 ctv:inset-x-0 ctv:py-0.5 ctv:px-1 ctv:text-3xs ctv:font-semibold ctv:tracking-wide
                        ctv:text-white/90 ctv:overflow-hidden ctv:whitespace-nowrap ctv:text-ellipsis ctv:pointer-events-none
-                       ctv:bg-linear-to-b ctv:from-transparent ctv:to-black/75">{{ formatSlot(inp.slot) }}</span>
+                       ctv:bg-linear-to-b ctv:from-transparent ctv:to-black/75">{{ slotNameOf(node, inp.slot) }}</span>
           <button
             :class="['ctv-tile-disconnect ctv:absolute ctv:top-0.5 ctv:right-0.5 ctv:hidden', tileDisconnectBtn]"
             :title="$t('stage.disconnect')"
@@ -180,7 +180,7 @@
       <div v-if="isTextOutput" class="ctv:flex ctv:items-center ctv:gap-1">
         <button :class="contextToggle" :aria-expanded="!textOutputCollapsed" @click="textOutputCollapsed = !textOutputCollapsed">
           <i :class="['pi', textOutputCollapsed ? 'pi-chevron-right' : 'pi-chevron-down', 'ctv:w-2.5 ctv:text-2xs ctv:text-muted-foreground']" />
-          <span :class="sectionLabel" class="ctv:mb-0">{{ $t('stage.section.output', { type: state.outputType }) }}</span>
+          <span :class="sectionLabel" class="ctv:mb-0">{{ $t('stage.section.output') }}</span>
           <span class="ctv:text-3xs ctv:text-muted-foreground ctv:font-mono ctv:normal-case ctv:tracking-normal ctv:truncate ctv:max-w-44">{{ textOutputSummary }}</span>
         </button>
         <div v-if="state.output" class="ctv:ml-auto ctv:flex ctv:shrink-0 ctv:items-center ctv:gap-1">
@@ -204,7 +204,7 @@
       <div v-else-if="isVideoOutput" class="ctv:flex ctv:items-center ctv:gap-1">
         <button :class="contextToggle" :aria-expanded="!videoOutputCollapsed" @click="videoOutputCollapsed = !videoOutputCollapsed">
           <i :class="['pi', videoOutputCollapsed ? 'pi-chevron-right' : 'pi-chevron-down', 'ctv:w-2.5 ctv:text-2xs ctv:text-muted-foreground']" />
-          <span :class="sectionLabel" class="ctv:mb-0">{{ $t('stage.section.output', { type: state.outputType }) }}</span>
+          <span :class="sectionLabel" class="ctv:mb-0">{{ $t('stage.section.output') }}</span>
           <span
             v-if="videoOutputCollapsed && durationLabel"
             class="ctv:text-3xs ctv:text-muted-foreground ctv:font-mono ctv:normal-case ctv:tracking-normal"
@@ -212,7 +212,7 @@
         </button>
       </div>
       <div v-else class="ctv:flex ctv:items-center ctv:gap-1.5">
-        <span :class="sectionLabel" class="ctv:mb-0">{{ $t('stage.section.output', { type: state.outputType }) }}</span>
+        <span :class="sectionLabel" class="ctv:mb-0">{{ $t('stage.section.output') }}</span>
         <span class="ctv:flex-1"></span>
         <button
           v-if="outputBatchPinnable"
@@ -303,7 +303,7 @@ import { slotColor } from '@/composables/stages/imageSlotMentions'
 import { nodeAcceptsMedia, positionOfLink, readMediaTable } from '@/composables/stages/mediaOrder'
 import { useActionsCollapsed, useContextCollapsed, useTextOutputCollapsed, useVideoOutputCollapsed } from '@/composables/stages/useContextCollapsed'
 import { useTextOutputActions } from '@/composables/stages/useTextOutputActions'
-import { formatSlot, progressFallbackOf, useStageCard } from '@/composables/stages/useStageCard'
+import { progressFallbackOf, slotNameOf, useStageCard } from '@/composables/stages/useStageCard'
 import { useStageLoaderDrop } from '@/composables/stages/useStageLoaderDrop'
 import { useStageServerSelect } from '@/composables/stages/useStageServerSelect'
 import {
@@ -351,7 +351,7 @@ const {
   upstreamBatchUrls,
   confirmingClear,
   onClearPool,
-} = useStageCard(() => props.state, props.onAction)
+} = useStageCard(() => props.state, props.onAction, (s) => slotNameOf(props.node, s))
 
 const isPicker = computed(() => isPoolPickerKind(props.state.kind))
 

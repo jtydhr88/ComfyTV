@@ -310,7 +310,7 @@
     "section": {
       "context": "上游输入",
       "pool": "图片池",
-      "output": "输出 ({type})",
+      "output": "输出",
       "actions": "动作"
     },
     "pool": {

@@ -310,7 +310,7 @@
     "section": {
       "context": "Context",
       "pool": "Pool",
-      "output": "Output ({type})",
+      "output": "Output",
       "actions": "Actions"
     },
     "pool": {

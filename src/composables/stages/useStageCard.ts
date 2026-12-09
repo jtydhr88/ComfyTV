@@ -18,6 +18,14 @@ export function formatSlot(slot: string): string {
   return tail
 }
 
+export function slotNameOf(
+  node: { inputs?: { name: string; localized_name?: string; label?: string }[] } | undefined,
+  slot: string,
+): string {
+  const input = slot.includes('.') ? undefined : node?.inputs?.find(i => i.name === slot)
+  return input?.label || input?.localized_name || formatSlot(slot)
+}
+
 export function parsePoolCount(content: string | null | undefined): number {
   try {
     const p = JSON.parse(String(content ?? ''))
@@ -48,14 +56,17 @@ export function slotCategory(slot: string): string {
   return m ? m[1] : tail
 }
 
-export function contextSummaryOf(slots: string[]): string {
+export function contextSummaryOf(
+  slots: string[],
+  label: (slot: string) => string = formatSlot,
+): string {
   const counts = new Map<string, number>()
   for (const slot of slots) {
-    const c = slotCategory(slot)
+    const c = slot.includes('.') ? slotCategory(slot) : label(slot)
     counts.set(c, (counts.get(c) ?? 0) + 1)
   }
   return [...counts]
-    .map(([c, n]) => `${n} ${n === 1 ? c : `${c}s`}`)
+    .map(([c, n]) => (n === 1 ? c : `${c} ×${n}`))
     .join(' · ')
 }
 
@@ -68,6 +79,7 @@ export function poolPreviewTypeOf(kind: string): string {
 export function useStageCard(
   getState: () => StageState,
   onAction: (actionId: string, context?: ImagePickContext) => void,
+  slotLabel: (slot: string) => string = formatSlot,
 ) {
   const stageActions = computed<StageAction[]>(() => ACTIONS_BY_KIND[getState().kind] || [])
 
@@ -98,7 +110,7 @@ export function useStageCard(
     ))
 
   const contextSummary = computed(() =>
-    contextSummaryOf(connectedInputs.value.map(i => i.slot)))
+    contextSummaryOf(connectedInputs.value.map(i => i.slot), slotLabel))
 
   const poolPreviewType = computed(() => poolPreviewTypeOf(getState().kind))
 
