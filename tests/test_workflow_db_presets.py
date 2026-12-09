@@ -127,7 +127,7 @@ class TestBuildPreset:
 
     def test_minimal_workflow_with_no_bindings(self, reset_db, tmp_path, monkeypatch):
         self._seed_one(monkeypatch, tmp_path, {"label": "Plain"})
-        preset = wdb.build_preset("image", "Plain")
+        preset, _ = wdb.build_preset("image", "Plain")
         assert preset is not None
         assert preset["label"] == "Plain"
         # Empty / default fields stripped
@@ -180,7 +180,7 @@ class TestBuildPreset:
         self._seed_one(monkeypatch, tmp_path, original, name="fancy")
 
         # Export.
-        exported = wdb.build_preset("image", "Fancy")
+        exported, _ = wdb.build_preset("image", "Fancy")
         assert exported is not None
         assert exported["label"] == "Fancy"
         assert exported["order"] == 5
@@ -214,7 +214,7 @@ class TestBuildPreset:
         # User edits description.
         wdb.update_workflow_meta(wid, description="user added this")
 
-        exported = wdb.build_preset("image", "X")
+        exported, _ = wdb.build_preset("image", "X")
         assert exported["description"] == "user added this"
         assert exported["inputs"]["3"]["seed"]["from"] == "literal:42"
 
@@ -226,7 +226,7 @@ class TestBuildPreset:
         cfg = wdb.get_workflow_config("image", "X")
         # Explicitly write an empty sizing dict via the meta updater.
         wdb.update_workflow_meta(cfg["id"], sizing={})
-        exported = wdb.build_preset("image", "X")
+        exported, _ = wdb.build_preset("image", "X")
         assert "sizing" not in exported
 
 

@@ -87,10 +87,11 @@ async def workflow_export_preset(request: web.Request) -> web.Response:
     label = request.query.get("label") or ""
     if not kind or not label:
         return web.json_response({"error": "kind and label required"}, status=400)
-    preset = workflow_db.build_preset(kind, label)
-    if preset is None:
+    built = workflow_db.build_preset(kind, label)
+    if built is None:
         return web.json_response({"error": "workflow not found"}, status=404)
-    filename = f"{Path(workflow_db.get_workflow_state(kind, label)['file_path']).stem}_preset.json"
+    preset, file_path = built
+    filename = f"{Path(file_path).stem}_preset.json"
     body = json.dumps(preset, indent=2, ensure_ascii=False)
     return web.Response(
         text=body,

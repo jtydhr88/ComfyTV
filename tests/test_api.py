@@ -525,6 +525,20 @@ class TestWorkflowConfigRoutes:
         assert resp.status == 200
         assert f"filename*=UTF-8''{quote('文生图_preset.json')}" in resp.headers["Content-Disposition"]
 
+    async def test_export_preset_leaves_the_stored_api_json_alone(self, client, tmp_path, monkeypatch):
+        from sqlalchemy import select
+        from ComfyTV import db
+        await self._seed_one(monkeypatch, tmp_path)
+        with db.get_session() as s:
+            row = s.execute(select(db.Workflow).where(db.Workflow.label == "x")).scalar_one()
+            row.api_json = json.dumps({"9": {"class_type": "Other", "inputs": {}}})
+            s.commit()
+        resp = await client.get("/comfytv/workflows/preset", params={"kind": "image", "label": "x"})
+        assert resp.status == 200
+        with db.get_session() as s:
+            row = s.execute(select(db.Workflow).where(db.Workflow.label == "x")).scalar_one()
+            assert row.api_json is not None
+
     async def test_export_preset_missing_params(self, client):
         resp = await client.get("/comfytv/workflows/preset")
         assert resp.status == 400

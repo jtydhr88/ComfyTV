@@ -196,7 +196,7 @@ class TestWorkflowCRUD:
         invoke = wdb.get_workflow_for_invoke("video", "h3ref")
         assert invoke["meta"] == {"mention_style": "minimax_tags"}
 
-        preset = wdb.build_preset("video", "h3ref")
+        preset, _ = wdb.build_preset("video", "h3ref")
         assert preset["meta"] == {"mention_style": "minimax_tags"}
 
         wdb.update_workflow_meta(wid, meta={})

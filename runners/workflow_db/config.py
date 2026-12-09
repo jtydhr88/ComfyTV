@@ -30,7 +30,7 @@ def _bindings_to_inputs_dict(rows: list[db.WorkflowInputBinding]) -> dict:
     return out
 
 
-def build_preset(kind: str, label: str) -> Optional[dict]:
+def build_preset(kind: str, label: str) -> Optional[tuple[dict, str]]:
     db.init()
     with db.get_session() as s:
         row = s.execute(
@@ -79,7 +79,7 @@ def build_preset(kind: str, label: str) -> Optional[dict]:
                 pass
         if bindings:
             out["inputs"] = _bindings_to_inputs_dict(list(bindings))
-        return out
+        return out, row.file_path
 
 
 def get_workflow_for_invoke(kind: str, label: str) -> Optional[dict]:
