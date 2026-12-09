@@ -68135,7 +68135,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-DdrHX6x6.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-C8A5vg7m.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95828,7 +95828,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-CJe4Alb_.mjs"),
+      loader: () => import("./AgentPanelRoot-DonPu10v.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185676,7 +185676,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-DdrHX6x6.mjs");
+const spark = () => import("./spark.module-C8A5vg7m.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192323,7 +192323,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-Dqv06-vg.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-ptnr400t.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -253271,31 +253271,59 @@ function rewriteGlobalRunOutput(output, { getSnapshot }) {
   }
   return { output: kept, missing };
 }
-function runStageCard(app2, output, id) {
-  var _a2, _b2, _c, _d, _e2, _f;
+function stageCardRun(app2, output, id) {
+  var _a2, _b2, _c, _d, _e2;
   const ct2 = String(((_a2 = output[id]) == null ? void 0 : _a2.class_type) ?? "");
-  if (!isComfyTVClass(ct2) || isOutBridgeClass(ct2)) return false;
+  if (!isComfyTVClass(ct2) || isOutBridgeClass(ct2)) return null;
   const node = ((_c = (_b2 = app2.graph) == null ? void 0 : _b2.getNodeById) == null ? void 0 : _c.call(_b2, Number(id))) ?? ((_e2 = (_d = app2.graph) == null ? void 0 : _d.getNodeById) == null ? void 0 : _e2.call(_d, id));
-  const run3 = (_f = node == null ? void 0 : node.__comfytvStageApi) == null ? void 0 : _f.onRunRequest;
-  if (typeof run3 !== "function") return false;
-  void run3();
-  return true;
+  const api2 = node == null ? void 0 : node.__comfytvStageApi;
+  if (typeof (api2 == null ? void 0 : api2.onRunRequest) !== "function" || api2.variant === "loader") return null;
+  return api2.onRunRequest;
+}
+function upstreamIds(output, ids) {
+  var _a2;
+  const seen = /* @__PURE__ */ new Set();
+  const stack2 = [...ids];
+  while (stack2.length) {
+    for (const val of Object.values(((_a2 = output[stack2.pop()]) == null ? void 0 : _a2.inputs) ?? {})) {
+      if (!Array.isArray(val) || val.length !== 2) continue;
+      const src = String(val[0]);
+      if (seen.has(src) || !(src in output)) continue;
+      seen.add(src);
+      stack2.push(src);
+    }
+  }
+  return seen;
 }
 function installGlobalRunBridge(app2, deps) {
   var _a2;
   if (app2.__comfytvQueuePatched || typeof ((_a2 = app2.api) == null ? void 0 : _a2.queuePrompt) !== "function") return false;
   app2.__comfytvQueuePatched = true;
+  const cardRuns = /* @__PURE__ */ new Map();
+  const runCard = (id, run3) => {
+    if (cardRuns.has(id)) return;
+    cardRuns.set(id, Promise.resolve(run3()).finally(() => cardRuns.delete(id)));
+  };
   const origQueue = app2.api.queuePrompt.bind(app2.api);
   app2.api.queuePrompt = async (number2, data, options = {}) => {
     if (data == null ? void 0 : data.__comfytvOwnRun) {
       if (data && typeof data === "object") delete data.__comfytvOwnRun;
       return origQueue(number2, data, options);
     }
-    const targets = (options == null ? void 0 : options.partialExecutionTargets) ?? [];
+    const targets = ((options == null ? void 0 : options.partialExecutionTargets) ?? []).map(String);
     if (targets.length && (data == null ? void 0 : data.output)) {
-      const rest = targets.filter((id) => !runStageCard(app2, data.output, String(id)));
-      if (!rest.length) return { prompt_id: "", number: number2, node_errors: {} };
-      options = { ...options, partialExecutionTargets: rest };
+      const cards = /* @__PURE__ */ new Map();
+      for (const id of targets) {
+        const run3 = stageCardRun(app2, data.output, id);
+        if (run3) cards.set(id, run3);
+      }
+      const upstream2 = upstreamIds(data.output, targets);
+      if (cards.size && ![...cards.keys()].some((id) => upstream2.has(id))) {
+        for (const [id, run3] of cards) runCard(id, run3);
+        const rest = targets.filter((id) => !cards.has(id));
+        if (!rest.length) return { prompt_id: "", number: number2, node_errors: {} };
+        options = { ...options, partialExecutionTargets: rest };
+      }
     }
     const isGlobalRun = !targets.length;
     if (isGlobalRun && (data == null ? void 0 : data.output)) {
@@ -254450,9 +254478,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-DjW6Dnqv.mjs")).applyDirector(cmd);
+      return (await import("./host-CuWZAmpW.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-B0uju377.mjs")).directorCode(cmd);
+      return (await import("./plugin-CBf50M-D.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -265781,4 +265809,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-DmZDwp1t.mjs.map
+//# sourceMappingURL=main-DjMPGUep.mjs.map

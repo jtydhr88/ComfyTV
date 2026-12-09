@@ -109,7 +109,7 @@ describe('installGlobalRunBridge (end-to-end via api.queuePrompt)', () => {
       getStage: (n: any) => (n === stageNode ? stageState : undefined),
     }
     const toast = vi.fn()
-    return { app, origQueue, store, toast, stageState }
+    return { app, origQueue, store, toast, stageState, graphNodes }
   }
 
   const deps = (store: any, toast: any) => ({
@@ -161,7 +161,24 @@ describe('installGlobalRunBridge (end-to-end via api.queuePrompt)', () => {
     expect(res.prompt_id).toBe('')
   })
 
-  it('Run selected output nodes still queues the selected native nodes', async () => {
+  it('Run selected output nodes runs an independent stage on its card and queues the other native nodes', async () => {
+    const { app, origQueue, store, toast } = makeApp()
+    const onRunRequest = vi.fn()
+    app.graph.getNodeById(1).__comfytvStageApi = { onRunRequest }
+    installGlobalRunBridge(app, deps(store, toast))
+
+    const data: any = bridgeGraph()
+    data.output['5'] = { class_type: 'LoadImage', inputs: { image: 'a.png' } }
+    data.output['6'] = { class_type: 'SaveImage', inputs: { images: ['5', 0] } }
+    await app.api.queuePrompt(0, data, { partialExecutionTargets: ['1', '6'] })
+
+    expect(onRunRequest).toHaveBeenCalledTimes(1)
+    expect(origQueue.mock.calls[0][1]).toBe(data)
+    expect(origQueue.mock.calls[0][2].partialExecutionTargets).toEqual(['6'])
+    expect(toast).not.toHaveBeenCalled()
+  })
+
+  it('a selected native node that depends on a selected stage sends the whole selection to the native queue', async () => {
     const { app, origQueue, store, toast } = makeApp()
     const onRunRequest = vi.fn()
     app.graph.getNodeById(1).__comfytvStageApi = { onRunRequest }
@@ -170,10 +187,65 @@ describe('installGlobalRunBridge (end-to-end via api.queuePrompt)', () => {
     const data = bridgeGraph()
     await app.api.queuePrompt(0, data, { partialExecutionTargets: ['1', '4'] })
 
-    expect(onRunRequest).toHaveBeenCalledTimes(1)
+    expect(onRunRequest).not.toHaveBeenCalled()
+    expect(origQueue).toHaveBeenCalledTimes(1)
+    expect(origQueue.mock.calls[0][2].partialExecutionTargets).toEqual(['1', '4'])
+  })
+
+  it('selected stages that feed each other go to the native queue together', async () => {
+    const { app, origQueue, store, toast, graphNodes } = makeApp()
+    const runImage = vi.fn()
+    const runVideo = vi.fn()
+    graphNodes['1'].__comfytvStageApi = { onRunRequest: runImage }
+    graphNodes['2'] = { id: 2, __comfytvStageApi: { onRunRequest: runVideo } }
+    installGlobalRunBridge(app, deps(store, toast))
+
+    const data = {
+      output: {
+        '1': { class_type: 'ComfyTV.ImageStage', inputs: {} },
+        '2': { class_type: 'ComfyTV.VideoStage', inputs: { image: ['1', 0] } },
+      },
+    }
+    await app.api.queuePrompt(0, data, { partialExecutionTargets: ['1', '2'] })
+
+    expect(runImage).not.toHaveBeenCalled()
+    expect(runVideo).not.toHaveBeenCalled()
+    expect(origQueue.mock.calls[0][2].partialExecutionTargets).toEqual(['1', '2'])
+  })
+
+  it('a selected loader card goes to the native queue', async () => {
+    const { app, origQueue, store, toast } = makeApp()
+    const onRunRequest = vi.fn()
+    app.graph.getNodeById(1).__comfytvStageApi = { onRunRequest, variant: 'loader' }
+    installGlobalRunBridge(app, deps(store, toast))
+
+    const data = {
+      output: { '1': { class_type: 'ComfyTV.Director3DStage', inputs: {} } },
+    }
+    await app.api.queuePrompt(0, data, { partialExecutionTargets: ['1'] })
+
+    expect(onRunRequest).not.toHaveBeenCalled()
+    expect(origQueue).toHaveBeenCalledTimes(1)
     expect(origQueue.mock.calls[0][1]).toBe(data)
-    expect(origQueue.mock.calls[0][2].partialExecutionTargets).toEqual(['4'])
-    expect(toast).not.toHaveBeenCalled()
+    expect(origQueue.mock.calls[0][2].partialExecutionTargets).toEqual(['1'])
+  })
+
+  it('a batch count above one runs each selected card once while its run is pending', async () => {
+    const { app, origQueue, store, toast } = makeApp()
+    let finish!: () => void
+    const onRunRequest = vi.fn(() => new Promise<void>((resolve) => { finish = resolve }))
+    app.graph.getNodeById(1).__comfytvStageApi = { onRunRequest }
+    installGlobalRunBridge(app, deps(store, toast))
+
+    await app.api.queuePrompt(0, bridgeGraph(), { partialExecutionTargets: ['1'] })
+    await app.api.queuePrompt(0, bridgeGraph(), { partialExecutionTargets: ['1'] })
+    expect(onRunRequest).toHaveBeenCalledTimes(1)
+    expect(origQueue).not.toHaveBeenCalled()
+
+    finish()
+    await new Promise((r) => setTimeout(r, 0))
+    await app.api.queuePrompt(0, bridgeGraph(), { partialExecutionTargets: ['1'] })
+    expect(onRunRequest).toHaveBeenCalledTimes(2)
   })
 
   it('a selected stage without a mounted card passes through untouched', async () => {
