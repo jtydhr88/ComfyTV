@@ -700,14 +700,15 @@ function onNoteDblClick(id: number): void {
 function onKeydown(e: KeyboardEvent): void {
   if (e.key === 'Delete' || e.key === 'Backspace') {
     roll.deleteSelected()
-    e.preventDefault()
   } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
     roll.undo()
-    e.preventDefault()
   } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
     roll.selectAll()
-    e.preventDefault()
+  } else {
+    return
   }
+  e.preventDefault()
+  e.stopPropagation()
 }
 
 function onWheel(e: WheelEvent): void {

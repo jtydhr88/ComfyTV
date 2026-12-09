@@ -6,7 +6,7 @@
     >
       <button type="button" :class="[btn, mode === 'draw' ? btnOn : '']" @click="mode = 'draw'">{{ $t('music.draw') }}</button>
       <button type="button" :class="[btn, mode === 'select' ? btnOn : '']" @click="mode = 'select'">{{ $t('music.select') }}</button>
-      <button type="button" :class="[btn, mode === 'step' ? btnOn : '']" @click="mode = 'step'">{{ $t('music.step') }}</button>
+      <button type="button" :class="[btn, mode === 'step' ? btnOn : '']" @click="mode = 'step'; rollEl?.focus()">{{ $t('music.step') }}</button>
       <template v-if="mode === 'step'">
         <button
           v-for="d in STEP_DURS"
@@ -99,6 +99,7 @@
 
     <div class="ctv:relative ctv:flex-1 ctv:min-h-0">
     <div
+      ref="rollEl"
       class="ctv:absolute ctv:inset-0 ctv:flex ctv:rounded ctv:border ctv:border-border-subtle ctv:overflow-hidden ctv:bg-black/40 ctv:outline-none"
       tabindex="0"
       @pointerenter="focusRoll"
@@ -253,6 +254,7 @@ const notesJson = useStrWidget(props.node, 'notes_json', '')
 const roll = usePianoRoll({ widget: notesJson })
 
 const mode = ref<'draw' | 'select' | 'step'>('draw')
+const rollEl = ref<HTMLElement | null>(null)
 const scrollEl = ref<HTMLElement | null>(null)
 const contentEl = ref<HTMLElement | null>(null)
 const scrollTop = ref(0)
@@ -673,6 +675,7 @@ function onStepKeydown(e: KeyboardEvent): boolean {
 
 function onKeydown(e: KeyboardEvent): void {
   if (mode.value === 'step' && !e.ctrlKey && !e.metaKey) {
+    e.stopPropagation()
     if (onStepKeydown(e)) {
       e.preventDefault()
       return
@@ -680,17 +683,17 @@ function onKeydown(e: KeyboardEvent): void {
   }
   if (e.key === 'Delete' || e.key === 'Backspace') {
     roll.deleteSelected()
-    e.preventDefault()
   } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
     roll.undo()
-    e.preventDefault()
   } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'a') {
     roll.selectAll()
-    e.preventDefault()
   } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'd') {
     roll.duplicateSelected()
-    e.preventDefault()
+  } else {
+    return
   }
+  e.preventDefault()
+  e.stopPropagation()
 }
 
 async function onRenamePart(index: number): Promise<void> {
