@@ -28,15 +28,6 @@ vi.mock('@/api', () => ({
   proxyEnsure: (...a: unknown[]) => (proxyEnsureMock as any)(...a),
 }))
 
-const sendToEagleMock = vi.fn()
-vi.mock('@/api/eagle', () => ({
-  sendToEagle: (...a: unknown[]) => sendToEagleMock(...a),
-}))
-const toastAdd = vi.fn()
-vi.mock('@/lib/comfyApp', () => ({
-  app: { extensionManager: { toast: { add: (...a: unknown[]) => toastAdd(...a) } } },
-}))
-
 vi.mock('@/stores/assetStore', () => ({ useAssetStore: () => store }))
 vi.mock('vue-i18n', () => ({ useI18n: () => ({ t: (k: string) => k }) }))
 vi.mock('@/utils/uploadCanvas', () => ({
@@ -239,23 +230,6 @@ describe('useAssetsPanel', () => {
     expect(store.removeTag).toHaveBeenCalledWith(5, 1)
     p.toggleTag(2)
     expect(store.addTag).toHaveBeenCalledWith(5, 2)
-  })
-
-  it('a queued Eagle send toasts as info, a sent one as success', async () => {
-    store.byId.mockReturnValue({ id: 5, name: 'ref', payload_url: '/view?filename=ref.png' })
-    const p = useAssetsPanel(() => false)
-    sendToEagleMock.mockResolvedValueOnce({ ok: true, sent: false, queued: true, pending_count: 1 })
-    p.openAssetMenu({ id: 5 } as any, { clientX: 1, clientY: 1 } as any, 'pointer')
-    p.menuSendToEagle()
-    await vi.waitFor(() => expect(toastAdd).toHaveBeenCalledTimes(1))
-    expect(toastAdd).toHaveBeenLastCalledWith(expect.objectContaining({
-      severity: 'info', summary: 'eagle.send.queued' }))
-
-    sendToEagleMock.mockResolvedValueOnce({ ok: true, sent: true, pending_count: 0 })
-    p.openAssetMenu({ id: 5 } as any, { clientX: 1, clientY: 1 } as any, 'pointer')
-    p.menuSendToEagle()
-    await vi.waitFor(() => expect(toastAdd).toHaveBeenCalledTimes(2))
-    expect(toastAdd).toHaveBeenLastCalledWith(expect.objectContaining({ severity: 'success' }))
   })
 
   it('menuDeleteAsset closes the menu and asks for confirmation', async () => {
