@@ -68,6 +68,7 @@
       @pointerdown.stop
       @wheel.stop
       @keydown="onKeydown"
+      @dblclick="onPosterDblClick"
     >
       <iframe ref="frameA" scrolling="no" :style="frameStyle(true)" />
       <iframe ref="frameB" scrolling="no" :style="frameStyle(false)" />
@@ -381,6 +382,13 @@ function rescale() {
     cv.style.height = `${ch}px`
   }
   drawOverlay()
+}
+
+async function onPosterDblClick(e: MouseEvent) {
+  if (ps.editMode.value || !ps.hasElements.value) return
+  ps.editMode.value = true
+  await nextTick()
+  onDblClick(e)
 }
 
 function toggleEdit() {
