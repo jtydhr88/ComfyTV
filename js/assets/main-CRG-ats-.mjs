@@ -68140,7 +68140,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-gkZbUTe7.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-wqF9GCbB.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -71305,7 +71305,7 @@ const cardText = { "seed": "种子", "keysPerSec": "每秒关键帧", "annotate"
 const afx = { "custom": "自定义", "compliance": "平台合规", "hum": "去电流声", "harmonics": "谐波数", "waveformPro": "波形+", "spectrumPro": "频谱+", "rmsLayer": "RMS 内层", "clipMarks": "标记削波", "dbAxis": "dB 纵轴", "rangeDb": "动态范围", "gainDb": "增益", "freqGain": "频率增益 (dB/oct)", "normalize": "归一化", "peakTarget": "峰值目标", "rmsConstraint": "RMS 约束", "lufsConstraint": "LUFS 约束", "strictestNote": "取最严格的约束（恒定增益）", "gain": "增益", "pan": "声像", "panLaw": "声像定律", "panLawLinear": "线性（Audacity）", "panLawPower": "等功率（Ardour）", "dither": "抖动", "detect": "检测方式", "bySilence": "按静音", "byJson": "手动 JSON", "minSegment": "最短片段", "edgeFade": "边缘淡化", "namingLbl": "命名", "prefixPh": "文件名前缀…", "filesOut": "个文件已导出", "sourceLbl": "源", "wet": "湿声", "dryLbl": "干声", "normalizePeak": "峰值归一", "needsSrcAndIr": "接入源音频和 IR 音频", "sweepHint": "生成 Farina ESS 扫频——在房间播放并录下响应，再用反卷积节点", "fminLbl": "起始", "fmaxLbl": "结束", "ampLbl": "幅度", "tailLbl": "尾部静音", "deconvHint": "输入录到的扫频响应；参数须与扫频节点一致", "irLen": "IR 长度", "echoFeedback": "无限回声（Audacity）", "echoFeedbackNote": "反馈式无限重复，与 Audacity Echo 结构一致", "keepSilence": "保留静音 (s)", "echoMountains": "山谷回声", "echoMountains2": "双重山谷", "echoDoubled": "加倍声部", "echoRobot": "机器人", "inGain": "输入增益", "outGain": "输出增益", "delayMs": "延迟", "decay": "衰减", "rateHz": "速率", "depth": "深度", "regen": "反馈", "width": "宽度", "triangular": "三角波", "sinusoidal": "正弦波", "chorusSingle": "单声部", "chorusDouble": "双声部", "chorusTriple": "三声部", "widen": "加宽", "balance": "平衡", "mono": "并成单声道", "swap": "交换左右", "feedback": "反馈", "drymix": "干声比例", "range": "范围", "sideGain": "侧声增益", "leftDelay": "左延迟", "rightDelay": "右延迟", "speed": "变速", "pitch": "变调", "reverse": "倒放", "tempo": "速度", "semitones": "半音", "speedNote": "atempo 变速不变调", "pitchNote": "变调不变时长（重采样 + atempo）", "declick": "去咔嗒", "declip": "去削波", "denorm": "去非规格化", "wavelet": "小波降噪", "window": "窗口", "burst": "突发", "hsize": "历史长度", "levelDb": "电平", "sigma": "Sigma", "percent": "百分比", "levels": "层数", "clipLevel": "削波电平", "adaptive": "自适应", "bits": "位深", "mix": "混合", "drive": "驱动", "freqHz": "频率", "curveOutA": "淡出曲线（A）", "curveInB": "淡入曲线（B）", "overlap": "重叠（B 在 A 淡出时进入）", "needsTwoAudio": "把两路音频（或视频）接入 A 和 B", "loudness": "响度", "volume": "音量", "stats": "统计", "silence": "静音", "analyzeHint": "点运行测量音频并输出报告", "waveform": "波形图", "spectrum": "频谱图", "splitChannels": "分声道", "legend": "图例", "mixBack": "闪避后混回人声", "threshold": "阈值", "pitchHq": "变调 HQ", "stretchHq": "变速 HQ", "hqNote": "相位锁定声码器(StaffPad 算法)——更慢,但音质远超普通模式。", "stemSplitHint": "Hybrid Demucs 四轨分离；首次运行自动下载模型（约 319MB）。人声/伴奏两路输出即卡拉OK工作流。", "reduction": "降噪量", "sensitivity": "灵敏度", "freqSmoothing": "频率平滑", "nrProfileWired": "噪声样本:来自接入的 noise_sample 输入。", "nrProfileAuto": "噪声样本:自动(取最安静的 10% 帧)。接入纯噪声片段到 noise_sample 效果最佳。", "beats": "节拍", "onsets": "瞬态", "notes": "音符", "minGap": "最小间隔", "mirHint": "输出关键帧脉冲（接 Transform/Composite 的 track 输入）和带时间的 labels JSON。", "reverbTime": "混响时长", "roomScale": "房间尺度", "predelay": "预延迟", "dry": "干声", "late": "晚期混响", "early": "早反射", "timeLow": "低频衰减", "timeHigh": "高频衰减", "modulation": "调制", "stereoSpread": "立体声宽度" };
 const scopes = { "liveSampling": "实时采样上游预览", "wireHint": "连接带实时预览的节点（调色/曲线/模糊/风格化/抠像）以启用实时示波" };
 const optics = { "needsDepth": "先接入深度图(图片或视频)" };
-const music = { "scorePlaceholder": "在此粘贴 MusicXML(score-partwise)…", "scoreFromInput": "乐谱来自接入的 text 输入。", "scoreHint": "可来自 LLM、MuseScore 导出或手写。运行后校验并传给下游。", "needsScore": "请接入乐谱节点", "needsPerformance": "请接入演奏引擎(或节拍器轨)", "swing": "摇摆", "humanize": "人性化", "downloadMidi": "下载 .mid", "soundfont": "音色库", "builtinSynth": "内置合成(无音色库)", "instrument": "乐器", "gain": "增益", "sfHint": "使用自研 SF2/SF3 引擎渲染(非 fluidsynth)。", "builtinHint": "未选音色库——使用内置加法合成兜底。把 .sf2/.sf3(如 FluidR3Mono_GM)拖进资源面板即可获得真实乐器音色。", "beatsPerBar": "每小节拍数", "bars": "小节", "clickFromLabels": "打点跟随接入的 labels(如节拍分析输出)。", "clickHint": "强拍=GM 高音梆子,弱拍=低音。接节拍分析的 labels 可跟真实音乐打点。", "engraving": "刻谱中…", "noScoreYet": "粘贴或接入 MusicXML 即可看到刻谱", "following": "跟随播放中", "octave": "八度", "velocity": "力度", "repeats": "循环次数", "chordHint": "小节用 | 分隔,小节内和弦均分拍。支持转位(C/E)与 m/7/maj7/m7/dim/aug/sus4/6/9/m7b5 等。", "channelPrograms": "分轨乐器", "channelProgramsHint": "通道按声部顺序对应(第 1 声部 = ch 0);未列出的通道用上面的乐器,鼓(通道 9)自动。", "draw": "画音符", "select": "选择", "snap": "对齐", "tempo": "速度", "timeSig": "拍号", "part": "声部", "addPart": "加声部", "removePart": "删声部", "importScore": "导入上游乐谱", "importFailed": "导入失败", "clearPart": "清空声部", "undo": "撤销", "rollHint": "画音符:按下拖出时值 · 拖动移动 · 右缘拉长短 · 双击删除 · Del 删选中 · Ctrl+滚轮缩放", "skippedPercussion": "打击乐声部导入时被跳过", "step": "键入", "stepHint": "键入模式:A-G 在光标处进音(就近八度) · 7-2 选时值 · . 附点 · 0/空格 休止 · Backspace 回退 · ↑↓ 移调(Shift=八度) · 点击网格定位光标", "percussion": "鼓声部(GM 鼓组)", "quantize": "量化选中", "renamePart": "重命名声部(双击)", "rollHint2": "选择模式:拖拽框选 · Ctrl+A 全选 · Ctrl+D 复制 · 网格下方是力度条", "channel": "通道", "addChannel": "加通道", "removeChannel": "删通道", "clearChannel": "清空通道", "importMidi": "导入上游 MIDI", "notMidi": "上游输入不是 MIDI", "solo": "独奏(静音其它通道)", "muteChannel": "静音通道", "unmuteChannel": "取消静音", "scoreParseFailed": "输入的文本不是有效的 MusicXML，乐谱显示不出来。" };
+const music = { "scorePlaceholder": "在此粘贴 MusicXML（score-partwise）…", "scoreFromInput": "乐谱来自接入的 text 输入。", "scoreHint": "可来自 LLM、MuseScore 导出或手写。运行后校验并传给下游。", "needsScore": "请接入乐谱节点", "needsPerformance": "请接入演奏引擎（或节拍器轨）", "swing": "摇摆", "humanize": "人性化", "downloadMidi": "下载 .mid", "soundfont": "音色库", "builtinSynth": "内置合成（无音色库）", "instrument": "乐器", "gain": "增益", "sfHint": "使用自研 SF2/SF3 引擎渲染（非 fluidsynth）。", "builtinHint": "未选音色库——使用内置加法合成兜底。把 .sf2/.sf3（如 FluidR3Mono_GM）拖进资源面板即可获得真实乐器音色。", "beatsPerBar": "每小节拍数", "bars": "小节", "clickFromLabels": "打点跟随接入的 labels（如节拍分析输出）。", "clickHint": "强拍=GM 高音梆子，弱拍=低音。接节拍分析的 labels 可跟真实音乐打点。", "engraving": "刻谱中…", "noScoreYet": "粘贴或接入 MusicXML 即可看到刻谱", "following": "跟随播放中", "octave": "八度", "velocity": "力度", "repeats": "循环次数", "chordHint": "小节用 | 分隔，小节内和弦均分拍。支持转位（C/E）与 m/7/maj7/m7/dim/aug/sus4/6/9/m7b5 等。", "channelPrograms": "分轨乐器", "channelProgramsHint": "通道按声部顺序对应（第 1 声部 = ch 0）；未列出的通道用上面的乐器，鼓（通道 9）自动。", "draw": "画音符", "select": "选择", "snap": "对齐", "tempo": "速度", "timeSig": "拍号", "part": "声部", "addPart": "加声部", "removePart": "删声部", "importScore": "导入上游乐谱", "importFailed": "导入失败", "clearPart": "清空声部", "undo": "撤销", "rollHint": "画音符：按下拖出时值 · 拖动移动 · 右缘拉长短 · 双击删除 · Del 删选中 · Ctrl+滚轮缩放", "skippedPercussion": "打击乐声部导入时被跳过", "step": "键入", "stepHint": "键入模式：A-G 在光标处进音（就近八度） · 7-2 选时值 · . 附点 · 0/空格 休止 · Backspace 回退 · ↑↓ 移调（Shift=八度） · 点击网格定位光标", "percussion": "鼓声部（GM 鼓组）", "quantize": "量化选中", "renamePart": "重命名声部（双击）", "rollHint2": "选择模式：拖拽框选 · Ctrl+A 全选 · Ctrl+D 复制 · 网格下方是力度条", "channel": "通道", "addChannel": "加通道", "removeChannel": "删通道", "clearChannel": "清空通道", "importMidi": "导入上游 MIDI", "notMidi": "上游输入不是 MIDI", "solo": "独奏（静音其它通道）", "muteChannel": "静音通道", "unmuteChannel": "取消静音", "scoreParseFailed": "输入的文本不是有效的 MusicXML，乐谱显示不出来。" };
 const pictorActions = { "capture": "截取", "captureHint": "上传合成图 + 每个可见图层一张", "saveToLibraryHint": "把分层 PSD 存入资产库" };
 const appMode = { "hint": "此工作流包含 ComfyTV stage，它们只在 Graph 视图下显示，App Mode 里什么都看不到。", "back": "返回工作流" };
 const bot = { "title": "ComfyTV Bot", "tools": { "ToolSearch": "查找工具", "ask_user": "询问你", "remember": "记住偏好", "get_canvas": "查看画布", "canvas_command": "画布操作", "canvas_focus": "定位画布", "arrange_canvas": "整理画布", "graph_get": "查看工作流图", "graph_edit": "编辑工作流图", "graph_run": "运行工作流", "director_get": "查看导演台", "director_edit": "编辑导演台", "director_apply": "搭建场景", "director_code": "编写导演台效果", "scene_get": "查看 3D 场景", "scene_edit": "编辑 3D 场景", "scene_capture": "截取 3D 场景", "scene_record": "录制 3D 场景", "server_info": "查看 ComfyTV 状态", "projects": "项目", "stage_catalog": "查找节点类型", "list_workflows": "列出工作流", "jobs": "远程任务", "exec_errors": "查看运行错误", "servers": "列出服务器", "resources": "资源", "layer_get": "查看图层", "layer_edit": "编辑图层", "layer_capture": "截取图层", "outputs": "查看结果", "assets": "浏览资产", "asset_edit": "编辑资产", "entries": "条目", "pick_output": "选定结果", "media_probe": "查看媒体信息", "media_frame": "截取一帧", "media_waveform": "查看波形", "media_timeline": "查看时间线", "view_image": "看图", "fx_preview": "预览特效", "node_info": "查找节点", "run_stage": "运行节点", "wait_stage": "等待结果", "add_stage": "添加节点", "set_stage": "修改节点", "connect_stages": "连接节点", "remove_stage": "删除节点", "cancel_stage": "停止节点", "get_stage": "查看节点", "stage_params": "节点参数", "workflow_get": "查看工作流", "workflow_edit": "编辑工作流", "workflow_create": "新建工作流", "skill": "读取技能" }, "newChat": "新对话", "backToList": "全部对话", "untitled": "新对话", "noChats": "还没有对话。Bot 可以通过 ComfyTV 工具直接操作画布。", "startFirst": "开始对话", "emptyChat": "随便聊聊——Bot 能读取并编辑画布。", "inputPlaceholder": "给 Bot 发消息…(Enter 发送,Shift+Enter 换行)", "send": "发送", "stop": "停止", "thinking": "工作中…", "aborted": "已停止。", "turnError": "本轮出错了,详情见服务器日志。", "toolResult": "工具结果", "activitySteps": "过程 · {n} 次工具调用", "noToolCalls": "0 次工具调用 — 本轮没有动过画布", "rename": "重命名", "pin": "置顶", "unpin": "取消置顶", "delete": "删除", "deleteConfirm": "删除对话「{title}」?此操作不可撤销。", "multiSelect": "多选", "selectAll": "全选", "selectedCount": "已选 {count} 个对话", "deleteSelected": "删除所选", "cancelSelect": "退出多选", "batchDeleteConfirm": "删除所选的 {count} 个对话?此操作不可撤销。", "noProviderTitle": "未检测到本地 agent CLI", "noProviderBody": "ComfyTV Bot 通过本机安装的 agent CLI(Claude Code)驱动画布。安装并登录一次即可,全程不存任何 API key。", "recheck": "重新检测", "attachImage": "添加媒体文件", "removeAttachment": "移除", "dropHint": "拖入图片 / 视频 / 音频作为附件", "attachFromLibrary": "从资产库选择", "newChatWith": "选择对话引擎:", "removeSkill": "移除技能", "noResult": "(无结果)", "copyCode": "复制代码", "runModeAuto": "自动", "runModeAsk": "询问", "runModeHint": "自动模式立即执行;询问模式每次运行前先经你批准", "askSubmit": "提交", "askOtherPlaceholder": "或用自己的话回答…", "askExpired": "超时未回答", "askCancelled": "已取消", "insertFromCanvas": "引用画布上选中的 stage", "removeRef": "移除引用", "branch": "分支", "branchFrom": "从这条回复分支出新对话继续", "queue": "排队", "queuedHint": "已排队 — 当前轮结束后自动发送" };
@@ -95833,7 +95833,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-DxAnfZpc.mjs"),
+      loader: () => import("./AgentPanelRoot-CatBlQmH.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185759,7 +185759,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-gkZbUTe7.mjs");
+const spark = () => import("./spark.module-wqF9GCbB.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192406,7 +192406,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-ChcM6rFE.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-wMU36kAJ.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -254688,9 +254688,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-BejyuH3A.mjs")).applyDirector(cmd);
+      return (await import("./host-BENrs8xB.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-DpB1MXfI.mjs")).directorCode(cmd);
+      return (await import("./plugin-Dk6nhAev.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -265958,4 +265958,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-xfWlry8R.mjs.map
+//# sourceMappingURL=main-CRG-ats-.mjs.map
