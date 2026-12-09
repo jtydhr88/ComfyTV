@@ -79,7 +79,7 @@ class TestParser:
 
     def test_rejects_garbage(self):
         from ComfyTV.runners.score_model import parse_musicxml
-        with pytest.raises(RuntimeError, match="parse error|empty"):
+        with pytest.raises(RuntimeError, match="not valid MusicXML|empty"):
             parse_musicxml("<not-xml")
 
     def test_overfull_measure_aligns_parts_on_shared_grid(self):

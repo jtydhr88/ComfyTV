@@ -247,16 +247,6 @@ async def eagle_import(request: web.Request) -> web.Response:
     return web.json_response({"ok": True, "asset": row})
 
 
-@routes.post("/comfytv/eagle/ui_locale")
-async def eagle_ui_locale(request: web.Request) -> web.Response:
-    try:
-        body = await request.json()
-    except Exception:
-        return web.json_response({"error": "json body required"}, status=400)
-    eagle.set_ui_locale(str(body.get("locale") or ""))
-    return web.json_response({"ok": True})
-
-
 @routes.post("/comfytv/eagle/send")
 async def eagle_send(request: web.Request) -> web.Response:
     if not _enabled():

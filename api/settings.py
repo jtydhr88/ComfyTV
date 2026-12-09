@@ -4,6 +4,7 @@ import ipaddress
 from aiohttp import web
 
 from .. import backup, storage
+from ..runners import ui_text
 from ..settings import coerce
 from ._common import routes
 
@@ -13,6 +14,16 @@ LOCAL_ONLY = ("enable-mcp", "enable-bot", "bot-enable-comfy-mcp", "bot-comfy-mcp
 @routes.get("/comfytv/settings")
 async def list_settings(request: web.Request) -> web.Response:
     return web.json_response({"settings": storage.list_settings()})
+
+
+@routes.post("/comfytv/ui_locale")
+async def set_ui_locale(request: web.Request) -> web.Response:
+    try:
+        body = await request.json()
+    except Exception:
+        return web.json_response({"error": "json body required"}, status=400)
+    ui_text.set_locale(str(body.get("locale") or ""))
+    return web.json_response({"ok": True})
 
 
 @routes.put("/comfytv/settings")

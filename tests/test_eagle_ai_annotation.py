@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import pytest
+
 import test_eagle_v2
 from test_eagle import client, eagle_env, library  # noqa: F401
 
@@ -67,13 +69,14 @@ class TestAnnotationSource:
         monkeypatch.setitem(nodes.NODE_DISPLAY_NAME_MAPPINGS,
                             "ComfyTV.ImageStage", "Image Stage")
         try:
-            r = await client.post("/comfytv/eagle/ui_locale", json={"locale": "zh"})
+            r = await client.post("/comfytv/ui_locale", json={"locale": "zh"})
             assert r.status == 200
             assert eagle.format_annotation(stage_class="ImageStage").startswith("ComfyTV · 图像阶段")
-            await client.post("/comfytv/eagle/ui_locale", json={"locale": "../en"})
+            await client.post("/comfytv/ui_locale", json={"locale": "../en"})
             assert eagle.format_annotation(stage_class="ImageStage") == "ComfyTV · Image Stage"
         finally:
-            eagle.set_ui_locale("en")
+            from ComfyTV.runners import ui_text
+            ui_text.set_locale("en")
 
     def test_annotation_for_uploaded_asset(self, reset_db):
         from ComfyTV import storage
@@ -85,3 +88,16 @@ class TestAnnotationSource:
         assert lines[0].startswith("ComfyTV · Asset Library")
         assert lines[1:] == ["source: upload", "asset: ref",
                              "file: comfytv/assets/ref.png"]
+
+
+def test_score_parse_error_follows_ui_locale():
+    from ComfyTV.runners import ui_text
+    from ComfyTV.runners.score_model import parse_musicxml
+    ui_text.set_locale("zh")
+    try:
+        with pytest.raises(RuntimeError, match="不是有效的 MusicXML"):
+            parse_musicxml("not xml")
+    finally:
+        ui_text.set_locale("en")
+    with pytest.raises(RuntimeError, match="not valid MusicXML"):
+        parse_musicxml("not xml")

@@ -7,7 +7,7 @@ from typing import Any, Optional
 import aiohttp
 
 from . import eagle_lib
-from .eagle_annotation import annotation_for_url, format_annotation, set_ui_locale
+from .eagle_annotation import annotation_for_url, format_annotation
 
 logger = logging.getLogger(__name__)
 
@@ -434,6 +434,6 @@ __all__ = [
     "EagleUnavailable", "probe", "library_for_reads", "list_items",
     "ai_search", "list_folders", "find_or_create_folder", "send_now",
     "send_or_queue", "flush_pending", "api_base", "pinned_library",
-    "format_annotation", "annotation_for_url", "auto_send_output", "set_ui_locale",
+    "format_annotation", "annotation_for_url", "auto_send_output",
     "kick_flush_threadsafe",
 ]

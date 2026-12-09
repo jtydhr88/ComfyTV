@@ -17701,6 +17701,9 @@ function deleteSkill(name) {
 function fetchSettings() {
   return apiFetch("/comfytv/settings", ListSettingsSchema);
 }
+function postUiLocale(locale) {
+  return apiSend("/comfytv/ui_locale", "POST", OkSchema$2, { locale });
+}
 function saveSettings(values) {
   return apiSend("/comfytv/settings", "PUT", MutateSettingsSchema, { values });
 }
@@ -17957,6 +17960,7 @@ const index = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.definePropert
   listWorkflowOverview,
   midiEnsure,
   midiEvents,
+  postUiLocale,
   proxyEnsure,
   pullServerWorkflow,
   remoteRun,
@@ -23741,9 +23745,6 @@ function importEagleItem(id) {
 function sendToEagle(body) {
   return apiSend("/comfytv/eagle/send", "POST", EagleSendResultSchema, body);
 }
-function postEagleUiLocale(locale) {
-  return apiSend("/comfytv/eagle/ui_locale", "POST", OkSchema$2, { locale });
-}
 function flushEagle() {
   return apiSend("/comfytv/eagle/flush", "POST", EagleFlushResultSchema);
 }
@@ -23771,7 +23772,6 @@ const eagle$2 = /* @__PURE__ */ Object.freeze(/* @__PURE__ */ Object.definePrope
   fetchEagleStatus,
   flushEagle,
   importEagleItem,
-  postEagleUiLocale,
   sendToEagle
 }, Symbol.toStringTag, { value: "Module" }));
 const VIDEO_URL_RE = /\.(3g2|3gp|avi|m4v|mkv|mov|mp4|mpe?g|ogv|webm)(?=$|[\s?&#])/i;
@@ -68140,7 +68140,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-wqF9GCbB.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-D1mK4Z74.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95833,7 +95833,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-CatBlQmH.mjs"),
+      loader: () => import("./AgentPanelRoot-DK-aXQcZ.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185759,7 +185759,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-wqF9GCbB.mjs");
+const spark = () => import("./spark.module-D1mK4Z74.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192406,7 +192406,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-wMU36kAJ.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-CC8a7ltC.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -254688,9 +254688,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-BENrs8xB.mjs")).applyDirector(cmd);
+      return (await import("./host-CauA0_GJ.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-Dk6nhAev.mjs")).directorCode(cmd);
+      return (await import("./plugin-24mLIvK8.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -265247,7 +265247,7 @@ const pinia = createPinia();
 setActivePinia(pinia);
 loadStageMeta();
 const v2Ready = hydrateV2Flag();
-void postEagleUiLocale(i18n.global.locale.value).catch((e) => console.warn("[ComfyTV] ui locale sync failed", e));
+void postUiLocale(i18n.global.locale.value).catch((e) => console.warn("[ComfyTV] ui locale sync failed", e));
 installPlaybackArbiter();
 installCameraMotionLod();
 installV2Lod();
@@ -265958,4 +265958,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-CRG-ats-.mjs.map
+//# sourceMappingURL=main-QSr3Ii6Q.mjs.map

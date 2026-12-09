@@ -1,38 +1,19 @@
 import json
 import urllib.parse
-from pathlib import Path
 from typing import Any
 
 import nodes as comfy_nodes
 
+from . import ui_text
+
 ANNOTATION_MAX_CHARS = 4000
-
-_LOCALES_DIR = Path(__file__).resolve().parent.parent / "locales"
-_ui_locale = "en"
-_localized_names: dict[str, dict[str, str]] = {}
-
-
-def set_ui_locale(locale: str) -> None:
-    global _ui_locale
-    _ui_locale = locale if locale.isalnum() and (_LOCALES_DIR / locale / "nodeDefs.json").is_file() else "en"
-
-
-def _localized_name(stage_class: str) -> str | None:
-    if _ui_locale == "en":
-        return None
-    names = _localized_names.get(_ui_locale)
-    if names is None:
-        with open(_LOCALES_DIR / _ui_locale / "nodeDefs.json", encoding="utf-8") as f:
-            names = {k: v.get("display_name") for k, v in json.load(f).items() if isinstance(v, dict)}
-        _localized_names[_ui_locale] = names
-    return names.get(f"ComfyTV_{stage_class}")
 
 
 def stage_display_name(stage_class: str) -> str:
     if not stage_class:
         return ""
     names = getattr(comfy_nodes, "NODE_DISPLAY_NAME_MAPPINGS", {})
-    return _localized_name(stage_class) or names.get(f"ComfyTV.{stage_class}") or stage_class
+    return ui_text.node_name(stage_class) or names.get(f"ComfyTV.{stage_class}") or stage_class
 
 
 def format_annotation(*, stage_class: str = "", project_name: str = "",

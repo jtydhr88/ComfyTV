@@ -14,7 +14,7 @@ class TestAnnotation:
             stage_class="ImageStage", project_name="雨夜追逐",
             params={"prompt": "a cat", "steps": 20, "empty": "", "nested": {"a": 1}},
             created_at="2026-08-26T04:00:00")
-        assert text.splitlines()[0] == "ComfyTV · ImageStage · 2026-08-26T04:00:00"
+        assert text.splitlines()[0] == "ComfyTV · Image Stage · 2026-08-26T04:00:00"
         assert "project: 雨夜追逐" in text
         assert "prompt: a cat" in text
         assert "steps: 20" in text
@@ -30,7 +30,7 @@ class TestAnnotation:
             payload_url="/view?filename=v.mp4&type=output",
             params={"prompt": "rain chase", "fps": 24})
         text = eagle.annotation_for_url("/view?filename=v.mp4&type=output")
-        assert "VideoStage" in text
+        assert "Video Stage" in text
         assert "prompt: rain chase" in text
         assert "project: Default" in text
         assert eagle.annotation_for_url("/view?filename=none.png") == ""
