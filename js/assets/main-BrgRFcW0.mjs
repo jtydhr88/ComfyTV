@@ -68136,7 +68136,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-5mGQM_pT.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-DUisxzmH.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95829,7 +95829,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-BPtHLmyk.mjs"),
+      loader: () => import("./AgentPanelRoot-DfszfpZ1.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185755,7 +185755,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-5mGQM_pT.mjs");
+const spark = () => import("./spark.module-DUisxzmH.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192402,7 +192402,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-0UGcaVT9.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-CqR4oLPG.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -248009,11 +248009,11 @@ function useHoverFocus(target) {
     previous = null;
   }
   function releaseRoll() {
-    var _a2;
+    var _a2, _b2;
     const active2 = document.activeElement;
     if (held && active2 && ((_a2 = target.value) == null ? void 0 : _a2.contains(active2))) {
       if ((previous == null ? void 0 : previous.isConnected) && previous !== document.body) previous.focus({ preventScroll: true });
-      else active2.blur();
+      if ((_b2 = target.value) == null ? void 0 : _b2.contains(document.activeElement)) active2.blur();
     }
     held = false;
     previous = null;
@@ -248236,6 +248236,7 @@ const _sfc_main$C = /* @__PURE__ */ defineComponent({
         }
       }
       if (e.key === "Delete" || e.key === "Backspace") {
+        if (!roll.selection.value.size) return;
         roll.deleteSelected();
       } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
         roll.undo();
@@ -249298,6 +249299,7 @@ function useMidiRollPointer(opts) {
   }
   function onKeydown(e) {
     if (e.key === "Delete" || e.key === "Backspace") {
+      if (!roll.selection.value.size) return;
       roll.deleteSelected();
     } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
       roll.undo();
@@ -254721,9 +254723,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-BOd0XwXG.mjs")).applyDirector(cmd);
+      return (await import("./host-BGj_9k4h.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-CwcXvf9p.mjs")).directorCode(cmd);
+      return (await import("./plugin-Dru2plVX.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -265990,4 +265992,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-CVSc8O8p.mjs.map
+//# sourceMappingURL=main-BrgRFcW0.mjs.map
