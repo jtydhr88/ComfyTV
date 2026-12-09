@@ -13,7 +13,7 @@ translationSourceHash: "e1252cd41abb06f3"
 
 **音频均衡 (Audio EQ)** 对音轨施加一叠频段滤波器。频段通过节点的 **EQ 曲线图 UI** 定义，UI 会把它们以 JSON 写入一个隐藏的 **bands** 字段。每个频段是五种类型之一——**peak**（钟形增益/衰减）、**highpass**（高通）、**lowpass**（低通）、**lowshelf**（低架）、**highshelf**（高架）——节点将每一条转换成对应的 FFmpeg 滤镜（`equalizer`、`highpass`、`lowpass`、`bass`、`treble`）。
 
-输入为 `COMFYTV_AUDIO` 快照（也可接 `COMFYTV_VIDEO`，会取其音轨），输出处理后的 `COMFYTV_AUDIO` 以及一个 `fx_spec`。它带有 ▶ **运行**（滤波由 FFmpeg 完成）。若未接源音频，只发出 `fx_spec` 以便串联。若没有任何生效频段，会报错提示你添加频段或设置增益。
+输入为 `COMFYTV_AUDIO` 快照（也可接 `COMFYTV_VIDEO`，会取其音轨），输出处理后的 `COMFYTV_AUDIO` 以及一个 `fx_spec`。它带有 ▶ **运行**（滤波由 FFmpeg 完成）。若未接源音频，只发出 `fx_spec` 以便串联。没有生效的频段时，音频原样输出。
 
 要与 ComfyUI 原生 `AUDIO` 互通，请插入 **Bridge**——见 [bridges.md](https://github.com/jtydhr88/ComfyTV/blob/main/docs/bridges.md)。
 

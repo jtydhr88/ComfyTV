@@ -12,7 +12,7 @@ sidebarTitle: "Audio EQ"
 
 **Audio EQ** applies a stack of frequency-band filters to an audio track. Bands are defined through the node's **EQ graph UI**, which writes them into a single hidden **bands** field as JSON. Each band is one of five types — **peak** (bell boost/cut), **highpass**, **lowpass**, **lowshelf**, or **highshelf** — and the node converts each into the matching FFmpeg filter (`equalizer`, `highpass`, `lowpass`, `bass`, `treble`).
 
-It takes a `COMFYTV_AUDIO` snapshot (or a `COMFYTV_VIDEO`, whose audio track is used) and outputs processed `COMFYTV_AUDIO` plus an `fx_spec`. It has a ▶ **Run** (FFmpeg does the filtering). If no source is wired, it emits just the `fx_spec` for chaining. If there are no active bands, it raises an error asking you to add a band or set a gain.
+It takes a `COMFYTV_AUDIO` snapshot (or a `COMFYTV_VIDEO`, whose audio track is used) and outputs processed `COMFYTV_AUDIO` plus an `fx_spec`. It has a ▶ **Run** (FFmpeg does the filtering). If no source is wired, it emits just the `fx_spec` for chaining. With no active bands the audio passes through unchanged.
 
 To feed native ComfyUI `AUDIO` in or out, insert a **Bridge** — see [bridges.md](https://github.com/jtydhr88/ComfyTV/blob/main/docs/bridges.md).
 

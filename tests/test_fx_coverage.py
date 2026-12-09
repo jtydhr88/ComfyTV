@@ -1,5 +1,6 @@
 """Branch coverage for the FX stages and the LUT endpoints — exercises the
 method/effect variants and error paths the smoke tests don't reach."""
+import json
 from fractions import Fraction
 from pathlib import Path
 
@@ -489,15 +490,16 @@ class TestAudioEQBranches:
                   '{"type":"highshelf","f":6000,"g":-2}]',
             video=clip)
 
-    def test_bad_json(self, clip):
-        with pytest.raises(RuntimeError, match="no active bands"):
-            _afx('AudioEQStage').execute(project_id='p1', bands='oops', video=clip)
+    def test_bad_json_passes_audio_through(self, clip):
+        out = _afx('AudioEQStage').execute(project_id='p1', bands='oops', video=clip)
+        assert json.loads(out.values[1])['domain'] == 'audio'
 
-    def test_zero_gain_peak_skipped(self, clip):
-        with pytest.raises(RuntimeError, match="no active bands"):
-            _afx('AudioEQStage').execute(project_id='p1',
-                                         bands='[{"type":"peak","f":1000,"g":0}]',
-                                         video=clip)
+    def test_flat_eq_passes_audio_through(self, clip):
+        out = _afx('AudioEQStage').execute(project_id='p1',
+                                           bands='[{"type":"peak","f":1000,"g":0}]',
+                                           video=clip)
+        assert json.loads(out.values[1])['domain'] == 'audio'
+        assert out.values[0]
 
 
 class TestAudioLoudnessBranches:
