@@ -261,6 +261,21 @@ class TestAutoDetectResult:
             "type": "ui_save_url", "node": "7",
         }
 
+    def test_save_node_wins_over_earlier_preview(self):
+        wf = {
+            "4": {"class_type": "PreviewImage", "inputs": {}},
+            "9": {"class_type": "SaveImage", "inputs": {}},
+        }
+        assert lc._auto_detect_result(wf, "image") == {
+            "type": "ui_save_batch", "node": "9",
+        }
+
+    def test_preview_only_workflow_uses_preview(self):
+        wf = {"4": {"class_type": "PreviewImage", "inputs": {}}}
+        assert lc._auto_detect_result(wf, "image") == {
+            "type": "ui_save_batch", "node": "4",
+        }
+
     def test_no_output_node_raises(self):
         wf = {"1": {"class_type": "KSampler", "inputs": {}}}
         with pytest.raises(RuntimeError, match="auto-detect this workflow's result"):

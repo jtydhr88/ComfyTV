@@ -118,6 +118,23 @@ class TestExtractResult:
         data = json.loads(payload)
         assert len(data["images"]) == 2
 
+    async def test_ui_save_batch_skips_other_nodes_temp_previews(self):
+        ex = _FakeExecutor({
+            "9":  {"images": [{"filename": "a.png", "subfolder": "", "type": "output"}]},
+            "12": {"images": [{"filename": "p.png", "subfolder": "", "type": "temp"}]},
+        })
+        payload = await lc._extract_result(ex, {"type": "ui_save_batch", "node": "9"})
+        assert [i["image_url"] for i in json.loads(payload)["images"]] == [
+            "/view?filename=a.png&subfolder=&type=output",
+        ]
+
+    async def test_ui_save_batch_keeps_chosen_preview_node(self):
+        ex = _FakeExecutor({
+            "12": {"images": [{"filename": "p.png", "subfolder": "", "type": "temp"}]},
+        })
+        payload = await lc._extract_result(ex, {"type": "ui_save_batch", "node": "12"})
+        assert len(json.loads(payload)["images"]) == 1
+
     async def test_ui_save_batch_no_files_raises(self):
         ex = _FakeExecutor({"9": {}})
         with pytest.raises(RuntimeError, match="produced no image files"):

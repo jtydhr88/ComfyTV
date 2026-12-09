@@ -62,12 +62,13 @@ def _auto_detect_result(workflow: dict, ctx_kind: str | None = None) -> dict:
         'VHS_VideoCombine':  'ui_save_url',
         'SaveGLB':           'ui_save_url',
     }
-    for node_id, node in workflow.items():
-        if not isinstance(node, dict):
-            continue
-        ct = node.get("class_type")
-        if isinstance(ct, str) and ct in save_node_result:
-            return {"type": save_node_result[ct], "node": node_id}
+    found = [
+        (node_id, node.get("class_type")) for node_id, node in workflow.items()
+        if isinstance(node, dict) and node.get("class_type") in save_node_result
+    ]
+    if found:
+        node_id, ct = min(found, key=lambda f: f[1] == 'PreviewImage')
+        return {"type": save_node_result[ct], "node": node_id}
 
     for wanted in _TEXT_OUTPUT_NODES:
         for node_id, node in workflow.items():

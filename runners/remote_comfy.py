@@ -12,6 +12,7 @@ import aiohttp
 
 from .base import Runner, RunnerContext
 from .local_comfy import (
+    _batch_files,
     _save_files_from,
     _view_url,
     prepare_workflow,
@@ -373,10 +374,7 @@ class RemoteComfyUIRunner(Runner):
             return await self._download_file(session, items[0], dest_dir)
 
         if rtype == "ui_save_batch":
-            files: list[dict] = []
-            ordered_ids = [node_id] if result_meta.get("only_node") else                 [node_id] + [k for k in outputs.keys() if k != node_id]
-            for nid in ordered_ids:
-                files.extend(_save_files_from(outputs.get(nid) or {}))
+            files = _batch_files(outputs, node_id, bool(result_meta.get("only_node")))
             if not files:
                 raise RuntimeError("remote workflow produced no image files")
             images = []

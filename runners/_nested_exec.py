@@ -226,6 +226,16 @@ def _save_files_from(save_out: dict) -> list[dict]:
     return []
 
 
+def _batch_files(outputs: dict, node_id: str, only_node: bool) -> list[dict]:
+    files = list(_save_files_from(outputs.get(node_id) or {}))
+    if only_node:
+        return files
+    for nid, out in outputs.items():
+        if nid != node_id:
+            files.extend(it for it in _save_files_from(out) if it.get("type") != "temp")
+    return files
+
+
 async def _extract_result(executor, result_meta: dict) -> str:
     rtype = result_meta.get("type")
     node_id = result_meta.get("node")
@@ -248,10 +258,7 @@ async def _extract_result(executor, result_meta: dict) -> str:
 
     if rtype == "ui_save_batch":
         outputs = (executor.history_result or {}).get("outputs", {})
-        files: list[dict] = []
-        ordered_ids = [node_id] if result_meta.get("only_node") else             [node_id] + [k for k in outputs.keys() if k != node_id]
-        for nid in ordered_ids:
-            files.extend(_save_files_from(outputs.get(nid) or {}))
+        files = _batch_files(outputs, node_id, bool(result_meta.get("only_node")))
         if not files:
             raise RuntimeError("workflow produced no image files")
         images = [

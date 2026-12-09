@@ -24,6 +24,7 @@ from ._workflow_mutate import (  # noqa: F401
     _split_runner_id,
 )
 from ._nested_exec import (  # noqa: F401
+    _batch_files,
     _extract_result,
     _filter_subprompt_preview,
     _run_subprompt,
