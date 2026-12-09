@@ -570,8 +570,8 @@
       },
       "bot-hermes-ssh-host": {
         "label": "Hermes SSH 主机",
-        "desc": "通过 SSH 使用另一台机器上的 Hermes(主机别名或 user@host,只支持密钥登录)。ComfyTV 会开一条反向隧道,让 Hermes 能连回这块画布。留空 = 运行本机的 hermes 命令。",
-        "placeholder": "user@192.168.1.20"
+        "desc": "通过 SSH 使用另一台机器上的 Hermes(主机别名或 user{'@'}host,只支持密钥登录)。ComfyTV 会开一条反向隧道,让 Hermes 能连回这块画布。留空 = 运行本机的 hermes 命令。",
+        "placeholder": "user{'@'}192.168.1.20"
       },
       "bot-hermes-profile": {
         "label": "Hermes profile",

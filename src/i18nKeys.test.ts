@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
+import { baseCompile } from '@intlify/message-compiler'
 import { describe, expect, it } from 'vitest'
 
 import d3En from '@/director3d/locales/en.json'
@@ -32,5 +33,20 @@ describe('i18n keys', () => {
       }
     }
     expect(missing).toEqual([])
+  })
+})
+
+describe('i18n messages', () => {
+  it('every message compiles', () => {
+    const broken: string[] = []
+    const walk = (node: unknown, path: string[], locale: 'en' | 'zh') => {
+      if (node && typeof node === 'object') {
+        for (const [k, v] of Object.entries(node)) walk(v, [...path, k], locale)
+      } else if (typeof node === 'string') {
+        baseCompile(node, { onError: (e) => broken.push(`${locale} ${path.join('.')}: ${e.message}`) })
+      }
+    }
+    for (const locale of ['en', 'zh'] as const) walk(i18n.global.getLocaleMessage(locale), [], locale)
+    expect(broken).toEqual([])
   })
 })
