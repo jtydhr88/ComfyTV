@@ -773,7 +773,7 @@ def duck_audio(main_url: str, side_url: str, *,
                side_gain: float = 1.0) -> str:
     import av
 
-    require_filters('sidechaincompress', 'aformat', 'amix', 'asplit')
+    require_filters('sidechaincompress', 'aformat', 'amix', 'asplit', 'apad')
     threshold = min(max(float(threshold), 0.001), 1.0)
     ratio = min(max(float(ratio), 1.0), 20.0)
     attack = min(max(float(attack), 0.01), 2000.0)
@@ -797,13 +797,15 @@ def duck_audio(main_url: str, side_url: str, *,
         graph = av.filter.Graph()
         buf_m = graph.add_abuffer(template=in_m)
         buf_s = graph.add_abuffer(template=in_s)
+        pad_s = graph.add('apad')
+        buf_s.link_to(pad_s)
         sc = graph.add(
             'sidechaincompress',
             f'threshold={threshold}:ratio={ratio}:attack={attack}'
             f':release={release}:makeup={makeup}')
         if mix_back:
             split = graph.add('asplit', '2')
-            buf_s.link_to(split)
+            pad_s.link_to(split)
             split.link_to(sc, 0, 1)
             buf_m.link_to(sc, 0, 0)
             side_fmt = graph.add(
@@ -818,13 +820,13 @@ def duck_audio(main_url: str, side_url: str, *,
             sc.link_to(duck_fmt)
             vol = graph.add('volume', f'volume={side_gain}')
             side_fmt.link_to(vol)
-            amix = graph.add('amix', 'inputs=2:normalize=0')
+            amix = graph.add('amix', 'inputs=2:normalize=0:duration=first')
             duck_fmt.link_to(amix, 0, 0)
             vol.link_to(amix, 0, 1)
             tail = amix
         else:
             buf_m.link_to(sc, 0, 0)
-            buf_s.link_to(sc, 0, 1)
+            pad_s.link_to(sc, 0, 1)
             tail = sc
         fmt = graph.add(
             'aformat',

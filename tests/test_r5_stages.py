@@ -178,6 +178,16 @@ class TestAudioDuck:
                           sidechain_video=voice_clip, mix_back=False)
         assert out.values[0].startswith('/view?')
 
+    @pytest.mark.parametrize('mix_back', [True, False])
+    def test_duck_keeps_main_length(self, clip, voice_clip, mix_back):
+        cls = _classes()["AudioDuckStage"]
+        out = cls.execute(project_id='p1', video=clip,
+                          sidechain_video=voice_clip, mix_back=mix_back)
+        from ComfyTV.runners.media import localize
+        with av.open(str(localize(out.values[0]))) as c:
+            dur = float(c.duration or 0) / 1_000_000
+        assert 1.4 < dur < 1.7
+
 
 @needs_torch
 class TestHueCorrectDomains:
