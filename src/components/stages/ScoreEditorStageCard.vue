@@ -389,6 +389,7 @@ function onKeydown(e: KeyboardEvent): void {
     }
   }
   if (e.key === 'Delete' || e.key === 'Backspace') {
+    if (!roll.selection.value.size) return
     roll.deleteSelected()
   } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') {
     roll.undo()
