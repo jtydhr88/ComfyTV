@@ -50,6 +50,26 @@ def last_execution_error(executor) -> dict | None:
     return None
 
 
+class _PromptResult:
+    """Outcome of one nested execution, across old and new ComfyUI APIs.
+
+    ComfyUI used to keep per-prompt state (``success``, ``history_result``,
+    ``status_messages``) on the ``PromptExecutor`` itself and
+    ``PromptExecutor.execute()`` returned nothing. Newer builds (the
+    prompt-runs refactor) move that state onto a ``PromptRun``, which
+    ``execute()`` now returns, leaving the executor without those
+    attributes. Read from whichever object actually carries them, so the
+    same code works on both.
+    """
+
+    def __init__(self, executor, run):
+        source = run if run is not None else executor
+        self.caches = getattr(executor, 'caches', None)
+        self.success = bool(getattr(source, 'success', True))
+        self.history_result = getattr(source, 'history_result', None) or {}
+        self.status_messages = getattr(source, 'status_messages', None) or []
+
+
 async def _validation_error(sub_prompt: dict, sub_prompt_id: str,
                             execute_outputs: list[str]) -> dict | None:
     from execution import validate_inputs
@@ -192,8 +212,9 @@ async def _run_subprompt(sub_prompt: dict, sub_prompt_id: str,
             return orig_send_sync(event, data, sid)
 
         server.send_sync = wrapped_send_sync
+        run = None
         try:
-            await loop.run_in_executor(
+            run = await loop.run_in_executor(
                 None,
                 lambda: executor.execute(
                     sub_prompt, sub_prompt_id,
@@ -208,9 +229,10 @@ async def _run_subprompt(sub_prompt: dict, sub_prompt_id: str,
             if outer_registry is not None:
                 _progress_mod.global_progress_registry = outer_registry
 
-        if not executor.success:
-            raise NestedWorkflowError(sub_prompt_id, last_execution_error(executor))
-        return executor
+        result = _PromptResult(executor, run)
+        if not result.success:
+            raise NestedWorkflowError(sub_prompt_id, last_execution_error(result))
+        return result
 
 
 _SAVE_UI_KEYS = ("images", "audio", "videos", "gifs", "video", "3d")
