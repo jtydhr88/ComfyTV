@@ -76,3 +76,49 @@ async def test_invalid_inputs_fail_before_execution(monkeypatch):
         "Local workflow failed — LoadLoraModel #2 raised ValidationError: Value not in list: "
         "loras.0.lora_name: '3' not in ['styleA.safetensors'] (sub_prompt_id=comfytv-5)"
     )
+
+
+class _Run:
+    """Stands in for execution.PromptRun (newer ComfyUI: state lives here)."""
+
+    def __init__(self, success=True, messages=None, history=None):
+        self.success = success
+        self.status_messages = list(messages or [])
+        self.history_result = dict(history or {})
+
+
+class _BareExecutor:
+    """Stands in for the newer PromptExecutor: no success / status_messages."""
+
+    def __init__(self):
+        self.caches = object()
+
+
+def test_result_reads_state_from_the_returned_run():
+    from ComfyTV.runners._nested_exec import _PromptResult
+    ex = _BareExecutor()
+    run = _Run(success=True, history={"outputs": {"9": {"images": []}}})
+    res = _PromptResult(ex, run)
+    assert res.success is True
+    assert res.history_result == {"outputs": {"9": {"images": []}}}
+    assert res.caches is ex.caches
+
+
+def test_result_reports_a_failed_run_and_keeps_its_error():
+    from ComfyTV.runners._nested_exec import _PromptResult, last_execution_error
+    detail = {"node_id": "3", "node_type": "SaveImage",
+              "exception_type": "RuntimeError", "exception_message": "boom"}
+    run = _Run(success=False, messages=[("execution_error", detail)])
+    res = _PromptResult(_BareExecutor(), run)
+    assert res.success is False
+    assert last_execution_error(res) == detail
+
+
+def test_result_falls_back_to_the_executor_on_older_comfyui():
+    from ComfyTV.runners._nested_exec import _PromptResult
+    ex = _Executor([("execution_error", {"node_id": "1"})])
+    ex.history_result = {"outputs": {}}
+    res = _PromptResult(ex, None)
+    assert res.success is False
+    assert res.status_messages == ex.status_messages
+    assert res.history_result == {"outputs": {}}
