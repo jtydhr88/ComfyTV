@@ -54,7 +54,7 @@ export function createStageImport(ctx: StageCtx) {
     reader.readAsDataURL(file)
   }
   function addTextLayerAt(at: { x: number; y: number }): string {
-    const layer = textKind.create({ text: '', transform: { x: at.x, y: at.y, w: 200, h: 64, rotation: 0 } })
+    const layer = textKind.create({ text: '', fontRef: { kind: 'builtin', id: 'noto-sans-sc' }, transform: { x: at.x, y: at.y, w: 200, h: 64, rotation: 0 } })
     editor.addNode(layer)
     return layer.id
   }

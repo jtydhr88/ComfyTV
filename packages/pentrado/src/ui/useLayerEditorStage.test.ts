@@ -123,6 +123,19 @@ describe('layer operations + undo (engine-backed)', () => {
     expect(s.layers.value).toHaveLength(1)
   })
 
+  it('new text layers use the bundled Chinese font while saved text layers keep theirs', () => {
+    const { s } = setup()
+    const id = s.addTextLayerAt({ x: 0, y: 0 })
+    expect((s.layers.value.find((r) => r.node.id === id)!.node as any).fontRef)
+      .toEqual({ kind: 'builtin', id: 'noto-sans-sc' })
+
+    const saved = JSON.parse(V1_STATE)
+    saved.layers[1].fontRef = { kind: 'builtin', id: 'sans-serif' }
+    const { s: loaded } = setup(JSON.stringify(saved))
+    expect((loaded.layers.value.find((r) => r.node.id === 't1')!.node as any).fontRef)
+      .toEqual({ kind: 'builtin', id: 'sans-serif' })
+  })
+
   it('setOpacity coalesces a slider drag into one undo step', () => {
     const { s } = setup(V1_STATE)
     s.setOpacity('r1', 0.8)

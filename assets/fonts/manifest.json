@@ -1,4 +1,4 @@
 [
-  { "id": "noto-sans-sc", "name": "Noto Sans SC (思源黑体)", "url": "/comfytv/fonts/NotoSansSC-Regular.ttf" },
-  { "id": "inter", "name": "Inter", "url": "/comfytv/fonts/Inter-Regular.ttf" }
+  { "id": "inter", "name": "Inter", "url": "/comfytv/fonts/Inter-Regular.ttf" },
+  { "id": "noto-sans-sc", "name": "Noto Sans SC (思源黑体)", "url": "/comfytv/fonts/NotoSansSC-Regular.ttf" }
 ]
