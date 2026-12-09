@@ -65,6 +65,7 @@ class TestAnnotationSource:
 
     @pytest.mark.parametrize("settings, expected", [
         ({"Comfy.Locale": "zh"}, "图像阶段"),
+        ({"Comfy.Locale": "zh-TW"}, "图像阶段"),
         ({"Comfy.Locale": "en"}, "Image Stage"),
         ({"Comfy.Locale": "ja"}, "Image Stage"),
         ({"Comfy.Locale": "../zh"}, "Image Stage"),

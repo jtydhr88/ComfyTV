@@ -18,6 +18,8 @@ def _ui_locale() -> str:
     except (OSError, ValueError):
         return "en"
     locale = settings.get("Comfy.Locale") if isinstance(settings, dict) else None
+    if isinstance(locale, str):
+        locale = locale.lower().split("-")[0]
     if isinstance(locale, str) and locale in {p.name for p in _LOCALES_DIR.iterdir() if p.is_dir()}:
         return locale
     return "en"
