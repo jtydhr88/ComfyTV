@@ -95,7 +95,8 @@ export function useScoreEngrave(opts: ScoreEngraveOptions) {
       error.value = ''
     } catch (e) {
       if (my !== token) return
-      error.value = e instanceof Error ? e.message : String(e)
+      console.warn('[ComfyTV/score] engrave failed', e)
+      error.value = i18n.global.t('music.scoreParseFailed')
       empty.value = true
     } finally {
       if (my === token) rendering.value = false

@@ -58,6 +58,7 @@ vi.mock('opensheetmusicdisplay', () => ({
 }))
 
 import { useScoreEngrave } from './useScoreEngrave'
+import { i18n } from '@/i18n'
 
 const XML = '<score-partwise version="4.0"><part/></score-partwise>'
 
@@ -109,7 +110,7 @@ describe('useScoreEngrave', () => {
     const xml = ref(XML)
     const { api } = harness(xml)
     await api.renderNow()
-    expect(api.error.value).toContain('bad xml')
+    expect(api.error.value).toBe(i18n.global.t('music.scoreParseFailed'))
     expect(api.empty.value).toBe(true)
   })
 

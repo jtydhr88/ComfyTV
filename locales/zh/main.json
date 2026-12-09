@@ -3418,7 +3418,8 @@
     "notMidi": "上游输入不是 MIDI",
     "solo": "独奏(静音其它通道)",
     "muteChannel": "静音通道",
-    "unmuteChannel": "取消静音"
+    "unmuteChannel": "取消静音",
+    "scoreParseFailed": "输入的文本不是有效的 MusicXML，乐谱显示不出来。"
   },
   "pictorActions": {
     "capture": "截取",

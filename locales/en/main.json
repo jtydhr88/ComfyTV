@@ -3418,7 +3418,8 @@
     "notMidi": "Wired input is not a MIDI payload",
     "solo": "Solo (mute everything else)",
     "muteChannel": "Mute channel",
-    "unmuteChannel": "Unmute channel"
+    "unmuteChannel": "Unmute channel",
+    "scoreParseFailed": "This text is not valid MusicXML, so the score cannot be shown."
   },
   "pictorActions": {
     "capture": "Capture",
