@@ -289,7 +289,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed } from 'vue'
 
 import ImageReferences from './ImageReferences.vue'
 import MainPromptInput from './MainPromptInput.vue'
@@ -306,18 +306,19 @@ import { useTextOutputActions } from '@/composables/stages/useTextOutputActions'
 import { progressFallbackOf, slotNameOf, useStageCard } from '@/composables/stages/useStageCard'
 import { useStageLoaderDrop } from '@/composables/stages/useStageLoaderDrop'
 import { useStageServerSelect } from '@/composables/stages/useStageServerSelect'
+import { useStagePoolPin } from '@/composables/stages/useStagePoolPin'
 import {
   actionLabelKey,
   actionTooltipKey,
   presetLabelKey,
   presetTooltipKey,
 } from '@/composables/stages/actionLabels'
-import { app, type LGraphNode } from '@/lib/comfyApp'
-import { batchImageUrls, isPoolPickerKind, toImagePoolJson, useStageStore, type InputSource, type StageState, type ImagePickContext } from '@/stores/stageStore'
-import { usePinnedBatchStore } from '@/stores/pinnedBatchStore'
-import { useProjectStore } from '@/stores/projectStore'
-import { ensureStageUid } from '@/composables/stages/stageIdentity'
-import { bindWidgetCallback, getWidget, writeWidget } from '@/utils/widget'
+import type { LGraphNode } from '@/lib/comfyApp'
+import { isPoolPickerKind, useStageStore, type InputSource, type StageState, type ImagePickContext } from '@/stores/stageStore'
+import {
+  actionBtnClass, clearBtn, clearConfirmBtn, contextToggle, presetBtnClass, runBtnClass as runBtnClassFor,
+  sectionLabel, textOutputBtn, tileDisconnectBtn,
+} from './stageCardClasses'
 
 const props = defineProps<{
   state: StageState
@@ -355,50 +356,11 @@ const {
 
 const isPicker = computed(() => isPoolPickerKind(props.state.kind))
 
-const hasAppendToggle = computed(() => isPicker.value && !!getWidget(props.node, 'append_results'))
-const poolAppendOn = ref(true)
-const syncPoolAppend = () => {
-  const w = getWidget(props.node, 'append_results')
-  poolAppendOn.value = !w || w.value !== false
-}
-onMounted(() => {
-  syncPoolAppend()
-  bindWidgetCallback(props.node, 'append_results', syncPoolAppend)
-})
-function togglePoolAppend() {
-  writeWidget(props.node, 'append_results', !poolAppendOn.value)
-  syncPoolAppend()
-}
+const {
+  hasAppendToggle, poolAppendOn, togglePoolAppend, outputBatchPinnable, poolPinnable, pinBatch,
+} = useStagePoolPin(() => props.node, () => props.state, isPicker, poolCount, poolContent)
 
 const acceptsContextMedia = computed(() => nodeAcceptsMedia(props.node, 'image'))
-
-const pinnedBatchStore = usePinnedBatchStore()
-const projectStoreForPin = useProjectStore()
-
-const outputBatchPinnable = computed(() =>
-  props.state.outputType === 'COMFYTV_IMAGES'
-  && batchImageUrls(toImagePoolJson(props.state.output)).length > 0)
-
-const poolPinnable = computed(() =>
-  poolCount.value > 0 && batchImageUrls(toImagePoolJson(poolContent.value)).length > 0)
-
-function pinBatch(content: string | null | undefined) {
-  const node: any = props.node
-  const json = toImagePoolJson(content)
-  const label = String(node?.title || node?.comfyClass || 'Stage').replace(/^ComfyTV\./, '')
-  const entry = pinnedBatchStore.pin(projectStoreForPin.currentProjectId || '', {
-    label: `${label} #${node?.id ?? '?'}`,
-    sourceUid: node ? ensureStageUid(node) : null,
-    batchJson: json,
-  })
-  ;(app as any)?.extensionManager?.toast?.add?.({
-    severity: entry ? 'success' : 'warn',
-    summary: entry
-      ? t('imageRefs.pinnedToast', { n: entry.urls.length })
-      : t('imageRefs.pinEmpty'),
-    life: 3000,
-  })
-}
 
 const contextCollapsed = useContextCollapsed(() => (props.node as any)?.id ?? null)
 const textOutputCollapsed = useTextOutputCollapsed(() => (props.node as any)?.id ?? null)
@@ -428,8 +390,6 @@ const {
   downloadText: downloadTextOutput,
   saveTextAsset: saveTextOutputAsset,
 } = useTextOutputActions(() => String(props.state.output ?? ''))
-const textOutputBtn = 'ctv:flex ctv:items-center ctv:justify-center ctv:size-5 ctv:p-0 ctv:rounded-sm ctv:text-xs ctv:cursor-pointer'
-  + ' ctv:bg-secondary-background ctv:border ctv:border-border-subtle ctv:text-muted-foreground ctv:hover:text-base-foreground ctv:hover:border-primary-background'
 const actionsCollapsed = useActionsCollapsed(() => (props.node as any)?.id ?? null)
 
 const {
@@ -505,44 +465,7 @@ const cardClass = computed(() => {
   return `${base} ctv:rounded ctv:outline ctv:outline-1 ctv:-outline-offset-1 ctv:outline-destructive-background/55`
 })
 
-const sectionLabel = 'ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:opacity-60 ctv:mb-[3px]'
-const contextToggle = 'ctv:flex ctv:items-center ctv:gap-1.5 ctv:w-full ctv:py-0 ctv:px-0 ctv:bg-transparent ctv:border-0 ctv:cursor-pointer ctv:text-left ctv:[font-family:inherit]'
-
-const COMFY_BTN_BASE = 'ctv:relative ctv:inline-flex ctv:items-center ctv:justify-center ctv:gap-2 ctv:cursor-pointer'
-  + ' ctv:touch-manipulation ctv:whitespace-nowrap ctv:appearance-none ctv:border-none ctv:transition-colors'
-  + ' ctv:disabled:pointer-events-none ctv:disabled:opacity-50'
-
-const COMFY_SIZE_LG = ' ctv:h-10 ctv:rounded-lg ctv:px-4 ctv:py-2 ctv:text-sm ctv:font-medium'
-const COMFY_SIZE_SM = ' ctv:h-6 ctv:rounded-sm ctv:px-2 ctv:py-1 ctv:text-xs ctv:font-medium'
-
-const tileDisconnectBtn = COMFY_BTN_BASE
-  + ' ctv:size-5 ctv:p-0 ctv:rounded-full'
-  + ' ctv:bg-transparent ctv:text-destructive-background ctv:hover:bg-destructive-background/10'
-
-const clearBtn = COMFY_BTN_BASE
-  + ' ctv:h-5 ctv:px-1.5 ctv:rounded-sm ctv:text-3xs ctv:font-semibold ctv:tracking-wide'
-  + ' ctv:bg-transparent ctv:text-muted-foreground ctv:hover:bg-destructive-background/10 ctv:hover:text-destructive-background'
-
-const clearConfirmBtn = COMFY_BTN_BASE
-  + ' ctv:h-5 ctv:px-1.5 ctv:rounded-sm ctv:text-3xs ctv:font-semibold ctv:tracking-wide'
-  + ' ctv:bg-destructive-background ctv:text-base-foreground ctv:hover:bg-destructive-background-hover'
-
-const runBtnClass = computed(() => {
-  const v = props.state.running
-    ? ' ctv:bg-destructive-background ctv:text-base-foreground ctv:hover:bg-destructive-background-hover'
-    : ' ctv:bg-primary-background ctv:text-base-foreground ctv:hover:bg-primary-background-hover'
-  return COMFY_BTN_BASE + COMFY_SIZE_LG + v
-})
-
-function actionBtnClass(open: boolean) {
-  const v = open
-    ? ' ctv:bg-primary-background ctv:text-base-foreground ctv:hover:bg-primary-background-hover'
-    : ' ctv:bg-secondary-background ctv:text-secondary-foreground ctv:hover:bg-secondary-background-hover'
-  return COMFY_BTN_BASE + COMFY_SIZE_SM + v
-}
-
-const presetBtnClass = COMFY_BTN_BASE + COMFY_SIZE_SM
-  + ' ctv:bg-secondary-background ctv:text-secondary-foreground ctv:hover:bg-secondary-background-hover'
+const runBtnClass = computed(() => runBtnClassFor(props.state.running))
 </script>
 
 <style scoped>
