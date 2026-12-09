@@ -47,6 +47,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
@@ -64,10 +65,11 @@ const props = defineProps<{
   node: LGraphNode
 }>()
 
-const PATTERN_OPTS = ['block', 'pad', 'broken', 'alberti', 'strum']
-  .map(v => ({ value: v, label: v }))
-const VOICING_OPTS = ['close', 'drop_2', 'three_note', 'four_note',
-  'root_only'].map(v => ({ value: v, label: v.replace(/_/g, ' ') }))
+const { t } = useI18n()
+const PATTERN_OPTS = computed(() => ['block', 'pad', 'broken', 'alberti', 'strum']
+  .map(v => ({ value: v, label: t(`cardText.chordAccomp.pattern.${v}`) })))
+const VOICING_OPTS = computed(() => ['close', 'drop_2', 'three_note', 'four_note',
+  'root_only'].map(v => ({ value: v, label: t(`cardText.chordAccomp.voicing.${v}`) })))
 
 const hasTextInput = computed(() =>
   !!pickSourceImageUrl(props.state.inputs, 'progression_text'))

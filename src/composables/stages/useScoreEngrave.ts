@@ -1,5 +1,7 @@
 import { onBeforeUnmount, ref, watch, type Ref } from 'vue'
 
+import { i18n } from '@/i18n'
+
 export interface ScoreEngraveOptions {
   xml: Ref<string>
   container: Ref<HTMLElement | null>
@@ -25,7 +27,7 @@ interface OsmdCursor {
 }
 
 interface OsmdLike {
-  load(xml: string): Promise<unknown>
+  load(xml: string, title: string): Promise<unknown>
   render(): void
   clear(): void
   zoom: number
@@ -81,7 +83,7 @@ export function useScoreEngrave(opts: ScoreEngraveOptions) {
         })
       }
       if (xml !== lastXml) {
-        await osmd.load(xml)
+        await osmd.load(xml, i18n.global.t('cardText.score.untitled'))
         lastXml = xml
       }
       if (my !== token) return

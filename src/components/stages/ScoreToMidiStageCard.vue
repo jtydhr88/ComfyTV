@@ -6,7 +6,7 @@
       <FxSlider v-model="humanize" :label="$t('music.humanize')" :min="0" :max="1" :step="0.01" :reset-to="0" />
       <FxChips v-model="profile" :options="PROFILE_OPTS" />
       <FxChips v-model="easing" :options="EASING_OPTS" />
-      <FxSlider v-model="seed" label="Seed" :min="0" :max="9999" :step="1" :decimals="0" :reset-to="7" />
+      <FxSlider v-model="seed" :label="$t('cardText.seed')" :min="0" :max="9999" :step="1" :decimals="0" :reset-to="7" />
       <a
         v-if="midiUrl"
         :href="midiUrl"
@@ -35,6 +35,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
@@ -56,10 +57,11 @@ const SWING_OPTS = [
   { value: 'eighth', label: '8th' },
   { value: 'sixteenth', label: '16th' },
 ]
-const EASING_OPTS = ['normal', 'ease_in', 'ease_out', 'ease_in_out',
-  'exponential'].map(v => ({ value: v, label: v.replace(/_/g, ' ') }))
-const PROFILE_OPTS = ['keyboard', 'strings', 'winds', 'voice']
-  .map(v => ({ value: v, label: v }))
+const { t } = useI18n()
+const EASING_OPTS = computed(() => ['normal', 'ease_in', 'ease_out', 'ease_in_out',
+  'exponential'].map(v => ({ value: v, label: t(`cardText.scoreToMidi.easing.${v}`) })))
+const PROFILE_OPTS = computed(() => ['keyboard', 'strings', 'winds', 'voice']
+  .map(v => ({ value: v, label: t(`cardText.scoreToMidi.profile.${v}`) })))
 
 const hasScore = computed(() => !!pickSourceImageUrl(props.state.inputs, 'score'))
 const swingRatio = useNumWidget(props.node, 'swing_ratio', 50)
