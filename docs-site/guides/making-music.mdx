@@ -61,6 +61,8 @@ The Score node is **forgiving**: paste the LLM's entire answer as-is — it extr
 
 > Write an 8-bar C-major piano solo in MusicXML (score-partwise 4.0), 4/4 time, tempo 100, right-hand melody plus left-hand block chords, two parts. Only correctness of the notes matters; no layout information needed.
 
+Writing valid MusicXML takes a capable model. Small local models such as Qwen3 4B often produce broken XML; use a larger model (a 27B-class local model or a cloud LLM) for this step, or draw the notes yourself in the Score Editor below.
+
 Two voices, a specific chord progression, dynamics (`<dynamics>`), hairpins (`<wedge>`), staccato (`<articulations>`) — just ask for them in the prompt. The parser reads those markings, and the performance stage actually plays them.
 
 ### Route two: draw it yourself — Score Editor
