@@ -1704,7 +1704,8 @@
     "reverseNote": "Reverse is applied on Run — preview plays forward",
     "processing": "Processing…",
     "done": "Speed applied — ready for downstream",
-    "adjustThenRun": "Pick a speed (preview plays at it), then Run"
+    "adjustThenRun": "Pick a speed (preview plays at it), then Run",
+    "keepPitch": "Keep pitch"
   },
   "videoRotate": {
     "rotateLeft": "Rotate 90° counter-clockwise",
@@ -2927,7 +2928,16 @@
     "needsRetimeMap": "Map mode needs a grayscale retime image",
     "expressionHint": "Vars: t, frame, duration, fps. Fns: noise, fbm, turbulence, smoothstep, remap, mix, hash, random, sin/cos…",
     "stab360Hint": "Two-pass: analyzes equirect yaw/pitch motion, smooths the camera path, then re-renders.",
-    "stmapGenHint": "16-bit STMap for the undistort → comp → redistort workflow. Feed it into the STMap node."
+    "stmapGenHint": "16-bit STMap for the undistort → comp → redistort workflow. Feed it into the STMap node.",
+    "retimeFps": "Retime FPS",
+    "slowmo": "Slow-mo",
+    "miMci": "mci",
+    "miBlend": "blend",
+    "miDup": "dup",
+    "edgeMirror": "mirror",
+    "edgeBlank": "blank",
+    "edgeOriginal": "original",
+    "edgeClamp": "clamp"
   },
   "afx": {
     "custom": "Custom",

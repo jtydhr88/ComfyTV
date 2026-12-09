@@ -36,6 +36,7 @@
 
 <script setup lang="ts">
 import { computed } from 'vue'
+import { useI18n } from 'vue-i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
@@ -55,12 +56,13 @@ const props = defineProps<{
   node: LGraphNode
 }>()
 
-const EDGES = [
-  { value: 'mirror', label: 'mirror' },
-  { value: 'blank', label: 'blank' },
-  { value: 'original', label: 'original' },
-  { value: 'clamp', label: 'clamp' },
-]
+const { t } = useI18n()
+const EDGES = computed(() => [
+  { value: 'mirror', label: t('fx.edgeMirror') },
+  { value: 'blank', label: t('fx.edgeBlank') },
+  { value: 'original', label: t('fx.edgeOriginal') },
+  { value: 'clamp', label: t('fx.edgeClamp') },
+])
 
 const sourceVideoUrl = computed(() => pickSourceImageUrl(props.state.inputs, 'video'))
 const rangeX = useNumWidget(props.node, 'range_x', 16)

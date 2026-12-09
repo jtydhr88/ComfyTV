@@ -1704,7 +1704,8 @@
     "reverseNote": "倒放在 Run 时生效 — 预览仍为正向播放",
     "processing": "处理中…",
     "done": "变速完成 — 下游可直接使用",
-    "adjustThenRun": "选择速度（预览即时生效），然后 Run"
+    "adjustThenRun": "选择速度（预览即时生效），然后 Run",
+    "keepPitch": "保持音高"
   },
   "videoRotate": {
     "rotateLeft": "逆时针旋转 90°",
@@ -2927,7 +2928,16 @@
     "needsRetimeMap": "Map 模式需要接入灰度重定时图",
     "expressionHint": "变量:t、frame、duration、fps;函数:noise、fbm、turbulence、smoothstep、remap、mix、hash、random、sin/cos…",
     "stab360Hint": "两遍:分析 equirect 的 yaw/pitch 运动,平滑相机路径后重渲染。",
-    "stmapGenHint": "16-bit STMap,用于 undistort→合成→redistort 工作流;接入 STMap 节点使用。"
+    "stmapGenHint": "16-bit STMap,用于 undistort→合成→redistort 工作流;接入 STMap 节点使用。",
+    "retimeFps": "改帧率",
+    "slowmo": "慢动作",
+    "miMci": "运动补偿",
+    "miBlend": "混合",
+    "miDup": "重复帧",
+    "edgeMirror": "镜像",
+    "edgeBlank": "留黑",
+    "edgeOriginal": "原画面",
+    "edgeClamp": "延伸边缘"
   },
   "afx": {
     "custom": "自定义",

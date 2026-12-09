@@ -49,7 +49,7 @@
 
       <label class="ctv:flex ctv:items-center ctv:gap-1 ctv:text-2xs ctv:text-muted-foreground ctv:cursor-pointer">
         <input type="checkbox" v-model="pitchCompensate" class="ctv:accent-primary-background" />
-        Keep pitch
+        {{ $t('videoSpeed.keepPitch') }}
       </label>
     </div>
 

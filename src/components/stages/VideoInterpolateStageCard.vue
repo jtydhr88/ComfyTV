@@ -9,8 +9,8 @@
       <FxChips
         v-model="mode"
         :options="[
-          { value: 'retime_fps', label: 'Retime FPS' },
-          { value: 'slowmo', label: 'Slow-mo' },
+          { value: 'retime_fps', label: $t('fx.retimeFps') },
+          { value: 'slowmo', label: $t('fx.slowmo') },
         ]"
       />
 
@@ -33,9 +33,9 @@
       <FxChips
         v-model="miMode"
         :options="[
-          { value: 'mci', label: 'mci' },
-          { value: 'blend', label: 'blend' },
-          { value: 'dup', label: 'dup' },
+          { value: 'mci', label: $t('fx.miMci') },
+          { value: 'blend', label: $t('fx.miBlend') },
+          { value: 'dup', label: $t('fx.miDup') },
         ]"
       />
     </div>
