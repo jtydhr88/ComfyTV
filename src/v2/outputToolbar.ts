@@ -3,6 +3,7 @@ import type { Component } from 'vue'
 import type { ComfyNode } from '@/lib/comfyApp'
 import { attachImageToolbar, isImageOutputKind } from '@/v2/imageToolbar'
 import { createIslandGroup } from '@/v2/islands'
+import { appendQueueSelectedButton } from '@/v2/queueSelectedButton'
 import { el } from '@/v2/shellCommon'
 import LoaderActionsV2 from '@/v2/LoaderActionsV2.vue'
 import MediaToolbarV2, { type MediaToolbarFlavor } from '@/v2/MediaToolbarV2.vue'
@@ -31,7 +32,11 @@ export function attachOutputToolbar(
   onAction: (actionId: string, context?: any) => void,
   opts: { video?: VideoToolbarFlavor } = {},
 ) {
-  if (isImageOutputKind(kind)) return attachImageToolbar(card, kind, state, onAction)
+  if (isImageOutputKind(kind)) {
+    const bar = attachImageToolbar(card, kind, state, onAction)
+    if (bar) appendQueueSelectedButton(node, bar)
+    return bar
+  }
   const flavor: MediaToolbarFlavor | null = isVideoOutputKind(kind)
     ? (opts.video ?? 'video')
     : isAudioOutputKind(kind) ? 'audio' : null
@@ -50,9 +55,12 @@ export function attachModelLoaderToolbar(
 
 function mountToolbar(node: ComfyNode, card: HTMLElement, comp: Component, props: Record<string, unknown>) {
   const bar = el('div', 'v2-toolbar')
+  const host = el('div', 'v2-toolbar__island')
+  bar.appendChild(host)
   card.appendChild(bar)
   const islands = createIslandGroup()
-  islands.mount(bar, comp, props)
+  islands.mount(host, comp, props)
+  appendQueueSelectedButton(node, bar)
 
   const anyNode = node as any
   const prevRemoved = anyNode.onRemoved

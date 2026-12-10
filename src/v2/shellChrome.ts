@@ -18,7 +18,7 @@ export function syncSelectionToolbar(): void {
     document.body.toggleAttribute(
       'data-v2-toolbar',
       (app as any).canvas?.selectedItems?.size === 1 &&
-        !!document.querySelector('.lg-node[data-v2-selected]'),
+        !!document.querySelector('.lg-node[data-v2-selected] .v2-toolbar:has(.v2-toolbar__btn)'),
     )
   })
 }

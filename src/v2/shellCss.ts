@@ -338,7 +338,10 @@ body[data-v2-slot-hover] .p-tooltip { display: none !important; }
 }
 body[data-v2-toolbar] .lg-node[data-v2-shell][data-v2-selected] .v2-toolbar { display: flex; }
 body[data-v2-toolbar] .lg-node[data-v2-shell][data-v2-selected] > div:has(> [data-part="node-frame"]) { clip-path: none; }
-.v2-toolbar:empty { display: none !important; }
+.v2-toolbar:not(:has(.v2-toolbar__btn)) { display: none !important; }
+.v2-toolbar__island { display: contents; }
+.v2-toolbar:not(:has(> .v2-toolbar__btn:not(.v2-toolbar__run), > .v2-toolbar__island > *)) > .v2-toolbar__run-sep { display: none; }
+.v2-toolbar__run { color: var(--v2-accent-text); }
 .v2-toolbar__btn {
   display: flex;
   align-items: center;

@@ -285,7 +285,8 @@
       "grid": "Grid split",
       "panorama": "Panorama",
       "crop": "Crop",
-      "download": "Download"
+      "download": "Download",
+      "queueSelected": "Execute to selected output nodes"
     }
   },
   "workflow": {

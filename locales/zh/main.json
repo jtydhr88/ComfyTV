@@ -285,7 +285,8 @@
       "grid": "宫格切分",
       "panorama": "全景",
       "crop": "裁剪",
-      "download": "下载"
+      "download": "下载",
+      "queueSelected": "执行到选定的输出节点"
     }
   },
   "workflow": {
