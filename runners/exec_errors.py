@@ -17,22 +17,25 @@ class CodedError(RuntimeError):
         self.params = params or {}
         self.detail = detail
 
+    def payload(self) -> dict:
+        return {"code": self.code, "params": self.params, "detail": self.detail}
+
 
 def send_coded_error(error: BaseException) -> None:
     if not isinstance(error, CodedError):
         return
+    from comfy_execution.progress import progress_registries
     from comfy_execution.utils import get_executing_context
     from server import PromptServer
     ctx = get_executing_context()
-    if ctx is None:
+    registry = progress_registries.get(ctx.prompt_id) if ctx is not None else None
+    if registry is None or registry.client_id is None:
         return
     PromptServer.instance.send_sync("comfytv-stage-error", {
         "prompt_id": ctx.prompt_id,
         "node_id": ctx.node_id,
-        "code": error.code,
-        "params": error.params,
-        "detail": error.detail,
-    })
+        **error.payload(),
+    }, registry.client_id)
 
 
 def record_exec_error(*, kind: str, label: str, error: BaseException,

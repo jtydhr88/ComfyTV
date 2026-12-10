@@ -292,19 +292,31 @@ async def test_a_bad_value_that_is_not_a_model_is_an_invalid_input(monkeypatch):
     assert looked_up == []
 
 
-def test_stage_errors_with_a_code_reach_the_card_of_the_running_node(monkeypatch):
+def _stage_error_stub(monkeypatch, registries):
     import sys
     import types
 
-    import pytest
     import server
-    from ComfyTV.runners import exec_errors
 
     sent = []
     utils = types.ModuleType("comfy_execution.utils")
     utils.get_executing_context = lambda: types.SimpleNamespace(prompt_id="p1", node_id="7")
+    progress = types.ModuleType("comfy_execution.progress")
+    progress.progress_registries = registries
     monkeypatch.setitem(sys.modules, "comfy_execution.utils", utils)
+    monkeypatch.setitem(sys.modules, "comfy_execution.progress", progress)
     monkeypatch.setattr(server.PromptServer.instance, "send_sync", lambda *a: sent.append(a))
+    return sent
+
+
+def test_stage_errors_with_a_code_reach_the_card_of_the_running_node(monkeypatch):
+    import types
+
+    import pytest
+    from ComfyTV.runners import exec_errors
+
+    sent = _stage_error_stub(monkeypatch, {"p1": types.SimpleNamespace(client_id="tab-1"),
+                                           "p2": types.SimpleNamespace(client_id="tab-2")})
 
     class Stage:
         @classmethod
@@ -315,8 +327,22 @@ def test_stage_errors_with_a_code_reach_the_card_of_the_running_node(monkeypatch
     with pytest.raises(exec_errors.CodedError):
         Stage.execute(project_id="")
     assert sent == [("comfytv-stage-error", {"prompt_id": "p1", "node_id": "7", "code": "score_parse",
-                                             "params": {}, "detail": "bad"})]
+                                             "params": {}, "detail": "bad"}, "tab-1")]
 
     sent.clear()
     exec_errors.send_coded_error(RuntimeError("plain"))
+    assert sent == []
+
+
+def test_stage_errors_are_not_broadcast_without_the_prompt_client(monkeypatch):
+    import types
+
+    from ComfyTV.runners import exec_errors
+
+    sent = _stage_error_stub(monkeypatch, {"p1": types.SimpleNamespace(client_id=None)})
+    exec_errors.send_coded_error(exec_errors.CodedError("x", "invalid_input"))
+    assert sent == []
+
+    sent = _stage_error_stub(monkeypatch, {})
+    exec_errors.send_coded_error(exec_errors.CodedError("x", "invalid_input"))
     assert sent == []
