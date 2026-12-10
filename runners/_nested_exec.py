@@ -88,7 +88,7 @@ def _model_folder(class_type: str, input_name: str) -> str:
 
 def _model_extensions() -> set[str]:
     return set(folder_paths.supported_pt_extensions).union(
-        *(exts for _, exts in folder_paths.folder_names_and_paths.values()))
+        *(exts for _, exts in folder_paths.folder_names_and_paths.values())) - {''}
 
 
 def _missing_model(class_type: str, reason: dict) -> dict | None:

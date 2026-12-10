@@ -315,7 +315,7 @@ def _not_in_list(input_name, value):
 def model_extensions(monkeypatch):
     import folder_paths
     monkeypatch.setattr(folder_paths, "supported_pt_extensions", {".safetensors", ".ckpt"}, raising=False)
-    monkeypatch.setattr(folder_paths, "folder_names_and_paths", {"unet_gguf": ([], {".gguf"})}, raising=False)
+    monkeypatch.setattr(folder_paths, "folder_names_and_paths", {"unet_gguf": ([], {".gguf"}), "classifiers": ([], {""})}, raising=False)
 
 
 class TestRemoteErrorCodes:

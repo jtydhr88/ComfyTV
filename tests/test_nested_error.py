@@ -210,6 +210,7 @@ def _validation_stub(monkeypatch, reason, cache=None):
         "vae": ([os.path.join(models_dir, "vae")], pt),
         "unet_gguf": ([os.path.join(models_dir, "unet"), os.path.join(models_dir, "diffusion_models")], {".gguf"}),
         "custom_nodes": ([os.path.join(os.path.dirname(models_dir), "custom_nodes")], set()),
+        "classifiers": ([os.path.join(models_dir, "classifiers")], {""}),
     }
     if cache is None:
         cache = {"checkpoints": ["c.safetensors"], "diffusion_models": ["b.safetensors", "a.safetensors"],
