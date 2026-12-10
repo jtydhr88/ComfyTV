@@ -268,3 +268,143 @@ class TestRunJob:
         assert job["status"] == "done"
         out = storage.latest_output_by_uid("default", "card-uid")
         assert out is not None and out["id"] == job["output_id"]
+
+
+def _remote_runner():
+    from ComfyTV.runners.remote_comfy import RemoteComfyUIRunner
+    base = SimpleNamespace(id="image:Flux", label="Flux", kinds={"image"})
+    return RemoteComfyUIRunner(base, {"label": "rig", "host": "h", "port": 8188})
+
+
+class _Resp:
+    def __init__(self, status, body):
+        self.status = status
+        self._text = json.dumps(body)
+
+    async def text(self):
+        return self._text
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *a):
+        return False
+
+
+class _Session:
+    def __init__(self, status, body):
+        self.resp = _Resp(status, body)
+
+    def post(self, url, json=None):
+        return self.resp
+
+
+def _node_errors(class_type, *reasons):
+    return {"error": {"type": "prompt_outputs_failed_validation", "message": "Prompt outputs failed validation",
+                      "details": "", "extra_info": {}},
+            "node_errors": {"4": {"errors": list(reasons), "dependent_outputs": ["9"], "class_type": class_type}}}
+
+
+def _not_in_list(input_name, value):
+    return {"type": "value_not_in_list", "message": "Value not in list",
+            "details": f"{input_name}: {value!r} not in [...]",
+            "extra_info": {"input_name": input_name, "input_config": None, "received_value": value}}
+
+
+@pytest.fixture
+def model_extensions(monkeypatch):
+    import folder_paths
+    monkeypatch.setattr(folder_paths, "supported_pt_extensions", {".safetensors", ".ckpt"}, raising=False)
+    monkeypatch.setattr(folder_paths, "folder_names_and_paths", {"unet_gguf": ([], {".gguf"})}, raising=False)
+
+
+class TestRemoteErrorCodes:
+    async def _queue(self, status, body):
+        return await _remote_runner()._queue_prompt(_Session(status, body), {}, "cid")
+
+    async def test_a_missing_model_on_the_remote_is_coded(self, model_extensions):
+        from ComfyTV.runners.exec_errors import CodedError
+        with pytest.raises(CodedError) as err:
+            await self._queue(400, _node_errors("CheckpointLoaderSimple", _not_in_list("ckpt_name", "sdxl.safetensors")))
+        assert err.value.code == "missing_model"
+        assert err.value.params == {"node": "CheckpointLoaderSimple", "node_type": "CheckpointLoaderSimple",
+                                    "file": "sdxl.safetensors", "folder": ""}
+
+    async def test_a_gguf_model_counts_as_a_model(self, model_extensions):
+        from ComfyTV.runners.exec_errors import CodedError
+        with pytest.raises(CodedError) as err:
+            await self._queue(400, _node_errors("UnetLoaderGGUF", _not_in_list("unet_name", "q4.gguf")))
+        assert err.value.code == "missing_model"
+
+    async def test_a_bad_value_on_the_remote_is_an_invalid_input(self, model_extensions):
+        from ComfyTV.runners.exec_errors import CodedError
+        with pytest.raises(CodedError) as err:
+            await self._queue(400, _node_errors("KSampler", _not_in_list("sampler_name", "fast")))
+        assert (err.value.code, err.value.params) == ("invalid_input", {"node": "KSampler", "node_type": "KSampler"})
+        assert err.value.detail == "Value not in list: sampler_name: 'fast' not in [...]"
+
+    async def test_a_node_missing_on_the_remote_is_coded(self, model_extensions):
+        from ComfyTV.runners.exec_errors import CodedError
+        with pytest.raises(CodedError) as err:
+            await self._queue(400, {"error": {
+                "type": "missing_node_type", "message": "Node 'Foo' not found. The custom node may not be installed.",
+                "details": "Node ID '#4'", "extra_info": {"node_id": "4", "class_type": "Foo", "node_title": "Foo"},
+            }, "node_errors": {}})
+        assert (err.value.code, err.value.params) == ("missing_nodes", {"label": "rig", "nodes": "Foo", "pack": ""})
+
+    async def test_other_rejections_keep_the_plain_message(self, model_extensions):
+        from ComfyTV.runners.exec_errors import CodedError
+        with pytest.raises(RuntimeError, match="rejected the workflow: Prompt has no outputs") as err:
+            await self._queue(400, {"error": {"type": "prompt_no_outputs", "message": "Prompt has no outputs",
+                                              "details": "", "extra_info": {}}, "node_errors": {}})
+        assert not isinstance(err.value, CodedError)
+
+    def test_a_failed_remote_node_is_coded(self):
+        from ComfyTV.runners.exec_errors import CodedError
+        from ComfyTV.runners.remote_comfy import RemoteComfyUIRunner
+        entry = {"status": {"status_str": "error", "messages": [
+            ["execution_start", {}],
+            ["execution_error", {"node_id": "3", "node_type": "KSampler", "exception_message": "CUDA out of memory\n"}],
+        ]}}
+        with pytest.raises(CodedError) as err:
+            RemoteComfyUIRunner._raise_history_error(entry, "rig")
+        assert (err.value.code, err.value.params, err.value.detail) == (
+            "node_failed", {"node": "KSampler", "node_type": "KSampler"}, "CUDA out of memory")
+        with pytest.raises(CodedError) as err:
+            RemoteComfyUIRunner._raise_history_error({"status": {"status_str": "error"}}, "rig")
+        assert err.value.code == "workflow_failed"
+
+    async def test_a_failed_remote_job_sends_its_code(self, reset_db, monkeypatch):
+        import sys
+        import types
+
+        import server
+        from ComfyTV import storage
+        from ComfyTV.api import servers
+        from ComfyTV.runners.exec_errors import CodedError
+        from ComfyTV.runners.remote_comfy import RemoteJobHandle
+
+        sent = []
+        monkeypatch.setattr(server.PromptServer.instance, "send_sync", lambda *a: sent.append(a))
+
+        async def execute(cls, **kwargs):
+            raise CodedError("remote 'rig' rejected the workflow", "missing_model",
+                             {"node": "VAELoader", "node_type": "VAELoader", "file": "ae.safetensors", "folder": ""})
+
+        class Stage:
+            @classmethod
+            def PREPARE_CLASS_CLONE(cls, hidden):
+                return type("StageClone", (), {"EXECUTE_NORMALIZED_ASYNC": classmethod(execute)})
+
+        io_mod = types.ModuleType("comfy_api.latest._io")
+        io_mod.Hidden = SimpleNamespace(unique_id="unique_id", extra_pnginfo="extra_pnginfo")
+        io_mod.HiddenHolder = SimpleNamespace(from_dict=lambda d: SimpleNamespace(**d))
+        monkeypatch.setitem(sys.modules, "comfy_api.latest._io", io_mod)
+        srv = storage.create_server(label="rig", host="h", port=8188)
+        storage.create_remote_job(job_id="j2", server_id=srv["id"], server_label="rig",
+                                  project_id="default", stage_node_id="7", stage_uid=None)
+        await servers._run_job("j2", RemoteJobHandle("j2", "7"), Stage, {}, "7", "default", None)
+
+        event, data = sent[-1]
+        assert event == "comfytv-remote-job"
+        assert (data["status"], data["code"], data["params"]["file"]) == ("error", "missing_model", "ae.safetensors")

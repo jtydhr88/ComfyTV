@@ -299,10 +299,11 @@ export function createStageRun(opts: {
         type: 'Cancelled',
       })
     } else if (d.status === 'error') {
-      store.applyExecutionError(state, {
-        message: String(d.error || t('servers.job.failed')),
-        type: 'RemoteError',
-      })
+      const raw = String(d.error || t('servers.job.failed'))
+      const coded = d.code ? codedErrorText(d) : null
+      store.applyExecutionError(state, coded
+        ? { message: coded, type: 'RemoteError', traceback: raw }
+        : { message: raw, type: 'RemoteError' })
     }
   }
 

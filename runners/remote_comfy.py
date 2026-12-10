@@ -3,6 +3,7 @@ import contextvars
 import hashlib
 import json
 import logging
+import os
 import re
 import urllib.parse
 import uuid
@@ -10,7 +11,9 @@ from pathlib import Path
 
 import aiohttp
 
+from ._nested_exec import _model_extensions
 from .base import Runner, RunnerContext
+from .exec_errors import CodedError
 from .local_comfy import (
     _batch_files,
     _save_files_from,
@@ -29,6 +32,45 @@ _ANNOTATED_RE = re.compile(r"^(.+?) \[(input|output|temp)\]$")
 
 _REMOTE_UPLOAD_SUBFOLDER = "comfytv/upload"
 _REMOTE_RESULT_SUBFOLDER = "comfytv/remote"
+
+
+def _rejection_error(label: str, text: str) -> CodedError | None:
+    try:
+        body = json.loads(text)
+    except ValueError:
+        return None
+    if not isinstance(body, dict):
+        return None
+    error = body.get("error") or {}
+    if isinstance(error, dict) and error.get("type") == "missing_node_type":
+        class_type = str((error.get("extra_info") or {}).get("class_type") or "")
+        return CodedError(f"remote {label!r} rejected the workflow: {error.get('message') or ''}",
+                          "missing_nodes", {"label": label, "nodes": class_type, "pack": ""})
+    for node in (body.get("node_errors") or {}).values():
+        reasons = [r for r in (node.get("errors") or []) if isinstance(r, dict)] if isinstance(node, dict) else []
+        if not reasons:
+            continue
+        class_type = str(node.get("class_type") or "")
+        params = {"node": class_type, "node_type": class_type}
+        detail = "; ".join(f"{r.get('message')}: {r.get('details')}" for r in reasons)
+        message = f"remote {label!r} rejected the workflow: {class_type} — {detail}"
+        for r in reasons:
+            value = (r.get("extra_info") or {}).get("received_value")
+            if (r.get("type") == "value_not_in_list" and isinstance(value, str)
+                    and os.path.splitext(value)[1].lower() in _model_extensions()):
+                return CodedError(message, "missing_model", {**params, "file": value, "folder": ""})
+        return CodedError(message, "invalid_input", params, detail)
+    return None
+
+
+def _node_failure(label: str, data: dict) -> CodedError:
+    class_type = str(data.get("node_type") or "")
+    msg = str(data.get("exception_message") or "").strip()
+    return CodedError(
+        f"remote {label!r} execution failed — {class_type or '?'} "
+        f"(node {data.get('node_id', '?')}): {msg or 'unknown error'}",
+        "node_failed", {"node": class_type, "node_type": class_type}, msg,
+    )
 
 
 class JobCancelled(RuntimeError):
@@ -185,6 +227,9 @@ class RemoteComfyUIRunner(Runner):
         async with session.post(f"{self.base_url}/prompt", json=body) as resp:
             text = await resp.text()
             if resp.status != 200:
+                coded = _rejection_error(self.server["label"], text)
+                if coded is not None:
+                    raise coded
                 detail = text[:500]
                 try:
                     err = json.loads(text)
@@ -239,20 +284,11 @@ class RemoteComfyUIRunner(Runner):
         status = entry.get("status") or {}
         if status.get("status_str") != "error":
             return
-        detail = ""
         for msg in status.get("messages") or []:
             if isinstance(msg, (list, tuple)) and len(msg) == 2 \
                     and msg[0] == "execution_error":
-                d = msg[1] or {}
-                detail = (
-                    f"{d.get('node_type', '?')} (node {d.get('node_id', '?')}): "
-                    f"{d.get('exception_message', 'unknown error')}"
-                )
-                break
-        raise RuntimeError(
-            f"remote {server_label!r} execution failed"
-            + (f" — {detail}" if detail else "")
-        )
+                raise _node_failure(server_label, msg[1] or {})
+        raise CodedError(f"remote {server_label!r} execution failed", "workflow_failed")
 
     async def _wait_via_ws(self, session: aiohttp.ClientSession,
                            prompt_id: str, client_id: str,
@@ -298,12 +334,7 @@ class RemoteComfyUIRunner(Runner):
                         and data.get("prompt_id") == prompt_id:
                     return True
                 elif etype == "execution_error":
-                    raise RuntimeError(
-                        f"remote {self.server['label']!r} execution failed — "
-                        f"{data.get('node_type', '?')} "
-                        f"(node {data.get('node_id', '?')}): "
-                        f"{data.get('exception_message', 'unknown error')}"
-                    )
+                    raise _node_failure(self.server["label"], data)
                 elif etype == "execution_interrupted":
                     raise JobCancelled(
                         f"remote {self.server['label']!r} interrupted the job"
@@ -442,9 +473,11 @@ class RemoteComfyUIRunner(Runner):
 
             entry = await self._fetch_history(session, prompt_id)
             if entry is None:
+                _log.warning("[ComfyTV/remote] %s has no history for %s",
+                             self.server["label"], prompt_id)
                 raise RuntimeError(
                     f"remote {self.server['label']!r} finished but has no "
-                    f"history for {prompt_id} — was it restarted mid-run?"
+                    f"history for the job — was it restarted mid-run?"
                 )
             self._raise_history_error(entry, self.server["label"])
             return await self._extract_result(session, entry, result_meta)

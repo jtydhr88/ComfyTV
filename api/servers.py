@@ -15,6 +15,7 @@ from server import PromptServer
 
 from .. import storage
 from ..runners import WORKFLOW_KINDS, refresh_registry, workflow_db
+from ..runners.exec_errors import CodedError
 from ..runners.remote_comfy import CURRENT_JOB, JobCancelled, RemoteJobHandle
 from ._common import routes, spawn
 
@@ -394,7 +395,8 @@ def _inject_server(kwargs: dict, server_id: int) -> None:
 
 
 def _broadcast_job(job_id: str, node_id: str, project_id: str, status: str,
-                   *, ui: dict | None = None, error: str = "") -> None:
+                   *, ui: dict | None = None, error: str = "",
+                   coded: dict | None = None) -> None:
     try:
         PromptServer.instance.send_sync("comfytv-remote-job", {
             "job_id": job_id,
@@ -403,6 +405,7 @@ def _broadcast_job(job_id: str, node_id: str, project_id: str, status: str,
             "status": status,
             "ui": ui or {},
             "error": error,
+            **(coded or {}),
         })
     except Exception:
         _log.exception("[ComfyTV/servers] job broadcast failed")
@@ -448,7 +451,8 @@ async def _run_job(job_id: str, handle: RemoteJobHandle, stage_cls, kwargs: dict
             remote_prompt_id=handle.remote_prompt_id,
             error_text=str(e),
         )
-        _broadcast_job(job_id, node_id, project_id, "error", error=str(e))
+        _broadcast_job(job_id, node_id, project_id, "error", error=str(e),
+                       coded=e.payload() if isinstance(e, CodedError) else None)
     finally:
         CURRENT_JOB.reset(token)
         ACTIVE_JOBS.pop(job_id, None)
