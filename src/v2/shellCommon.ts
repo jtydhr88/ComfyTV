@@ -1,5 +1,5 @@
 import { useResizeObserver, useTimeoutFn } from '@vueuse/core'
-import { effectScope, watch, type EffectScope } from 'vue'
+import { effectScope, onScopeDispose, watch, type EffectScope } from 'vue'
 
 import { t } from '@/i18n'
 import { app, type ComfyNode } from '@/lib/comfyApp'
@@ -109,6 +109,37 @@ export function bindCardHeight(node: ComfyNode, opts: {
   }
 
   card.dataset.v2Height = '1'
+  // Card width: in Nodes 2.0 the vue-node host only consumes --min-node-width, so a widened card
+  // has to pin its own width. Without this the host's ResizeObserver keeps writing node.size[0]
+  // back to the old value and the horizontal resize handle looks dead.
+  const isVueMode = () => !!(window as any).LiteGraph?.vueNodesMode
+  const pinWidth = () => {
+    if (!isVueMode()) return
+    const w = Math.round(node.size[0])
+    if (!(w > 0)) return
+    const px = `${w}px`
+    let host: HTMLElement | null = card
+    while (host && host !== document.body) {
+      if (getComputedStyle(host).getPropertyValue('--node-width').trim()) break
+      host = host.parentElement
+    }
+    for (const target of new Set([card, host])) {
+      if (target && target.style.width !== px) target.style.width = px
+    }
+  }
+  const onDragMove = () => pinWidth()
+  const endWidthDrag = () => {
+    document.removeEventListener('pointermove', onDragMove, true)
+    document.removeEventListener('pointerup', endWidthDrag, true)
+    pinWidth()
+  }
+  // Drive it from pointer events: a timer would quantise the width and read as grid snapping.
+  card.addEventListener('pointerdown', () => {
+    pinWidth()
+    document.addEventListener('pointermove', onDragMove, true)
+    document.addEventListener('pointerup', endWidthDrag, true)
+  }, { capture: true })
+  pinWidth()
   card.addEventListener('pointerdown', goLive, { capture: true })
   flexible.addEventListener('load', fitMedia, { capture: true })
   flexible.addEventListener('loadedmetadata', fitMedia, { capture: true })
@@ -120,6 +151,7 @@ export function bindCardHeight(node: ComfyNode, opts: {
 
   opts.scope.run(() => {
     const onResize = () => {
+      pinWidth()
       if (!laidOut()) return
       if (!live) {
         if (chromeOf() === chrome && lastCard >= 0 && card.offsetHeight !== lastCard) dragged = true
@@ -133,6 +165,7 @@ export function bindCardHeight(node: ComfyNode, opts: {
     }
     useResizeObserver(card, onResize)
     useResizeObserver(flexible, onResize)
+    onScopeDispose(endWidthDrag)
     if (state) {
       useStageStore().$onAction(({ name, args, after }) => {
         if (name !== 'applyExecutedPayload' || args[0] !== state || dragged) return
