@@ -13,6 +13,7 @@ function headline(code: string, p: Record<string, unknown>): string | null {
     case 'invalid_input': return t('error.invalidInput', p)
     case 'node_failed': return t('error.nodeFailed', p)
     case 'workflow_failed': return t('error.workflowFailed')
+    case 'score_parse': return t('music.scoreParseFailed')
     default: return null
   }
 }

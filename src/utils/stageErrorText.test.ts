@@ -30,6 +30,8 @@ describe('codedErrorText', () => {
     i18n.global.locale.value = 'zh'
     expect(codedErrorText({ code: 'node_failed', params: { node: 'KSampler' }, detail: ' CUDA out of memory \n' }))
       .toBe('「KSampler」运行出错：\nCUDA out of memory')
+    expect(codedErrorText({ code: 'score_parse', detail: 'not well-formed (invalid token): line 1, column 0' }))
+      .toBe('输入的文本不是有效的 MusicXML，乐谱显示不出来。\nnot well-formed (invalid token): line 1, column 0')
   })
 
   it('names the node with its title from the ComfyUI frontend, which follows the UI language', () => {

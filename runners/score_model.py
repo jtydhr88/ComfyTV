@@ -2,6 +2,8 @@ import logging
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass, field
 
+from .exec_errors import CodedError
+
 _log = logging.getLogger('ComfyTV.score')
 
 STEP_SEMIS = {'C': 0, 'D': 2, 'E': 4, 'F': 5, 'G': 7, 'A': 9, 'B': 11}
@@ -289,7 +291,7 @@ def parse_musicxml(text: str) -> Score:
     try:
         root = ET.fromstring(text)
     except ET.ParseError as exc:
-        raise RuntimeError(f"score: MusicXML parse error: {exc}")
+        raise CodedError(f"score: MusicXML parse error: {exc}", "score_parse", detail=str(exc))
     if root.tag == 'score-timewise':
         raise RuntimeError(
             "score: score-timewise is not supported — export score-partwise")

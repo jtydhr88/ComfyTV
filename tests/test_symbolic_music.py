@@ -82,6 +82,14 @@ class TestParser:
         with pytest.raises(RuntimeError, match="parse error|empty"):
             parse_musicxml("<not-xml")
 
+    def test_a_parse_error_carries_its_code_and_the_raw_parser_message(self):
+        from ComfyTV.runners.exec_errors import CodedError
+        from ComfyTV.runners.score_model import parse_musicxml
+        with pytest.raises(CodedError) as err:
+            parse_musicxml("score: not xml")
+        assert err.value.code == "score_parse"
+        assert err.value.detail == "syntax error: line 1, column 0"
+
     def test_overfull_measure_aligns_parts_on_shared_grid(self):
         from ComfyTV.runners.score_model import parse_musicxml
         p1 = (f'<measure number="1">{_ATTRS}'
