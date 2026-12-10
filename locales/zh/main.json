@@ -376,7 +376,12 @@
     "refMissing": "参考素材已失效",
     "refMissingDetail": "{list} 对应的资产已从资产库移除，或文件已丢失。从参考区移除后重新添加，再运行。",
     "droppedFromQueue": "尚未运行就被移出队列 — 队列被清空或该任务被删除。",
-    "workerDied": "后端未返回结果就停止了。prompt worker 可能已崩溃(通常是清理阶段 CUDA OOM)。重启 ComfyUI 后恢复。"
+    "workerDied": "后端未返回结果就停止了。prompt worker 可能已崩溃(通常是清理阶段 CUDA OOM)。重启 ComfyUI 后恢复。",
+    "missingModel": "「{node}」要用的模型文件「{file}」找不到。把它放进 ComfyUI 的 models/{folder} 文件夹，再点运行。",
+    "missingModelAnyFolder": "「{node}」要用的模型文件「{file}」找不到。把它放进 ComfyUI 的 models 下对应的文件夹，再点运行。",
+    "invalidInput": "「{node}」有一项参数值不能用：",
+    "nodeFailed": "「{node}」运行出错：",
+    "workflowFailed": "工作流运行失败，详情见 ComfyUI 控制台。"
   },
   "eagle": {
     "title": "Eagle 素材库",

@@ -1,6 +1,15 @@
 import asyncio
 import json
+import logging
+import os
 import urllib.parse
+
+import folder_paths
+import nodes as comfy_nodes
+
+from .exec_errors import CodedError
+
+_log = logging.getLogger(__name__)
 
 
 def _view_url(filename: str, subfolder: str, type_: str) -> str:
@@ -23,22 +32,23 @@ def _get_nested_lock() -> asyncio.Lock:
     return _NESTED_LOCK
 
 
-class NestedWorkflowError(RuntimeError):
-    def __init__(self, sub_prompt_id: str, detail: dict | None = None):
-        self.sub_prompt_id = sub_prompt_id
-        self.detail = dict(detail or {})
-        d = self.detail
+class NestedWorkflowError(CodedError):
+    def __init__(self, detail: dict | None = None, code: str = 'node_failed', params: dict | None = None):
+        d = dict(detail or {})
+        msg = str(d.get('exception_message') or '').strip()
         if d:
             head = (
                 f"Local workflow failed — {d.get('node_type') or 'node'} "
                 f"#{d.get('node_id')} raised {d.get('exception_type') or 'Exception'}"
             )
-            msg = str(d.get('exception_message') or '').strip()
             if msg:
                 head += f": {msg}"
         else:
             head = "Local workflow failed"
-        super().__init__(f"{head} (sub_prompt_id={sub_prompt_id})")
+            code = 'workflow_failed'
+        node_type = str(d.get('node_type') or '')
+        node = comfy_nodes.NODE_DISPLAY_NAME_MAPPINGS.get(node_type) or node_type
+        super().__init__(head, code, {'node': node, 'node_type': node_type, **(params or {})}, msg)
         tb = d.get('traceback')
         self.inner_traceback = ''.join(tb) if isinstance(tb, list) else (tb or None)
 
@@ -50,20 +60,52 @@ def last_execution_error(run) -> dict | None:
     return None
 
 
+def _model_folder(class_type: str, input_name: str) -> str:
+    from comfy_execution.graph import get_input_info
+    class_def = comfy_nodes.NODE_CLASS_MAPPINGS.get(class_type)
+    if class_def is None:
+        return ''
+    input_type, _, extra = get_input_info(class_def, input_name)
+    options = (extra or {}).get('options') if input_type == 'COMBO' else input_type
+    if not isinstance(options, list) or not options:
+        return ''
+    wanted = set(options)
+    return next((name for name in folder_paths.folder_names_and_paths
+                 if set(folder_paths.get_filename_list(name)) == wanted), '')
+
+
+def _missing_model(class_type: str, reason: dict) -> dict | None:
+    if reason.get('type') != 'value_not_in_list':
+        return None
+    extra = reason.get('extra_info') or {}
+    value = extra.get('received_value')
+    if not isinstance(value, str):
+        return None
+    folder = _model_folder(class_type, str(extra.get('input_name') or ''))
+    if not folder and os.path.splitext(value)[1].lower() not in folder_paths.supported_pt_extensions:
+        return None
+    return {'file': value, 'folder': folder}
+
+
 async def _validation_error(sub_prompt: dict, sub_prompt_id: str,
-                            execute_outputs: list[str]) -> dict | None:
+                            execute_outputs: list[str]) -> NestedWorkflowError | None:
     from execution import validate_inputs
     validated = {}
     for node_id in execute_outputs:
         await validate_inputs(sub_prompt_id, sub_prompt, node_id, validated)
     for node_id, (valid, reasons, _) in validated.items():
         if valid is not True and reasons:
-            return {
+            class_type = sub_prompt[node_id].get('class_type')
+            detail = {
                 'node_id': node_id,
-                'node_type': sub_prompt[node_id].get('class_type'),
+                'node_type': class_type,
                 'exception_type': 'ValidationError',
                 'exception_message': '; '.join(f"{r['message']}: {r['details']}" for r in reasons),
             }
+            model = next(filter(None, (_missing_model(class_type, r) for r in reasons)), None)
+            if model:
+                return NestedWorkflowError(detail, 'missing_model', model)
+            return NestedWorkflowError(detail, 'invalid_input')
     return None
 
 
@@ -124,7 +166,8 @@ async def _run_subprompt(sub_prompt: dict, sub_prompt_id: str,
 
     invalid = await _validation_error(sub_prompt, sub_prompt_id, execute_outputs)
     if invalid:
-        raise NestedWorkflowError(sub_prompt_id, invalid)
+        _log.error("[ComfyTV] sub-prompt %s failed validation: %s", sub_prompt_id, invalid)
+        raise invalid
 
     from server import BinaryEventTypes, PromptServer
 
@@ -209,7 +252,9 @@ async def _run_subprompt(sub_prompt: dict, sub_prompt_id: str,
                 _progress_mod.global_progress_registry = outer_registry
 
         if not run.success:
-            raise NestedWorkflowError(sub_prompt_id, last_execution_error(run))
+            err = NestedWorkflowError(last_execution_error(run))
+            _log.error("[ComfyTV] sub-prompt %s failed: %s", sub_prompt_id, err)
+            raise err
         return run, executor.caches
 
 

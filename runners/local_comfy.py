@@ -3,6 +3,7 @@ import uuid
 from datetime import datetime
 
 from .base import Runner, RunnerContext
+from .exec_errors import CodedError
 from ._workflow_resolve import (  # noqa: F401
     _Resolver,
     _SHORT_SIDE_BY_TIER,
@@ -81,10 +82,12 @@ def _require_installed_nodes(runner_id: str, workflow: dict) -> None:
     if missing:
         kind, label = _split_runner_id(runner_id)
         meta = (workflow_db.get_workflow_for_invoke(kind, label) or {}).get("meta") or {}
-        requires = meta.get("requires") or "the custom node pack that provides them"
-        raise RuntimeError(
+        pack = meta.get("requires") or ""
+        raise CodedError(
             f"{label} needs nodes that are not installed: {', '.join(missing)}. "
-            f"Install {requires}, then restart ComfyUI."
+            f"Install {pack or 'the custom node pack that provides them'}, then restart ComfyUI.",
+            "missing_nodes",
+            {"label": label, "nodes": ", ".join(missing), "pack": pack},
         )
 
 

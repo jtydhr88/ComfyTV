@@ -3,6 +3,7 @@ import { computed, reactive, ref } from 'vue'
 
 import { listRemoteJobs } from '@/api'
 import { t } from '@/i18n'
+import type { CodedStageError } from '@/utils/stageErrorText'
 
 export interface ExecutionEvent {
   ts: number
@@ -30,6 +31,7 @@ export interface NodeRunHandlers {
 }
 
 const HISTORY_LIMIT = 30
+const CODED_ERROR_LIMIT = 20
 
 export const useExecutionStore = defineStore('comfytv-execution', () => {
   const currentNodeId = ref<string | null>(null)
@@ -41,6 +43,7 @@ export const useExecutionStore = defineStore('comfytv-execution', () => {
   const nodeHandlers = new Set<NodeRunHandlers>()
 
   const remoteJobs = reactive(new Map<string, string>())
+  const codedErrors = new Map<string, CodedStageError>()
   let remoteHydration: Promise<void> | null = null
 
   const isBusy = computed(() => currentNodeId.value != null || queueRemaining.value > 0)
@@ -144,6 +147,12 @@ export const useExecutionStore = defineStore('comfytv-execution', () => {
       pushEvent({ kind: 'finished', promptId: d?.prompt_id })
       for (const h of nodeHandlers) h.onSuccess?.(d)
     }
+    const onStageError = (e: any) => {
+      const d = e?.detail
+      if (!d?.code || d.node_id == null) return
+      codedErrors.set(`${d.prompt_id}:${d.node_id}`, { code: String(d.code), params: d.params, detail: d.detail })
+      if (codedErrors.size > CODED_ERROR_LIMIT) codedErrors.delete(codedErrors.keys().next().value!)
+    }
     const onExecutionError = (e: any) => {
       const d = e?.detail
       currentNodeId.value = null
@@ -152,8 +161,11 @@ export const useExecutionStore = defineStore('comfytv-execution', () => {
         promptId: d?.prompt_id,
         label: d?.exception_message || 'execution failed',
       })
+      const key = `${d?.prompt_id}:${d?.node_id}`
+      const coded = codedErrors.get(key)
+      codedErrors.delete(key)
       const h = d?.node_id != null ? handlersForId(String(d.node_id)) : undefined
-      h?.onError?.(d)
+      h?.onError?.(coded ? { ...d, comfytv_error: coded } : d)
     }
     const onExecutionInterrupted = (e: any) => {
       const d = e?.detail
@@ -216,6 +228,7 @@ export const useExecutionStore = defineStore('comfytv-execution', () => {
     api.addEventListener('execution_start', onExecutionStart)
     api.addEventListener('executing', onExecuting)
     api.addEventListener('execution_success', onExecutionSuccess)
+    api.addEventListener('comfytv-stage-error', onStageError)
     api.addEventListener('execution_error', onExecutionError)
     api.addEventListener('execution_interrupted', onExecutionInterrupted)
     api.addEventListener('execution_cached', onExecutionCached)
@@ -230,6 +243,7 @@ export const useExecutionStore = defineStore('comfytv-execution', () => {
       api.removeEventListener('execution_start', onExecutionStart)
       api.removeEventListener('executing', onExecuting)
       api.removeEventListener('execution_success', onExecutionSuccess)
+      api.removeEventListener('comfytv-stage-error', onStageError)
       api.removeEventListener('execution_error', onExecutionError)
       api.removeEventListener('execution_interrupted', onExecutionInterrupted)
       api.removeEventListener('execution_cached', onExecutionCached)

@@ -214,6 +214,21 @@ describe('executionStore.bindToApi', () => {
     expect(b).toHaveLength(1)
   })
 
+  it('execution_error carries the coded error sent for the same prompt and node', () => {
+    const store = useExecutionStore()
+    store.bindToApi(api)
+    const seen: any[] = []
+    store.registerNodeHandlers({ getNodeId: () => '4', onError: d => seen.push(d) })
+    const coded = { code: 'missing_model', params: { file: 'a.safetensors', folder: 'vae' }, detail: '' }
+    api.fire('comfytv-stage-error', { prompt_id: 'p1', node_id: '4', ...coded })
+    api.fire('comfytv-stage-error', { prompt_id: 'p0', node_id: '4', code: 'node_failed' })
+    api.fire('execution_error', { prompt_id: 'p1', node_id: '4', exception_message: 'raw' })
+    api.fire('execution_error', { prompt_id: 'p1', node_id: '4', exception_message: 'raw again' })
+    expect(seen[0].comfytv_error).toEqual(coded)
+    expect(seen[0].exception_message).toBe('raw')
+    expect(seen[1].comfytv_error).toBeUndefined()
+  })
+
   it('execution_interrupted dispatches only to the matching node', () => {
     const store = useExecutionStore()
     store.bindToApi(api)

@@ -265,6 +265,7 @@ export const V2_CSS_PANELS = `
   max-height: 48px;
   overflow: hidden;
   word-break: break-word;
+  white-space: pre-line;
 }
 .v2-error__x {
   flex: none;

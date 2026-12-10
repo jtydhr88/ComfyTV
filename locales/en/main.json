@@ -376,7 +376,12 @@
     "refMissing": "Reference no longer available",
     "refMissingDetail": "{list}: the asset was removed from the library or its file is gone. Remove it from the reference strip and add it again, then Run.",
     "droppedFromQueue": "Removed from the queue before it ran — the queue was cleared or the prompt was deleted.",
-    "workerDied": "Backend stopped without sending a result. The prompt worker likely died (CUDA OOM during cleanup is the usual cause). Restart ComfyUI to recover."
+    "workerDied": "Backend stopped without sending a result. The prompt worker likely died (CUDA OOM during cleanup is the usual cause). Restart ComfyUI to recover.",
+    "missingModel": "{node} needs the model file \"{file}\", which is missing. Put it in the models/{folder} folder of ComfyUI, then Run again.",
+    "missingModelAnyFolder": "{node} needs the model file \"{file}\", which is missing. Put it in the matching folder under models in ComfyUI, then Run again.",
+    "invalidInput": "{node} does not accept one of its values:",
+    "nodeFailed": "{node} failed:",
+    "workflowFailed": "The workflow failed. The ComfyUI console has the details."
   },
   "eagle": {
     "title": "Eagle Library",

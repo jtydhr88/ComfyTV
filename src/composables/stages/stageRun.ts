@@ -20,6 +20,7 @@ import {
 } from '@/stores/stageStore'
 import { registerJobOwner } from '@/utils/jobOwner'
 import { extractRunError } from '@/utils/runError'
+import { codedErrorText } from '@/utils/stageErrorText'
 
 type Store = ReturnType<typeof useStageStore>
 
@@ -233,11 +234,11 @@ export function createStageRun(opts: {
     if (!d) return
     const rawType = d.exception_type ? String(d.exception_type) : undefined
     const rawMsg = String(d.exception_message || d.message || 'execution failed')
-    const err = {
-      message: rawMsg,
-      type: rawType,
-      traceback: Array.isArray(d.traceback) ? d.traceback.join('') : (d.traceback || undefined),
-    }
+    const traceback = Array.isArray(d.traceback) ? d.traceback.join('') : (d.traceback || undefined)
+    const coded = d.comfytv_error ? codedErrorText(d.comfytv_error) : null
+    const err = coded
+      ? { message: coded, type: rawType, traceback: [rawMsg.trim(), traceback].filter(Boolean).join('\n') }
+      : { message: rawMsg, type: rawType, traceback }
     store.applyExecutionError(state, err)
     runningPromptId = null
     clearWatchdog()

@@ -10,6 +10,31 @@ _TRACEBACK_TAIL_CHARS = 2000
 _errors: deque[dict] = deque(maxlen=_MAX_ERRORS)
 
 
+class CodedError(RuntimeError):
+    def __init__(self, message: str, code: str, params: dict | None = None, detail: str = ""):
+        super().__init__(message)
+        self.code = code
+        self.params = params or {}
+        self.detail = detail
+
+
+def send_coded_error(error: BaseException) -> None:
+    if not isinstance(error, CodedError):
+        return
+    from comfy_execution.utils import get_executing_context
+    from server import PromptServer
+    ctx = get_executing_context()
+    if ctx is None:
+        return
+    PromptServer.instance.send_sync("comfytv-stage-error", {
+        "prompt_id": ctx.prompt_id,
+        "node_id": ctx.node_id,
+        "code": error.code,
+        "params": error.params,
+        "detail": error.detail,
+    })
+
+
 def record_exec_error(*, kind: str, label: str, error: BaseException,
                       project_id: str | None = None) -> None:
     if getattr(error, "_comfytv_exec_recorded", False):
@@ -49,6 +74,7 @@ def install_exec_error_recorder(cls, kind: str) -> None:
             project_id=project_id if isinstance(project_id, str) and project_id
             else None,
         )
+        send_coded_error(error)
 
     if inspect.iscoroutinefunction(inner):
         @functools.wraps(inner)
