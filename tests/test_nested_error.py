@@ -159,7 +159,8 @@ def test_nested_errors_carry_a_code_and_the_raw_node_message():
     assert NestedWorkflowError(None).code == "workflow_failed"
 
 
-def _validation_stub(monkeypatch, reason):
+def _validation_stub(monkeypatch, reason, cache=None):
+    import os
     import sys
     import types
 
@@ -167,61 +168,128 @@ def _validation_stub(monkeypatch, reason):
     import folder_paths
     import nodes
 
+    models_dir = os.path.join(os.sep, "comfy", "models")
+
     async def validate_inputs(prompt_id, prompt, item, validated, visiting=None):
         validated["1"] = (False, [reason], "1")
         validated[item] = validated.get(item, (True, [], item))
         return validated[item]
 
-    class UNETLoader:
-        @classmethod
-        def INPUT_TYPES(cls):
-            return {"required": {"unet_name": (["a.safetensors", "b.safetensors"],)}}
+    options = {
+        "UNETLoader": ("unet_name", ["a.safetensors", "b.safetensors"]),
+        "VAELoader": ("vae_name", ["ae.safetensors", "taesd", "taesdxl", "pixel_space"]),
+        "UnetLoaderGGUF": ("unet_name", ["q4.gguf"]),
+    }
+
+    def make_class(name, spec):
+        return type(name, (), {"INPUT_TYPES": classmethod(lambda cls: {"required": {
+            spec[0]: (spec[1],), "sampler_name": (["euler"],)}})})
+
+    looked_up = []
 
     def get_input_info(class_def, name):
+        looked_up.append(name)
         spec = class_def.INPUT_TYPES()["required"].get(name)
         return (spec[0], "required", {}) if spec else (None, None, None)
+
+    def no_scan(name):
+        raise AssertionError(f"get_filename_list({name!r}) would rescan the disk")
 
     graph = types.ModuleType("comfy_execution.graph")
     graph.get_input_info = get_input_info
     monkeypatch.setitem(sys.modules, "comfy_execution.graph", graph)
     monkeypatch.setattr(execution, "validate_inputs", validate_inputs, raising=False)
-    monkeypatch.setitem(nodes.NODE_CLASS_MAPPINGS, "UNETLoader", UNETLoader)
+    for name, spec in options.items():
+        monkeypatch.setitem(nodes.NODE_CLASS_MAPPINGS, name, make_class(name, spec))
     monkeypatch.setitem(nodes.NODE_DISPLAY_NAME_MAPPINGS, "UNETLoader", "Load Diffusion Model")
-    lists = {"checkpoints": ["c.safetensors"], "diffusion_models": ["b.safetensors", "a.safetensors"]}
-    monkeypatch.setattr(folder_paths, "folder_names_and_paths", dict.fromkeys(lists), raising=False)
-    monkeypatch.setattr(folder_paths, "get_filename_list", lambda name: lists[name])
-    monkeypatch.setattr(folder_paths, "supported_pt_extensions", {".safetensors"}, raising=False)
+    monkeypatch.setitem(nodes.NODE_DISPLAY_NAME_MAPPINGS, "VAELoader", "Load VAE")
+    pt = {".safetensors"}
+    paths = {
+        "checkpoints": ([os.path.join(models_dir, "checkpoints")], pt),
+        "diffusion_models": ([os.path.join(models_dir, "diffusion_models")], pt),
+        "vae": ([os.path.join(models_dir, "vae")], pt),
+        "unet_gguf": ([os.path.join(models_dir, "unet"), os.path.join(models_dir, "diffusion_models")], {".gguf"}),
+        "custom_nodes": ([os.path.join(os.path.dirname(models_dir), "custom_nodes")], set()),
+    }
+    if cache is None:
+        cache = {"checkpoints": ["c.safetensors"], "diffusion_models": ["b.safetensors", "a.safetensors"],
+                 "vae": ["ae.safetensors"], "unet_gguf": ["q4.gguf"]}
+    monkeypatch.setattr(folder_paths, "folder_names_and_paths", paths, raising=False)
+    monkeypatch.setattr(folder_paths, "filename_list_cache",
+                        {k: (v, {}, 0.0) for k, v in cache.items()}, raising=False)
+    monkeypatch.setattr(folder_paths, "get_folder_paths", lambda name: paths[name][0][:], raising=False)
+    monkeypatch.setattr(folder_paths, "models_dir", models_dir, raising=False)
+    monkeypatch.setattr(folder_paths, "get_filename_list", no_scan)
+    monkeypatch.setattr(folder_paths, "supported_pt_extensions", pt, raising=False)
+    return looked_up
+
+
+def _not_in_list(input_name, value):
+    return {
+        "type": "value_not_in_list", "message": "Value not in list",
+        "details": f"{input_name}: {value!r} not in [...]",
+        "extra_info": {"input_name": input_name, "received_value": value},
+    }
+
+
+async def _validation_failure(class_type, prompt_id="comfytv-8"):
+    import pytest
+    from ComfyTV.runners._nested_exec import NestedWorkflowError, _run_subprompt
+    prompt = {"1": {"class_type": class_type, "inputs": {}}, "2": {"class_type": "SaveImage", "inputs": {}}}
+    with pytest.raises(NestedWorkflowError) as err:
+        await _run_subprompt(prompt, prompt_id, execute_outputs=["2"])
+    return err.value
 
 
 async def test_a_missing_model_names_the_file_and_its_folder(monkeypatch):
-    import pytest
-    from ComfyTV.runners._nested_exec import NestedWorkflowError, _run_subprompt
-    _validation_stub(monkeypatch, {
-        "type": "value_not_in_list", "message": "Value not in list",
-        "details": "unet_name: 'z.safetensors' not in ['a.safetensors', 'b.safetensors']",
-        "extra_info": {"input_name": "unet_name", "received_value": "z.safetensors"},
-    })
-    prompt = {"1": {"class_type": "UNETLoader", "inputs": {}}, "2": {"class_type": "SaveImage", "inputs": {}}}
-    with pytest.raises(NestedWorkflowError) as err:
-        await _run_subprompt(prompt, "comfytv-8", execute_outputs=["2"])
-    assert err.value.code == "missing_model"
-    assert err.value.params == {"node": "Load Diffusion Model", "node_type": "UNETLoader",
-                                "file": "z.safetensors", "folder": "diffusion_models"}
-    assert "comfytv-8" not in str(err.value)
+    _validation_stub(monkeypatch, _not_in_list("unet_name", "z.safetensors"))
+    err = await _validation_failure("UNETLoader")
+    assert err.code == "missing_model"
+    assert err.params == {"node": "Load Diffusion Model", "node_type": "UNETLoader",
+                          "file": "z.safetensors", "folder": "diffusion_models"}
+    assert "comfytv-8" not in str(err)
+
+
+async def test_a_loader_with_extra_options_still_finds_its_folder(monkeypatch):
+    _validation_stub(monkeypatch, _not_in_list("vae_name", "flux_vae.safetensors"))
+    err = await _validation_failure("VAELoader")
+    assert (err.code, err.params["file"], err.params["folder"]) == ("missing_model", "flux_vae.safetensors", "vae")
+
+
+async def test_an_empty_model_folder_falls_back_to_the_generic_hint(monkeypatch):
+    _validation_stub(monkeypatch, _not_in_list("vae_name", "flux_vae.safetensors"),
+                     cache={"vae": [], "checkpoints": ["c.safetensors"]})
+    err = await _validation_failure("VAELoader")
+    assert (err.code, err.params["folder"]) == ("missing_model", "")
+
+
+async def test_folders_not_listed_yet_are_never_scanned(monkeypatch):
+    _validation_stub(monkeypatch, _not_in_list("unet_name", "z.safetensors"), cache={"checkpoints": ["c.safetensors"]})
+    err = await _validation_failure("UNETLoader")
+    assert (err.code, err.params["folder"]) == ("missing_model", "")
+
+
+async def test_the_hint_names_the_folder_on_disk_not_the_registry_key(monkeypatch):
+    _validation_stub(monkeypatch, _not_in_list("unet_name", "z.gguf"))
+    err = await _validation_failure("UnetLoaderGGUF")
+    assert (err.code, err.params["file"], err.params["folder"]) == ("missing_model", "z.gguf", "unet")
+
+
+async def test_a_folder_outside_the_models_dir_is_named_by_its_basename(monkeypatch):
+    import os
+    import folder_paths
+    _validation_stub(monkeypatch, _not_in_list("vae_name", "x.safetensors"))
+    folder_paths.folder_names_and_paths["vae"] = ([os.path.join(os.sep, "nas", "shared", "vae_models")], {".safetensors"})
+    err = await _validation_failure("VAELoader")
+    assert err.params["folder"] == "vae_models"
 
 
 async def test_a_bad_value_that_is_not_a_model_is_an_invalid_input(monkeypatch):
-    import pytest
-    from ComfyTV.runners._nested_exec import NestedWorkflowError, _run_subprompt
-    _validation_stub(monkeypatch, {
-        "type": "value_not_in_list", "message": "Value not in list", "details": "sampler_name: 'x' not in [...]",
-        "extra_info": {"input_name": "sampler_name", "received_value": "x"},
-    })
-    prompt = {"1": {"class_type": "UNETLoader", "inputs": {}}, "2": {"class_type": "SaveImage", "inputs": {}}}
-    with pytest.raises(NestedWorkflowError) as err:
-        await _run_subprompt(prompt, "comfytv-9", execute_outputs=["2"])
-    assert err.value.code == "invalid_input"
-    assert err.value.detail == "Value not in list: sampler_name: 'x' not in [...]"
+    looked_up = _validation_stub(monkeypatch, _not_in_list("sampler_name", "x"))
+    err = await _validation_failure("UNETLoader", "comfytv-9")
+    assert err.code == "invalid_input"
+    assert err.detail == "Value not in list: sampler_name: 'x' not in [...]"
+    assert looked_up == []
 
 
 def test_stage_errors_with_a_code_reach_the_card_of_the_running_node(monkeypatch):

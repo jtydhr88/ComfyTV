@@ -4,8 +4,11 @@ import logging
 import os
 import urllib.parse
 
+import execution
 import folder_paths
 import nodes as comfy_nodes
+import server as comfy_server
+from comfy.cli_args import args
 
 from .exec_errors import CodedError
 
@@ -60,6 +63,14 @@ def last_execution_error(run) -> dict | None:
     return None
 
 
+def _folder_dir(name: str) -> str:
+    path = os.path.abspath(folder_paths.get_folder_paths(name)[0])
+    models = os.path.abspath(folder_paths.models_dir)
+    if os.path.normcase(path).startswith(os.path.normcase(models) + os.sep):
+        return path[len(models) + 1:].replace(os.sep, '/')
+    return os.path.basename(path)
+
+
 def _model_folder(class_type: str, input_name: str) -> str:
     from comfy_execution.graph import get_input_info
     class_def = comfy_nodes.NODE_CLASS_MAPPINGS.get(class_type)
@@ -69,9 +80,15 @@ def _model_folder(class_type: str, input_name: str) -> str:
     options = (extra or {}).get('options') if input_type == 'COMBO' else input_type
     if not isinstance(options, list) or not options:
         return ''
-    wanted = set(options)
-    return next((name for name in folder_paths.folder_names_and_paths
-                 if set(folder_paths.get_filename_list(name)) == wanted), '')
+    offered = set(options)
+    matches = [(len(files), name) for name, (files, *_) in list(folder_paths.filename_list_cache.items())
+               if files and offered.issuperset(files)]
+    return _folder_dir(max(matches)[1]) if matches else ''
+
+
+def _model_extensions() -> set[str]:
+    return set(folder_paths.supported_pt_extensions).union(
+        *(exts for _, exts in folder_paths.folder_names_and_paths.values()))
 
 
 def _missing_model(class_type: str, reason: dict) -> dict | None:
@@ -79,20 +96,16 @@ def _missing_model(class_type: str, reason: dict) -> dict | None:
         return None
     extra = reason.get('extra_info') or {}
     value = extra.get('received_value')
-    if not isinstance(value, str):
+    if not isinstance(value, str) or os.path.splitext(value)[1].lower() not in _model_extensions():
         return None
-    folder = _model_folder(class_type, str(extra.get('input_name') or ''))
-    if not folder and os.path.splitext(value)[1].lower() not in folder_paths.supported_pt_extensions:
-        return None
-    return {'file': value, 'folder': folder}
+    return {'file': value, 'folder': _model_folder(class_type, str(extra.get('input_name') or ''))}
 
 
 async def _validation_error(sub_prompt: dict, sub_prompt_id: str,
                             execute_outputs: list[str]) -> NestedWorkflowError | None:
-    from execution import validate_inputs
     validated = {}
     for node_id in execute_outputs:
-        await validate_inputs(sub_prompt_id, sub_prompt, node_id, validated)
+        await execution.validate_inputs(sub_prompt_id, sub_prompt, node_id, validated)
     for node_id, (valid, reasons, _) in validated.items():
         if valid is not True and reasons:
             class_type = sub_prompt[node_id].get('class_type')
@@ -113,11 +126,9 @@ def _get_nested_executor():
     global _NESTED_EXECUTOR
     if _NESTED_EXECUTOR is not None:
         return _NESTED_EXECUTOR
-    from execution import CacheType, PromptExecutor
-    from server import PromptServer
-    _NESTED_EXECUTOR = PromptExecutor(
-        PromptServer.instance,
-        cache_type=CacheType.CLASSIC,
+    _NESTED_EXECUTOR = execution.PromptExecutor(
+        comfy_server.PromptServer.instance,
+        cache_type=execution.CacheType.CLASSIC,
         cache_args={"lru": 0, "ram": 0, "ram_inactive": 0},
     )
     return _NESTED_EXECUTOR
@@ -169,10 +180,8 @@ async def _run_subprompt(sub_prompt: dict, sub_prompt_id: str,
         _log.error("[ComfyTV] sub-prompt %s failed validation: %s", sub_prompt_id, invalid)
         raise invalid
 
-    from server import BinaryEventTypes, PromptServer
-
-    server = PromptServer.instance
-    preview_meta_event = getattr(BinaryEventTypes, 'PREVIEW_IMAGE_WITH_METADATA', None)
+    server = comfy_server.PromptServer.instance
+    preview_meta_event = getattr(comfy_server.BinaryEventTypes, 'PREVIEW_IMAGE_WITH_METADATA', None)
 
     total_nodes = float(len(sub_prompt) or 1)
 
@@ -199,8 +208,6 @@ async def _run_subprompt(sub_prompt: dict, sub_prompt_id: str,
 
     async with _get_nested_lock():
         executor = _get_nested_executor()
-
-        from comfy.cli_args import args
 
         outer_client_id = server.client_id
         outer_preview_method = args.preview_method.value
