@@ -5,6 +5,7 @@ import { attachImageToolbar, isImageOutputKind } from '@/v2/imageToolbar'
 import { createIslandGroup } from '@/v2/islands'
 import { appendQueueSelectedButton } from '@/v2/queueSelectedButton'
 import { el } from '@/v2/shellCommon'
+import { syncSelectionToolbar } from '@/v2/shellChrome'
 import LoaderActionsV2 from '@/v2/LoaderActionsV2.vue'
 import MediaToolbarV2, { type MediaToolbarFlavor } from '@/v2/MediaToolbarV2.vue'
 import type { StageKind, StageState } from '@/stores/stageStore'
@@ -61,10 +62,13 @@ function mountToolbar(node: ComfyNode, card: HTMLElement, comp: Component, props
   const islands = createIslandGroup()
   islands.mount(host, comp, props)
   appendQueueSelectedButton(node, bar)
+  const buttons = new MutationObserver(syncSelectionToolbar)
+  buttons.observe(host, { childList: true })
 
   const anyNode = node as any
   const prevRemoved = anyNode.onRemoved
   anyNode.onRemoved = function (...args: unknown[]) {
+    buttons.disconnect()
     islands.unmountAll()
     prevRemoved?.apply(this, args)
   }
