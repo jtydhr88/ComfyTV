@@ -1,5 +1,6 @@
 import { V2_CSS_PANELS } from '@/v2/shellCssPanels'
 import { V2_CSS_PREVIEW } from '@/v2/shellCssPreview'
+import { V2_CSS_SOCKETS } from '@/v2/shellCssSockets'
 
 const V2_CSS_CHROME = `
 .lg-node[data-v2-shell],
@@ -120,115 +121,14 @@ body[data-v2-toolbar] [data-testid="selection-toolbox"] { display: none; }
   box-shadow: none;
 }
 .lg-node[data-v2-shell] [data-testid^="node-body-"] {
-  padding: 0;
-  gap: 0;
+  padding: 0 !important;
+  gap: 0 !important;
   background: transparent;
 }
 
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  pointer-events: none;
-  z-index: 30;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div {
-  position: absolute;
-  top: var(--v2-socket-y, 150px);
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  pointer-events: auto;
-  min-width: 22px;
-  min-height: 22px;
-  padding: 2px;
-  border-radius: 999px;
-  background: var(--v2-socket-bg);
-  border: 1.5px solid var(--v2-socket-border);
-  box-shadow: 0 2px 8px rgba(0,0,0,.55);
-  opacity: 0;
-  transition: opacity .15s ease;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div > .lg-slot {
-  grid-area: 1 / 1;
-}
-.lg-node[data-v2-shell]:hover [data-testid^="node-body-"] > div:first-child > div,
-.lg-node[data-v2-shell][data-v2-selected] [data-testid^="node-body-"] > div:first-child > div,
-.lg-node[data-v2-shell][data-v2-link-hover] [data-testid^="node-body-"] > div:first-child > div {
-  opacity: 1;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div:not(.ml-auto) { left: -11px; }
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.ml-auto { right: -11px; left: auto; }
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div::after {
-  content: '+';
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font: 400 15px/1 system-ui, sans-serif;
-  color: var(--v2-text-mid);
-  pointer-events: none;
-}
-.lg-node[data-v2-shell] .lg-slot--input,
-.lg-node[data-v2-shell] .lg-slot--output {
-  height: 6px;
-  padding: 0;
-  margin: 0;
-  opacity: 0;
-  transition: height .12s ease;
-}
-.lg-node[data-v2-shell] .lg-slot span { display: none; }
-.lg-node[data-v2-shell] .lg-slot [class*="translate-x"] { transform: none; }
-
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 6px;
-  border-radius: 12px;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.ml-auto.v2-open { align-items: flex-end; }
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div:not(.ml-auto).v2-open { align-items: flex-start; }
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open > .lg-slot {
-  grid-area: auto;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open::after {
-  content: '';
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open .lg-slot {
-  height: 16px;
-  opacity: 1;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 5px;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open .lg-slot span {
-  display: inline-block;
-  font: 500 10px/1 system-ui, sans-serif;
-  color: var(--v2-text-mid);
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: var(--v2-hover-bg);
-  white-space: nowrap;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open [data-slot-key] {
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  flex: none;
-  background: none;
-  box-shadow: 0 0 0 2px var(--v2-slot-halo);
-}
-.lg-node[data-v2-shell] div.v2-open [data-slot-key] circle,
-.lg-node[data-v2-shell] div.v2-open [data-slot-key] g { clip-path: none; }
-body[data-v2-slot-hover] .p-tooltip { display: none !important; }
-
 .lg-node[data-v2-shell] [data-testid="node-widgets"] {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template: minmax(0, 1fr) / max-content minmax(0, 1fr);
   padding: 0;
   flex: 1;
   min-height: 0;
@@ -236,11 +136,13 @@ body[data-v2-slot-hover] .p-tooltip { display: none !important; }
 .lg-node[data-v2-shell] [data-testid="node-widgets"] > :has(.v2-card) {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  grid-area: 1 / 1 / 2 / -1;
+  height: auto !important;
+  margin: 0;
   min-height: 0;
 }
 .lg-node[data-v2-shell] .lg-node-widget { display: flex; padding: 0; }
-.lg-node[data-v2-shell] .lg-node-widget:has(.v2-card) { flex: 1; min-height: 0; }
+.lg-node[data-v2-shell] .lg-node-widget:has(.v2-card) { flex: 1; margin: 0; min-height: 0; }
 .lg-node[data-v2-shell] .lg-node-widget > div:first-child { display: none; }
 .lg-node[data-v2-shell] .lg-node-widget > :has(.v2-card),
 .lg-node[data-v2-shell] .lg-node-widget :has(> .v2-card) { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
@@ -375,6 +277,6 @@ export function installV2ShellCss() {
   if (cssInstalled) return
   cssInstalled = true
   const style = document.createElement('style')
-  style.textContent = V2_CSS_CHROME + V2_CSS_PREVIEW + V2_CSS_PANELS
+  style.textContent = V2_CSS_CHROME + V2_CSS_SOCKETS + V2_CSS_PREVIEW + V2_CSS_PANELS
   document.head.appendChild(style)
 }

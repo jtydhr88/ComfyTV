@@ -68136,7 +68136,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-Dtqda7PG.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-D5AHvN6a.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95829,7 +95829,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-Cig-_Ril.mjs"),
+      loader: () => import("./AgentPanelRoot--qlTh0CV.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -147517,7 +147517,7 @@ function useTransformPipeline(options) {
     requestRecompute
   };
 }
-const WIDGETS = {
+const WIDGETS$1 = {
   x: "crop_x",
   y: "crop_y",
   width: "crop_w",
@@ -147562,10 +147562,10 @@ function useCropStage(node, state2) {
   const sourceImageUrl = computed(() => pickSourceImageUrl(state2.inputs));
   function readBounds(fallback) {
     return {
-      x: readWidgetNum(node, WIDGETS.x, fallback.x),
-      y: readWidgetNum(node, WIDGETS.y, fallback.y),
-      width: readWidgetNum(node, WIDGETS.width, fallback.width),
-      height: readWidgetNum(node, WIDGETS.height, fallback.height)
+      x: readWidgetNum(node, WIDGETS$1.x, fallback.x),
+      y: readWidgetNum(node, WIDGETS$1.y, fallback.y),
+      width: readWidgetNum(node, WIDGETS$1.width, fallback.width),
+      height: readWidgetNum(node, WIDGETS$1.height, fallback.height)
     };
   }
   const bounds2 = /* @__PURE__ */ ref(readBounds({ x: 0, y: 0, width: 0, height: 0 }));
@@ -147582,14 +147582,14 @@ function useCropStage(node, state2) {
     compute: (img) => cropToCanvas(img, bounds2.value)
   });
   watch(bounds2, (v) => {
-    writeWidget(node, WIDGETS.x, v.x);
-    writeWidget(node, WIDGETS.y, v.y);
-    writeWidget(node, WIDGETS.width, v.width);
-    writeWidget(node, WIDGETS.height, v.height);
+    writeWidget(node, WIDGETS$1.x, v.x);
+    writeWidget(node, WIDGETS$1.y, v.y);
+    writeWidget(node, WIDGETS$1.width, v.width);
+    writeWidget(node, WIDGETS$1.height, v.height);
     requestRecompute();
   }, { deep: true });
-  for (const key of Object.keys(WIDGETS)) {
-    bindWidgetCallback(node, WIDGETS[key], (value) => {
+  for (const key of Object.keys(WIDGETS$1)) {
+    bindWidgetCallback(node, WIDGETS$1[key], (value) => {
       const v = Number(value);
       if (v !== bounds2.value[key]) bounds2.value = { ...bounds2.value, [key]: v };
     });
@@ -185755,7 +185755,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-Dtqda7PG.mjs");
+const spark = () => import("./spark.module-D5AHvN6a.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192402,7 +192402,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-DpXTRxj3.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-DNVt5Q0a.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -219820,7 +219820,7 @@ const SIZE_PRESETS = [
   { key: "sizePresetWide", w: 1920, h: 1080 },
   { key: "sizePresetPoster", w: 1240, h: 1860 }
 ];
-const HANDLE = 7;
+const HANDLE$1 = 7;
 const MIN_WH = 0.02;
 const SNAP_PX = 6;
 function parseLayout(raw) {
@@ -220865,7 +220865,7 @@ function drawElements(ctx, cv2, ps, imgDragHint) {
       ctx.fillStyle = "#46b4e6";
       if (!rot2) {
         for (const [hx, hy] of handlePtsPx(r2)) {
-          ctx.fillRect(hx - HANDLE / 2, hy - HANDLE / 2, HANDLE, HANDLE);
+          ctx.fillRect(hx - HANDLE$1 / 2, hy - HANDLE$1 / 2, HANDLE$1, HANDLE$1);
         }
       }
       const tpx = elTransformPx(ps, cv2, el2);
@@ -220878,7 +220878,7 @@ function drawElements(ctx, cv2, ps, imgDragHint) {
       ctx.lineTo(rp.x, rp.y);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(rp.x, rp.y, HANDLE / 2 + 1, 0, Math.PI * 2);
+      ctx.arc(rp.x, rp.y, HANDLE$1 / 2 + 1, 0, Math.PI * 2);
       ctx.fill();
     }
   });
@@ -221150,7 +221150,7 @@ function usePosterPointer({ ps, overlay, stageWrap, frontFrame, drawOverlay, edi
     if (ps.selectedIds.value.length === 1 && ps.activeElement.value) {
       const t2 = elTransformPx(ps, cv2, ps.activeElement.value);
       const rp = handlePos(t2, "rotate");
-      if (Math.hypot(px2 - rp.x, py2 - rp.y) <= HANDLE + 2) {
+      if (Math.hypot(px2 - rp.x, py2 - rp.y) <= HANDLE$1 + 2) {
         e.preventDefault();
         cv2.setPointerCapture(e.pointerId);
         rotDrag.value = {
@@ -221161,7 +221161,7 @@ function usePosterPointer({ ps, overlay, stageWrap, frontFrame, drawOverlay, edi
         return;
       }
     }
-    const hit = hitTest(px2, py2, rectsPx(), singleActiveIdx(), HANDLE);
+    const hit = hitTest(px2, py2, rectsPx(), singleActiveIdx(), HANDLE$1);
     if (!hit) {
       ps.imgEditId.value = null;
       const gi = guideHitIndex(px2, py2);
@@ -221239,7 +221239,7 @@ function usePosterPointer({ ps, overlay, stageWrap, frontFrame, drawOverlay, edi
         cv2.style.cursor = "grab";
         return;
       }
-      cv2.style.cursor = cursorFor(hitTest(px2, py2, rectsPx(), singleActiveIdx(), HANDLE));
+      cv2.style.cursor = cursorFor(hitTest(px2, py2, rectsPx(), singleActiveIdx(), HANDLE$1));
       return;
     }
     const rects = ps.moveDrag(
@@ -221304,7 +221304,7 @@ function usePosterPointer({ ps, overlay, stageWrap, frontFrame, drawOverlay, edi
   function onDblClick(e) {
     const cv2 = overlay.value;
     const [px2, py2] = evXY(e);
-    const hit = hitTest(px2, py2, rectsPx(), ps.activeIdx.value, HANDLE);
+    const hit = hitTest(px2, py2, rectsPx(), ps.activeIdx.value, HANDLE$1);
     if (!hit) return;
     const el2 = ps.elements.value[hit.idx];
     if (!el2) return;
@@ -254765,9 +254765,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-DLqCz2j7.mjs")).applyDirector(cmd);
+      return (await import("./host-BFTWU166.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-BUVzuz5b.mjs")).directorCode(cmd);
+      return (await import("./plugin-FqZwuRzf.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -255249,30 +255249,59 @@ function nudgeSlotAnchors(root) {
   nudgeTimer.start();
 }
 const CLUSTER = '[data-testid^="node-body-"] > div:first-child > div';
-function bindClusterHoverIntent(root, scope2) {
-  const clusters = root.querySelectorAll(CLUSTER);
-  for (const c2 of clusters) {
-    if (c2.dataset.v2Hover) continue;
-    c2.dataset.v2Hover = "1";
-    const leave = scope2.run(() => useTimeoutFn(() => {
-      c2.classList.remove("v2-open");
-      nudgeSlotAnchors(root);
-    }, 220, { immediate: false }));
-    if (!leave) continue;
-    c2.addEventListener("pointerenter", () => {
+const SOCKET_ROW = '[data-part="socket-row"]';
+const ROWS_CLUSTER = '[data-testid="node-widgets"]';
+function openCluster(cluster) {
+  cluster.setAttribute("data-v2-open", "");
+  if (!cluster.matches(ROWS_CLUSTER)) return;
+  const rows = cluster.querySelectorAll(`:scope > ${SOCKET_ROW}`);
+  rows.forEach((row, i) => row.style.setProperty("--v2-i", String(i)));
+  cluster.style.setProperty("--v2-n", String(rows.length));
+}
+function hoverIntent(root, scope2, cluster) {
+  const leave = scope2.run(() => useTimeoutFn(() => {
+    var _a2;
+    (_a2 = cluster()) == null ? void 0 : _a2.removeAttribute("data-v2-open");
+    nudgeSlotAnchors(root);
+  }, 220, { immediate: false }));
+  if (!leave) return null;
+  return {
+    enter() {
       leave.stop();
       document.body.toggleAttribute("data-v2-slot-hover", true);
-      if (!c2.classList.contains("v2-open")) {
-        c2.classList.add("v2-open");
+      const c2 = cluster();
+      if (c2 && !c2.hasAttribute("data-v2-open")) {
+        openCluster(c2);
         nudgeSlotAnchors(root);
       }
-    });
-    c2.addEventListener("pointerleave", () => {
+    },
+    leave() {
       leave.stop();
       leave.start();
       document.body.toggleAttribute("data-v2-slot-hover", false);
-    });
+    }
+  };
+}
+const inSocketRow = (t2) => t2 instanceof Element && !!t2.closest(SOCKET_ROW);
+function bindClusterHoverIntent(root, scope2) {
+  for (const c2 of root.querySelectorAll(CLUSTER)) {
+    if (c2.dataset.v2Hover) continue;
+    c2.dataset.v2Hover = "1";
+    const intent = hoverIntent(root, scope2, () => c2);
+    if (!intent) continue;
+    c2.addEventListener("pointerenter", intent.enter);
+    c2.addEventListener("pointerleave", intent.leave);
   }
+  if (root.dataset.v2RowHover) return;
+  const rows = hoverIntent(root, scope2, () => root.querySelector(ROWS_CLUSTER));
+  if (!rows) return;
+  root.dataset.v2RowHover = "1";
+  root.addEventListener("pointerover", (e) => {
+    if (inSocketRow(e.target)) rows.enter();
+  });
+  root.addEventListener("pointerout", (e) => {
+    if (inSocketRow(e.target) && !inSocketRow(e.relatedTarget)) rows.leave();
+  });
 }
 function draggedItems(node, canvas, e) {
   const selected = canvas == null ? void 0 : canvas.selectedItems;
@@ -255347,16 +255376,24 @@ function setLinkHover(node, cluster) {
     linkHoverNode == null ? void 0 : linkHoverNode.removeAttribute("data-v2-link-hover");
     node == null ? void 0 : node.setAttribute("data-v2-link-hover", "");
   }
-  if (cluster !== linkHoverCluster && linkHoverCluster && !linkHoverCluster.matches(":hover")) {
-    linkHoverCluster.classList.remove("v2-open");
+  if (cluster !== linkHoverCluster && linkHoverCluster && !isHovered(linkHoverCluster)) {
+    linkHoverCluster.removeAttribute("data-v2-open");
     if (linkHoverNode) nudgeSlotAnchors(linkHoverNode);
   }
   if (cluster && cluster !== linkHoverCluster && node) {
-    cluster.classList.add("v2-open");
+    openCluster(cluster);
     nudgeSlotAnchors(node);
   }
   linkHoverNode = node;
   linkHoverCluster = cluster;
+}
+function isHovered(cluster) {
+  return cluster.matches(ROWS_CLUSTER) ? !!cluster.querySelector(`${SOCKET_ROW}:hover`) : cluster.matches(":hover");
+}
+function targetCluster(hit, node, side) {
+  const cluster = hit.closest(CLUSTER);
+  if (cluster) return cluster.classList.contains("ml-auto") === (side === "output") ? cluster : null;
+  return side === "input" && hit.closest(SOCKET_ROW) ? node.querySelector(ROWS_CLUSTER) : null;
 }
 function trackLinkDragHover(e) {
   var _a2, _b2;
@@ -255368,8 +255405,7 @@ function trackLinkDragHover(e) {
   }
   const hit = document.elementFromPoint(e.clientX, e.clientY);
   const node = (hit == null ? void 0 : hit.closest("[data-node-id][data-v2-shell]")) ?? null;
-  const cluster = node ? hit.closest(CLUSTER) : null;
-  setLinkHover(node, cluster && cluster.classList.contains("ml-auto") === (side === "output") ? cluster : null);
+  setLinkHover(node, node ? targetCluster(hit, node, side) : null);
 }
 function dropCanvasLinkOnV2Slot(e) {
   var _a2, _b2;
@@ -257658,7 +257694,8 @@ const V2_CSS_PANELS = `
   word-break: break-word;
 }
 .v2-warn__row::before { content: '⚠'; flex: none; }
-.lg-node[data-v2-warn] [data-testid^="node-body-"] > div:first-child > div:not(.ml-auto) {
+.lg-node[data-v2-warn] [data-testid^="node-body-"] > div:first-child > div:not(.ml-auto),
+.lg-node[data-v2-warn] [data-testid="node-widgets"]:has(> [data-part="socket-row"])::before {
   border-color: #f59e0b;
   box-shadow: 0 2px 8px rgba(0,0,0,.55), 0 0 0 2px rgba(245,158,11,.25);
 }
@@ -257921,6 +257958,170 @@ const V2_CSS_PREVIEW = `
 }
 .v2-nav:hover { background: rgba(20,20,24,.9); }
 `;
+const SHELL = ".lg-node[data-v2-shell]";
+const COL_IN = '[data-testid^="node-body-"] > div:first-child > div';
+const COL = `${SHELL} ${COL_IN}`;
+const HANDLE_IN = '[data-testid="node-widgets"]:has(> [data-part="socket-row"])::before';
+const HANDLE = `${SHELL} ${HANDLE_IN}`;
+const WIDGETS = `${SHELL} [data-testid="node-widgets"]`;
+const ROW = `${WIDGETS} > [data-part="socket-row"]`;
+const ROW_OPEN = `${WIDGETS}[data-v2-open] > [data-part="socket-row"]`;
+const OPEN_HANDLE = `${WIDGETS}[data-v2-open]:has(> [data-part="socket-row"])::before`;
+const V2_CSS_SOCKETS = `
+${SHELL} [data-testid^="node-body-"] > div:first-child {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+  z-index: 30;
+}
+${COL},
+${HANDLE} {
+  position: absolute;
+  top: var(--v2-socket-y, 150px);
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  pointer-events: auto;
+  min-width: 22px;
+  min-height: 22px;
+  padding: 2px;
+  border-radius: 999px;
+  background: var(--v2-socket-bg);
+  border: 1.5px solid var(--v2-socket-border);
+  box-shadow: 0 2px 8px rgba(0,0,0,.55);
+  opacity: 0;
+  transition: opacity .15s ease;
+}
+${COL} > .lg-slot {
+  grid-area: 1 / 1;
+}
+${SHELL}:hover ${COL_IN},
+${SHELL}:hover ${HANDLE_IN},
+${SHELL}[data-v2-selected] ${COL_IN},
+${SHELL}[data-v2-selected] ${HANDLE_IN},
+${SHELL}[data-v2-link-hover] ${COL_IN},
+${SHELL}[data-v2-link-hover] ${HANDLE_IN} {
+  opacity: 1;
+}
+${COL}:not(.ml-auto),
+${HANDLE} { left: -11px; }
+${COL}.ml-auto { right: -11px; left: auto; }
+${COL}::after,
+${HANDLE} {
+  content: '+';
+  font: 400 15px/1 system-ui, sans-serif;
+  color: var(--v2-text-mid);
+}
+${COL}::after {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+${SHELL}:has([data-part="node-slots"] > div:not(.ml-auto)) { --v2-rows-dy: 26px; }
+${HANDLE} {
+  top: calc(var(--v2-socket-y, 150px) + var(--v2-rows-dy, 0px));
+  pointer-events: none;
+  z-index: 30;
+}
+${SHELL} .lg-slot--input,
+${SHELL} .lg-slot--output {
+  height: 6px;
+  padding: 0;
+  margin: 0;
+  opacity: 0;
+  transition: height .12s ease;
+}
+${SHELL} .lg-slot span { display: none; }
+${SHELL} .lg-slot [class*="translate-x"] { transform: none; }
+
+${ROW} {
+  grid-area: 1 / 1;
+  align-self: start;
+  position: relative;
+  z-index: 30;
+  left: -11px;
+  top: calc(var(--v2-socket-y, 150px) + var(--v2-rows-dy, 0px));
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px !important;
+  margin: 0;
+  padding: 0;
+  pointer-events: auto;
+}
+${ROW_OPEN} {
+  left: -3.5px;
+  top: calc(var(--v2-socket-y, 150px) + var(--v2-rows-dy, 0px) + (var(--v2-i, 0) - (var(--v2-n, 1) - 1) / 2) * 21px);
+  display: flex;
+  align-items: center;
+  width: auto;
+  height: 21px !important;
+}
+${OPEN_HANDLE} {
+  content: '';
+  position: relative;
+  grid-area: 1 / 1;
+  align-self: start;
+  left: -3.5px;
+  margin: 0 -7.5px;
+  min-width: 0;
+  height: calc(var(--v2-n, 1) * 21px + 10px);
+  border-radius: 12px;
+}
+
+${COL}[data-v2-open] {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 6px;
+  border-radius: 12px;
+}
+${COL}.ml-auto[data-v2-open] { align-items: flex-end; }
+${COL}:not(.ml-auto)[data-v2-open] { align-items: flex-start; }
+${COL}[data-v2-open] > .lg-slot {
+  grid-area: auto;
+}
+${COL}[data-v2-open]::after {
+  content: '';
+}
+${COL}[data-v2-open] .lg-slot,
+${ROW_OPEN} .lg-slot {
+  height: 16px;
+  opacity: 1;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 5px;
+}
+${COL}[data-v2-open] .lg-slot span,
+${ROW_OPEN} .lg-slot span {
+  display: inline-block;
+  font: 500 10px/1 system-ui, sans-serif;
+  color: var(--v2-text-mid);
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: var(--v2-hover-bg);
+  white-space: nowrap;
+}
+${COL}[data-v2-open] [data-slot-key],
+${ROW_OPEN} [data-slot-key] {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex: none;
+  background: none;
+  box-shadow: 0 0 0 2px var(--v2-slot-halo);
+}
+${SHELL} [data-v2-open] [data-slot-key] circle,
+${SHELL} [data-v2-open] [data-slot-key] g { clip-path: none; }
+body[data-v2-slot-hover] .p-tooltip { display: none !important; }
+`;
 const V2_CSS_CHROME = `
 .lg-node[data-v2-shell],
 .v2-lact__backdrop,
@@ -258040,115 +258241,14 @@ body[data-v2-toolbar] [data-testid="selection-toolbox"] { display: none; }
   box-shadow: none;
 }
 .lg-node[data-v2-shell] [data-testid^="node-body-"] {
-  padding: 0;
-  gap: 0;
+  padding: 0 !important;
+  gap: 0 !important;
   background: transparent;
 }
 
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child {
-  position: absolute;
-  inset: 0;
-  margin: 0;
-  padding: 0;
-  pointer-events: none;
-  z-index: 30;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div {
-  position: absolute;
-  top: var(--v2-socket-y, 150px);
-  transform: translateY(-50%);
-  display: grid;
-  place-items: center;
-  pointer-events: auto;
-  min-width: 22px;
-  min-height: 22px;
-  padding: 2px;
-  border-radius: 999px;
-  background: var(--v2-socket-bg);
-  border: 1.5px solid var(--v2-socket-border);
-  box-shadow: 0 2px 8px rgba(0,0,0,.55);
-  opacity: 0;
-  transition: opacity .15s ease;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div > .lg-slot {
-  grid-area: 1 / 1;
-}
-.lg-node[data-v2-shell]:hover [data-testid^="node-body-"] > div:first-child > div,
-.lg-node[data-v2-shell][data-v2-selected] [data-testid^="node-body-"] > div:first-child > div,
-.lg-node[data-v2-shell][data-v2-link-hover] [data-testid^="node-body-"] > div:first-child > div {
-  opacity: 1;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div:not(.ml-auto) { left: -11px; }
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.ml-auto { right: -11px; left: auto; }
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div::after {
-  content: '+';
-  position: absolute;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font: 400 15px/1 system-ui, sans-serif;
-  color: var(--v2-text-mid);
-  pointer-events: none;
-}
-.lg-node[data-v2-shell] .lg-slot--input,
-.lg-node[data-v2-shell] .lg-slot--output {
-  height: 6px;
-  padding: 0;
-  margin: 0;
-  opacity: 0;
-  transition: height .12s ease;
-}
-.lg-node[data-v2-shell] .lg-slot span { display: none; }
-.lg-node[data-v2-shell] .lg-slot [class*="translate-x"] { transform: none; }
-
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  padding: 6px;
-  border-radius: 12px;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.ml-auto.v2-open { align-items: flex-end; }
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div:not(.ml-auto).v2-open { align-items: flex-start; }
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open > .lg-slot {
-  grid-area: auto;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open::after {
-  content: '';
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open .lg-slot {
-  height: 16px;
-  opacity: 1;
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 5px;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open .lg-slot span {
-  display: inline-block;
-  font: 500 10px/1 system-ui, sans-serif;
-  color: var(--v2-text-mid);
-  padding: 2px 6px;
-  border-radius: 999px;
-  background: var(--v2-hover-bg);
-  white-space: nowrap;
-}
-.lg-node[data-v2-shell] [data-testid^="node-body-"] > div:first-child > div.v2-open [data-slot-key] {
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  flex: none;
-  background: none;
-  box-shadow: 0 0 0 2px var(--v2-slot-halo);
-}
-.lg-node[data-v2-shell] div.v2-open [data-slot-key] circle,
-.lg-node[data-v2-shell] div.v2-open [data-slot-key] g { clip-path: none; }
-body[data-v2-slot-hover] .p-tooltip { display: none !important; }
-
 .lg-node[data-v2-shell] [data-testid="node-widgets"] {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template: minmax(0, 1fr) / max-content minmax(0, 1fr);
   padding: 0;
   flex: 1;
   min-height: 0;
@@ -258156,11 +258256,13 @@ body[data-v2-slot-hover] .p-tooltip { display: none !important; }
 .lg-node[data-v2-shell] [data-testid="node-widgets"] > :has(.v2-card) {
   display: flex;
   flex-direction: column;
-  flex: 1;
+  grid-area: 1 / 1 / 2 / -1;
+  height: auto !important;
+  margin: 0;
   min-height: 0;
 }
 .lg-node[data-v2-shell] .lg-node-widget { display: flex; padding: 0; }
-.lg-node[data-v2-shell] .lg-node-widget:has(.v2-card) { flex: 1; min-height: 0; }
+.lg-node[data-v2-shell] .lg-node-widget:has(.v2-card) { flex: 1; margin: 0; min-height: 0; }
 .lg-node[data-v2-shell] .lg-node-widget > div:first-child { display: none; }
 .lg-node[data-v2-shell] .lg-node-widget > :has(.v2-card),
 .lg-node[data-v2-shell] .lg-node-widget :has(> .v2-card) { display: flex; flex-direction: column; flex: 1; min-width: 0; min-height: 0; }
@@ -258294,7 +258396,7 @@ function installV2ShellCss() {
   if (cssInstalled$3) return;
   cssInstalled$3 = true;
   const style2 = document.createElement("style");
-  style2.textContent = V2_CSS_CHROME + V2_CSS_PREVIEW + V2_CSS_PANELS;
+  style2.textContent = V2_CSS_CHROME + V2_CSS_SOCKETS + V2_CSS_PREVIEW + V2_CSS_PANELS;
   document.head.appendChild(style2);
 }
 const TEXT_REF_RE = /^texts\.text\d+$/;
@@ -266064,4 +266166,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-glvh8f3C.mjs.map
+//# sourceMappingURL=main-CLO8t0Xo.mjs.map

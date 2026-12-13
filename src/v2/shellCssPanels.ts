@@ -241,7 +241,8 @@ export const V2_CSS_PANELS = `
   word-break: break-word;
 }
 .v2-warn__row::before { content: '⚠'; flex: none; }
-.lg-node[data-v2-warn] [data-testid^="node-body-"] > div:first-child > div:not(.ml-auto) {
+.lg-node[data-v2-warn] [data-testid^="node-body-"] > div:first-child > div:not(.ml-auto),
+.lg-node[data-v2-warn] [data-testid="node-widgets"]:has(> [data-part="socket-row"])::before {
   border-color: #f59e0b;
   box-shadow: 0 2px 8px rgba(0,0,0,.55), 0 0 0 2px rgba(245,158,11,.25);
 }
