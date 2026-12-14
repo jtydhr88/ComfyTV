@@ -1,6 +1,10 @@
 from __future__ import annotations
 
+import contextvars
 import json
+import sys
+import types
+
 import pytest
 
 from ComfyTV.runners import local_comfy as lc
@@ -68,6 +72,24 @@ class TestSplitRunnerId:
 class _FakeRun:
     def __init__(self, history_outputs):
         self.history_result = {"outputs": history_outputs}
+
+
+def _bind_prompt_var(monkeypatch):
+    utils = types.ModuleType("comfy_execution.utils")
+    utils.current_prompt_id = contextvars.ContextVar("current_prompt_id", default=None)
+    monkeypatch.setitem(sys.modules, "comfy_execution.utils", utils)
+    return utils.current_prompt_id
+
+
+class _PromptBoundCaches:
+    def __init__(self, current, values):
+        cache = types.SimpleNamespace()
+
+        async def get(node_id):
+            return types.SimpleNamespace(outputs=[[values[current.get()][node_id]]])
+
+        cache.get = get
+        self.outputs = cache
 
 
 @pytest.mark.asyncio
@@ -151,6 +173,29 @@ class TestExtractResult:
     async def test_missing_node_raises(self):
         with pytest.raises(RuntimeError, match="result.node is required"):
             await lc._extract_result(_FakeRun({}), None, {"type": "ui_save_url"})
+
+    async def test_graph_output_first_reads_the_cache_bound_to_the_sub_prompt(self, monkeypatch):
+        current = _bind_prompt_var(monkeypatch)
+        current.set("outer")
+        ex = _FakeRun({})
+        ex.prompt_id = "sub"
+        caches = _PromptBoundCaches(current, {"sub": {"7": "a story"}})
+        assert await lc._extract_result(ex, caches, {"type": "graph_output_first", "node": "7"}) == "a story"
+        assert current.get() == "outer"
+
+    async def test_multi_reads_graph_output_parts_from_the_sub_prompt(self, monkeypatch):
+        current = _bind_prompt_var(monkeypatch)
+        ex = _FakeRun({"9": {"images": [{"filename": "a.png", "subfolder": "", "type": "output"}]}})
+        ex.prompt_id = "sub"
+        caches = _PromptBoundCaches(current, {"sub": {"7": "caption"}})
+        payload = await lc._extract_result(ex, caches, {"type": "multi", "node": "7", "outputs": [
+            {"id": "text", "node": "7", "type": "graph_output_first"},
+            {"id": "image", "node": "9", "type": "ui_save_url", "only_node": True},
+        ]})
+        multi = json.loads(payload)["multi"]
+        assert multi["text"] == "caption"
+        assert "filename=a.png" in multi["image"]
+        assert current.get() is None
 
     async def test_unsupported_type_raises(self):
         ex = _FakeRun({})

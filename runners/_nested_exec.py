@@ -335,7 +335,12 @@ async def _extract_result(run, caches, result_meta: dict) -> str:
         return json.dumps({"multi": multi})
 
     if rtype == "graph_output_first":
-        entry = await caches.outputs.get(node_id)
+        from comfy_execution.utils import current_prompt_id
+        token = current_prompt_id.set(run.prompt_id)
+        try:
+            entry = await caches.outputs.get(node_id)
+        finally:
+            current_prompt_id.reset(token)
         if entry is None or not getattr(entry, "outputs", None):
             raise RuntimeError(f"node {node_id!r} produced no graph output")
         slot = entry.outputs[0]
