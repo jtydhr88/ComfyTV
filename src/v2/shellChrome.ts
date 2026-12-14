@@ -7,11 +7,12 @@ import { isPoolPickerKind, useStageStore, type StageState } from '@/stores/stage
 import { createIslandGroup } from '@/v2/islands'
 import { pickedMediaItem, type MediaSource } from '@/v2/mediaItems'
 import MediaMetaV2 from '@/v2/MediaMetaV2.vue'
-import { bindClusterHoverIntent, nudgeSlotAnchors } from '@/v2/nodeDrag'
+import { bindClusterHoverIntent } from '@/v2/nodeDrag'
 import { observeProperty } from '@/v2/observeProps'
 import { bindLodPoster, registerCull } from '@/v2/lodV2'
 import { cancelMeasure, scheduleMeasure } from '@/v2/measureBatch'
 import { bindCardHeight, el, stopNativeAutoGrow } from '@/v2/shellCommon'
+import { refreshSlotAnchors, trackSlotAnchors } from '@/v2/slotAnchors'
 
 export function syncSelectionToolbar(): void {
   queueMicrotask(() => {
@@ -169,7 +170,7 @@ export function bindShellChrome(node: ComfyNode, opts: {
 
   let root: HTMLElement | null = null
   let unregisterCull: (() => void) | null = null
-  let nudgedY = Number.NEGATIVE_INFINITY
+  let untrackAnchors: (() => void) | null = null
 
   const syncSocketY = () => {
     if (!root) return
@@ -186,10 +187,7 @@ export function bindShellChrome(node: ComfyNode, opts: {
       const y = Math.round((box.top + mid - rootBox.top) / (scale || 1))
       return () => {
         r.style.setProperty('--v2-socket-y', `${y}px`)
-        if (Math.abs(y - nudgedY) >= 2) {
-          nudgedY = y
-          nudgeSlotAnchors(r)
-        }
+        refreshSlotAnchors(r)
       }
     })
   }
@@ -203,8 +201,11 @@ export function bindShellChrome(node: ComfyNode, opts: {
       bindClusterHoverIntent(root, scope)
       unregisterCull?.()
       unregisterCull = registerCull(node, root)
+      untrackAnchors?.()
+      untrackAnchors = trackSlotAnchors(node, root)
     }
     if (!root.hasAttribute('data-v2-shell')) root.setAttribute('data-v2-shell', '')
+    refreshSlotAnchors(root)
     syncSelected()
     syncTitle()
     syncId()
@@ -220,13 +221,18 @@ export function bindShellChrome(node: ComfyNode, opts: {
   const disposers = [
     observeProperty(anyNode, 'selected', syncSelected),
     observeProperty(anyNode, 'title', syncTitle),
-    observeProperty(anyNode, 'id', syncId),
+    observeProperty(anyNode, 'id', () => {
+      syncId()
+      if (root) refreshSlotAnchors(root)
+    }),
     observeProperty(anyNode, '_comfytvSlotWarnings', () => { if (root) syncWarnings(root) }),
   ]
   scope.run(() => {
     onScopeDispose(() => {
       cancelMeasure(card)
       unregisterCull?.()
+      untrackAnchors?.()
+      root?.removeAttribute('data-v2-shell')
       for (const d of disposers) d()
     })
   })

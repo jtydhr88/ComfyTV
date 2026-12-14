@@ -41655,17 +41655,17 @@ class EllipseCurve extends Curve {
     const point = optionalTarget;
     const twoPi = Math.PI * 2;
     let deltaAngle = this.aEndAngle - this.aStartAngle;
-    const samePoints = Math.abs(deltaAngle) < Number.EPSILON;
+    const samePoints2 = Math.abs(deltaAngle) < Number.EPSILON;
     while (deltaAngle < 0) deltaAngle += twoPi;
     while (deltaAngle > twoPi) deltaAngle -= twoPi;
     if (deltaAngle < Number.EPSILON) {
-      if (samePoints) {
+      if (samePoints2) {
         deltaAngle = 0;
       } else {
         deltaAngle = twoPi;
       }
     }
-    if (this.aClockwise === true && !samePoints) {
+    if (this.aClockwise === true && !samePoints2) {
       if (deltaAngle === twoPi) {
         deltaAngle = -twoPi;
       } else {
@@ -68136,7 +68136,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-D5AHvN6a.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-D6iYyrfU.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95829,7 +95829,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot--qlTh0CV.mjs"),
+      loader: () => import("./AgentPanelRoot-Dg_obINt.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -99531,7 +99531,7 @@ const useStageParamStore = /* @__PURE__ */ defineStore("stageParams", () => {
   function forKind(kind) {
     return params2.value.filter((p2) => p2.kind === kind).sort((a2, b) => a2.order - b.order || a2.id - b.id);
   }
-  function byKey(kind, key) {
+  function byKey2(kind, key) {
     return params2.value.find((p2) => p2.kind === kind && p2.key === key);
   }
   async function create2(opts) {
@@ -99578,7 +99578,7 @@ const useStageParamStore = /* @__PURE__ */ defineStore("stageParams", () => {
     hydrate,
     refresh,
     forKind,
-    byKey,
+    byKey: byKey2,
     create: create2,
     update,
     remove: remove2,
@@ -113049,7 +113049,7 @@ class EditorView {
   }
   updateStateInner(state2, prevProps) {
     var _a2;
-    let prev = this.state, redraw = false, updateSel = false;
+    let prev = this.state, redraw2 = false, updateSel = false;
     if (state2.storedMarks && this.composing) {
       clearComposition(this);
       updateSel = true;
@@ -113060,7 +113060,7 @@ class EditorView {
       let nodeViews = buildNodeViews(this);
       if (changedNodeViews(nodeViews, this.nodeViews)) {
         this.nodeViews = nodeViews;
-        redraw = true;
+        redraw2 = true;
       }
     }
     if (pluginsChanged || prevProps.handleDOMEvents != this._props.handleDOMEvents) {
@@ -113070,7 +113070,7 @@ class EditorView {
     updateCursorWrapper(this);
     let innerDeco = viewDecorations(this), outerDeco = computeDocDeco(this);
     let scroll = prev.plugins != state2.plugins && !prev.doc.eq(state2.doc) ? "reset" : state2.scrollToSelection > prev.scrollToSelection ? "to selection" : "preserve";
-    let updateDoc = redraw || !this.docView.matchesNode(state2.doc, outerDeco, innerDeco);
+    let updateDoc = redraw2 || !this.docView.matchesNode(state2.doc, outerDeco, innerDeco);
     if (updateDoc || !state2.selection.eq(prev.selection))
       updateSel = true;
     let oldScrollPos = scroll == "preserve" && updateSel && this.dom.style.overflowAnchor == null && storeScrollPos(this);
@@ -113081,7 +113081,7 @@ class EditorView {
         let chromeKludge = chrome ? this.trackWrites = this.domSelectionRange().focusNode : null;
         if (this.composing)
           this.input.compositionNode = findCompositionNode(this);
-        if (redraw || !this.docView.update(state2.doc, outerDeco, innerDeco, this)) {
+        if (redraw2 || !this.docView.update(state2.doc, outerDeco, innerDeco, this)) {
           this.docView.updateOuterDeco(outerDeco);
           this.docView.destroy();
           this.docView = docViewDesc(state2.doc, outerDeco, innerDeco, this.dom, this);
@@ -149102,8 +149102,8 @@ function useClipReorder(node, opts) {
     if (restored.join() !== order2.value.join()) order2.value = restored;
   });
   const orderedClips = computed(() => {
-    const byKey = new Map(clips.value.map((c2) => [c2.key, c2]));
-    return order2.value.map((k2) => byKey.get(k2)).filter((c2) => !!c2);
+    const byKey2 = new Map(clips.value.map((c2) => [c2.key, c2]));
+    return order2.value.map((k2) => byKey2.get(k2)).filter((c2) => !!c2);
   });
   const dragKey = /* @__PURE__ */ ref(null);
   const dragClip = computed(() => orderedClips.value.find((c2) => c2.key === dragKey.value) ?? null);
@@ -185755,7 +185755,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-D5AHvN6a.mjs");
+const spark = () => import("./spark.module-D6iYyrfU.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -190888,7 +190888,7 @@ class SceneSync {
     });
     this.reconcile(this.cameras, c2.cameras, (e) => e.label, (e, key) => this.makeCamera(e, key), (entry2, e) => this.updateCamera(entry2, e));
   }
-  reconcile(map2, list, keyOf, make, update) {
+  reconcile(map2, list, keyOf2, make, update) {
     const live = new Set(list.map((e) => e.id));
     for (const [id, entry2] of map2) {
       if (live.has(id)) continue;
@@ -190896,7 +190896,7 @@ class SceneSync {
       map2.delete(id);
     }
     for (const e of list) {
-      const key = keyOf(e);
+      const key = keyOf2(e);
       let entry2 = map2.get(e.id);
       if (entry2 && entry2.key !== key) {
         this.drop(entry2);
@@ -192402,7 +192402,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-DNVt5Q0a.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-rgtoHnQ7.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -219820,7 +219820,7 @@ const SIZE_PRESETS = [
   { key: "sizePresetWide", w: 1920, h: 1080 },
   { key: "sizePresetPoster", w: 1240, h: 1860 }
 ];
-const HANDLE$1 = 7;
+const HANDLE$2 = 7;
 const MIN_WH = 0.02;
 const SNAP_PX = 6;
 function parseLayout(raw) {
@@ -220865,7 +220865,7 @@ function drawElements(ctx, cv2, ps, imgDragHint) {
       ctx.fillStyle = "#46b4e6";
       if (!rot2) {
         for (const [hx, hy] of handlePtsPx(r2)) {
-          ctx.fillRect(hx - HANDLE$1 / 2, hy - HANDLE$1 / 2, HANDLE$1, HANDLE$1);
+          ctx.fillRect(hx - HANDLE$2 / 2, hy - HANDLE$2 / 2, HANDLE$2, HANDLE$2);
         }
       }
       const tpx = elTransformPx(ps, cv2, el2);
@@ -220878,7 +220878,7 @@ function drawElements(ctx, cv2, ps, imgDragHint) {
       ctx.lineTo(rp.x, rp.y);
       ctx.stroke();
       ctx.beginPath();
-      ctx.arc(rp.x, rp.y, HANDLE$1 / 2 + 1, 0, Math.PI * 2);
+      ctx.arc(rp.x, rp.y, HANDLE$2 / 2 + 1, 0, Math.PI * 2);
       ctx.fill();
     }
   });
@@ -221150,7 +221150,7 @@ function usePosterPointer({ ps, overlay, stageWrap, frontFrame, drawOverlay, edi
     if (ps.selectedIds.value.length === 1 && ps.activeElement.value) {
       const t2 = elTransformPx(ps, cv2, ps.activeElement.value);
       const rp = handlePos(t2, "rotate");
-      if (Math.hypot(px2 - rp.x, py2 - rp.y) <= HANDLE$1 + 2) {
+      if (Math.hypot(px2 - rp.x, py2 - rp.y) <= HANDLE$2 + 2) {
         e.preventDefault();
         cv2.setPointerCapture(e.pointerId);
         rotDrag.value = {
@@ -221161,7 +221161,7 @@ function usePosterPointer({ ps, overlay, stageWrap, frontFrame, drawOverlay, edi
         return;
       }
     }
-    const hit = hitTest(px2, py2, rectsPx(), singleActiveIdx(), HANDLE$1);
+    const hit = hitTest(px2, py2, rectsPx(), singleActiveIdx(), HANDLE$2);
     if (!hit) {
       ps.imgEditId.value = null;
       const gi = guideHitIndex(px2, py2);
@@ -221239,7 +221239,7 @@ function usePosterPointer({ ps, overlay, stageWrap, frontFrame, drawOverlay, edi
         cv2.style.cursor = "grab";
         return;
       }
-      cv2.style.cursor = cursorFor(hitTest(px2, py2, rectsPx(), singleActiveIdx(), HANDLE$1));
+      cv2.style.cursor = cursorFor(hitTest(px2, py2, rectsPx(), singleActiveIdx(), HANDLE$2));
       return;
     }
     const rects = ps.moveDrag(
@@ -221304,7 +221304,7 @@ function usePosterPointer({ ps, overlay, stageWrap, frontFrame, drawOverlay, edi
   function onDblClick(e) {
     const cv2 = overlay.value;
     const [px2, py2] = evXY(e);
-    const hit = hitTest(px2, py2, rectsPx(), ps.activeIdx.value, HANDLE$1);
+    const hit = hitTest(px2, py2, rectsPx(), ps.activeIdx.value, HANDLE$2);
     if (!hit) return;
     const el2 = ps.elements.value[hit.idx];
     if (!el2) return;
@@ -234752,7 +234752,7 @@ function useMotionTrackEditor(opts) {
   const viewport2 = useVideoViewport({
     videoEl,
     overlayEl,
-    onResize: () => redraw()
+    onResize: () => redraw2()
   });
   const { vw, vh } = viewport2;
   const points = computed({
@@ -234766,7 +234766,7 @@ function useMotionTrackEditor(opts) {
   const solveHint = computed(() => solveHintFor(solve.value));
   function onMeta() {
     viewport2.onLoadedMetadata();
-    redraw();
+    redraw2();
   }
   function onVideoClick(e) {
     if (!vw.value || !vh.value) return;
@@ -234793,7 +234793,7 @@ function useMotionTrackEditor(opts) {
   function clearPoints() {
     points.value = [];
   }
-  function redraw() {
+  function redraw2() {
     const ctx = viewport2.syncCanvasSize();
     if (!ctx || !vw.value || !vh.value) return;
     const f2 = viewport2.fit();
@@ -234822,7 +234822,7 @@ function useMotionTrackEditor(opts) {
       }
     });
   }
-  watch([pointsRaw, pattern, search], redraw);
+  watch([pointsRaw, pattern, search], redraw2);
   return {
     duration: viewport2.duration,
     points,
@@ -234830,7 +234830,7 @@ function useMotionTrackEditor(opts) {
     solveHint,
     pattern,
     search,
-    redraw,
+    redraw: redraw2,
     onMeta,
     onVideoClick,
     onVideoDblClick,
@@ -254765,9 +254765,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-BFTWU166.mjs")).applyDirector(cmd);
+      return (await import("./host-MEw1cEp6.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-FqZwuRzf.mjs")).directorCode(cmd);
+      return (await import("./plugin-D8zzjrEu.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -255216,37 +255216,137 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
   }
 });
 const MediaMetaV2 = /* @__PURE__ */ _export_sfc(_sfc_main$r, [["__scopeId", "data-v-2873c4ed"]]);
-const nudgeScope = effectScope(true);
-const nudgePending = /* @__PURE__ */ new Set();
-let nudged = [];
-const poke = (roots, on) => {
-  for (const root of roots) {
-    const grid = root.querySelector("[data-widgets-grid-node-id]");
-    const card = root.querySelector(".v2-card");
-    if (!grid || !card) continue;
-    grid.style.paddingBottom = on ? "1px" : "";
-    card.style.marginBottom = on ? "-1px" : "";
+const queue = /* @__PURE__ */ new Map();
+const scope$2 = effectScope(true);
+const raf = scope$2.run(() => useRafFn(() => {
+  const readers = [...queue.values()];
+  queue.clear();
+  const writes = [];
+  for (const read2 of readers) {
+    try {
+      const w = read2();
+      if (w) writes.push(w);
+    } catch {
+    }
   }
+  for (const w of writes) {
+    try {
+      w();
+    } catch {
+    }
+  }
+  if (!queue.size) raf.pause();
+}, { immediate: false }));
+function scheduleMeasure(key, read2) {
+  queue.set(key, read2);
+  if (!raf.isActive.value) raf.resume();
+}
+function cancelMeasure(key) {
+  queue.delete(key);
+}
+const HANDLE$1 = '[data-part="socket-row"], [data-testid^="node-body-"] > div:first-child > div';
+const SLOT_KEY = /-(in|out)-(\d+)$/;
+const shells = /* @__PURE__ */ new Map();
+const byKey = /* @__PURE__ */ new Map();
+let lookup = null;
+const keyOf = (rootGraphId, nodeId) => `${rootGraphId}:${nodeId}`;
+const isAnchorStore = (v) => !!v && typeof v === "object" && typeof v.derivedSlotAnchorOf === "function" && typeof v.setDerivedSlotAnchors === "function";
+async function findAnchorStore() {
+  const assets2 = new URL("assets/", document.baseURI).href;
+  for (const entry2 of performance.getEntriesByType("resource")) {
+    if (entry2.initiatorType !== "script" || !entry2.name.startsWith(assets2) || !entry2.name.endsWith(".js")) continue;
+    const mod = await import(
+      /* @vite-ignore */
+      entry2.name
+    ).catch(() => null);
+    const store2 = Object.values(mod ?? {}).find(isAnchorStore);
+    if (store2) return store2;
+  }
+  return null;
+}
+function patchAnchorStore(store2) {
+  const derived = store2.derivedSlotAnchorOf.bind(store2);
+  const publish = store2.setDerivedSlotAnchors.bind(store2);
+  store2.derivedSlotAnchorOf = (rootGraphId, nodeId, index2, direction) => {
+    var _a2, _b2;
+    return ((_b2 = (_a2 = byKey.get(keyOf(rootGraphId, nodeId))) == null ? void 0 : _a2.anchors) == null ? void 0 : _b2[direction].get(index2)) ?? derived(rootGraphId, nodeId, index2, direction);
+  };
+  store2.setDerivedSlotAnchors = (rootGraphId, nodeId, anchors) => {
+    publish(rootGraphId, nodeId, anchors);
+    const shell = byKey.get(keyOf(rootGraphId, nodeId));
+    if (shell) refreshSlotAnchors(shell.root);
+  };
+}
+function measureSlotAnchors(root, titleHeight) {
+  const box2 = root.getBoundingClientRect();
+  if (!(box2.width > 0) || !root.offsetWidth) return null;
+  const scale = box2.width / root.offsetWidth;
+  const anchors = { input: /* @__PURE__ */ new Map(), output: /* @__PURE__ */ new Map() };
+  for (const dot of root.querySelectorAll("[data-slot-key]")) {
+    const m = SLOT_KEY.exec(dot.getAttribute("data-slot-key") ?? "");
+    if (!m || !dot.getClientRects().length) continue;
+    const target = dot.closest("[data-v2-open]") ? dot : dot.closest(HANDLE$1) ?? dot;
+    const r2 = target.getBoundingClientRect();
+    if (!(r2.width > 0)) continue;
+    anchors[m[1] === "in" ? "input" : "output"].set(Number(m[2]), {
+      x: (r2.left + r2.width / 2 - box2.left) / scale,
+      y: (r2.top + r2.height / 2 - box2.top) / scale - titleHeight
+    });
+  }
+  return anchors;
+}
+const samePoints = (a2, b) => a2.size === b.size && [...a2].every(([i, p2]) => {
+  const q2 = b.get(i);
+  return !!q2 && Math.abs(q2.x - p2.x) < 0.25 && Math.abs(q2.y - p2.y) < 0.25;
+});
+const sameAnchors = (a2, b) => !!a2 && samePoints(a2.input, b.input) && samePoints(a2.output, b.output);
+const redraw = () => {
+  var _a2, _b2;
+  return (_b2 = (_a2 = app$1.canvas) == null ? void 0 : _a2.setDirty) == null ? void 0 : _b2.call(_a2, true, true);
 };
-const nudgeRevert = nudgeScope.run(() => useTimeoutFn(() => {
-  poke(nudged, false);
-  nudged = [];
-}, 40, { immediate: false }));
-const nudgeTimer = nudgeScope.run(() => useTimeoutFn(() => {
-  if (nudged.length) {
-    nudgeTimer.start();
-    return;
-  }
-  const roots = [...nudgePending].filter((r2) => r2.isConnected);
-  nudgePending.clear();
-  if (!roots.length) return;
-  nudged = roots;
-  poke(roots, true);
-  nudgeRevert.start();
-}, 60, { immediate: false }));
-function nudgeSlotAnchors(root) {
-  nudgePending.add(root);
-  nudgeTimer.start();
+function rekey(shell) {
+  var _a2;
+  const node = shell.node;
+  const key = node.graph ? keyOf((_a2 = node.graph.rootGraph) == null ? void 0 : _a2.id, node.id) : null;
+  if (key === shell.key) return;
+  if (shell.key && byKey.get(shell.key) === shell) byKey.delete(shell.key);
+  shell.key = key;
+  if (key) byKey.set(key, shell);
+}
+function refreshSlotAnchors(root) {
+  const shell = shells.get(root);
+  if (!shell) return;
+  scheduleMeasure(shell, () => {
+    var _a2;
+    if (!root.isConnected || ((_a2 = shell.node.flags) == null ? void 0 : _a2.collapsed)) return null;
+    const anchors = measureSlotAnchors(root, window.LiteGraph.NODE_TITLE_HEIGHT);
+    if (!anchors) return null;
+    return () => {
+      rekey(shell);
+      if (sameAnchors(shell.anchors, anchors)) return;
+      shell.anchors = anchors;
+      redraw();
+    };
+  });
+}
+function trackSlotAnchors(node, root) {
+  lookup ?? (lookup = findAnchorStore().then((store2) => store2 && patchAnchorStore(store2)));
+  const shell = { node, root, key: null, anchors: null };
+  shells.set(root, shell);
+  const scope2 = effectScope(true);
+  scope2.run(() => {
+    useEventListener(root, "transitionend", (e) => {
+      if (e.target instanceof Element && e.target.matches(".lg-slot")) refreshSlotAnchors(root);
+    });
+  });
+  refreshSlotAnchors(root);
+  return () => {
+    scope2.stop();
+    cancelMeasure(shell);
+    if (shells.get(root) === shell) shells.delete(root);
+    if (shell.key && byKey.get(shell.key) === shell) byKey.delete(shell.key);
+    redraw();
+  };
 }
 const CLUSTER = '[data-testid^="node-body-"] > div:first-child > div';
 const SOCKET_ROW = '[data-part="socket-row"]';
@@ -255262,7 +255362,7 @@ function hoverIntent(root, scope2, cluster) {
   const leave = scope2.run(() => useTimeoutFn(() => {
     var _a2;
     (_a2 = cluster()) == null ? void 0 : _a2.removeAttribute("data-v2-open");
-    nudgeSlotAnchors(root);
+    refreshSlotAnchors(root);
   }, 220, { immediate: false }));
   if (!leave) return null;
   return {
@@ -255272,7 +255372,7 @@ function hoverIntent(root, scope2, cluster) {
       const c2 = cluster();
       if (c2 && !c2.hasAttribute("data-v2-open")) {
         openCluster(c2);
-        nudgeSlotAnchors(root);
+        refreshSlotAnchors(root);
       }
     },
     leave() {
@@ -255378,11 +255478,11 @@ function setLinkHover(node, cluster) {
   }
   if (cluster !== linkHoverCluster && linkHoverCluster && !isHovered(linkHoverCluster)) {
     linkHoverCluster.removeAttribute("data-v2-open");
-    if (linkHoverNode) nudgeSlotAnchors(linkHoverNode);
+    if (linkHoverNode) refreshSlotAnchors(linkHoverNode);
   }
   if (cluster && cluster !== linkHoverCluster && node) {
     openCluster(cluster);
-    nudgeSlotAnchors(node);
+    refreshSlotAnchors(node);
   }
   linkHoverNode = node;
   linkHoverCluster = cluster;
@@ -255485,34 +255585,6 @@ function observeProperty(obj, key, listener) {
   return () => {
     entry2.listeners.delete(listener);
   };
-}
-const queue = /* @__PURE__ */ new Map();
-const scope$2 = effectScope(true);
-const raf = scope$2.run(() => useRafFn(() => {
-  const readers = [...queue.values()];
-  queue.clear();
-  const writes = [];
-  for (const read2 of readers) {
-    try {
-      const w = read2();
-      if (w) writes.push(w);
-    } catch {
-    }
-  }
-  for (const w of writes) {
-    try {
-      w();
-    } catch {
-    }
-  }
-  if (!queue.size) raf.pause();
-}, { immediate: false }));
-function scheduleMeasure(key, read2) {
-  queue.set(key, read2);
-  if (!raf.isActive.value) raf.resume();
-}
-function cancelMeasure(key) {
-  queue.delete(key);
 }
 const RING_FADE_MS = 400;
 const CARD_MIN_WIDTH = 210;
@@ -255879,7 +255951,7 @@ function bindShellChrome(node, opts) {
   };
   let root = null;
   let unregisterCull = null;
-  let nudgedY = Number.NEGATIVE_INFINITY;
+  let untrackAnchors = null;
   const syncSocketY = () => {
     if (!root) return;
     scheduleMeasure(card, () => {
@@ -255893,10 +255965,7 @@ function bindShellChrome(node, opts) {
       const y = Math.round((box2.top + mid - rootBox.top) / (scale || 1));
       return () => {
         r2.style.setProperty("--v2-socket-y", `${y}px`);
-        if (Math.abs(y - nudgedY) >= 2) {
-          nudgedY = y;
-          nudgeSlotAnchors(r2);
-        }
+        refreshSlotAnchors(r2);
       };
     });
   };
@@ -255909,8 +255978,11 @@ function bindShellChrome(node, opts) {
       bindClusterHoverIntent(root, scope2);
       unregisterCull == null ? void 0 : unregisterCull();
       unregisterCull = registerCull(node, root);
+      untrackAnchors == null ? void 0 : untrackAnchors();
+      untrackAnchors = trackSlotAnchors(node, root);
     }
     if (!root.hasAttribute("data-v2-shell")) root.setAttribute("data-v2-shell", "");
+    refreshSlotAnchors(root);
     syncSelected();
     syncTitle();
     syncId();
@@ -255924,7 +255996,10 @@ function bindShellChrome(node, opts) {
   const disposers = [
     observeProperty(anyNode, "selected", syncSelected),
     observeProperty(anyNode, "title", syncTitle),
-    observeProperty(anyNode, "id", syncId),
+    observeProperty(anyNode, "id", () => {
+      syncId();
+      if (root) refreshSlotAnchors(root);
+    }),
     observeProperty(anyNode, "_comfytvSlotWarnings", () => {
       if (root) syncWarnings(root);
     })
@@ -255933,6 +256008,8 @@ function bindShellChrome(node, opts) {
     onScopeDispose(() => {
       cancelMeasure(card);
       unregisterCull == null ? void 0 : unregisterCull();
+      untrackAnchors == null ? void 0 : untrackAnchors();
+      root == null ? void 0 : root.removeAttribute("data-v2-shell");
       for (const d of disposers) d();
     });
   });
@@ -264408,7 +264485,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
       const e = mediaEntryOf(it2);
       return !!e && e.src !== "link";
     }
-    const byKey = computed(() => new Map(items.value.map((it2) => [it2.key, it2.value])));
+    const byKey2 = computed(() => new Map(items.value.map((it2) => [it2.key, it2.value])));
     const mediaInputs = computed(() => props.io.inputs.filter((it2) => isMediaKind(it2.kind)));
     const editorInputs = computed(() => props.io.inputs.filter((it2) => !isMediaKind(it2.kind) && !(it2.kind === "text" && it2.prompt)));
     function mediaStatus(it2) {
@@ -264416,7 +264493,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
     }
     function val(it2) {
       const key = it2.key ?? "";
-      return byKey.value.has(key) ? byKey.value.get(key) : it2.default;
+      return byKey2.value.has(key) ? byKey2.value.get(key) : it2.default;
     }
     function strVal(it2) {
       const v = val(it2);
@@ -266166,4 +266243,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-CLO8t0Xo.mjs.map
+//# sourceMappingURL=main-4HMn74ne.mjs.map

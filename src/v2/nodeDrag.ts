@@ -2,36 +2,7 @@ import { useEventListener, useTimeoutFn } from '@vueuse/core'
 import { effectScope, type EffectScope } from 'vue'
 
 import { app, type ComfyNode } from '@/lib/comfyApp'
-
-const nudgeScope = effectScope(true)
-const nudgePending = new Set<HTMLElement>()
-let nudged: HTMLElement[] = []
-const poke = (roots: HTMLElement[], on: boolean) => {
-  for (const root of roots) {
-    const grid = root.querySelector<HTMLElement>('[data-widgets-grid-node-id]')
-    const card = root.querySelector<HTMLElement>('.v2-card')
-    if (!grid || !card) continue
-    grid.style.paddingBottom = on ? '1px' : ''
-    card.style.marginBottom = on ? '-1px' : ''
-  }
-}
-const nudgeRevert = nudgeScope.run(() => useTimeoutFn(() => {
-  poke(nudged, false)
-  nudged = []
-}, 40, { immediate: false }))!
-const nudgeTimer = nudgeScope.run(() => useTimeoutFn(() => {
-  if (nudged.length) { nudgeTimer.start(); return }
-  const roots = [...nudgePending].filter((r) => r.isConnected)
-  nudgePending.clear()
-  if (!roots.length) return
-  nudged = roots
-  poke(roots, true)
-  nudgeRevert.start()
-}, 60, { immediate: false }))!
-export function nudgeSlotAnchors(root: HTMLElement) {
-  nudgePending.add(root)
-  nudgeTimer.start()
-}
+import { refreshSlotAnchors } from '@/v2/slotAnchors'
 
 const CLUSTER = '[data-testid^="node-body-"] > div:first-child > div'
 const SOCKET_ROW = '[data-part="socket-row"]'
@@ -48,7 +19,7 @@ function openCluster(cluster: HTMLElement) {
 function hoverIntent(root: HTMLElement, scope: EffectScope, cluster: () => HTMLElement | null) {
   const leave = scope.run(() => useTimeoutFn(() => {
     cluster()?.removeAttribute('data-v2-open')
-    nudgeSlotAnchors(root)
+    refreshSlotAnchors(root)
   }, 220, { immediate: false }))
   if (!leave) return null
   return {
@@ -58,7 +29,7 @@ function hoverIntent(root: HTMLElement, scope: EffectScope, cluster: () => HTMLE
       const c = cluster()
       if (c && !c.hasAttribute('data-v2-open')) {
         openCluster(c)
-        nudgeSlotAnchors(root)
+        refreshSlotAnchors(root)
       }
     },
     leave() {
@@ -168,11 +139,11 @@ function setLinkHover(node: HTMLElement | null, cluster: HTMLElement | null): vo
   }
   if (cluster !== linkHoverCluster && linkHoverCluster && !isHovered(linkHoverCluster)) {
     linkHoverCluster.removeAttribute('data-v2-open')
-    if (linkHoverNode) nudgeSlotAnchors(linkHoverNode)
+    if (linkHoverNode) refreshSlotAnchors(linkHoverNode)
   }
   if (cluster && cluster !== linkHoverCluster && node) {
     openCluster(cluster)
-    nudgeSlotAnchors(node)
+    refreshSlotAnchors(node)
   }
   linkHoverNode = node
   linkHoverCluster = cluster
