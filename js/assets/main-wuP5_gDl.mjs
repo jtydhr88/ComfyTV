@@ -68136,7 +68136,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-DBcBfwVC.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-BdM9pnyn.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -95832,7 +95832,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-BJgw7DMV.mjs"),
+      loader: () => import("./AgentPanelRoot-Caxj2U-R.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -185758,7 +185758,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-DBcBfwVC.mjs");
+const spark = () => import("./spark.module-BdM9pnyn.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192405,7 +192405,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-BTOhkV4P.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-OT0jKzC-.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -254768,9 +254768,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-hbNlFaEJ.mjs")).applyDirector(cmd);
+      return (await import("./host-DL5Mv02k.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-CUCTHAnF.mjs")).directorCode(cmd);
+      return (await import("./plugin-bXMFLb2a.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -257938,8 +257938,12 @@ const V2_CSS_PREVIEW = `
   gap: 10px;
   background: rgba(16,16,20,.6);
   border-radius: 12px;
+  container-type: size;
 }
 .v2-preview__busy[data-show="1"] { display: flex; }
+@container (max-height: 96px) {
+  .v2-preview__busy[data-show="1"] > * { display: none; }
+}
 .v2-preview__live {
   position: absolute;
   inset: 0;
@@ -257955,9 +257959,11 @@ const V2_CSS_PREVIEW = `
 .v2-preview__busy[data-live="1"] {
   align-items: flex-start;
   justify-content: flex-end;
-  padding: 10px 12px;
+  gap: 0;
+  padding: 0 12px;
   background: linear-gradient(to top, rgba(16,16,20,.55), transparent 40%);
 }
+.v2-preview__busy[data-live="1"] > * { margin-bottom: 10px; }
 .v2-preview__busy[data-live="1"] .v2-preview__spinner { display: none; }
 .v2-preview__busy[data-live="1"] .v2-preview__busytext { align-items: flex-start; }
 .v2-preview__note {
@@ -257986,6 +257992,7 @@ const V2_CSS_PREVIEW = `
 .v2-preview__spinner {
   width: 28px;
   height: 28px;
+  flex-shrink: 0;
   border-radius: 999px;
   border: 3px solid rgba(255,255,255,.25);
   border-top-color: #fff;
@@ -266246,4 +266253,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-ClZtEPPc.mjs.map
+//# sourceMappingURL=main-wuP5_gDl.mjs.map
