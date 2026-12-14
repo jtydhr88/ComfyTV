@@ -6,6 +6,7 @@ import {
   batchEntry,
   currentMediaTable,
   dropLegacyRefs,
+  hasPlainAudioInput,
   liveLinks,
   materializeMedia,
   MEDIA_PROP,
@@ -213,6 +214,38 @@ describe('materializeMedia', () => {
     })
     expect(warnings).toHaveLength(1)
     expect(warnings[0]).toMatch(/single audio/)
+  })
+
+  it('keeps the audio autogrow keys when the group input is named audio', () => {
+    const n = {
+      inputs: [
+        { name: 'images', type: 'COMFY_AUTOGROW_V3', link: null },
+        { name: 'images.image0', type: 'COMFYTV_IMAGE', link: 11 },
+        { name: 'audio', type: 'COMFY_AUTOGROW_V3', link: null },
+        { name: 'audio.audio0', type: 'COMFYTV_AUDIO', link: 13 },
+        { name: 'audio.audio1', type: 'COMFYTV_AUDIO', link: 12 },
+      ],
+      properties: {},
+    }
+    expect(hasPlainAudioInput(n)).toBe(false)
+    const table = {
+      image: [{ key: 'l11', src: 'link' as const, link: 11 }],
+      video: [],
+      audio: [{ key: 'l13', src: 'link' as const, link: 13 }, { key: 'l12', src: 'link' as const, link: 12 }],
+    }
+    const inputs: Record<string, unknown> = { 'images.image0': ['3', 0], 'audio.audio0': ['5', 0], 'audio.audio1': ['4', 1] }
+    const warnings = materializeMedia(inputs, n, table, urlOf)
+    expect(warnings).toEqual([])
+    expect(inputs).toEqual({ 'images.image0': ['3', 0], 'audio.audio0': ['5', 0], 'audio.audio1': ['4', 1] })
+  })
+
+  it('treats a typed single audio input as plain', () => {
+    const n = { inputs: [{ name: 'audio', type: 'COMFYTV_AUDIO', link: 13 }], properties: {} }
+    expect(hasPlainAudioInput(n)).toBe(true)
+    const inputs: Record<string, unknown> = { audio: ['5', 0] }
+    const warnings = materializeMedia(inputs, n, { image: [], video: [], audio: [{ key: 'l13', src: 'link' as const, link: 13 }] }, urlOf)
+    expect(warnings).toEqual([])
+    expect(inputs).toEqual({ audio: ['5', 0] })
   })
 
   it('skips unresolved entries with a warning and compacts', () => {

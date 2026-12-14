@@ -158,8 +158,12 @@ export interface LiveLink {
   from: [number, number] | null
 }
 
+export function isPlainAudioInput(inp: { name?: unknown; type?: unknown } | null | undefined): boolean {
+  return inp?.name === 'audio' && inp.type !== 'COMFY_AUTOGROW_V3'
+}
+
 export function hasPlainAudioInput(node: unknown): boolean {
-  return !!(node as AnyNode)?.inputs?.some(i => i?.name === 'audio')
+  return !!(node as AnyNode)?.inputs?.some(isPlainAudioInput)
 }
 
 export function nodeAcceptsMedia(node: unknown, type: MediaType): boolean {

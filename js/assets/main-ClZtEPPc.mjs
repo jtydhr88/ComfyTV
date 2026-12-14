@@ -68136,7 +68136,7 @@ class ArrayStream {
 }
 let sparkPromise = null;
 function loadSpark() {
-  return sparkPromise ?? (sparkPromise = import("./spark.module-D6iYyrfU.mjs"));
+  return sparkPromise ?? (sparkPromise = import("./spark.module-DBcBfwVC.mjs"));
 }
 const MESH_MODEL_EXTENSIONS = [".glb", ".gltf", ".fbx", ".obj", ".stl", ".dae"];
 const SPLAT_MODEL_EXTENSIONS = [".spz", ".splat", ".ksplat"];
@@ -74085,9 +74085,12 @@ function writeMediaTable(node, table2) {
 function tablesEqual(a2, b) {
   return MEDIA_TYPES.every((t2) => a2[t2].length === b[t2].length && a2[t2].every((e, i) => e.key === b[t2][i].key));
 }
+function isPlainAudioInput(inp) {
+  return (inp == null ? void 0 : inp.name) === "audio" && inp.type !== "COMFY_AUTOGROW_V3";
+}
 function hasPlainAudioInput(node) {
   var _a2;
-  return !!((_a2 = node == null ? void 0 : node.inputs) == null ? void 0 : _a2.some((i) => (i == null ? void 0 : i.name) === "audio"));
+  return !!((_a2 = node == null ? void 0 : node.inputs) == null ? void 0 : _a2.some(isPlainAudioInput));
 }
 function nodeAcceptsMedia(node, type) {
   const inputs = node == null ? void 0 : node.inputs;
@@ -95829,7 +95832,7 @@ const _sfc_main$4D = /* @__PURE__ */ defineComponent({
       }
     });
     const AgentPanelRoot = /* @__PURE__ */ defineAsyncComponent({
-      loader: () => import("./AgentPanelRoot-Dg_obINt.mjs"),
+      loader: () => import("./AgentPanelRoot-BJgw7DMV.mjs"),
       errorComponent: AgentPanelLoadError,
       onError: (error2, _retry, fail) => {
         reportError(error2, { errorType: "agent_panel_load_failure" });
@@ -100963,7 +100966,7 @@ function relinkPastedMedia(node) {
       const src = lookupLink(graph2, e.link);
       if (!src || String(src.target_id) === String(node.id)) continue;
       const origin = (_a2 = graph2.getNodeById) == null ? void 0 : _a2.call(graph2, src.origin_id);
-      const slot = (node.inputs ?? []).findIndex((i) => (i == null ? void 0 : i.link) == null && typeof (i == null ? void 0 : i.name) === "string" && (AUTOGROW_KEY_RE[type].test(i.name) || type === "audio" && i.name === "audio"));
+      const slot = (node.inputs ?? []).findIndex((i) => (i == null ? void 0 : i.link) == null && typeof (i == null ? void 0 : i.name) === "string" && (AUTOGROW_KEY_RE[type].test(i.name) || type === "audio" && isPlainAudioInput(i)));
       if (!origin || slot < 0) continue;
       node.__comfytvRelinking = true;
       const link2 = origin.connect(src.origin_slot, node, slot);
@@ -185755,7 +185758,7 @@ function groundHeight(f2, x, z2) {
 const SPLAT_FORMATS = ["ply", "splat", "spz", "ksplat"];
 const useSplat = create(() => ({ loading: false, failed: false, ground: "idle" }));
 const MAX_CENTERS = 3e5;
-const spark = () => import("./spark.module-D6iYyrfU.mjs");
+const spark = () => import("./spark.module-DBcBfwVC.mjs");
 class SplatSpace {
   constructor(scene2, root, renderer2, changed2) {
     __publicField(this, "group", new Group());
@@ -192402,7 +192405,7 @@ const _sfc_main$2$ = /* @__PURE__ */ defineComponent({
 const _sfc_main$2_ = /* @__PURE__ */ defineComponent({
   __name: "Host",
   setup(__props) {
-    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-rgtoHnQ7.mjs"));
+    const Editor3 = /* @__PURE__ */ defineAsyncComponent(() => import("./Editor-BTOhkV4P.mjs"));
     const nodeId = useDirector((s2) => s2.nodeId);
     const close2 = () => useDirector.getState().close();
     return (_ctx, _cache2) => {
@@ -254765,9 +254768,9 @@ async function dispatchCommand(app2, cmd) {
     case "director_edit":
       return handleDirectorEdit(app2, cmd);
     case "director_apply":
-      return (await import("./host-MEw1cEp6.mjs")).applyDirector(cmd);
+      return (await import("./host-hbNlFaEJ.mjs")).applyDirector(cmd);
     case "director_code":
-      return (await import("./plugin-D8zzjrEu.mjs")).directorCode(cmd);
+      return (await import("./plugin-CUCTHAnF.mjs")).directorCode(cmd);
     case "connect_stages":
       return handleConnectStages(app2, cmd);
     case "run_stage":
@@ -266243,4 +266246,4 @@ export {
   DoubleSide as y,
   DropdownMenuContent_default as z
 };
-//# sourceMappingURL=main-4HMn74ne.mjs.map
+//# sourceMappingURL=main-ClZtEPPc.mjs.map
