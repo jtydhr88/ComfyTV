@@ -43,6 +43,12 @@ The bar above the chat picks the engine (and, per engine, the model) for new cha
 
 Provider isolation is per-engine: Claude Code runs with a strict per-turn MCP config and a tool whitelist; Codex runs `codex exec` sandboxed to the bot's working directory with shell and web search disabled, every MCP server except ComfyTV's turned off, and its localhost canvas-tool approvals routed through Codex's automatic reviewer (headless runs cannot prompt); Qwen Code runs against a project-scoped `.qwen/settings.json` inside the bot's working directory (ComfyTV MCP server only, built-in shell/file tools excluded); DeepSeek Harness runs `dsh` in ACP mode with a dedicated profile whose built-in tools are all disabled; Hermes runs in ACP mode and keeps its own skills, memory and tools; CodeBuddy runs in ACP mode with its built-in tools removed; OpenCode runs in ACP mode with a per-turn permission config that denies its built-in tools; Antigravity runs in ACP mode with a config folder per chat and a custom agent whose only tools are ComfyTV's — your global CLI configuration and the app's own settings are never touched.
 
+## Codex model menu
+
+With Codex selected, the model menu lists visible model IDs from Codex's local cached catalog, when available. If that catalog is unavailable, it falls back to the existing configured model or the manual model input.
+
+**Dot** is an optional ComfyTV assistant preset in that same menu. It uses the existing Codex CLI and its configured default model, with a short task-execution prompt. It is not a separate OpenAI model, a personal ChatGPT Dot, or a separate quota. Selecting a normal model keeps the original Codex behavior. This preset does not add credentials, external endpoints, filesystem access, or MCP permissions. Attachments use the existing Codex path (video is presented as sampled frames).
+
 ## Local LLM provider
 
 The Local LLM provider needs no agent CLI at all: ComfyTV runs the agent loop itself against any OpenAI-compatible endpoint — LM Studio, llama.cpp's `llama-server`, vLLM, Ollama and friends. Point **Settings → Agent & MCP → Local LLM endpoint** at the server's base URL (e.g. `http://127.0.0.1:1234/v1`); the model dropdown suggestions come straight from the endpoint's `/models` list. Keyless local endpoints only — consistent with the no-stored-keys rule (a `COMFYTV_LOCAL_LLM_API_KEY` environment variable is honoured for LAN servers that insist on a token, but nothing is ever stored).
