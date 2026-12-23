@@ -43,6 +43,12 @@ Bot 不直接调用任何云端模型 API,ComfyTV 也永远不存 key。它驱�
 
 隔离策略按引擎各自落实:Claude Code 走每轮独立的严格 MCP 配置+工具白名单;Codex 的 `codex exec` 沙箱限定在 bot 工作目录,shell 和联网搜索关闭,该回合只保留 ComfyTV 一个 MCP 服务,审批请求交给 Codex 自带的自动审察(headless 无法弹批准框);Qwen Code 走 bot 工作目录内的项目级 `.qwen/settings.json`(只挂 ComfyTV MCP,内置 shell/文件工具全部排除);DeepSeek Harness 以 ACP 模式运行 `dsh`,使用专用 profile,内置工具全部关闭;Hermes 以 ACP 模式运行,保留它自己的技能、记忆和工具;CodeBuddy 以 ACP 模式运行,去掉全部内置工具;OpenCode 以 ACP 模式运行,每轮带一份权限配置,内置工具一律拒绝;Antigravity 以 ACP 模式运行,每个对话一个配置文件夹,里面的自定义 agent 只有 ComfyTV 的工具 — 你的全局 CLI 配置和应用自身设置永远不被改动。
 
+## Codex 模型菜单
+
+选择 Codex 后，模型菜单会读取 Codex 本地缓存目录中可见的模型 ID。缓存不可用时，保留原来的已配置模型或手动输入方式。
+
+**Dot** 是同一菜单中的可选 ComfyTV 助手预设，沿用 Codex CLI 和其默认配置模型，并添加简短的任务执行提示。它不是独立的 OpenAI 模型、个人 ChatGPT Dot 或独立额度。切换到普通模型即可继续原有 Codex 行为。该预设不新增凭据、外部端点、文件访问或 MCP 权限；附件沿用原有 Codex 路径（视频通过抽样帧识别）。
+
 ## Local LLM provider
 
 Local LLM 完全不需要 agent CLI:ComfyTV 自己跑 agent 循环,对接任何 OpenAI 兼容端点 — LM Studio、llama.cpp 的 `llama-server`、vLLM、Ollama 都行。把 **设置 → Agent 与 MCP → Local LLM 端点** 指向服务的 base URL(如 `http://127.0.0.1:1234/v1`),模型建议直接来自端点的 `/models` 真实列表。仅限免 key 的本地端点 — 与"不存 key"的铁律一致(局域网服务非要 token 的话,认 `COMFYTV_LOCAL_LLM_API_KEY` 环境变量,但永远不落库)。
