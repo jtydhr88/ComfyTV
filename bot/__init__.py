@@ -18,6 +18,7 @@ from .antigravity import AntigravityProvider  # noqa: F401
 from .claude_code import ClaudeCodeProvider  # noqa: F401
 from .codebuddy import CodeBuddyProvider  # noqa: F401
 from .codex import CodexCodeProvider  # noqa: F401
+from .codex_preset import ComfyTVCodexProvider
 from .comfyui_llm_provider import ComfyUiLlmProvider  # noqa: F401
 from .deepseek_harness import DeepSeekHarnessProvider  # noqa: F401
 from .guide import HOST
@@ -40,7 +41,7 @@ def _setting(key: str) -> str:
 
 
 register_provider(ClaudeCodeProvider(host=HOST, home_dir=_home("bot-home")))
-register_provider(CodexCodeProvider(host=HOST, home_dir=_home("bot-home-codex")))
+register_provider(ComfyTVCodexProvider(host=HOST, home_dir=_home("bot-home-codex")))
 register_provider(QwenCodeProvider(host=HOST, home_dir=_home("bot-home-qwen")))
 register_provider(DeepSeekHarnessProvider(host=HOST, home_dir=_home("bot-home-deepseek-harness")))
 register_provider(HermesProvider(host=HOST, home_dir=_home("bot-home-hermes"),
