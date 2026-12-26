@@ -38,20 +38,26 @@ def thinking(thread_id: str, message_id: str, delta: str) -> None:
 
 def tool_call(thread_id: str, message_id: str, tool_call_id: str,
               tool_name: str, status: str,
-              duration_ms: Optional[int] = None) -> None:
+              duration_ms: Optional[int] = None, progress: str = "") -> None:
     data: dict[str, Any] = {
         "thread_id": thread_id, "message_id": message_id,
         "tool_call_id": tool_call_id, "tool_name": tool_name, "status": status,
     }
     if duration_ms is not None:
         data["duration_ms"] = duration_ms
+    if progress:
+        data["progress"] = progress
     emit("agent_tool_call", data)
 
 
 def message_done(thread_id: str, message_id: str,
-                 usage: Optional[dict] = None) -> None:
-    emit("agent_message_done", {
-        "thread_id": thread_id, "message_id": message_id, "usage": usage})
+                 usage: Optional[dict] = None, duration_ms: Optional[int] = None,
+                 stopped: bool = False, stages: Optional[list[dict]] = None) -> None:
+    data = {"thread_id": thread_id, "message_id": message_id, "usage": usage,
+            "stopped": stopped, "stages": stages or []}
+    if duration_ms is not None:
+        data["duration_ms"] = duration_ms
+    emit("agent_message_done", data)
 
 
 def ask(thread_id: str, message_id: str, ask_id: str, spec: dict) -> None:
@@ -61,10 +67,10 @@ def ask(thread_id: str, message_id: str, ask_id: str, spec: dict) -> None:
 
 
 def ask_resolved(thread_id: str, message_id: str, ask_id: str, status: str,
-                 selected: Optional[list[str]]) -> None:
+                 selected: Optional[list[str]], other_text: str = "") -> None:
     emit("agent_ask_resolved", {
         "thread_id": thread_id, "message_id": message_id, "ask_id": ask_id,
-        "status": status, "selected": selected})
+        "status": status, "selected": selected, "other_text": other_text})
 
 
 def from_bot_event(thread_id: str, message_id: str, ev, payload: dict) -> None:

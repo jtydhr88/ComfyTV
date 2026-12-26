@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const BASE_RADIUS = 500
 
@@ -29,7 +30,7 @@ export class PanoramaSky {
     this.pending++
     const loader = new THREE.TextureLoader()
     loader.setCrossOrigin('anonymous')
-    loader.load(url, (texture) => {
+    loader.load(mediaSrc(url), (texture) => {
       this.pending--
       if (url !== this.url) return texture.dispose()
       texture.colorSpace = THREE.SRGBColorSpace

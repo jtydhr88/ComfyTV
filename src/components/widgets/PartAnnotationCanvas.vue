@@ -23,7 +23,7 @@
       <template v-else>
         <img
           ref="imageEl"
-          :src="sourceImageUrl"
+          :src="mediaSrc(sourceImageUrl)"
           class="ctv:absolute ctv:inset-0 ctv:size-full ctv:object-contain ctv:pointer-events-none ctv:select-none"
           draggable="false"
           alt=""
@@ -71,6 +71,7 @@ import { ref } from 'vue'
 
 import { usePartAnnotation } from '@/composables/widgets/usePartAnnotation'
 import type { Part, PartBox } from '@/widgets/splitpart/types'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   sourceImageUrl: string | null

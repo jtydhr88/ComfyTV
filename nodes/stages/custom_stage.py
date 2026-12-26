@@ -11,11 +11,10 @@ from .common.timing import consume_invoke_duration
 _log = logging.getLogger(__name__)
 
 
-def _load_custom_io(label: str) -> dict:
+def _load_meta(label: str) -> dict:
     from ...runners import workflow_db
     cfg = workflow_db.get_workflow_for_invoke('custom', label) if label else None
-    meta = (cfg or {}).get('meta') or {}
-    return normalize_custom_io(meta.get('custom_io'))
+    return (cfg or {}).get('meta') or {}
 
 
 class CustomStage(io.ComfyNode):
@@ -56,7 +55,8 @@ class CustomStage(io.ComfyNode):
     async def execute(cls, force_run_token=0, project_id="", parent_output_id=0,
                       workflow="", main_prompt="", texts=None, images=None, videos=None,
                       audio=None, models=None, custom_params="{}"):
-        custom_io = _load_custom_io(workflow)
+        meta = _load_meta(workflow)
+        custom_io = normalize_custom_io(meta.get('custom_io'))
         if not custom_io['outputs']:
             raise RuntimeError(
                 f"Custom Stage workflow {workflow!r} exposes no output yet — open "
@@ -75,6 +75,9 @@ class CustomStage(io.ComfyNode):
             custom_params=strip_random_params(custom_io, custom_params),
         )
         by_kind, primary_kind, primary = split_multi_payload(payload, custom_io)
+        if meta.get('cover') and by_kind.get('video'):
+            by_kind['video'] = f"{by_kind['video']}&cover={meta['cover']:g}"
+            primary = by_kind[primary_kind]
         if not primary:
             raise RuntimeError(
                 f"Custom Stage workflow {workflow!r} produced no {primary_kind} output"

@@ -7,6 +7,7 @@ import { toastLoaderUploadFailed, useLoaderFileDrop } from '@/composables/stages
 import { type AssetCategoryFilter, useAssetStore } from '@/stores/assetStore'
 import { useStageStore, type StageState } from '@/stores/stageStore'
 import { bindWidgetCallback, getWidget, readWidgetStr, writeWidget } from '@/utils/widget'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export type LoaderMediaType = 'image' | 'video' | 'audio' | 'model' | 'text'
 
@@ -58,7 +59,7 @@ export function useAssetLoaderCard(node: LGraphNode, getState: () => StageState)
       stageStore.setOutputSlot(getState(), 0, url)
       return
     }
-    void fetch(url)
+    void fetch(mediaSrc(url))
       .then(r => (r.ok ? r.text() : ''))
       .catch(() => '')
       .then(txt => stageStore.setOutputSlot(getState(), 0, txt))
@@ -83,11 +84,16 @@ export function useAssetLoaderCard(node: LGraphNode, getState: () => StageState)
     else selectAsset(asset)
   }
 
+  async function loadAsset(id: number): Promise<Asset | undefined> {
+    await store.hydrate()
+    if (!store.byId(id)) await store.refresh()
+    return store.byId(id)
+  }
+
   async function selectAssetId(id: number): Promise<boolean> {
     if (!Number.isFinite(id) || id <= 0) return false
     if (id === selectedId.value) return true
-    await store.hydrate()
-    const match = store.byId(id)
+    const match = await loadAsset(id)
     if (!match || match.media_type !== mediaType.value) return false
     selectAsset(match)
     return true
@@ -138,7 +144,7 @@ export function useAssetLoaderCard(node: LGraphNode, getState: () => StageState)
     const savedId = Number(getWidget(node, 'asset_id')?.value)
     const savedUrl = readWidgetStr(node, 'asset_url', '')
     const match = Number.isFinite(savedId) && savedId > 0
-      ? store.byId(savedId)
+      ? store.byId(savedId) ?? await loadAsset(savedId)
       : (savedUrl ? store.byPayloadUrl(savedUrl) : undefined)
 
     if (match) {

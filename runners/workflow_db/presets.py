@@ -7,6 +7,7 @@ from typing import Optional
 from sqlalchemy import select
 
 from ... import db
+from ..custom_io import bindings_for, normalize_custom_io
 from .labels import _claim_label_or_skip
 
 _log = logging.getLogger(__name__)
@@ -88,6 +89,11 @@ def _preset_binding_rows(preset: dict) -> list[list]:
                          default, spec.get("prefix"), spec.get("suffix"),
                          bool(spec.get("required") or False), spec.get("error"),
                          spec.get("cast")])
+    given = {(r[0], r[1]) for r in rows}
+    for b in bindings_for(normalize_custom_io((preset.get("meta") or {}).get("custom_io"))):
+        if (b["node_id"], b["input_name"]) not in given:
+            rows.append([b["node_id"], b["input_name"], b["from"], b.get("default"), None, None,
+                         b["required"], b.get("error_msg"), b.get("cast")])
     return rows
 
 

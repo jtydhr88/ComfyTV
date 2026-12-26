@@ -194,7 +194,7 @@ async def agent_cancel(request: web.Request) -> web.Response:
     if state is None or state.message_id != request.match_info["mid"]:
         return _error("no active turn", 409)
     from ..bot import bot_asks
-    bot_asks.cancel_chat_asks(chat["id"])
+    bot_asks.cancel_chat_asks(chat["id"], include_run_approvals=True)
     provider = get_provider(chat["provider"])
     if provider is not None:
         await provider.stop(state.handle)
@@ -217,16 +217,17 @@ async def agent_answer_ask(request: web.Request) -> web.Response:
     if not isinstance(selected, list):
         return _error("selected must be a list")
     selected = [str(s) for s in selected]
+    other_text = str(body.get("other_text") or "")
     from ..bot import bot_asks
     ask_id = request.match_info["aid"]
     ask = bot_asks.PENDING.get(ask_id)
     if ask is None or ask.chat_id != chat["id"]:
         return _error("ask not found or already resolved", 409)
     try:
-        bot_asks.validate_answer(ask.spec, selected, "")
+        bot_asks.validate_answer(ask.spec, selected, other_text)
     except ValueError as e:
         return _error(str(e), 422)
-    if bot_asks.resolve_ask(ask_id, "answered", selected, "") is None:
+    if bot_asks.resolve_ask(ask_id, "answered", selected, other_text) is None:
         return _error("ask not found or already resolved", 409)
     return web.json_response({"status": "answered"}, status=202)
 

@@ -1,6 +1,7 @@
 import { onUnmounted, ref, type Ref } from 'vue'
 import type { ColorGradeEffect } from '@/widgets/glsl/effects'
 import { GradeRenderer, type GradeValues } from '@/widgets/glsl/renderGrade'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export const GRADE_PREVIEW_DEBOUNCE_MS = 30
 
@@ -32,7 +33,7 @@ export function useGradePreview(opts: UseGradePreviewOptions) {
         resolve(img)
       }
       img.onerror = (e) => reject(e)
-      img.src = url
+      img.src = mediaSrc(url)
     })
   }
 

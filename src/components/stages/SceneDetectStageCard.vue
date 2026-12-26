@@ -42,7 +42,7 @@
     >
       <div v-for="(img, i) in scenes" :key="i">
         <div class="ctv-hover-host ctv:relative">
-          <img :src="img.image_url" class="ctv:block ctv:w-full ctv:rounded">
+          <img :src="mediaSrc(img.image_url)" class="ctv:block ctv:w-full ctv:rounded">
           <ViewFullButton class="ctv:top-0.5 ctv:right-0.5" :items="sceneLightboxItems" :index="i" />
         </div>
         <div class="ctv:text-2xs ctv:text-center ctv:text-muted-foreground">{{ img.label }}</div>
@@ -101,6 +101,7 @@ import FxChips from '@/components/widgets/fx/FxChips.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useNumWidget, useStrWidget } from '@/composables/widgets/useWidgetModel'
 import type { ImagePickContext } from '@/stores/stageStore'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

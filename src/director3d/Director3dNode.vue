@@ -1,6 +1,6 @@
 <template>
   <div :class="['d3-node d3-scope', { 'has-cover': cover }]" @dblclick="open">
-    <img v-if="cover" :src="cover" draggable="false">
+    <img v-if="cover" :src="mediaSrc(cover)" draggable="false">
     <div v-else class="d3-node-empty">
       <IconDirector3d :size="56" />
       <p>{{ t('d3.nodeHint') }}</p>
@@ -18,6 +18,7 @@ import { nodeById, useReel } from '@/director3d/host/reel'
 import { openDirector3d } from '@/director3d/open'
 import '@/director3d/styles/host.css'
 import '@/director3d/styles/director3d.css'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{ nodeId: string }>()
 

@@ -12,7 +12,7 @@
       <template v-else>
         <img
           ref="imgEl"
-          :src="sourceImageUrl"
+          :src="mediaSrc(sourceImageUrl)"
           class="ctv:max-w-full ctv:max-h-full ctv:object-contain ctv:select-none ctv:pointer-events-none"
           draggable="false"
           @load="onImgLoad"
@@ -108,6 +108,7 @@ import { displayedImageRect, dividerBands, useGridSplit } from '@/composables/st
 import { t } from '@/i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const BORDER_STEP = 2
 

@@ -16,7 +16,7 @@
       >
         <video
           v-if="videoHover"
-          :src="proxiedUrl ?? undefined"
+          :src="mediaSrc(proxiedUrl ?? undefined)"
           autoplay
           muted
           playsinline
@@ -165,6 +165,7 @@ import { computed, ref } from 'vue'
 import IconBox from '~icons/lucide/box'
 import { assetPreviewUrl } from '@/utils/assetMedia'
 import { THUMB_CELL } from '@/utils/thumbUrl'
+import { mediaSrc } from '@/utils/mediaSrc'
 import IconEllipsis from '~icons/lucide/ellipsis'
 import IconFileText from '~icons/lucide/file-text'
 import IconMaximize from '~icons/lucide/maximize-2'

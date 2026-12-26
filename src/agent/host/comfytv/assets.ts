@@ -4,6 +4,7 @@ import type { Asset } from '../../../api/schemas/asset'
 import { ASSET_DRAG_MIME, parseAssetDragIds } from '../../../composables/sidebar/assetCanvasDrop'
 import { importAssetFiles } from '../../../composables/sidebar/assetImport'
 import { useAssetStore } from '../../../stores/assetStore'
+import { mediaSrc } from '../../../utils/mediaSrc'
 
 export interface AgentAssetAttachment {
   id: string
@@ -24,7 +25,7 @@ export function assetIdOf(ref: string): number | null {
 }
 
 export function toAttachment(asset: Asset): AgentAssetAttachment {
-  return { id: assetRef(asset.id), name: asset.name, ref: assetRef(asset.id), previewUrl: asset.payload_url }
+  return { id: assetRef(asset.id), name: asset.name, ref: assetRef(asset.id), previewUrl: mediaSrc(asset.payload_url) }
 }
 
 interface PickerHandlers {
@@ -54,7 +55,7 @@ export function closeAssetPicker(): void {
 export async function uploadToLibrary(file: File): Promise<{ ref: string; url: string }> {
   const [created] = await importAssetFiles([file])
   if (!created) throw new Error(`${file.name}: not an image, video or audio file`)
-  return { ref: assetRef(created.id), url: created.payload_url }
+  return { ref: assetRef(created.id), url: mediaSrc(created.payload_url) }
 }
 
 export function isComfyTVAssetDrag(dataTransfer: DataTransfer | null | undefined): boolean {

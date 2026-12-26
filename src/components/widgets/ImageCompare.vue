@@ -8,7 +8,7 @@
     <template v-if="beforeImage || afterImage">
       <img
         v-if="afterImage"
-        :src="afterImage"
+        :src="mediaSrc(afterImage)"
         :alt="$t('imageCompare.after')"
         class="ctv:absolute ctv:inset-0 ctv:size-full ctv:object-contain ctv:select-none"
         draggable="false"
@@ -16,7 +16,7 @@
       />
       <img
         v-if="beforeImage"
-        :src="beforeImage"
+        :src="mediaSrc(beforeImage)"
         :alt="$t('imageCompare.before')"
         class="ctv:absolute ctv:inset-0 ctv:size-full ctv:object-contain ctv:select-none"
         draggable="false"
@@ -57,6 +57,7 @@
 <script setup lang="ts">
 import { useMouseInElement } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   beforeImage: string | null

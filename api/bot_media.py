@@ -11,10 +11,11 @@ _SHEET_FRAMES = 4
 def _render_attachment(url: str) -> dict:
     from PIL import Image
 
+    from ..runners._alpha import over_gray
     from ..runners.media import localize
 
     with Image.open(str(localize(url))) as im:
-        return jpeg(im, _ATTACH_MAX_PX)
+        return jpeg(over_gray(im)[0], _ATTACH_MAX_PX)
 
 
 def _render_video_sheet(url: str) -> dict:

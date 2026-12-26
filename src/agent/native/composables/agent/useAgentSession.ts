@@ -26,6 +26,7 @@ import { useAgentConversationStore } from '../../stores/agent/agentConversationS
 import { useAgentWorkflowTabBindingStore } from '../../stores/agent/agentWorkflowTabBindingStore'
 import type { WorkflowReference } from '../../types/workflowReference'
 import { serializeWorkflowReferences } from '../../utils/workflowReferenceText'
+import { replyArgs } from '@agent/comfytv/questionAsk'
 
 export interface AgentEventSource {
   subscribe(listener: (raw: unknown) => void): () => void
@@ -157,6 +158,7 @@ export function useAgentSession(deps: AgentSessionDeps) {
   // an initial `false` (still connecting, not yet dropped) doesn't abort a
   // turn that survived a remount.
   let everLive = false
+  let dropped = false
 
   function pushError(text: string): void {
     notices.value.push({ level: 'error', text })
@@ -460,6 +462,10 @@ export function useAgentSession(deps: AgentSessionDeps) {
       // moved on still has to release, or the dead id survives the reload.
       releaseDisownedWorkflow(sentContext, error)
       if (generation !== loadGeneration) return false
+      if (error instanceof AgentApiError && error.status === 409) {
+        await hydrateFromServer(threadAtSend)
+        return false
+      }
       recordSendError(error, text)
       return false
     }
@@ -513,7 +519,12 @@ export function useAgentSession(deps: AgentSessionDeps) {
       await rest.cancelMessage(threadId, turnId)
     } catch (error) {
       if (error instanceof AgentApiError) {
-        if (error.status === 409) return
+        if (error.status === 409) {
+          if (conversationStore.activeTurnId !== turnId) return
+          promptEditState.value = { phase: 'idle' }
+          await hydrateFromServer(threadId)
+          return
+        }
         promptEditState.value = { phase: 'idle' }
         pushError(error.message)
         return
@@ -525,14 +536,14 @@ export function useAgentSession(deps: AgentSessionDeps) {
 
   async function answerAsk(
     askId: string,
-    selection: 'run' | 'cancel'
+    selection: import('@agent/comfytv/questionAsk').AskReply
   ): Promise<void> {
     const currentThreadId = conversationStore.threadId
     const messageId = conversationStore.activeTurnId
     if (currentThreadId === null || answeringAskIds.value.has(askId)) return
     setAskAnswering(askId, true)
     try {
-      await rest.answerAsk(currentThreadId, askId, [selection])
+      await rest.answerAsk(currentThreadId, askId, ...replyArgs(selection))
       // Keep the actions disabled until the canonical resolution frame arrives.
     } catch (error) {
       setAskAnswering(askId, false)
@@ -589,6 +600,7 @@ export function useAgentSession(deps: AgentSessionDeps) {
   }
 
   function onRaw(raw: unknown): void {
+    if (ownedGeneration !== sessionGeneration) return
     if (typeof raw !== 'object' || raw === null) return
     const type = (raw as { type?: unknown }).type
     if (typeof type !== 'string' || !isAgentEvent(type)) return
@@ -641,6 +653,9 @@ export function useAgentSession(deps: AgentSessionDeps) {
 
   function onStatus(live: boolean): void {
     if (live) {
+      if (dropped && conversationStore.threadId !== null)
+        void hydrateFromServer(conversationStore.threadId)
+      dropped = false
       everLive = true
       return
     }
@@ -648,6 +663,7 @@ export function useAgentSession(deps: AgentSessionDeps) {
     // interrupted. An initial `false` (socket not open yet) is not a
     // reconnect and must not abort a turn that survived a remount.
     if (!everLive) return
+    dropped = true
     conversationStore.abortActiveTurn()
     conversationStore.dropBackgroundTurns()
   }

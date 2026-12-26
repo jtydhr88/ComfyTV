@@ -11,7 +11,7 @@
       </div>
       <template v-else>
         <video
-          ref="videoEl" :src="sourceVideoUrl" muted playsinline preload="metadata"
+          ref="videoEl" :src="mediaSrc(sourceVideoUrl)" muted playsinline preload="metadata"
           class="ctv:absolute ctv:inset-0 ctv:size-full ctv:object-contain"
           @loadedmetadata="onMeta"
         />
@@ -79,6 +79,7 @@ import FxSlider from '@/components/widgets/fx/FxSlider.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useRotoMaskEditor } from '@/composables/stages/useRotoMaskEditor'
 import { useBoolWidget, useNumWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

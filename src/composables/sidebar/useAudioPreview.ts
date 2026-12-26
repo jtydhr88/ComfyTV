@@ -1,4 +1,5 @@
 import { ref } from 'vue'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const playingUrl = ref<string | null>(null)
 let player: HTMLAudioElement | null = null
@@ -21,7 +22,7 @@ export function useAudioPreview() {
       playingUrl.value = null
       return
     }
-    a.src = url
+    a.src = mediaSrc(url)
     playingUrl.value = url
     void a.play().catch(() => {
       if (playingUrl.value === url) playingUrl.value = null

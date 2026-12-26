@@ -1,4 +1,5 @@
 import type { ExposedWidget, GuiNode } from '@/composables/sidebar/workflowConfigCatalog'
+import type { ParamItem } from '@/composables/stages/useCustomParams'
 
 export type MediaKind = 'image' | 'video' | 'audio' | 'model'
 export type InputKind = MediaKind | 'text' | 'param'
@@ -17,6 +18,7 @@ export interface CustomIoInput {
   default?: unknown
   prompt?: boolean
   random?: boolean
+  group?: string
 }
 
 export interface CustomIoOutput {
@@ -67,17 +69,25 @@ function dataKind(type: string | null | undefined): OutputKind | null {
 }
 
 export function inputKey(node: string, input: string): string {
-  return 'cio_' + `${node}_${input}`.replace(/[^A-Za-z0-9_]+/g, '_').replace(/^_+|_+$/g, '')
+  return 'cio_' + `${node}_${input}`.replace(/[^\p{L}\p{N}_]+/gu, '_').replace(/^_+|_+$/g, '')
+}
+
+const HEX_COLOR = /^#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/i
+
+function widgetPtype(w: ExposedWidget): string {
+  const type = String(w.widget_type).toUpperCase()
+  return type === 'STRING' && HEX_COLOR.test(String(w.current_value ?? '')) ? 'COLOR' : type
 }
 
 export function classifyWidget(w: ExposedWidget): InputKind | null {
   const props = w.widget_props ?? {}
   for (const [flag, kind] of UPLOAD_KIND) if (props[flag]) return kind
-  switch (String(w.widget_type).toUpperCase()) {
+  switch (widgetPtype(w)) {
     case 'STRING': return 'text'
     case 'INT':
     case 'FLOAT':
     case 'BOOLEAN':
+    case 'COLOR':
     case 'COMBO': return 'param'
     default: return null
   }
@@ -110,6 +120,7 @@ export function parseCustomIo(meta: unknown): CustomIo {
       default: it.default,
       prompt: it.kind === 'text' ? Boolean(it.prompt) : undefined,
       random: it.kind === 'param' ? Boolean(it.random) : undefined,
+      group: it.group ? String(it.group) : undefined,
     })
   }
   for (const it of Array.isArray(raw.outputs) ? raw.outputs : []) {
@@ -125,9 +136,8 @@ export function assignSlots(io: CustomIo): CustomIo {
     if (it.kind === 'param') { it.slot = undefined; continue }
     it.slot = counters[it.kind] ?? 0
     counters[it.kind] = it.slot + 1
-    it.key = inputKey(it.node, it.input)
   }
-  for (const it of io.inputs) if (it.kind === 'param') it.key = inputKey(it.node, it.input)
+  for (const it of io.inputs) it.key ??= inputKey(it.node, it.input)
   return io
 }
 
@@ -185,7 +195,7 @@ export function toggleInput(io: CustomIo, w: ExposedWidget, kind: InputKind, lab
     node: w.node_id, input: w.widget_name, kind,
     label: label ?? defaultInputLabel(io, w, kind),
     required: kind === 'param' || kind === 'text' ? undefined : true,
-    ptype: kind === 'param' || kind === 'text' ? String(w.widget_type).toUpperCase() : undefined,
+    ptype: kind === 'param' || kind === 'text' ? widgetPtype(w) : undefined,
     props: kind === 'param' ? pickProps(w.widget_props) : {},
     default: kind === 'param' || kind === 'text' ? w.current_value : undefined,
   })
@@ -215,6 +225,11 @@ export function toggleOutput(io: CustomIo, n: GuiNode, kind: OutputKind): Custom
     outputs.push({ node: id, kind, label: n.title && n.title !== n.type ? n.title : n.type })
   }
   return { inputs: io.inputs, outputs }
+}
+
+export function currentItems(items: ParamItem[], io: CustomIo): ParamItem[] {
+  const defaults = new Map(io.inputs.map(it => [it.key, it.default]))
+  return items.filter(it => !('base' in it) || !defaults.has(it.key) || it.base === defaults.get(it.key))
 }
 
 export function hasPromptInput(io: CustomIo): boolean {

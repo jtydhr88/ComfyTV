@@ -58,6 +58,7 @@ export interface PentradoToolbarAction {
 export interface PentradoHost {
   uploadBlob?(blob: Blob, opts: PentradoUploadOptions): Promise<PentradoUploadResult>
   uploadCanvas?(canvas: HTMLCanvasElement, opts: PentradoUploadOptions): Promise<string>
+  mediaUrl?(url: string): string
   download?(filename: string, blob: Blob): void
   notify?(kind: 'error' | 'success', message: string): void
   t?(key: string): string
@@ -167,6 +168,7 @@ function createStandaloneHost(): Required<Pick<PentradoHost, 'uploadBlob' | 'upl
 export interface ResolvedPentradoHost {
   uploadBlob(blob: Blob, opts: PentradoUploadOptions): Promise<PentradoUploadResult>
   uploadCanvas(canvas: HTMLCanvasElement, opts: PentradoUploadOptions): Promise<string>
+  mediaUrl(url: string): string
   download(filename: string, blob: Blob): void
   notify(kind: 'error' | 'success', message: string): void
   t(key: string): string
@@ -185,6 +187,7 @@ export function resolvePentradoHost(host?: PentradoHost | null): ResolvedPentrad
   return {
     uploadBlob: h.uploadBlob?.bind(h) ?? fallback.uploadBlob,
     uploadCanvas: h.uploadCanvas?.bind(h) ?? fallback.uploadCanvas,
+    mediaUrl: h.mediaUrl?.bind(h) ?? ((url) => url),
     download: h.download?.bind(h) ?? fallback.download,
     notify: h.notify?.bind(h) ?? fallback.notify,
     t: h.t?.bind(h) ?? fallback.t,

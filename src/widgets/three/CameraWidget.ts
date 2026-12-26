@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { RendererView } from './RendererView'
 import type { CameraState, CameraWidgetOptions } from './types'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export class CameraWidget {
   private container: HTMLElement
@@ -742,7 +743,7 @@ export class CameraWidget {
         this.planeMat.needsUpdate = true
       }
 
-      img.src = url
+      img.src = mediaSrc(url)
     } else {
       this.planeMat.map = null
       this.planeMat.color.set(0x3a3a4a)

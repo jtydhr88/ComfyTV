@@ -2,6 +2,7 @@ import json
 import re
 from ...runners import WORKFLOW_KINDS
 from ...runners import refresh_registry
+from ...bot import json_input
 from ...runners import workflow_db
 
 from .._common import broadcast_workflow_event
@@ -125,7 +126,7 @@ def _validate_bind_op(i: int, op: dict, api_nodes: dict | None) -> None:
                 raise ValueError(
                     f"ops[{i}]: node {node_id} has no bindable output {input_name!r} "
                     f"(outputs: {slots})")
-        elif input_name not in inputs:
+        elif json_input.split(input_name)[0] not in inputs:
             raise ValueError(
                 f"ops[{i}]: node {node_id} has no input {input_name!r} "
                 f"(inputs: {sorted(inputs)})")
@@ -151,14 +152,12 @@ def _validate_custom_io_op(i: int, op: dict, api_nodes: dict | None) -> None:
             raise ValueError(
                 f"ops[{i}].inputs[{j}]: node {it['node']!r} not in this workflow's "
                 f"API graph (nodes: {sorted(api_nodes)})")
-        if node is not None and str(it["input"]) not in (node.get("inputs") or {}):
+        if node is not None and json_input.split(str(it["input"]))[0] not in (node.get("inputs") or {}):
             raise ValueError(
                 f"ops[{i}].inputs[{j}]: node {it['node']!r} has no input "
                 f"{it['input']!r} (inputs: {sorted(node.get('inputs') or {})})")
         if node is not None and it["kind"] in ("text", "param") and it.get("default") is None:
-            cur = (node.get("inputs") or {}).get(str(it["input"]))
-            if not isinstance(cur, list):
-                it["default"] = cur
+            it["default"] = json_input.literal(node.get("inputs") or {}, str(it["input"]))
     for j, it in enumerate(outputs):
         if not isinstance(it, dict) or not it.get("node"):
             raise ValueError(f"ops[{i}].outputs[{j}] needs node")
@@ -399,11 +398,14 @@ TOOLS: dict[str, dict] = {
             "int/float/str. input_name 'output:<slot>' binds a node's "
             "INT/FLOAT/STRING/BOOLEAN output instead (every consumer of that "
             "output gets the value — e.g. ResolutionSelector output:0/output:1 "
-            "-> computed:width/height). {op:'unbind', node_id, input_name} removes a "
+            "-> computed:width/height); input_name 'params#/title/default' (an "
+            "input, #, a JSON pointer) binds one value inside a text input that "
+            "holds a JSON object. {op:'unbind', node_id, input_name} removes a "
             "binding. {op:'set_meta', description?/result_type?/result_node?/"
             "sizing?/prune_when_missing?/meta?} updates workflow meta. "
             "{op:'set_custom_io', inputs:[{node, input, kind:image|video|"
-            "audio|model|text|param, label?, required?, prompt?, ptype?, "
+            "audio|model|text|param, label?, required?, prompt?, "
+            "ptype? (INT|FLOAT|BOOLEAN|STRING|COMBO|COLOR), "
             "default?}], outputs:[{node, kind:image|images|video|audio|text|"
             "model, label?}]} defines what a ComfyTV.CustomStage exposes for a "
             "kind='custom' workflow (media kinds become sockets, text/param "

@@ -13,17 +13,21 @@ import RunApprovalCard from './RunApprovalCard.vue'
 import TabLinkCard from './TabLinkCard.vue'
 import type { AgentMessageGroup } from './agentMessageGroup'
 import WorkSummary from './WorkSummary.vue'
+import AskRecord from '@agent/comfytv/AskRecord.vue'
+import QuestionAskCard from '@agent/comfytv/QuestionAskCard.vue'
+import ToolAskCard from '@agent/comfytv/ToolAskCard.vue'
 
 const { group } = defineProps<{
   group: AgentMessageGroup
   streaming: boolean
   activityParts: readonly ActivityPart[]
+  workedMs?: number
   answeringAskIds: ReadonlySet<string>
   paywallPresentation: AgentPaywallPresentation
 }>()
 
 const emit = defineEmits<{
-  answer: [askId: string, selection: 'run' | 'cancel']
+  answer: [askId: string, selection: import('@agent/comfytv/questionAsk').AskReply]
   openWorkflow: [workflowId: string, workflowName?: string]
   paywallAction: [action: AgentPaywallAction]
 }>()
@@ -33,7 +37,7 @@ const emit = defineEmits<{
   <MarkdownStream v-if="group.kind === 'text'" :text="group.part.text" />
   <template v-else-if="group.kind === 'trace'">
     <ActivityTrace v-if="streaming" :parts="activityParts" live />
-    <WorkSummary v-else :parts="activityParts" />
+    <WorkSummary v-else :parts="activityParts" :worked-ms="workedMs" />
   </template>
   <div
     v-else-if="group.kind === 'tabLinks'"
@@ -48,6 +52,22 @@ const emit = defineEmits<{
       :name="link.name"
     />
   </div>
+  <AskRecord v-else-if="group.kind === 'askRecord'" :part="group.part" />
+  <QuestionAskCard
+    v-else-if="group.kind === 'runApproval' && group.part.question"
+    :key="group.part.askId"
+    :ask-id="group.part.askId"
+    :question="group.part.question"
+    :answering="answeringAskIds.has(group.part.askId)"
+    @answer="(askId, selection) => emit('answer', askId, selection)"
+  />
+  <ToolAskCard
+    v-else-if="group.kind === 'runApproval' && group.part.ask"
+    :ask-id="group.part.askId"
+    :ask="group.part.ask"
+    :answering="answeringAskIds.has(group.part.askId)"
+    @answer="(askId, selection) => emit('answer', askId, selection)"
+  />
   <RunApprovalCard
     v-else-if="group.kind === 'runApproval'"
     :part="group.part"

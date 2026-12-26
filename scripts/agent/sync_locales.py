@@ -38,6 +38,7 @@ OVERRIDES = {
         "en": "The Bot will only confirm when a workflow run exceeds your credit limit",
         "zh": "仅当工作流运行超出您的积分限额时，Bot 才会确认",
     },
+    "agent.toolFrame": {"en": "Frame {frame} of {total}", "zh": "第 {frame} 帧，共 {total} 帧"},
     "agent.suggestedPrompts": {
         "en": [
             "Add an image node with Z-Image Turbo, a neon cat at night, 16:9, and run it",

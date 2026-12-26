@@ -2,6 +2,12 @@ import os
 import re
 import shutil
 
+from question_patches import QUESTIONS
+from tool_ask_patches import ANSWERERS, REPLACEMENTS
+from tool_progress_patches import TOOL_PROGRESS
+from turn_end_patches import TURN_END
+from worked_time_patches import WORKED_TIME
+
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.join(os.path.dirname(os.path.dirname(HERE)), "src", "agent", "native")
 OVERRIDES = os.path.join(HERE, "overrides")
@@ -364,6 +370,18 @@ def tool_names(s):
                         "  return comfyToolLabel(name)\n")
 
 
+def any_selection(s):
+    assert "'run' | 'cancel'" in s, "answer selection type moved"
+    return s.replace("'run' | 'cancel'", "import('@/comfytv/questionAsk').AskReply")
+
+
+def shimmer_colors(s):
+    for name, fallback in (("muted-foreground", "#888888"), ("base-foreground", "#e0e0e0")):
+        assert f"var(--color-{name})" in s, name
+        s = s.replace(f"var(--color-{name})", f"var(--{name}, {fallback})")
+    return s
+
+
 def attach_docx(s):
     s = replace_once(s, "new Set(['glb', 'md', 'txt'])", "new Set(['glb', 'md', 'txt', 'docx'])")
     return replace_once(s, ".glb,.md,.txt,.json", ".glb,.md,.txt,.docx,.json")
@@ -391,6 +409,12 @@ rw("composables/agent/useAgentSession.ts", session_answer_ask)
 rw("stores/agent/agentConversationStore.ts", conversation_drop_ask)
 rw("services/agent/agentToolGlyph.ts", tool_names)
 rw("utils/attachableFiles.ts", attach_docx)
+rw("agentPanel.css", shimmer_colors)
+for rel, pairs in [*REPLACEMENTS, *WORKED_TIME, *TOOL_PROGRESS, *QUESTIONS, *TURN_END]:
+    for old, new in pairs:
+        rw(rel, lambda s: replace_once(s, old, new))
+for rel in ANSWERERS:
+    rw(rel, any_selection)
 
 for r, _, fs in os.walk(OVERRIDES):
     for f in fs:

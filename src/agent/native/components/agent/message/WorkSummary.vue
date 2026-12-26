@@ -7,7 +7,6 @@ import {
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 
-import { totalDurationMs } from '../../../services/agent/agentActivityRows'
 import type { ActivityPart } from '../../../services/agent/agentMessageParts'
 import {
   MS_PER_MINUTE,
@@ -17,19 +16,20 @@ import {
 
 import ActivityTrace from './ActivityTrace.vue'
 
-const { parts } = defineProps<{ parts: readonly ActivityPart[] }>()
+const { parts, workedMs = 0 } = defineProps<{
+  parts: readonly ActivityPart[]
+  workedMs?: number
+}>()
 
 const { t } = useI18n()
 
-const totalMs = computed(() => totalDurationMs(parts))
-
 const label = computed(() => {
-  if (totalMs.value <= 0) return t('agent.worked')
-  if (totalMs.value < MS_PER_MINUTE)
+  if (workedMs <= 0) return t('agent.worked')
+  if (workedMs < MS_PER_MINUTE)
     return t('agent.workedForSeconds', {
-      seconds: tenthsOfSecond(totalMs.value)
+      seconds: tenthsOfSecond(workedMs)
     })
-  return t('agent.workedForMinutes', splitMinutes(totalMs.value))
+  return t('agent.workedForMinutes', splitMinutes(workedMs))
 })
 </script>
 

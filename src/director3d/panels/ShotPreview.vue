@@ -7,7 +7,7 @@
           <button :title="t(fullscreen ? 'd3m.shot.exitFullscreen' : 'd3m.shot.fullscreen')" @click="toggle"><IconFullscreen /></button>
           <button :aria-label="t('d3m.shot.close')" @click="onClose()"><IconClose :size="16" /></button>
         </header>
-        <div class="d3m-preview-body"><img :src="url" :alt="title"></div>
+        <div class="d3m-preview-body"><img :src="mediaSrc(url)" :alt="title"></div>
       </div>
     </div>
   </Teleport>
@@ -21,6 +21,7 @@ import { t } from '@/director3d/host/i18n'
 import { IconClose } from '@/director3d/host/icons'
 import { portalTarget } from '@/director3d/host/popover'
 import { IconFullscreen } from '@/director3d/icons'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 defineProps<{ title: string; url: string; onClose: () => void }>()
 

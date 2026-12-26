@@ -50,7 +50,7 @@
         <template v-if="it.url">
           <video
             v-if="it.type === 'video'"
-            :src="it.url"
+            :src="mediaSrc(it.url)"
             muted
             playsinline
             preload="metadata"
@@ -117,6 +117,7 @@ import ViewFullButton from '@/components/ViewFullButton.vue'
 import type { MediaType } from '@/composables/stages/mediaOrder'
 import { type StripItem, useMediaStrip } from '@/composables/stages/useMediaStrip'
 import { THUMB_TILE } from '@/utils/thumbUrl'
+import { mediaSrc } from '@/utils/mediaSrc'
 import type { LGraphNode } from '@/lib/comfyApp'
 
 const props = defineProps<{

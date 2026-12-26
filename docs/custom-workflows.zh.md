@@ -65,6 +65,12 @@ kind 全集：`text, image, shot-images, video, audio, speech, storyboard, panor
 
 ---
 
+## 把卡片展开成节点
+
+自定义节点的卡片上，**暴露输入输出**旁边有一个**展开成节点**按钮。点它会在单独的标签页里打开这张卡片的工作流，卡片上填好的值也一起带过去。工作流保存在 ComfyUI 工作流库的 `ComfyTV/` 目录下，并和卡片关联：改完节点保存，卡片就会显示并运行保存后的版本。
+
+---
+
 ## 给 stage 输入接线
 
 工作流进来之后（Link、Upload 或手动拷贝），通常还要告诉 ComfyTV：哪个节点收 stage 的提示词、哪个 `LoadImage` 吃上游图片、种子从哪来，等等。

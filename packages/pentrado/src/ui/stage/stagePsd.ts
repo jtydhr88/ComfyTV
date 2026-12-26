@@ -139,7 +139,7 @@ export function createStagePsd(ctx: StageCtx) {
   }
   function importPsdFromUrl(url: string, name: string): Promise<void> {
     return runPsdImport(async () => {
-      const resp = await fetch(url)
+      const resp = await fetch(host.mediaUrl(url))
       if (!resp.ok) throw new Error(`psd fetch ${resp.status}`)
       return { buffer: await resp.arrayBuffer(), name }
     })

@@ -17,6 +17,16 @@ Typical asks:
 - *"Open the Director timeline and re-take clip 3 with a slower camera."*
 - *"I just linked a new workflow — bind seed, width and height for me."*
 
+## Films made with code
+
+With [ComfyUI-Code2Video](https://github.com/jtydhr88/ComfyUI-Code2Video) installed, the bot also makes films from code and puts them on the canvas as stage cards. It uses Code2Video when your request fits one of these:
+
+- It says "code", "Code2Video" or "c2v", in any language: "make a 10 second opener with code".
+- It needs what a video generation model cannot give: exact words, numbers and layout, charts from your data, motion on the beat of a track or on spoken words, motion graphics and animated titles over your own footage, or a film whose texts, colors and numbers you change later and render again.
+- It asks for an effect that comes with Code2Video, such as type that animates letter by letter or shapes that melt into one another.
+
+Other requests, such as "a video of a cat on the beach", may go to a video generation model. Add "with Code2Video" to choose it yourself.
+
 ## No API keys, by design
 
 The bot does not talk to any cloud model API directly and ComfyTV never stores a key. Instead it drives an **agent CLI already installed on your machine** using that CLI's own login — or, with the Local LLM and ComfyUI LLM providers, a **model running on your own hardware**. Ten providers ship today:
@@ -63,7 +73,7 @@ Compared to the Local LLM provider:
 - Nothing to install or configure — no endpoint URL, no server process.
 - VRAM is arbitrated by ComfyUI's model management: while a render runs, the LLM is offloaded automatically and reloaded on the next turn. No `lms`-style juggling.
 - Tool calls use the Hermes convention Qwen3 was trained on (`<tool_call>` blocks), rendered and parsed by ComfyTV.
-- Turns are served one at a time from an OpenAI-compatible shim at `/comfytv/llm/v1` (non-streaming) — other local apps on your machine may point at it too while the bot is enabled.
+- Turns are served one at a time from an OpenAI-compatible shim at `/api/comfytv/llm/v1` (non-streaming) — other local apps on your machine may point at it too while the bot is enabled.
 
 ## DeepSeek Harness provider
 

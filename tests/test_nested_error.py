@@ -99,8 +99,14 @@ async def test_success_returns_the_run_from_execute_and_the_executor_caches(monk
         caches = object()
 
         def execute(self, prompt, prompt_id, extra_data={}, execute_outputs=[]):
+            host.last_prompt_id, host.last_node_id = prompt_id, None
+            host.send_sync("progress_state", {"prompt_id": prompt_id, "nodes": {"3": {"state": "finished"}}})
             return run
 
+    host, sent = server.PromptServer.instance, []
+    monkeypatch.setattr(host, "last_prompt_id", "outer", raising=False)
+    monkeypatch.setattr(host, "last_node_id", "71", raising=False)
+    monkeypatch.setattr(host, "send_sync", lambda event, data, sid=None: sent.append((event, data)), raising=False)
     monkeypatch.setattr(execution, "validate_inputs", validate_inputs, raising=False)
     monkeypatch.setattr(server, "BinaryEventTypes", types.SimpleNamespace(), raising=False)
     monkeypatch.setattr(args, "preview_method", types.SimpleNamespace(value="auto"), raising=False)
@@ -111,6 +117,8 @@ async def test_success_returns_the_run_from_execute_and_the_executor_caches(monk
         {"3": {"class_type": "SaveImage", "inputs": {}}}, "comfytv-6", execute_outputs=["3"])
     assert got_run is run
     assert caches is _Executor.caches
+    assert sent == [("progress", {"value": 1.0, "max": 1.0, "prompt_id": "outer", "node": "71"})]
+    assert (host.last_prompt_id, host.last_node_id) == ("outer", "71")
 
 
 async def test_failed_run_raises_with_the_run_status_messages(monkeypatch):

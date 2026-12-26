@@ -11,7 +11,7 @@
       </div>
       <template v-else>
         <video
-          ref="videoEl" :src="sourceVideoUrl" muted playsinline preload="metadata"
+          ref="videoEl" :src="mediaSrc(sourceVideoUrl)" muted playsinline preload="metadata"
           class="ctv:absolute ctv:inset-0 ctv:size-full ctv:object-contain"
           @loadedmetadata="onMeta"
           @click="togglePlay"
@@ -64,6 +64,7 @@ import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useCornerPinEditor } from '@/composables/stages/useCornerPinEditor'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

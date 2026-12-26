@@ -39,7 +39,7 @@
 
     <img
       v-if="!live && state.output"
-      :src="state.output"
+      :src="mediaSrc(state.output)"
       class="ctv:w-full ctv:rounded ctv:border ctv:border-border-subtle"
     >
 
@@ -76,6 +76,7 @@ import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useLiveScope } from '@/composables/stages/useLiveScope'
 import type { ScopeKind } from '@/composables/stages/scopeMath'
 import { useNumWidget, useStrWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

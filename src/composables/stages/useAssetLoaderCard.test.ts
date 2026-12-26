@@ -7,6 +7,7 @@ const { fakeAssetStore, fakeStageStore, importAssetFiles } = vi.hoisted(() => ({
     ensureHydrated: vi.fn(),
     installWebSocketSync: vi.fn(),
     hydrate: vi.fn(async () => {}),
+    refresh: vi.fn(async () => {}),
     listByCategory: vi.fn((_f: unknown): any[] => []),
     byId: vi.fn((_id: number): any => undefined),
     byPayloadUrl: vi.fn((_url: string): any => undefined),
@@ -139,6 +140,15 @@ describe('useAssetLoaderCard — selection', () => {
     expect(widgetValue(node, 'asset_url')).toBe('')
     expect(widgetValue(node, 'asset_id')).toBe(0)
     expect(fakeStageStore.setOutputSlot).toHaveBeenLastCalledWith(state, 0, null)
+  })
+
+  it('shows an asset that was saved after the library was read', async () => {
+    let read = false
+    fakeAssetStore.refresh.mockImplementation(async () => { read = true })
+    fakeAssetStore.byId.mockImplementation((id: number) => (read && id === 1 ? IMG_ASSET : undefined))
+    const { node, state } = await setup(makeNode({ asset_id: 1 }))
+    await vi.waitFor(() => expect(widgetValue(node, 'asset_url')).toBe('/a/pic.png'))
+    expect(fakeStageStore.setOutputSlot).toHaveBeenCalledWith(state, 0, '/a/pic.png')
   })
 
   it('selectedAsset resolves through the store', async () => {

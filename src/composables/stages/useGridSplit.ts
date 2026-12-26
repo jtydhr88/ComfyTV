@@ -5,6 +5,7 @@ import { computeFit } from '@/composables/widgets/useVideoViewport'
 import { useStageStore, type StageState } from '@/stores/stageStore'
 import { uploadCanvas } from '@/utils/uploadCanvas'
 import { getWidget, readWidgetNum, writeWidget } from '@/utils/widget'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const SCHEDULE_DELAY_MS = 250
 const MIN_GRID = 1
@@ -153,7 +154,7 @@ export function useGridSplit(node: LGraphNode, state: StageState) {
       img.crossOrigin = 'anonymous'
       img.onload = () => { cachedImg = img; cachedUrl = url; resolve(img) }
       img.onerror = reject
-      img.src = url
+      img.src = mediaSrc(url)
     })
   }
 

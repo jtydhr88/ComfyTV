@@ -8,7 +8,7 @@ from ..canvas_state import get_canvas_state
 
 from . import _shared
 from ._shared import _command_payload
-from .bot_tools import _maybe_ask_run_approval
+from .bot_tools import _maybe_ask_run_approval, link_stage
 
 
 _RUN_STARTED: dict[str, float] = {}
@@ -28,6 +28,7 @@ async def _run_stage(args: dict) -> dict:
     result = await _shared.submit_command("run_stage", payload, timeout=60.0)
     if isinstance(result, dict) and result.get("started"):
         uid = str(result.get("uid") or "")
+        link_stage(uid, result.get("title"))
         if uid:
             _RUN_STARTED[uid] = started_at
             while len(_RUN_STARTED) > _RUN_STARTED_MAX:

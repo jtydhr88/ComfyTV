@@ -84,7 +84,7 @@ class TestCapabilitiesEndpoint:
 class TestProbeCapabilitiesEndpoint:
     async def _remote(self, handler) -> TestServer:
         app = web.Application()
-        app.router.add_get("/comfytv/capabilities", handler)
+        app.router.add_get("/api/comfytv/capabilities", handler)
         srv = TestServer(app)
         await srv.start_server()
         return srv

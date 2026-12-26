@@ -36,7 +36,7 @@ describe('ValuePreview — type-driven branches', () => {
     const img = screen.getByRole('img')
     expect(img).toHaveAttribute(
       'src',
-      `/comfytv/thumb?url=${encodeURIComponent('/view?filename=a.png')}&max=1024`,
+      `/api/comfytv/thumb?url=${encodeURIComponent('/view?filename=a.png')}&max=1024`,
     )
     expect(img).toHaveAttribute('alt', '/view?filename=a.png')
   })
@@ -125,8 +125,8 @@ describe('ValuePreview — type-driven branches', () => {
     })
     const imgs = screen.getAllByRole('img')
     expect(imgs).toHaveLength(2)
-    expect(imgs[0]).toHaveAttribute('src', '/view?f=l.png')
-    expect(imgs[1]).toHaveAttribute('src', '/view?f=r.png')
+    expect(imgs[0]).toHaveAttribute('src', '/api/view?f=l.png')
+    expect(imgs[1]).toHaveAttribute('src', '/api/view?f=r.png')
   })
 
   it('emits item-click with the cell payload when clickMode=pick', async () => {
@@ -172,7 +172,7 @@ describe('ValuePreview — type-driven branches', () => {
     })
     const video = container.querySelector('video')
     expect(video).toBeInTheDocument()
-    expect(video).toHaveAttribute('src', '/view?filename=clip.mp4')
+    expect(video).toHaveAttribute('src', '/api/view?filename=clip.mp4')
     expect(video).toHaveAttribute('controls')
   })
 

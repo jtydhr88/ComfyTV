@@ -76,3 +76,88 @@ def test_keyer_alpha_survives_torch_lane(green_clip):
                       output='alpha')
     frac = _transparent_frac(out)
     assert 0.3 < frac < 0.99
+
+
+@pytest.fixture(params=[('libvpx-vp9', '.webm', 'yuva420p'), ('qtrle', '.mov', 'argb')])
+def overlay_clip(request):
+    from ComfyTV.runners import media
+    codec, suffix, pixels = request.param
+    path = media.fresh_output_path(suffix)
+    picture = np.zeros((48, 64, 4), np.uint8)
+    picture[:, 32:] = (255, 0, 0, 255)
+    with av.open(str(path), 'w') as out:
+        stream = out.add_stream(codec, rate=8)
+        stream.width, stream.height, stream.pix_fmt = 64, 48, pixels
+        for _ in range(16):
+            out.mux(stream.encode(av.VideoFrame.from_ndarray(picture, format='rgba').reformat(format=pixels)))
+        out.mux(stream.encode())
+    return media.path_to_view_url(path)
+
+
+def _seen(block):
+    import base64
+    import io
+    from PIL import Image
+    return Image.open(io.BytesIO(base64.b64decode(block['data']))).convert('RGB')
+
+
+def _is_gray(pixel):
+    return max(abs(v - 128) for v in pixel) < 8
+
+
+async def test_the_bot_sees_a_transparent_frame_over_gray(overlay_clip, reset_db):
+    from PIL import Image
+    from ComfyTV.api.bot_media import _render_attachment
+    from ComfyTV.api.mcp_tools import _media_frame, _view_image
+    from ComfyTV.runners.media import localize
+    url = (await _media_frame({'url': overlay_clip, 'position': 'middle'}))['image']
+    with Image.open(localize(url)) as im:
+        assert im.mode == 'RGBA' and im.getpixel((8, 24))[3] < 8 and im.getpixel((56, 24))[3] > 247
+    out = await _view_image({'url': url})
+    assert out['transparent'] is True
+    for picture in (_seen(out['_images'][0]), _seen(_render_attachment(url))):
+        assert _is_gray(picture.getpixel((8, 24))) and picture.getpixel((56, 24))[0] > 200
+
+
+async def test_the_timeline_shows_a_transparent_video_over_gray(overlay_clip, reset_db):
+    from PIL import Image
+    from ComfyTV.api.mcp_tools import _media_timeline
+    from ComfyTV.runners.media import localize
+    out = await _media_timeline({'url': overlay_clip, 'n_frames': 2})
+    assert out['transparent'] is True
+    with Image.open(localize(out['url'])) as im:
+        assert _is_gray(im.getpixel((270, 100))) and im.getpixel((500, 100))[0] > 200
+
+
+async def test_an_opaque_frame_is_the_decoded_picture(green_clip, reset_db):
+    from PIL import Image
+    from ComfyTV.api.mcp_tools import _media_frame, _media_timeline, _view_image
+    from ComfyTV.runners.media import localize
+    url = (await _media_frame({'url': green_clip, 'position': 'first'}))['image']
+    with av.open(str(localize(green_clip))) as c, Image.open(localize(url)) as im:
+        assert im.mode == 'RGB' and im.tobytes() == next(c.decode(video=0)).to_image().tobytes()
+    assert 'transparent' not in await _view_image({'url': url})
+    assert 'transparent' not in await _media_timeline({'url': green_clip})
+
+
+def test_the_contact_sheet_of_a_transparent_video_is_transparent(overlay_clip, reset_db):
+    from PIL import Image
+    from ComfyTV.runners.contact_sheet import contact_sheet_image
+    from ComfyTV.runners.media import localize
+    with Image.open(localize(contact_sheet_image(overlay_clip, cols=2, rows=1, sheet_width=400))) as im:
+        assert im.mode == 'RGBA'
+        for x in (2, 204):
+            assert im.getpixel((x + 25, 75))[3] < 8
+            assert im.getpixel((x + 175, 75))[0] > 200 and im.getpixel((x + 175, 75))[3] > 247
+            assert im.getpixel((x + 3, 144))[3] == 255
+        assert im.getpixel((203, 75)) == (16, 16, 16, 255)
+
+
+def test_the_contact_sheet_of_an_opaque_video_is_the_decoded_picture(green_clip, reset_db):
+    from PIL import Image
+    from ComfyTV.runners.contact_sheet import contact_sheet_image
+    from ComfyTV.runners.media import localize
+    sheet = contact_sheet_image(green_clip, cols=1, rows=1, sheet_width=320, timecode=False)
+    with av.open(str(localize(green_clip))) as c, Image.open(localize(sheet)) as im:
+        frame = [f for f in c.decode(video=0)][6].to_image().resize((320, 320))
+        assert im.mode == 'RGB' and im.crop((2, 2, 322, 322)).tobytes() == frame.tobytes()

@@ -76,6 +76,8 @@ async def workflow_get_config(request: web.Request) -> web.Response:
     if not kind or not label:
         return web.json_response({"error": "kind and label required"}, status=400)
     cfg = workflow_db.get_workflow_config(kind, label)
+    if cfg is None and (now := workflow_db.renamed_to(kind, label)):
+        cfg = workflow_db.get_workflow_config(kind, now)
     if cfg is None:
         return web.json_response({"error": "workflow not found"}, status=404)
     return web.json_response(cfg)
@@ -358,6 +360,24 @@ async def workflow_duplicate(request: web.Request) -> web.Response:
     try:
         cfg = workflow_db.duplicate_workflow(wid, str(body.get("label") or ""))
     except ValueError as e:
+        return web.json_response({"error": str(e)}, status=400)
+    if cfg is None:
+        return web.json_response({"error": "workflow not found"}, status=404)
+    refresh_registry()
+    broadcast_workflow_event("import", {"kind": cfg["kind"], "label": cfg["label"]})
+    return web.json_response({"ok": True, "config": cfg})
+
+
+@routes.post("/comfytv/workflows/{wid}/expand")
+async def workflow_expand(request: web.Request) -> web.Response:
+    try:
+        wid = int(request.match_info["wid"])
+        graph = (await request.json())["graph"]
+    except Exception:
+        return web.json_response({"error": "workflow id and graph required"}, status=400)
+    try:
+        cfg = await asyncio.to_thread(workflow_db.expand_workflow, wid, graph)
+    except (ValueError, WorkflowConversionError) as e:
         return web.json_response({"error": str(e)}, status=400)
     if cfg is None:
         return web.json_response({"error": "workflow not found"}, status=404)

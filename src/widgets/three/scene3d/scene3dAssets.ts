@@ -6,6 +6,7 @@ import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js
 
 import { app } from '@/lib/comfyApp'
 import { decryptAsset, decryptAssetJson } from '@/utils/assetCipher'
+import { mediaSrc } from '@/utils/mediaSrc'
 import {
   buildPointCloud,
   classifyModelBytes,
@@ -33,6 +34,7 @@ let manifestPromise: Promise<unknown> | null = null
 const assetsCache = new Map<string, Promise<CharacterAssets>>()
 
 function assetUrl(path: string): string {
+  if (path.startsWith('/view?')) return mediaSrc(path)
   const api = (app as any).api
   return typeof api?.fileURL === 'function' ? api.fileURL(path) : path
 }

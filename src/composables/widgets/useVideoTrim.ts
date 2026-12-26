@@ -1,5 +1,6 @@
 import { onBeforeUnmount, ref, watch, type Ref } from 'vue'
 import { DEFAULT_VIDEO_FPS, fetchVideoMetadata } from '@/utils/videoMetadataUtil'
+import { mediaSrc } from '@/utils/mediaSrc'
 import { useMediaTrim, waitEvent, type TrimRange } from './useMediaTrim'
 
 export { formatTime, MIN_TRIM_GAP, type TrimRange } from './useMediaTrim'
@@ -45,7 +46,7 @@ export function useVideoTrim(opts: {
     const v = document.createElement('video')
     v.muted = true
     v.preload = 'auto'
-    v.src = url
+    v.src = mediaSrc(url)
     try {
       await waitEvent(v, 'loadeddata')
       if (mySeq !== filmstripSeq) return

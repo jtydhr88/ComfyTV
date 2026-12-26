@@ -134,7 +134,7 @@ def _get_nested_executor():
     return _NESTED_EXECUTOR
 
 
-def _translate_subprompt_event(event, data, sub_prompt_id, outer_node_id, aggregate):
+def _translate_subprompt_event(event, data, outer_prompt_id, outer_node_id, aggregate):
     if event == 'progress_state':
         nodes_dict = data.get('nodes') or {}
         if not nodes_dict:
@@ -143,7 +143,7 @@ def _translate_subprompt_event(event, data, sub_prompt_id, outer_node_id, aggreg
         return [('progress', {
             'value':     v,
             'max':       m,
-            'prompt_id': sub_prompt_id,
+            'prompt_id': outer_prompt_id,
             'node':      str(outer_node_id),
         })]
     if event == 'progress':
@@ -151,6 +151,7 @@ def _translate_subprompt_event(event, data, sub_prompt_id, outer_node_id, aggreg
     if event == 'progress_text':
         return [('progress_text', {
             **data,
+            'prompt_id': outer_prompt_id,
             'node_id': str(outer_node_id),
             'nodeId':  str(outer_node_id),
         })]
@@ -212,6 +213,7 @@ async def _run_subprompt(sub_prompt: dict, sub_prompt_id: str,
         outer_client_id = server.client_id
         outer_preview_method = args.preview_method.value
         outer_node_id = getattr(server, 'last_node_id', None)
+        outer_prompt_id = getattr(server, 'last_prompt_id', None)
         orig_send_sync = server.send_sync
 
         import comfy_execution.progress as _progress_mod
@@ -233,7 +235,7 @@ async def _run_subprompt(sub_prompt: dict, sub_prompt_id: str,
             if is_sub and outer_node_id is not None:
                 try:
                     for ev, payload in _translate_subprompt_event(
-                        event, data, sub_prompt_id, outer_node_id, _aggregate,
+                        event, data, outer_prompt_id, outer_node_id, _aggregate,
                     ):
                         orig_send_sync(ev, payload, sid)
                 except Exception:
@@ -255,6 +257,8 @@ async def _run_subprompt(sub_prompt: dict, sub_prompt_id: str,
         finally:
             server.send_sync = orig_send_sync
             server.client_id = outer_client_id
+            server.last_node_id = outer_node_id
+            server.last_prompt_id = outer_prompt_id
             if outer_registry is not None:
                 _progress_mod.global_progress_registry = outer_registry
 

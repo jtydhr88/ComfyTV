@@ -1,8 +1,10 @@
 import { watch } from 'vue'
 
 import { ensureStageUid, getStageUidClaimedAt, stageClassName } from '@/composables/stages/stageIdentity'
+import { earlierWorkflows } from '@/composables/stages/workflowSuccession'
 import { outputTypeForKind } from '@/composables/stages/stageOutputType'
 import { readWidgetStr } from '@/utils/widget'
+import { useCustomIoStore } from '@/stores/customIoStore'
 import { useProjectStore } from '@/stores/projectStore'
 import {
   computePickedFromBatch,
@@ -81,10 +83,12 @@ export function bindOutputRestore(opts: {
     }
   }
 
-  function outputMatchesWorkflow(latest: any): boolean {
+  async function outputMatchesWorkflow(latest: any): Promise<boolean> {
     const ran = (latest?.params_json as { workflow?: unknown } | null)?.workflow
     if (typeof ran !== 'string' || !ran) return true
-    return ran === readWidgetStr(node, 'workflow', '')
+    const label = readWidgetStr(node, 'workflow', '')
+    return ran === label || earlierWorkflows(node).includes(ran)
+      || (await useCustomIoStore().load(label, true)).config?.label === ran
   }
 
   let adoptionTried = false
@@ -104,7 +108,7 @@ export function bindOutputRestore(opts: {
         )
         if (adopted && (!latest || Number(adopted.id) > Number(latest.id))) latest = adopted
       }
-      if (latest && kind === 'custom' && !outputMatchesWorkflow(latest)) latest = null
+      if (latest && kind === 'custom' && !await outputMatchesWorkflow(latest)) latest = null
       if (!latest) {
         if (state.output != null) {
           store.setOutputSlot(state, 0, null)
@@ -122,7 +126,7 @@ export function bindOutputRestore(opts: {
   let restoreAttempts = 0
   const attemptRestore = () => {
     if (node.id != null && node.id >= 0) {
-      void restoreLatestOutput(projectStore.currentProjectId)
+      node.__comfytvRestored = restoreLatestOutput(projectStore.currentProjectId)
       return
     }
     if (++restoreAttempts < 20) {

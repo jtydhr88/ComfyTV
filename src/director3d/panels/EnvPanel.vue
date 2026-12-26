@@ -9,7 +9,7 @@
       <div class="d3-section-title">{{ t('d3.panoramaBackground') }}</div>
       <Field :label="t('d3.connectedPanorama')">
         <div v-if="panorama" class="d3-pano-card">
-          <img :src="panorama">
+          <img :src="mediaSrc(panorama)">
           <button :title="t('d3.unlinkPanorama')" @click="removePanorama(nodeId)"><IconTrash :size="14" /></button>
         </div>
         <div v-else class="d3-pano-hint">{{ t('d3.connectPanoramaHint') }}</div>
@@ -60,6 +60,7 @@ import { Field, SliderRow, TextField, Toggle, Vec3Field } from '@/director3d/pan
 import LightingSection from '@/director3d/panels/LightingSection.vue'
 import SpaceSection from '@/director3d/panels/SpaceSection.vue'
 import { scene, useDirector } from '@/director3d/store'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const state = useDirector()
 const composition = computed(() => state.value.composition)

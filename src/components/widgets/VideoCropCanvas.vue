@@ -16,7 +16,7 @@
       <template v-else>
         <video
           ref="videoEl"
-          :src="sourceVideoUrl"
+          :src="mediaSrc(sourceVideoUrl)"
           :muted="muted"
           class="ctv:absolute ctv:inset-0 ctv:size-full ctv:object-contain ctv:pointer-events-none ctv:select-none"
           playsinline preload="metadata"
@@ -146,6 +146,7 @@ import { computed, ref, watch } from 'vue'
 import { ASPECT_RATIOS, useImageCrop, type Bounds, type CropMediaElement } from '@/composables/widgets/useImageCrop'
 import { useVideoPlayback } from '@/composables/widgets/useVideoPlayback'
 import { formatTime } from '@/composables/widgets/useVideoTrim'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   sourceVideoUrl: string | null

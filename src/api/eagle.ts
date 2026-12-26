@@ -82,9 +82,9 @@ export function deleteEaglePending(id: number): Promise<z.infer<typeof OkSchema>
 }
 
 export function eagleThumbUrl(id: string): string {
-  return `/comfytv/eagle/thumb?id=${encodeURIComponent(id)}`
+  return `/api/comfytv/eagle/thumb?id=${encodeURIComponent(id)}`
 }
 
 export function eagleFileUrl(id: string): string {
-  return `/comfytv/eagle/file?id=${encodeURIComponent(id)}`
+  return `/api/comfytv/eagle/file?id=${encodeURIComponent(id)}`
 }

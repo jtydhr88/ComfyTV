@@ -19,7 +19,7 @@ export function notifyFontsChanged(): void {
 }
 
 function thumb(name: string, text: string, v = ''): string {
-  return `/comfytv/text_font_thumb?${new URLSearchParams({ name, text, v })}`
+  return `/api/comfytv/text_font_thumb?${new URLSearchParams({ name, text, v })}`
 }
 
 export function useFontLibrary() {

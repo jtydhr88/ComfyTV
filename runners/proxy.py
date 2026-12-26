@@ -82,7 +82,7 @@ def ensure_proxy(view_url: str, retry: bool = False,
         info = get_video_info(view_url)
     except Exception:
         return {'status': 'original'}
-    if not needs_proxy(src, info):
+    if info.get('alpha') or not needs_proxy(src, info):
         with _lock:
             _original.add(identity)
         return {'status': 'original'}

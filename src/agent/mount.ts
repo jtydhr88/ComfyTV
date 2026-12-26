@@ -120,7 +120,7 @@ function sync(): void {
 export function installAgentPanel(activePinia: Pinia): void {
   pinia = activePinia
   const api = (app as any).api
-  for (const type of EVENT_TYPES) api?.addEventListener?.(`comfytv_${type}`, () => {})
+  for (const type of ['comfytv-bot', ...EVENT_TYPES.map(type => `comfytv_${type}`)]) api?.addEventListener?.(type, () => {})
   store()?.$subscribe(() => sync())
   sync()
 }

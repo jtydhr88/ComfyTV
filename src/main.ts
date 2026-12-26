@@ -24,6 +24,7 @@ import {
 } from '@/composables/stages/stageMeta'
 import { useStageStore, type StageKind, type StageVariant } from '@/stores/stageStore'
 import { useProjectStore } from '@/stores/projectStore'
+import { useAssetStore } from '@/stores/assetStore'
 import { useEntryStore } from '@/stores/entryStore'
 import { useExecutionStore } from '@/stores/executionStore'
 import { useSelectionStore } from '@/stores/selectionStore'
@@ -256,6 +257,7 @@ const extension: ComfyExtension = {
     installExecBadge()
 
     useEntryStore().installWebSocketSync()
+    useAssetStore().installWebSocketSync()
     installWorkflowRegistrySync(a)
     installAppModeHint(a)
 

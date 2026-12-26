@@ -487,4 +487,8 @@ export function duplicateWorkflow(workflowId: number, label: string): Promise<Cu
   return apiSend(`/comfytv/workflows/${workflowId}/duplicate`, 'POST', CustomIoSaveResultSchema, { label })
 }
 
+export function expandWorkflow(workflowId: number, graph: unknown): Promise<CustomIoSaveResult> {
+  return apiSend(`/comfytv/workflows/${workflowId}/expand`, 'POST', CustomIoSaveResultSchema, { graph })
+}
+
 export * from './schemas'

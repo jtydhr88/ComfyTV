@@ -7,6 +7,7 @@ import type { VideoClip } from '@/composables/stages/videoClipInputs'
 import { useStageStore, type StageState } from '@/stores/stageStore'
 import { uploadCanvas } from '@/utils/uploadCanvas'
 import { bindWidgetCallback, getWidget, onNodeConfigure, readWidgetNum, readWidgetStr, writeWidget } from '@/utils/widget'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const SCHEDULE_DELAY_MS = 250
 
@@ -51,7 +52,7 @@ export function useImageConcat(node: LGraphNode, state: StageState, ordered: Ref
         img.crossOrigin = 'anonymous'
         img.onload = () => resolve(img)
         img.onerror = reject
-        img.src = url
+        img.src = mediaSrc(url)
       })
       images.set(url, p)
       p.catch(() => images.delete(url))

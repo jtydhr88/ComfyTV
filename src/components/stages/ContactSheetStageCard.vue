@@ -4,8 +4,8 @@
 
     <div v-if="state.output" class="ctv-hover-host ctv:relative">
       <img
-        :src="state.output"
-        class="ctv:block ctv:w-full ctv:rounded ctv:border ctv:border-border-subtle"
+        :src="mediaSrc(state.output)"
+        class="ctv-alpha-checker ctv:block ctv:w-full ctv:rounded ctv:border ctv:border-border-subtle"
       >
       <ViewFullButton class="ctv:top-1 ctv:right-1" :url="state.output" />
     </div>
@@ -48,6 +48,7 @@ import VideoPlayerLite from '@/components/widgets/VideoPlayerLite.vue'
 import FxSlider from '@/components/widgets/fx/FxSlider.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useBoolWidget, useNumWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

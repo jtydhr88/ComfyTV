@@ -63,6 +63,10 @@ Each shipped kind has a `README.md` next to its JSONs documenting the run-time i
 - [`workflows/shot-images/README.md`](https://github.com/jtydhr88/ComfyTV/tree/main/workflows/shot-images)
 - [`workflows/storyboard/README.md`](https://github.com/jtydhr88/ComfyTV/tree/main/workflows/storyboard)
 
+## Expand a card to nodes
+
+A Custom Stage has an **Expand to nodes** button next to **Expose I/O**. It opens the card's workflow in its own tab, with the values you set on the card. The workflow is saved in ComfyUI's library under `ComfyTV/`, and the card is linked to it: change the nodes, save, and the card shows and runs the saved version.
+
 ---
 
 ## Wiring stage inputs

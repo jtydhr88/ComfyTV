@@ -5,25 +5,25 @@ describe('thumbUrl', () => {
   it('rewrites local /view image urls to the thumb endpoint', () => {
     const src = '/view?filename=a.png&type=output'
     expect(thumbUrl(src, 256)).toBe(
-      `/comfytv/thumb?url=${encodeURIComponent(src)}&max=256`)
+      `/api/comfytv/thumb?url=${encodeURIComponent(src)}&max=256`)
   })
 
   it('supports /api/view and subfolders', () => {
     const src = '/api/view?filename=b.jpg&subfolder=comfytv%2Fvideo&type=output'
-    expect(thumbUrl(src, THUMB_TILE)).toContain('/comfytv/thumb?url=')
+    expect(thumbUrl(src, THUMB_TILE)).toContain('/api/comfytv/thumb?url=')
   })
 
   it('handles annotated filenames', () => {
     const src = '/view?filename=a.png%20%5Boutput%5D&type=input'
-    expect(thumbUrl(src, 256)).toContain('/comfytv/thumb?url=')
+    expect(thumbUrl(src, 256)).toContain('/api/comfytv/thumb?url=')
   })
 
   it('rewrites video files to the thumb endpoint (first frame)', () => {
     const src = '/view?filename=a.mp4&type=output'
     expect(thumbUrl(src, 256)).toBe(
-      `/comfytv/thumb?url=${encodeURIComponent(src)}&max=256`)
+      `/api/comfytv/thumb?url=${encodeURIComponent(src)}&max=256`)
     expect(thumbUrl('/view?filename=b.webm&type=output', 256))
-      .toContain('/comfytv/thumb?url=')
+      .toContain('/api/comfytv/thumb?url=')
   })
 
   it('passes through non-media files', () => {

@@ -180,7 +180,7 @@
           <i class="pi pi-times" />
         </button>
       </div>
-      <video :src="previewUrl" controls class="ctv:w-full ctv:max-h-48 ctv:rounded ctv:bg-black" />
+      <video :src="mediaSrc(previewUrl)" controls class="ctv:w-full ctv:max-h-48 ctv:rounded ctv:bg-black" />
     </div>
 
     <StageCard
@@ -221,6 +221,7 @@ import {
 import type { LGraphNode } from '@/lib/comfyApp'
 import { useSelectionStore } from '@/stores/selectionStore'
 import { bindWidgetCallback, onNodeConfigure, readWidgetStr } from '@/utils/widget'
+import { mediaSrc } from '@/utils/mediaSrc'
 import type { StageState } from '@/stores/stageStore'
 
 const props = defineProps<{

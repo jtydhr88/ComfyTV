@@ -10,6 +10,7 @@ import {
   type OverlayText,
   type WrapText,
 } from '@/composables/stages/textOverlayLayout'
+import { app } from '@/lib/comfyApp'
 
 export interface TextOverlayStyle {
   font: string
@@ -39,7 +40,7 @@ function loadFont(name: string): Promise<LoadedFont> {
   let font = loadedFonts.get(name)
   if (!font) {
     const family = `ctv-text-${loadedFonts.size}`
-    font = fetch(`/comfytv/text_font?name=${encodeURIComponent(name)}`)
+    font = ((app as any).api.fetchApi(`/comfytv/text_font?name=${encodeURIComponent(name)}`) as Promise<Response>)
       .then((r) => r.arrayBuffer())
       .then(async (buf) => {
         document.fonts.add(await new FontFace(family, buf).load())

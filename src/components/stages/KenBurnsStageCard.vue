@@ -1,7 +1,7 @@
 <template>
   <div class="ctv:flex ctv:flex-col ctv:gap-1.5 ctv:size-full">
     <div class="ctv:relative ctv:w-full ctv:h-40 ctv:rounded ctv:overflow-hidden ctv:bg-black ctv:border ctv:border-border-subtle">
-      <img v-if="sourceImageUrl" :src="sourceImageUrl" class="ctv:block ctv:size-full ctv:object-contain" />
+      <img v-if="sourceImageUrl" :src="mediaSrc(sourceImageUrl)" class="ctv:block ctv:size-full ctv:object-contain" />
       <div v-else class="ctv:flex ctv:items-center ctv:justify-center ctv:size-full ctv:text-2xs ctv:text-muted-foreground">Wire an image</div>
     </div>
 
@@ -51,6 +51,7 @@ import FxSlider from '@/components/widgets/fx/FxSlider.vue'
 import FxChips from '@/components/widgets/fx/FxChips.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useNumWidget, useStrWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

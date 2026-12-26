@@ -10,6 +10,7 @@ from pathlib import Path
 import folder_paths
 from aiohttp import WSMsgType, web
 from comfy.cli_args import args
+from server import PromptServer
 
 from ._common import routes
 
@@ -35,6 +36,8 @@ SESSIONS: dict[str, dict] = {}
 PHONE = {"port": None, "runner": None, "busy": []}
 PHONE_TRIES = 10
 PHONE_LOCK = asyncio.Lock()
+
+pages = web.RouteTableDef()
 
 
 def lan_ips() -> list[str]:
@@ -75,14 +78,14 @@ def certificate(ips: list[str]) -> tuple[str, str]:
     return cert, key
 
 
-@routes.get(PAGE_PATH)
+@pages.get(PAGE_PATH)
 async def phone_index(request: web.Request) -> web.StreamResponse:
     if not (PAGE / "index.html").is_file():
         raise web.HTTPNotFound()
     return web.FileResponse(PAGE / "index.html", headers={"Cache-Control": "no-cache"})
 
 
-@routes.get(PAGE_PATH + "assets/{name}")
+@pages.get(PAGE_PATH + "assets/{name}")
 async def phone_asset(request: web.Request) -> web.StreamResponse:
     name = request.match_info["name"]
     path = PAGE / "assets" / name
@@ -90,6 +93,9 @@ async def phone_asset(request: web.Request) -> web.StreamResponse:
     if name != os.path.basename(name) or kind is None or not path.is_file():
         raise web.HTTPNotFound()
     return web.FileResponse(path, headers={"Content-Type": kind})
+
+
+PromptServer.instance.app.add_routes(pages)
 
 
 async def phone_socket(request: web.Request) -> web.WebSocketResponse:
@@ -102,9 +108,8 @@ async def phone_port(ips: list[str]) -> int | None:
             context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
             context.load_cert_chain(*certificate(ips))
             app = web.Application()
-            app.router.add_get(PAGE_PATH, phone_index)
-            app.router.add_get(PAGE_PATH + "assets/{name}", phone_asset)
-            app.router.add_get(SOCKET_PATH, phone_socket)
+            app.add_routes(pages)
+            app.router.add_get("/api" + SOCKET_PATH, phone_socket)
             runner = web.AppRunner(app, access_log=None)
             await runner.setup()
             busy = []

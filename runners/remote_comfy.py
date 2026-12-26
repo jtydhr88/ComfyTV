@@ -155,7 +155,7 @@ class RemoteComfyUIRunner(Runner):
 
     @property
     def base_url(self) -> str:
-        return f"http://{self.server['host']}:{self.server['port']}"
+        return f"http://{self.server['host']}:{self.server['port']}/api"
 
     @property
     def ws_url(self) -> str:

@@ -1,4 +1,5 @@
 import type {
+  AskRecordPart,
   NoticePart,
   PaywallPart,
   RunApprovalPart,
@@ -13,3 +14,4 @@ export type AgentMessageGroup =
   | { kind: 'trace' }
   | { kind: 'tabLinks'; parts: TabLinkPart[] }
   | { kind: 'runApproval'; part: RunApprovalPart }
+  | { kind: 'askRecord'; part: AskRecordPart }

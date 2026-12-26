@@ -6,7 +6,7 @@ translationSourceHash: "cf9df1b38b00c73f"
 
 ## 是什么
 
-ComfyTV 在你的 ComfyUI 服务器上开放 [Model Context Protocol](https://modelcontextprotocol.io) 端点 `POST /comfytv/mcp`。任何支持 MCP 的 agent(Claude Code,或任何会说 streamable HTTP JSON-RPC 的客户端)都能连上来,把 ComfyTV 当成一套工具使用。
+ComfyTV 在你的 ComfyUI 服务器上开放 [Model Context Protocol](https://modelcontextprotocol.io) 端点 `POST /api/comfytv/mcp`。任何支持 MCP 的 agent(Claude Code,或任何会说 streamable HTTP JSON-RPC 的客户端)都能连上来,把 ComfyTV 当成一套工具使用。
 
 设计上有个关键点:**画布的真相在打开着的 ComfyTV 页面里**。读工具由服务器直接回答,写工具(加节点、设 prompt、跑渲染)则由*打开着的 ComfyTV 页面*执行——无论它在 Comfy Desktop 还是浏览器中；服务器通过 websocket 把命令转给它。没有开着的页面 → 写工具会以明确的超时信息失败。
 
@@ -19,14 +19,14 @@ MCP **默认关闭**。在 ComfyTV 侧边栏打开 **设置 → Agent 与 MCP**,
 Claude Code:
 
 ```bash
-claude mcp add --transport http comfytv http://127.0.0.1:8188/comfytv/mcp
+claude mcp add --transport http comfytv http://127.0.0.1:8188/api/comfytv/mcp
 ```
 
 Codex:把服务器加到 `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.comfytv]
-url = "http://127.0.0.1:8188/comfytv/mcp"
+url = "http://127.0.0.1:8188/api/comfytv/mcp"
 ```
 
 其他 MCP 客户端:用 streamable HTTP 指向同一 URL。处理器本身仍是无状态的,但服务器会在 `initialize` 时签发一个 `Mcp-Session-Id`,以兼容期望 streamable-HTTP 会话管理的客户端。不在 ComfyUI 之上附加鉴权 — 8188 端口的网络暴露请自行斟酌。

@@ -5,7 +5,7 @@ from fractions import Fraction
 import numpy as np
 
 from .media import (
-    localize, fresh_output_path, path_to_view_url, get_video_info,
+    localize, fresh_output_path, path_to_view_url, get_video_info, has_vp9_alpha,
 )
 from .keyframes import KeyframeCurve, resolve_param
 
@@ -183,7 +183,7 @@ def torch_process_video(view_url: str, frame_fn, *, progress=None,
                 outp.mux(pkt)
 
         for packet in inp.demux():
-            if packet.dts is None:
+            if packet.dts is None and packet.stream is not in_v:
                 continue
             if packet.stream is in_v:
                 for frame in packet.decode():
@@ -350,8 +350,7 @@ def composite_videos(bg_url: str, fg_url: str, *, operator='over',
     fg_src = localize(fg_url)
     fg_container = av.open(str(fg_src))
     fg_stream = fg_container.streams.video[0]
-    vp9_alpha = (fg_stream.codec_context.name == 'vp9'
-                 and str({k.lower(): v for k, v in fg_stream.metadata.items()}.get('alpha_mode')) == '1')
+    vp9_alpha = has_vp9_alpha(fg_stream)
     fg_has_alpha = vp9_alpha or 'a' in (fg_stream.codec_context.pix_fmt or '')
     if vp9_alpha:
         fg_decoder = av.CodecContext.create('libvpx-vp9', 'r')
@@ -371,7 +370,7 @@ def composite_videos(bg_url: str, fg_url: str, *, operator='over',
 
     def _advance(t):
         nonlocal fg_frame, fg_t, fg_done, mask_frame, mask_t
-        while not fg_done and fg_t < t - 1e-4:
+        while not fg_done and fg_t < t - 1e-3:
             try:
                 f = next(fg_iter)
                 fg_t = float(f.pts * f.time_base) if f.pts is not None else fg_t + 1 / 24
@@ -379,7 +378,7 @@ def composite_videos(bg_url: str, fg_url: str, *, operator='over',
             except StopIteration:
                 fg_done = True
         if mask_iter is not None:
-            while mask_t < t - 1e-4:
+            while mask_t < t - 1e-3:
                 try:
                     f = next(mask_iter)
                     mask_t = float(f.pts * f.time_base) if f.pts is not None else mask_t + 1 / 24

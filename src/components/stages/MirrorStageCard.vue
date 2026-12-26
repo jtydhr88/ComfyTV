@@ -9,7 +9,7 @@
       </div>
       <img
         v-else
-        :src="sourceImageUrl"
+        :src="mediaSrc(sourceImageUrl)"
         class="ctv:max-w-full ctv:max-h-full ctv:object-contain ctv:select-none ctv:pointer-events-none"
         :style="previewStyle"
         draggable="false"
@@ -72,6 +72,7 @@ import { mirrorPreviewStyle, mirrorToCanvas } from '@/composables/stages/imageOr
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useTransformPipeline } from '@/composables/widgets/useTransformPipeline'
 import { useBoolWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

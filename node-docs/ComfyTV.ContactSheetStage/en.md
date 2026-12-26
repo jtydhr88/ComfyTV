@@ -6,7 +6,7 @@
 
 **Contact Sheet** samples frames across a `COMFYTV_VIDEO` and tiles them into one grid `COMFYTV_IMAGE`. You choose the grid size and output width and whether to stamp timecodes, then press **▶ Run** (an ffmpeg pass on the server). The result is a single image you can review, save, or export.
 
-The number of tiles is `cols × rows`, sampled evenly across the clip's duration.
+The number of tiles is `cols × rows`, sampled evenly across the clip's duration. The sheet of a transparent video is a transparent PNG.
 
 ## When to use it
 

@@ -17,7 +17,7 @@
       <template v-else>
         <video
           ref="videoEl"
-          :src="sourceVideoUrl"
+          :src="mediaSrc(sourceVideoUrl)"
           :muted="muted"
           playsinline preload="metadata"
           @click="playSelection"
@@ -161,6 +161,7 @@ import {
   type TrimRange,
 } from '@/composables/widgets/useVideoTrim'
 import './mediaTrackV2.css'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = withDefaults(defineProps<{
   sourceVideoUrl: string | null

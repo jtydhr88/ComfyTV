@@ -11,13 +11,13 @@
           <canvas ref="canvasEl" class="ctv:block ctv:size-full ctv:object-contain" />
           <video
             ref="videoAEl"
-            :src="srcA ?? undefined"
+            :src="mediaSrc(srcA ?? undefined)"
             class="ctv:hidden"
             muted playsinline preload="metadata"
           />
           <video
             ref="videoBEl"
-            :src="srcB ?? undefined"
+            :src="mediaSrc(srcB ?? undefined)"
             class="ctv:hidden"
             muted playsinline preload="metadata"
           />
@@ -156,6 +156,7 @@ import { getTransitionIcon } from '@/composables/stages/transitionIcons'
 import { TRANSITION_GROUPS, transitionGroupOf } from '@/composables/stages/transitionCatalog'
 import { useVideoTransitionPreview } from '@/composables/stages/useVideoTransitionPreview'
 import { useNumWidget, useStrWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

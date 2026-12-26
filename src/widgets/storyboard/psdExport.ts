@@ -1,6 +1,7 @@
 import type { Layer, Psd } from 'ag-psd'
 
 import { boardDurationMs, boardImageUrl, type StoryboardDoc } from './boardDoc'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export interface StoryboardPsdGuides {
   center: boolean
@@ -17,7 +18,7 @@ function loadImage(url: string): Promise<HTMLImageElement | null> {
     img.crossOrigin = 'anonymous'
     img.onload = () => resolve(img)
     img.onerror = () => resolve(null)
-    img.src = url
+    img.src = mediaSrc(url)
   })
 }
 

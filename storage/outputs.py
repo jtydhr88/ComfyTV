@@ -227,7 +227,7 @@ def parse_output_since(value: Any):
             return None
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
-    return dt
+    return dt.astimezone(timezone.utc)
 
 
 def find_output_by_payload_url(payload_url: str) -> Optional[dict]:

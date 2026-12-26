@@ -198,6 +198,8 @@ class TestBotEndpoints:
         ]
         usage = {"input_tokens": 10, "output_tokens": 3, "cost_usd": 0.01}
         fake_provider.result = TurnResult(resume_token="tok-1", usage=usage)
+        done = []
+        monkeypatch.setattr(bot_api.bot_turns.agent_events, "message_done", lambda *a: done.append(a))
 
         resp = await client.post("/comfytv/bot/chats",
                                  json={"provider": "fake-test"})
@@ -205,6 +207,7 @@ class TestBotEndpoints:
         await client.post(f"/comfytv/bot/chats/{chat_id}/send",
                           json={"text": "go"})
         data = await _wait_done(client, chat_id)
+        assert done[0][2] == usage and 100 <= done[0][3] < 60000
 
         assistant = next(m for m in data["messages"]
                          if m["role"] == "assistant")

@@ -1,3 +1,6 @@
+import { mediaSrc } from '@/utils/mediaSrc'
+
+
 const DEFAULT_DOWNLOAD_FILENAME = 'download'
 
 export function extractFilenameFromUrl(url: string): string | null {
@@ -47,7 +50,7 @@ export function downloadBlob(filename: string, blob: Blob): void {
 export async function downloadFile(url: string, filename?: string): Promise<void> {
   if (!url) throw new Error('downloadFile: empty url')
 
-  const response = await fetch(url)
+  const response = await fetch(mediaSrc(url))
   if (!response.ok) {
     throw new Error(`download fetch ${response.status} ${response.statusText}`)
   }

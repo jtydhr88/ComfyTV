@@ -8,13 +8,17 @@ import { batchImageUrls, type StageKind, type StageVariant, type TypedValueType,
 import { useCustomIoStore } from '@/stores/customIoStore'
 import MainPromptInput from '@/components/stages/MainPromptInput.vue'
 import { addOptionEverywhere } from '@/composables/stages/workflowCombo'
+import { expandToNodes } from '@/composables/stages/expandToNodes'
+import { parseParamItems, serializeParamItems } from '@/composables/stages/useCustomParams'
+import { earlierWorkflows, succeedWorkflow } from '@/composables/stages/workflowSuccession'
+import { app } from '@/lib/comfyApp'
 import { writeWidget } from '@/utils/widget'
 import MediaStripV2 from '@/v2/MediaStripV2.vue'
 import { bindWidgetCallback, readWidgetStr } from '@/utils/widget'
 import CustomInputsV2 from '@/v2/CustomInputsV2.vue'
 import CustomIoPanelV2 from '@/v2/CustomIoPanelV2.vue'
 import {
-  type CustomIo, type OutputKind, OUTPUT_SLOTS, applySlotLabels, emptyCustomIo, exposedRefTypes, hasPromptInput, previewKindOf, primaryOutput,
+  type CustomIo, type OutputKind, OUTPUT_SLOTS, applySlotLabels, currentItems, emptyCustomIo, exposedRefTypes, hasPromptInput, previewKindOf, primaryOutput,
 } from '@/v2/customIo'
 import FooterSelectsV2, { type FooterAction } from '@/v2/FooterSelectsV2.vue'
 import { createIslandGroup } from '@/v2/islands'
@@ -42,6 +46,8 @@ import { bindWheelCapture } from '@/v2/wheelCapture'
 
 const ICON_CUSTOM = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 10h18M9 10v10"/><circle cx="6" cy="7" r=".9" fill="currentColor"/></svg>`
 const ICON_EXPOSE = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4 7h10M18 7h2M4 12h3M11 12h9M4 17h12M20 17h0"/><circle cx="16" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="18" cy="17" r="2"/></svg>`
+
+const ICON_EXPAND = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="3" y="4" width="7" height="6" rx="1.5"/><rect x="14" y="14" width="7" height="6" rx="1.5"/><path d="M10 7h4a3 3 0 0 1 3 3v4"/></svg>`
 
 const OUTPUT_TYPE: Record<OutputKind, TypedValueType> = {
   image: 'COMFYTV_IMAGE', images: 'COMFYTV_IMAGES', video: 'COMFYTV_VIDEO',
@@ -156,6 +162,9 @@ function attach(node: ComfyNode, kind: StageKind, variant: StageVariant) {
   const applyIo = (next: CustomIo) => {
     io.value = next
     applySlotLabels(node as any, next)
+    const items = parseParamItems(readWidgetStr(node, 'custom_params', '{}'))
+    const current = currentItems(items, next)
+    if (current.length < items.length) writeWidget(node, 'custom_params', serializeParamItems(current))
     const pk = primaryOutput(next)?.kind
     previewKind.value = previewKindOf(pk)
     stageState.outputType = pk ? OUTPUT_TYPE[pk] : 'COMFYTV_IMAGE'
@@ -174,12 +183,14 @@ function attach(node: ComfyNode, kind: StageKind, variant: StageVariant) {
   let lastLabel = label.value
   const reload = async () => {
     const next = readWidgetStr(node, 'workflow', '')
-    if (lastLabel && next !== lastLabel) clearOutputs()
+    if (lastLabel && next !== lastLabel && !earlierWorkflows(node).includes(lastLabel)) clearOutputs()
     lastLabel = next
     label.value = next
     if (!next) { applyIo(emptyCustomIo()); return }
-    const e = await ioStore.load(next)
-    if (readWidgetStr(node, 'workflow', '') === next) applyIo(e.io)
+    const e = await ioStore.load(next, true)
+    if (readWidgetStr(node, 'workflow', '') !== next) return
+    if (e.config && e.config.label !== next) succeedWorkflow(node, e.config.label)
+    else applyIo(e.io)
   }
   scope.run(() => {
     bindWidgetCallback(node, 'workflow', () => { queueMicrotask(reload) })
@@ -214,6 +225,7 @@ function attach(node: ComfyNode, kind: StageKind, variant: StageVariant) {
       onSaved: (next: CustomIo) => applyIo(next),
       onSavedAs: (newLabel: string, next: CustomIo) => {
         addOptionEverywhere('custom', newLabel)
+        if (ioStore.entry(label.value).config?.meta?.film) return
         writeWidget(node, 'workflow', newLabel)
         applyIo(next)
       },
@@ -225,7 +237,21 @@ function attach(node: ComfyNode, kind: StageKind, variant: StageVariant) {
     icon: ICON_EXPOSE,
     active: () => panelOpen.value,
     onClick: () => { if (panelOpen.value) closePanel(); else openPanel() },
+  }, {
+    id: 'expand',
+    title: t('v2.custom.expand'),
+    icon: ICON_EXPAND,
+    onClick: () => { if (label.value) void expand() },
   }]
+  const expand = async () => {
+    try {
+      await expandToNodes(node)
+    } catch (e: any) {
+      (app as any).extensionManager?.toast?.add?.({
+        severity: 'error', summary: t('v2.custom.expandFailed', { detail: String(e?.message || e) }), life: 5000,
+      })
+    }
+  }
 
   const mountApps = () => {
     islands.unmountAll()

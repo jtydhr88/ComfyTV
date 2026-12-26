@@ -4,14 +4,10 @@ import { until } from '@vueuse/core'
 
 import { apiSend } from '@/api'
 import { handleArrangeCanvas } from '@/composables/stages/arrangeCanvas'
-import {
-  createNodeAt,
-  findFirstAutogrowSlot,
-  findNamedSlot,
-} from '@/composables/stages/spawnFollowUp'
+import { pickSlots } from '@/composables/stages/connectSlots'
+import { createNodeAt } from '@/composables/stages/spawnFollowUp'
 import {
   assetEntry,
-  AUTOGROW_KEY_RE,
   type MediaEntry,
   type MediaType,
   MEDIA_TYPES,
@@ -19,13 +15,11 @@ import {
   readMediaTable,
 } from '@/composables/stages/mediaOrder'
 import {
-  linkInputName,
-  mediaEntrySourceNode,
-  mediaEntryUrl,
   replaceAssetEntries,
   setMediaPositions,
   syncMediaTable,
 } from '@/composables/stages/mediaOrderSync'
+import { handleFilmCard } from '@/composables/stages/mcpFilmCanvas'
 import {
   handleCanvasCommand,
   handleCanvasFocus,
@@ -34,10 +28,12 @@ import {
   handleGraphRun,
   withChangeScope,
 } from '@/composables/stages/mcpGraphCommands'
+import { handlePlaceStage, handleStagesOfFiles } from '@/composables/stages/mcpPlaceStage'
+import { mediaSummary, mediaTypeOfInput } from '@/composables/stages/mcpStageMedia'
 import { installWorkflowRegistrySync } from '@/composables/stages/workflowRegistrySync'
 import { sizingWarnings } from '@/composables/stages/sizingWarnings'
 import { mentionSendOrders } from '@/composables/stages/imageSlotMentions'
-import { isStageNode, findStageNode } from '@/composables/stages/mcpStageLookup'
+import { autoPos, findStageNode } from '@/composables/stages/mcpStageLookup'
 import {
   handleDirectorEdit,
   handleDirectorGet,
@@ -64,19 +60,6 @@ export { findStageNode } from '@/composables/stages/mcpStageLookup'
 export interface McpCommandBusDeps {
   resolveApp: () => any
   resolveProjectId: () => string
-}
-
-function autoPos(graph: any): [number, number] {
-  let anchor: any = null
-  for (const node of graph?._nodes ?? []) {
-    if (!isStageNode(node)) continue
-    if (!anchor || (node.pos?.[0] ?? 0) > (anchor.pos?.[0] ?? 0)) anchor = node
-  }
-  if (!anchor) return [200, 200]
-  return [
-    (anchor.pos?.[0] ?? 0) + (anchor.size?.[0] ?? 280) + 80,
-    anchor.pos?.[1] ?? 0,
-  ]
 }
 
 function checkWidgetValue(w: any, name: string, value: unknown): void {
@@ -190,40 +173,6 @@ function applyStageFields(node: any, cmd: any, graph?: any): string[] {
   return updated
 }
 
-function mediaTypeOfInput(name: string): MediaType | null {
-  for (const type of MEDIA_TYPES) {
-    if (AUTOGROW_KEY_RE[type].test(name) || (type === 'audio' && name === 'audio')) return type
-  }
-  return null
-}
-
-function mediaSummary(node: any, graph: any): Record<string, unknown[]> {
-  const table = readMediaTable(node)
-  const out: Record<string, unknown[]> = {}
-  for (const type of MEDIA_TYPES) {
-    out[type] = table[type].map((e, i) => {
-      const row: Record<string, unknown> = {
-        position: i + 1, mention: `@${type}_${i + 1}`, source: e.src,
-      }
-      if (e.src === 'link') {
-        const srcNode = mediaEntrySourceNode(node, e, graph)
-        if (srcNode) row.from_node = String(srcNode.id)
-        const input = linkInputName(node, e)
-        if (input) row.input = input
-      } else if (e.src === 'asset') {
-        row.asset_id = e.asset_id
-      } else {
-        row.batch_id = e.batch_id
-        row.batch_index = e.batch_index
-      }
-      const url = mediaEntryUrl(node, e)
-      if (url) row.url = url
-      return row
-    })
-  }
-  return out
-}
-
 const MENTION_TOKEN_RE = /@(image|video|audio)_(\d+)(?![0-9a-zA-Z_-])/g
 
 export function danglingMentionWarnings(node: any): string[] {
@@ -273,7 +222,7 @@ async function handleAddStage(app: any, cmd: any): Promise<CommandResult> {
   applyStageFields(node, cmd, app?.graph)
   graph?.setDirtyCanvas?.(true, true)
   return withSizingWarnings(node, cmd, withMentionWarnings(node, {
-    graph_node_id: String(node.id), uid: getStageUid(node),
+    graph_node_id: String(node.id), uid: getStageUid(node), title: String(node.title ?? ''),
   }))
 }
 
@@ -287,46 +236,14 @@ async function handleSetStage(app: any, cmd: any): Promise<CommandResult> {
   }))
 }
 
-function inputNames(node: any): string {
-  return (node.inputs ?? []).map((i: any) => String(i?.name ?? '')).join(', ') || '(none)'
-}
-
-function handleConnectStages(app: any, cmd: any): CommandResult {
+async function handleConnectStages(app: any, cmd: any): Promise<CommandResult> {
   const graph = app?.graph
   const src = findStageNode(graph, String(cmd.from_node))
   if (!src) throw new Error(`from_node ${cmd.from_node} not found on the canvas`)
   const dst = findStageNode(graph, String(cmd.to_node))
   if (!dst) throw new Error(`to_node ${cmd.to_node} not found on the canvas`)
 
-  const fromSlot = Number(cmd.from_slot ?? 0)
-  const out = src.outputs?.[fromSlot]
-  if (!out) throw new Error(`from_node has no output slot ${fromSlot}`)
-
-  let toSlot = -1
-  if (cmd.to_slot != null) {
-    const name = String(cmd.to_slot)
-    toSlot = findNamedSlot(dst, name)
-    if (toSlot < 0) toSlot = findFirstAutogrowSlot(dst, name)
-    if (toSlot < 0) {
-      throw new Error(`to_node has no input '${name}'; inputs: ${inputNames(dst)}`)
-    }
-  } else {
-    const accepts = (inpType: unknown) =>
-      inpType === '*'
-      || String(inpType ?? '').split(',').includes(String(out.type))
-    for (let i = 0; i < (dst.inputs?.length ?? 0); i++) {
-      const inp = dst.inputs[i]
-      if (inp?.link != null) continue
-      if (accepts(inp?.type)) { toSlot = i; break }
-    }
-    if (toSlot < 0) {
-      throw new Error(
-        `no free input on to_node compatible with output type `
-        + `${String(out.type)}; inputs: ${inputNames(dst)}`,
-      )
-    }
-  }
-
+  const [fromSlot, toSlot] = await pickSlots(src, dst, cmd.from_slot, cmd.to_slot)
   const link = src.connect(fromSlot, dst, toSlot)
   if (!link) throw new Error('the graph rejected the connection (type mismatch?)')
   graph?.setDirtyCanvas?.(true, true)
@@ -372,7 +289,7 @@ async function handleRunStage(app: any, cmd: any): Promise<CommandResult> {
   await stageApi.onRunRequest()
   if (stageApi.state?.running) {
     return withMentionWarnings(node, {
-      started: true, graph_node_id: String(node.id), uid: getStageUid(node),
+      started: true, graph_node_id: String(node.id), uid: getStageUid(node), title: String(node.title ?? ''),
     })
   }
   throw new Error(
@@ -463,7 +380,7 @@ function handleGetStage(app: any, cmd: any): CommandResult {
 }
 
 const UNDOABLE_ACTIONS = new Set([
-  'add_stage', 'set_stage', 'remove_stage', 'connect_stages', 'arrange_canvas',
+  'add_stage', 'set_stage', 'remove_stage', 'connect_stages', 'arrange_canvas', 'place_stage',
 ])
 
 async function executeCommand(app: any, cmd: any): Promise<CommandResult> {
@@ -477,6 +394,9 @@ async function dispatchCommand(app: any, cmd: any): Promise<CommandResult> {
   switch (cmd.action) {
     case 'add_stage': return handleAddStage(app, cmd)
     case 'set_stage': return handleSetStage(app, cmd)
+    case 'stages_of_files': return { ...await handleStagesOfFiles(app, cmd) }
+    case 'place_stage': return handlePlaceStage(app, cmd)
+    case 'film_card': return { ...await handleFilmCard(app, cmd) }
     case 'remove_stage': return handleRemoveStage(app, cmd)
     case 'scene_get': return handleSceneGet(app, cmd)
     case 'scene_edit': return handleSceneEdit(app, cmd)

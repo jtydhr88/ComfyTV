@@ -44,7 +44,7 @@ export class VcamSocket {
   }
 
   private open() {
-    const url = new URL('/comfytv/director3d/vcam/ws', location.href)
+    const url = new URL('/api/comfytv/director3d/vcam/ws', location.href)
     url.protocol = location.protocol === 'https:' ? 'wss:' : 'ws:'
     url.search = new URLSearchParams({ role: this.role, session: this.session, token: this.token }).toString()
     const ws = new WebSocket(url)

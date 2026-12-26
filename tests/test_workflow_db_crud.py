@@ -403,7 +403,7 @@ class TestListWorkflowsOverview:
             (tmp_path / "workflows" / "image" / "shipped.json").resolve()
         )
         monkeypatch.setattr(
-            wdb.bindings, "_git_tracked_workflow_paths",
+            wdb.listing, "_git_tracked_workflow_paths",
             lambda: (frozenset({tracked_path}), frozenset()),
         )
         rows = wdb.list_workflows_overview("image")

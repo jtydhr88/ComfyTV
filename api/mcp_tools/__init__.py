@@ -34,12 +34,12 @@ from .stages import (  # noqa: F401
     _normalize_stage_class,
     _remove_stage,
     _set_stage,
-    _stage_params_tool,
     _validate_asset_refs,
     _validate_server,
     _validate_widgets,
     _validate_workflow_label,
 )
+from .stage_params import _stage_params_tool  # noqa: F401
 from .runs import (  # noqa: F401
     _RUN_STARTED,
     _RUN_STARTED_MAX,
@@ -57,6 +57,7 @@ from .bot_tools import (  # noqa: F401
     _ask_user,
     _await_ask,
     _bot_turn_state,
+    _show_approval,
     _maybe_ask_run_approval,
     _remember,
 )
@@ -125,13 +126,15 @@ from .layer_editor import (  # noqa: F401
     _layer_target,
 )
 from ..mcp_skill_tool import SKILL_TOOL
+from ._local_time import in_local_time
 
-from . import _shared, info, canvas, stages, runs, bot_tools, workflows, nodes, library, media, director_scene, director3d, layer_editor
+from . import _shared, info, canvas, stages, stage_params, runs, bot_tools, workflows, nodes, library, media, director_scene, director3d, layer_editor
 
 TOOLS: dict[str, dict] = {}
 TOOLS.update(info.TOOLS)
 TOOLS.update(canvas.TOOLS)
 TOOLS.update(stages.TOOLS)
+TOOLS.update(stage_params.TOOLS)
 TOOLS.update(runs.TOOLS)
 TOOLS.update(bot_tools.TOOLS)
 TOOLS.update(workflows.TOOLS)
@@ -142,3 +145,4 @@ TOOLS.update(director_scene.TOOLS)
 TOOLS.update(director3d.TOOLS)
 TOOLS.update(layer_editor.TOOLS)
 TOOLS["skill"] = SKILL_TOOL
+TOOLS = {name: in_local_time(spec) for name, spec in TOOLS.items()}

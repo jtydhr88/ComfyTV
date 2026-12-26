@@ -21,7 +21,7 @@
           >
             <span v-if="uploading" class="cr-spinner cr-spinner-sm" />
             <template v-else-if="local">
-              <img :src="local" alt="" draggable="false">
+              <img :src="mediaSrc(local)" alt="" draggable="false">
               <span v-if="!busy" class="cr-d3i-reupload">{{ t('d3i.reupload') }}</span>
             </template>
             <template v-else>
@@ -77,6 +77,7 @@ import HistoryGrid from '@/director3d/import/HistoryGrid.vue'
 import type { ImportMode } from '@/director3d/import/parse'
 import { importScene, useSceneImport } from '@/director3d/import/run'
 import '@/director3d/styles/d3import.css'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 type Tab = 'local' | 'history' | 'json'
 

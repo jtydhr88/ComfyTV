@@ -5,7 +5,7 @@
       <IconSearch />
     </label>
     <div v-if="panorama" class="d3-tree-pano">
-      <img :src="panorama">
+      <img :src="mediaSrc(panorama)">
       <button @click="removePanorama(nodeId)">{{ t('d3.unlinkPanorama') }}</button>
     </div>
     <div class="d3-tree-list">
@@ -45,6 +45,7 @@ import TreeMenu from '@/director3d/panels/TreeMenu.vue'
 import TreeRow from '@/director3d/panels/TreeRow.vue'
 import type { Row, TreeMenuState } from '@/director3d/panels/treeRows'
 import TreeSwitches from '@/director3d/panels/TreeSwitches.vue'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const IconCubeSmall: Icon = () => h(IconCube, { size: 14 })
 const SHAPES: Record<string, Icon> = { mesh_sphere: IconSphere, mesh_cylinder: IconCylinder, mesh_torus: IconTorus, mesh_cone: IconCone }

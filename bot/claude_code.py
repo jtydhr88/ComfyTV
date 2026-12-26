@@ -180,7 +180,7 @@ class ClaudeCodeProvider(AgentProvider):
         return ["sonnet", "opus", "haiku"]
 
     _DISALLOWED_BUILTIN_TOOLS = (
-        "Bash", "BashOutput", "KillShell", "Write", "Edit", "NotebookEdit",
+        "Bash", "BashOutput", "KillShell", "PowerShell", "Write", "Edit", "NotebookEdit",
         "Read", "Glob", "Grep", "WebFetch", "WebSearch", "Task", "Agent",
         "TodoWrite",
     )

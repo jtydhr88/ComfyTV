@@ -10,6 +10,7 @@ vi.mock('@/lib/comfyApp', () => {
     app: {
       api: {
         fetchApi,
+        apiURL: (path: string) => `/api${path}`,
         addEventListener: vi.fn(),
         removeEventListener: vi.fn(),
         dispatchEvent: vi.fn(),

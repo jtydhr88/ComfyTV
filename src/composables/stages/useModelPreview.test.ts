@@ -12,7 +12,7 @@ vi.mock('@/api/nativeAssets', () => ({
 }))
 
 vi.mock('@/lib/comfyApp', () => ({
-  app: { get api() { return { fileURL: h.fileURL } } },
+  app: { get api() { return { fileURL: h.fileURL, apiURL: (p: string) => `/api${p}` } } },
 }))
 
 import { DEFAULT_MATERIAL, type MaterialParams } from '@/widgets/material/types'
@@ -73,8 +73,9 @@ describe('urlFilename', () => {
 })
 
 describe('modelAssetUrl', () => {
-  it('routes through api.fileURL when available', () => {
-    expect(modelAssetUrl('/view?filename=a.glb')).toBe('/files//view?filename=a.glb')
+  it('takes files of ComfyUI from the api and the rest from the server root', () => {
+    expect(modelAssetUrl('/view?filename=a.glb')).toBe('/api/view?filename=a.glb')
+    expect(modelAssetUrl('/comfytv/a.glb')).toBe('/files//comfytv/a.glb')
   })
 })
 

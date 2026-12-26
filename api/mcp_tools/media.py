@@ -101,11 +101,13 @@ def _render_view_image(url: str, max_px: int) -> dict:
 
     from PIL import Image
 
+    from ...runners._alpha import over_gray
     from ...runners.media import localize
 
     src = localize(url)
     with Image.open(str(src)) as im:
         source_w, source_h = im.size
+        im, transparent = over_gray(im)
         im = im.convert("RGB")
         im.thumbnail((max_px, max_px))
         buf = io.BytesIO()
@@ -116,6 +118,7 @@ def _render_view_image(url: str, max_px: int) -> dict:
             "source_height": source_h,
             "width": im.width,
             "height": im.height,
+            **({"transparent": True} if transparent else {}),
             "_images": [{
                 "data": base64.b64encode(buf.getvalue()).decode("ascii"),
                 "mime": "image/jpeg",
@@ -232,11 +235,11 @@ TOOLS: dict[str, dict] = {
     },
     "media_frame": {
         "description": (
-            "Extract a single frame from a video as a PNG and return its "
-            "/view URL. Pair with view_image to actually look at the frame "
-            "(media_frame alone only returns a URL). position: 'first', "
-            "'middle', 'last', a percentage like '25%', or seconds. url is a "
-            "/view?… payload_url."
+            "Extract a single frame from a video as a PNG (a transparent "
+            "video keeps its transparency) and return its /view URL. Pair "
+            "with view_image to actually look at the frame (media_frame alone "
+            "only returns a URL). position: 'first', 'middle', 'last', a "
+            "percentage like '25%', or seconds. url is a /view?… payload_url."
         ),
         "inputSchema": {
             "type": "object",
@@ -281,7 +284,9 @@ TOOLS: dict[str, dict] = {
             "bound the window in seconds (default: whole video); "
             "n_frames 2-16 (default 10). Optional words: array of "
             "{text, start, end} word timestamps to label on the "
-            "waveform, if a transcript is available."
+            "waveform, if a transcript is available. A transparent video is "
+            "shown over plain gray and the answer says transparent: true: "
+            "that gray is see-through, not part of the video."
         ),
         "inputSchema": {
             "type": "object",
@@ -310,7 +315,9 @@ TOOLS: dict[str, dict] = {
             "only tool that returns visual content rather than a URL. url "
             "is any /view?… image URL (asset payload_url, an output's "
             "image, a media_frame result); or pass asset_id to view a "
-            "library asset directly. For video QC: media_frame to "
+            "library asset directly. A transparent image is shown over plain "
+            "gray and the answer says transparent: true: that gray is "
+            "see-through, not part of the image. For video QC: media_frame to "
             "pull a frame, then view_image on it. Use this before judging "
             "or picking outputs — never guess what an image looks like "
             "from its filename."

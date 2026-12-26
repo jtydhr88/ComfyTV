@@ -4,10 +4,12 @@ import { effectScope, watch, type EffectScope } from 'vue'
 import { app } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
 import { THUMB_CELL, thumbUrl } from '@/utils/thumbUrl'
+import { mediaSrc } from '@/utils/mediaSrc'
 import { lightboxKind, openLightbox } from '@/composables/useLightbox'
 import { pickedMediaItem, type MediaSource } from '@/v2/mediaItems'
 
 export const LOD_ATTR = 'data-v2-lod'
+export const LOD_MEDIA_ATTR = 'data-v2-lod-media'
 const FAR_HYSTERESIS = 0.08
 const FILL_ATTR = 'data-v2-lod-fill'
 const CULL_MARGIN = 0.25
@@ -210,7 +212,7 @@ export function bindLodPoster(
   source: MediaSource,
   nodeScope: EffectScope,
 ): void {
-  card.setAttribute('data-v2-lod-media', '')
+  card.setAttribute(LOD_MEDIA_ATTR, '')
   const mk = (cls: string) => {
     const img = document.createElement('img')
     img.className = cls
@@ -240,7 +242,7 @@ export function bindLodPoster(
       (url) => {
         const kind = url ? lightboxKind({ url }) : 'image'
         const raster = kind === 'image' || kind === 'video'
-        const src = url && raster ? thumbUrl(url, POSTER_MAX) : ''
+        const src = url && raster ? mediaSrc(thumbUrl(url, POSTER_MAX)) : ''
         for (const img of imgs) {
           if (src) img.src = src
           else img.removeAttribute('src')

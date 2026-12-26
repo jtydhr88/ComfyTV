@@ -3,7 +3,7 @@
     <div class="ctv:relative ctv:w-full ctv:flex-1 ctv:min-h-[200px] ctv:rounded-md ctv:overflow-hidden ctv:bg-black ctv:border ctv:border-border-subtle">
       <video
         ref="videoEl"
-        :src="sourceVideoUrl ?? undefined"
+        :src="mediaSrc(sourceVideoUrl ?? undefined)"
         muted
         playsinline
         preload="metadata"
@@ -72,6 +72,7 @@ import FxChips from '@/components/widgets/fx/FxChips.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useMotionTrackEditor } from '@/composables/stages/useMotionTrackEditor'
 import { useNumWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

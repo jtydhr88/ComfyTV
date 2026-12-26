@@ -1,3 +1,7 @@
+import type { QuestionAsk } from '@agent/comfytv/questionAsk'
+import type { StageLink } from '@agent/comfytv/stageLinks'
+import type { ToolAsk } from '@agent/comfytv/toolAsk'
+
 import type { TurnId } from '../../schemas/agentApiSchema'
 
 export type PartState = 'streaming' | 'done'
@@ -15,6 +19,7 @@ export interface ToolPart {
   state: PartState
   ok?: boolean
   durationMs?: number
+  progress?: string
 }
 
 export interface ThinkingPart {
@@ -50,6 +55,15 @@ export interface RunApprovalPart {
   askId: string
   workflowId?: string
   workflowName?: string
+  ask?: ToolAsk
+  question?: QuestionAsk
+}
+
+export interface AskRecordPart {
+  type: 'askRecord'
+  prompt: string
+  status: string
+  answer: string
 }
 
 export interface PaywallPart {
@@ -66,6 +80,7 @@ export type MessagePart =
   | NoticePart
   | TabLinkPart
   | RunApprovalPart
+  | AskRecordPart
   | PaywallPart
 
 export interface AssistantMessage {
@@ -75,6 +90,9 @@ export interface AssistantMessage {
   streaming: boolean
   thinking: boolean
   thinkingText?: string
+  workedMs?: number
+  stopped?: boolean
+  stages?: StageLink[]
 }
 
 export function createAssistantMessage(id: TurnId): AssistantMessage {

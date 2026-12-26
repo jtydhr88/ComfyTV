@@ -9,6 +9,7 @@ from ... import db
 from .._workflow_mutate import _auto_detect_result
 from .._workflow_resolve import OUTPUT_BINDING_PREFIX
 from .bindings import drop_stale_api
+from .film_mark import without_film_mark
 
 
 _log = logging.getLogger(__name__)
@@ -74,7 +75,7 @@ def build_preset(kind: str, label: str) -> Optional[tuple[dict, str]]:
                 pass
         if row.meta_json:
             try:
-                meta = json.loads(row.meta_json)
+                meta = json.loads(without_film_mark(row.meta_json))
                 if meta: out["meta"] = meta
             except json.JSONDecodeError:
                 pass

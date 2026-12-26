@@ -6,6 +6,7 @@ import { app } from '@/lib/comfyApp'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { downloadFile } from '@/utils/download'
 import { bindWidgetCallback, getWidget, onNodeConfigure, readWidgetStr, writeWidget } from '@/utils/widget'
+import { mediaSrc } from '@/utils/mediaSrc'
 import type { ViewChannel } from '@/widgets/three/channelShading'
 
 export interface ControlDef {
@@ -192,6 +193,7 @@ export function useMeshOp(node: LGraphNode, stageState: StageState) {
   })
 
   function assetUrl(path: string): string {
+    if (path.startsWith('/view?')) return mediaSrc(path)
     const api = (app as { api?: { fileURL?: (p: string) => string } }).api
     return typeof api?.fileURL === 'function' ? api.fileURL(path) : path
   }

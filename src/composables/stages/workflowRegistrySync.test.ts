@@ -8,6 +8,8 @@ const combo = vi.hoisted(() => ({
   setDefaultOptionInDefs: vi.fn(),
 }))
 const validator = vi.hoisted(() => ({ invalidateWorkflowInfo: vi.fn() }))
+const io = vi.hoisted(() => ({ refresh: vi.fn() }))
+vi.mock('@/stores/customIoStore', () => ({ useCustomIoStore: () => io }))
 vi.mock('@/composables/stages/workflowCombo', () => combo)
 vi.mock('@/composables/stages/useWorkflowValidator', () => validator)
 
@@ -24,6 +26,13 @@ function makeApp() {
 beforeEach(() => vi.clearAllMocks())
 
 describe('applyWorkflowEvent', () => {
+  it('reads the form of a film again when another tab got its new version', () => {
+    const app = makeApp()
+    expect(applyWorkflowEvent(app, { event: 'exposed', kind: 'custom', labels: ['Old', 'Film'] })).toBe(true)
+    expect(io.refresh.mock.calls).toEqual([['Old'], ['Film']])
+    expect(app.refreshComboInNodes).not.toHaveBeenCalled()
+  })
+
   it('adds imported and rescanned workflows to every combo', () => {
     const app = makeApp()
     expect(applyWorkflowEvent(app, { event: 'import', kind: 'image', label: 'New WF' })).toBe(true)

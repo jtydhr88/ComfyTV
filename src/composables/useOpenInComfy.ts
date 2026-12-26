@@ -52,7 +52,7 @@ function stripJsonExt(path: string): string {
   return path.replace(/\.json$/i, '')
 }
 
-async function activateExistingTab(fullPath: string): Promise<boolean> {
+export async function activateExistingTab(fullPath: string): Promise<boolean> {
   const store = comfy().extensionManager?.workflow
   const workflow = store?.getWorkflowByPath?.(fullPath)
   if (!workflow) return false

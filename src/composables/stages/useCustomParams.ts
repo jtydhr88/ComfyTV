@@ -10,6 +10,7 @@ import { bindWidgetCallback, getWidget, readWidgetStr, writeWidget } from '@/uti
 export interface ParamItem {
   key: string
   value: unknown
+  base?: unknown
 }
 
 export function parseParamItems(raw: string): ParamItem[] {
@@ -19,7 +20,7 @@ export function parseParamItems(raw: string): ParamItem[] {
     return Array.isArray(arr)
       ? arr
         .filter((x: any) => x && typeof x.key === 'string')
-        .map((x: any) => ({ key: x.key, value: x.value }))
+        .map((x: any) => ({ key: x.key, value: x.value, ...('base' in x ? { base: x.base } : {}) }))
       : []
   } catch {
     return []

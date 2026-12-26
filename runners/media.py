@@ -48,7 +48,13 @@ def get_video_info(view_url: str) -> dict:
             'width':    vstream.width,
             'height':   vstream.height,
             'has_audio': bool(c.streams.audio),
+            'alpha':    has_vp9_alpha(vstream),
         }
+
+
+def has_vp9_alpha(stream) -> bool:
+    tags = {k.lower(): v for k, v in stream.metadata.items()}
+    return stream.codec_context.name == 'vp9' and str(tags.get('alpha_mode')) == '1'
 
 
 def _resolve_position(position: Union[str, float, int], duration: float) -> float:
@@ -80,6 +86,7 @@ def _resolve_position(position: Union[str, float, int], duration: float) -> floa
 
 def extract_frame(view_url: str, position: Union[str, float, int] = 'last') -> str:
     import av
+    from ..bot.media_sheet import _decode, _image
     src = localize(view_url)
     info = get_video_info(view_url)
     target_s = _resolve_position(position, info['duration'])
@@ -97,7 +104,7 @@ def extract_frame(view_url: str, position: Union[str, float, int] = 'last') -> s
             pass
 
         picked = None
-        for frame in c.decode(vstream):
+        for frame in _decode(c, vstream):
             picked = frame
             if frame.pts is None:
                 continue
@@ -107,7 +114,7 @@ def extract_frame(view_url: str, position: Union[str, float, int] = 'last') -> s
         if picked is None:
             raise RuntimeError(f"no decodable frame at position={position!r} in {src}")
 
-        picked.to_image().save(str(out_path), 'PNG')
+        _image(picked).save(str(out_path), 'PNG')
 
     return path_to_view_url(out_path)
 

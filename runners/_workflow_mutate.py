@@ -2,6 +2,7 @@ import logging
 import re
 from datetime import datetime
 
+from ..bot import json_input
 from .base import RunnerContext
 from ._workflow_resolve import (
     _MEDIA_KINDS,
@@ -263,6 +264,11 @@ def _apply_overrides(workflow: dict, config: dict, resolver: _Resolver,
             if input_name.startswith(OUTPUT_BINDING_PREFIX):
                 _replace_output_refs(workflow, str(node_id),
                                      int(input_name[len(OUTPUT_BINDING_PREFIX):]), value)
+            elif json_input.MARK in input_name:
+                try:
+                    json_input.write(node_inputs, input_name, value)
+                except ValueError as e:
+                    raise RuntimeError(f"{where}: {e}") from e
             else:
                 node_inputs[input_name] = value
 

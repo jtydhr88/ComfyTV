@@ -1,5 +1,9 @@
+import { until } from '@vueuse/core'
+
+import { useAgentConversationStore } from '@/agent/native/stores/agent/agentConversationStore'
 import { cancelRemoteJob, remoteRun } from '@/api'
 import { isAutoPickerEnabled } from '@/composables/stages/autoPicker'
+import { CUSTOM_STAGE } from '@/composables/stages/mcpFilmCanvas'
 import { outputHasLinks, spawnConsumingNode } from '@/composables/stages/spawnFollowUp'
 import { ensureStageUid } from '@/composables/stages/stageIdentity'
 import { buildRunPrompt } from '@/composables/stages/stagePromptBuild'
@@ -9,6 +13,7 @@ import { cancelPrompt, promptInQueue } from '@/composables/stages/queueControl'
 import { getStageMeta } from '@/composables/stages/stageMeta'
 import { t } from '@/i18n'
 import { app } from '@/lib/comfyApp'
+import { useCustomIoStore } from '@/stores/customIoStore'
 import { useExecutionStore } from '@/stores/executionStore'
 import { useServerStore } from '@/stores/serverStore'
 import {
@@ -21,8 +26,15 @@ import {
 import { registerJobOwner } from '@/utils/jobOwner'
 import { extractRunError } from '@/utils/runError'
 import { codedErrorText } from '@/utils/stageErrorText'
+import { OUTPUT_SLOTS, type OutputKind, primaryOutput } from '@/v2/customIo'
 
 type Store = ReturnType<typeof useStageStore>
+
+const CUSTOM_PICKERS: Partial<Record<OutputKind, string>> = {
+  image: 'ComfyTV.ImagePickerStage',
+  images: 'ComfyTV.ImagePickerStage',
+  video: 'ComfyTV.VideoPickerStage',
+}
 
 export interface StageRunController {
   onRunRequest: () => Promise<void>
@@ -58,9 +70,18 @@ export function createStageRun(opts: {
     }
   }
 
-  const attachPicker = (cls: string) => {
-    const picker = spawnConsumingNode(node, cls, 'batch')
+  const attachPicker = (cls: string, srcSlot = 0) => {
+    const picker = spawnConsumingNode(node, cls, 'batch', srcSlot)
     if (picker && picker.size[0] < node.size[0]) picker.setSize([node.size[0], picker.size[1]])
+  }
+
+  const attachCustomPicker = async (label: string) => {
+    const conversation = useAgentConversationStore()
+    await until(() => conversation.isStreaming).toBe(false)
+    const out = primaryOutput((await useCustomIoStore().load(label)).io)?.kind
+    const picker = out && CUSTOM_PICKERS[out]
+    if (!picker || !node.graph || node.outputs?.some((_: unknown, i: number) => outputHasLinks(node, i))) return
+    attachPicker(picker, OUTPUT_SLOTS.indexOf(out))
   }
 
   const onRunRequest = async () => {
@@ -122,6 +143,10 @@ export function createStageRun(opts: {
       && !outputHasLinks(node, 0)
     ) {
       attachPicker('ComfyTV.VideoPickerStage')
+    }
+
+    if (autoPicker && node.comfyClass === CUSTOM_STAGE) {
+      void attachCustomPicker(String(wfWidget?.value ?? ''))
     }
 
     state.running = true

@@ -11,7 +11,7 @@
       @pointerup.stop
     >
       <div v-if="maskUrl" class="ctv-hover-host ctv:relative">
-        <img :src="maskUrl" class="ctv:block ctv:w-full ctv:max-h-24 ctv:object-contain ctv:rounded ctv:border ctv:border-border-subtle">
+        <img :src="mediaSrc(maskUrl)" class="ctv:block ctv:w-full ctv:max-h-24 ctv:object-contain ctv:rounded ctv:border ctv:border-border-subtle">
         <ViewFullButton class="ctv:top-1 ctv:right-1" :url="maskUrl" />
       </div>
 
@@ -56,6 +56,7 @@ import FxSlider from '@/components/widgets/fx/FxSlider.vue'
 import FxChips from '@/components/widgets/fx/FxChips.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useBoolWidget, useNumWidget, useStrWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

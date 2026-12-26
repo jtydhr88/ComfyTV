@@ -43,9 +43,9 @@ def _own_base() -> str:
     try:
         from server import PromptServer
         port = PromptServer.instance.port
-        return f"http://127.0.0.1:{port}"
+        return f"http://127.0.0.1:{port}/api"
     except Exception:
-        return "http://127.0.0.1:8188"
+        return "http://127.0.0.1:8188/api"
 
 
 async def _request(method: str, path: str, *,

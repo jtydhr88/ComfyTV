@@ -15,7 +15,9 @@
         {{ it.label }}<span v-if="it.required" class="v2-cin__req">*</span>
       </span>
     </div>
-    <div v-for="it in editorInputs" :key="it.key ?? it.node + '/' + it.input" class="v2-cin__row" :data-wide="it.kind === 'text' ? '1' : ''">
+    <template v-for="section in sections" :key="section.name">
+    <div v-if="section.name" class="v2-cin__group">{{ section.name }}</div>
+    <div v-for="it in section.inputs" :key="it.key ?? it.node + '/' + it.input" class="v2-cin__row" :data-wide="it.kind === 'text' ? '1' : ''">
       <span class="v2-cin__label" :title="`${it.node}.${it.input}`">
         <span class="v2-cin__dot" :data-kind="it.kind" :data-wired="isWired(it) ? '1' : ''" />
         {{ it.label }}
@@ -35,8 +37,15 @@
         🎲 {{ t('v2.custom.randomEachRun') }}
       </div>
       <div v-else-if="it.kind === 'param'" class="v2-cin__control">
+        <ComfyTVSelect
+          v-if="it.ptype === 'COMBO' || comboOptions(it).length"
+          :model-value="strVal(it)"
+          :options="comboOptions(it)"
+          :filterable="comboOptions(it).length > 12"
+          @update:model-value="setChoice(it, $event)"
+        />
         <ComfyTVToggle
-          v-if="it.ptype === 'BOOLEAN'"
+          v-else-if="it.ptype === 'BOOLEAN'"
           :model-value="Boolean(val(it))"
           @update:model-value="setVal(it, $event)"
         />
@@ -58,13 +67,10 @@
           :precision="it.ptype === 'INT' ? 0 : undefined"
           @update:model-value="setVal(it, $event)"
         />
-        <ComfyTVSelect
-          v-else-if="it.ptype === 'COMBO'"
-          :model-value="strVal(it)"
-          :options="comboOptions(it)"
-          :filterable="comboOptions(it).length > 12"
-          @update:model-value="setVal(it, $event)"
-        />
+        <div v-else-if="it.ptype === 'COLOR'" class="v2-cin__color">
+          <input type="color" :value="hexVal(it)" :title="it.label" @input="setVal(it, ($event.target as HTMLInputElement).value)" />
+          <ComfyTVText :model-value="strVal(it)" @update:model-value="setVal(it, $event)" />
+        </div>
         <ComfyTVText
           v-else
           :model-value="strVal(it)"
@@ -72,6 +78,7 @@
         />
       </div>
     </div>
+    </template>
   </div>
 </template>
 
@@ -127,6 +134,14 @@ function isRefCovered(it: CustomIoInput): boolean {
 const byKey = computed(() => new Map(items.value.map(it => [it.key, it.value])))
 const mediaInputs = computed(() => props.io.inputs.filter(it => isMediaKind(it.kind)))
 const editorInputs = computed(() => props.io.inputs.filter(it => !isMediaKind(it.kind) && !(it.kind === 'text' && it.prompt)))
+const sections = computed(() => {
+  const byName = new Map<string, CustomIoInput[]>([['', []]])
+  for (const it of editorInputs.value) {
+    const name = it.group ?? ''
+    byName.set(name, [...(byName.get(name) ?? []), it])
+  }
+  return [...byName].map(([name, inputs]) => ({ name, inputs }))
+})
 function mediaStatus(it: CustomIoInput): string {
   return isWired(it) ? t('v2.custom.linked') : isRefCovered(it) ? t('v2.custom.viaRef') : t('v2.custom.unlinked')
 }
@@ -138,6 +153,11 @@ function val(it: CustomIoInput): unknown {
 function strVal(it: CustomIoInput): string {
   const v = val(it)
   return v == null ? '' : String(v)
+}
+function hexVal(it: CustomIoInput): string {
+  const v = strVal(it)
+  const short = /^#([0-9a-f])([0-9a-f])([0-9a-f])[0-9a-f]?$/i.exec(v)
+  return short ? `#${short.slice(1).map(c => c + c).join('')}` : v.slice(0, 7)
 }
 function numVal(it: CustomIoInput): number | null {
   const n = Number(val(it))
@@ -156,10 +176,13 @@ function comboOptions(it: CustomIoInput): string[] {
   const v = it.props?.values
   return Array.isArray(v) ? v.map(String) : []
 }
+function setChoice(it: CustomIoInput, picked: string | number) {
+  setVal(it, (it.props?.values as unknown[]).find(v => String(v) === String(picked)) ?? picked)
+}
 function setVal(it: CustomIoInput, value: unknown) {
   const key = it.key ?? ''
   const next = items.value.filter(x => x.key !== key)
-  next.push({ key, value })
+  next.push({ key, value, base: it.default })
   items.value = next
   writeWidget(props.node, 'custom_params', serializeParamItems(next))
 }
@@ -202,15 +225,21 @@ function wiredText(it: CustomIoInput): string {
   min-height: 24px;
 }
 .v2-cin__row[data-wide="1"] { flex-direction: column; align-items: stretch; gap: 3px; }
+.v2-cin__group {
+  margin-top: 6px;
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--v2-chip-border);
+  color: var(--v2-text-strong);
+  font: 600 12px/1.3 system-ui, sans-serif;
+  overflow-wrap: anywhere;
+}
 .v2-cin__label {
   flex: none;
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  width: 96px;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  width: 40%;
+  overflow-wrap: anywhere;
   color: var(--v2-text-muted);
   font: 500 11px/1.2 system-ui, sans-serif;
 }
@@ -280,6 +309,16 @@ function wiredText(it: CustomIoInput): string {
   font: 500 11px/1.4 system-ui, sans-serif;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+.v2-cin__color { display: flex; align-items: center; gap: 6px; }
+.v2-cin__color input[type="color"] {
+  flex: none;
+  width: 32px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
 }
 .v2-cin__random {
   color: var(--v2-text-muted);

@@ -144,7 +144,7 @@ describe('CHAIN_PREVIEW_STAGES', () => {
     const def = CHAIN_PREVIEW_STAGES['ComfyTV.VideoLUTStage']
     const p = def.paramsOf(nodeWith({ lut_file: 'My Lut.cube' }))
     expect(p.lutFile).toBe('My Lut.cube')
-    expect(p.lutUrl).toBe('/comfytv/luts/My%20Lut.cube')
+    expect(p.lutUrl).toBe('/api/comfytv/luts/My%20Lut.cube')
     expect(p.interp).toBe('tetrahedral')
   })
 

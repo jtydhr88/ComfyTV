@@ -6,7 +6,7 @@ from typing import Optional
 from aiohttp import web
 
 from .. import storage
-from ..bot import ProviderStatus, get_provider, list_providers
+from ..bot import ProviderStatus, get_provider, list_providers, shared_tools
 from ..bot.errors import code_of
 from . import bot_turns
 from . import bot_send as send_core
@@ -26,6 +26,9 @@ def bot_enabled() -> bool:
     except Exception:
         _log.exception("[ComfyTV/bot] settings lookup failed")
         return False
+
+
+shared_tools.register_panel("comfytv", "ComfyTV", bot_enabled)
 
 
 def _disabled_response() -> web.Response:
@@ -169,6 +172,8 @@ async def bot_delete_chat(request: web.Request) -> web.Response:
     if err is not None:
         return err
     QUEUED.pop(chat["id"], None)
+    from ..bot import bot_asks
+    bot_asks.cancel_chat_asks(chat["id"], include_run_approvals=True)
     state = ACTIVE_TURNS.get(chat["id"])
     if state is not None:
         provider = get_provider(chat["provider"])
@@ -253,7 +258,7 @@ async def bot_stop(request: web.Request) -> web.Response:
     if state is None:
         return web.json_response({"error": "no active turn"}, status=409)
     from ..bot import bot_asks
-    bot_asks.cancel_chat_asks(chat["id"])
+    bot_asks.cancel_chat_asks(chat["id"], include_run_approvals=True)
     provider = get_provider(chat["provider"])
     if provider is not None:
         await provider.stop(state.handle)

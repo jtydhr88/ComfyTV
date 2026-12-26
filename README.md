@@ -73,6 +73,16 @@ git clone https://github.com/jtydhr88/ComfyTV
 
 Restart ComfyUI. ComfyTV nodes appear under the **`ComfyTV`** category in the Add-Node menu, grouped into sub-categories (Project / Input / Generate / Image / Panorama / Video / VideoFX / Keying / Compose / Timeline / Audio / AudioFX / Music / 3D / Material / Storyboard / Bridge).
 
+### Films made with code
+
+The films the bot makes with code (Code2Video stage cards) need [ComfyUI-Code2Video](https://github.com/jtydhr88/ComfyUI-Code2Video). Install it next to ComfyTV, then restart ComfyUI:
+
+```bash
+cd ComfyUI/custom_nodes
+git clone https://github.com/jtydhr88/ComfyUI-Code2Video
+pip install -r ComfyUI-Code2Video/requirements.txt
+```
+
 ### ComfyUI Desktop / macOS / multiple ComfyUI installs
 
 If you use ComfyUI Desktop, are on macOS, or have more than one ComfyUI on your machine, the relative `cd ComfyUI/custom_nodes` above can easily drop you into the wrong instance (a common symptom: the clone succeeds but ComfyTV never shows up). Install into the *running* instance by its absolute path instead:
@@ -120,10 +130,18 @@ ComfyTV is built to be driven by AI agents as well as by hand. Three pieces, all
 
 **ComfyTV Bot** — a chat agent docked beside the canvas (the agent button at the top right), using the same panel the ComfyUI frontend ships for its cloud agent. Describe what you want; it builds nodes, runs workflows, waits for renders, looks at the results with real vision and iterates. It drives your locally installed agent CLI — **Claude Code, Codex, Qwen Code** — or any OpenAI-compatible **local LLM server**; no API keys are ever stored. Image / video attachments, `@` mentions of nodes, per-provider model choice, persistent conversations. [Guide →](docs/bot.md)
 
-**MCP server** — a built-in [MCP](https://modelcontextprotocol.io) endpoint at `/comfytv/mcp` with **51 tools**: read the live canvas, build / run / wait on stages, inspect results (`view_image` returns actual pixels), edit the **native ComfyUI graph** (`graph_edit` / `graph_run` — any node from any plugin), and manage workflow bindings. It runs inside the ComfyUI server process — no extra install:
+With [ComfyUI-Code2Video](https://github.com/jtydhr88/ComfyUI-Code2Video) installed, the bot also makes films from code, as stage cards on the canvas. It uses Code2Video when your request fits one of these:
+
+- It says "code", "Code2Video" or "c2v", in any language: "make a 10 second opener with code".
+- It needs what a video generation model cannot give: exact words, numbers and layout, charts from your data, motion on the beat of a track or on spoken words, motion graphics and animated titles over your own footage, or a film whose texts, colors and numbers you change later and render again.
+- It asks for an effect that comes with Code2Video, such as type that animates letter by letter or shapes that melt into one another.
+
+Other requests, such as "a video of a cat on the beach", may go to a video generation model. Add "with Code2Video" to choose it yourself.
+
+**MCP server** — a built-in [MCP](https://modelcontextprotocol.io) endpoint at `/api/comfytv/mcp` with **51 tools**: read the live canvas, build / run / wait on stages, inspect results (`view_image` returns actual pixels), edit the **native ComfyUI graph** (`graph_edit` / `graph_run` — any node from any plugin), and manage workflow bindings. It runs inside the ComfyUI server process — no extra install:
 
 ```
-claude mcp add --transport http comfytv http://127.0.0.1:8188/comfytv/mcp
+claude mcp add --transport http comfytv http://127.0.0.1:8188/api/comfytv/mcp
 ```
 
 Canvas writes are executed by the open ComfyTV page (Comfy Desktop or a browser). The endpoint shares ComfyUI's trust boundary — expose port 8188 carefully. Pairs with the official [comfy-mcp](https://github.com/Comfy-Org/comfy-mcp) for the machine layer (installing nodes, downloading models). [Guide →](docs/mcp.md)

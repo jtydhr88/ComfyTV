@@ -184,6 +184,21 @@ def list_bot_messages(chat_id: str) -> list[dict]:
         return [_message_to_dict(r) for r in rows]
 
 
+def bot_message_status(message_id: str) -> str:
+    with db.get_session() as s:
+        row = s.get(BotMessage, message_id)
+        return row.status if row else ""
+
+
+def bot_turn_ms(message_id: str) -> Optional[int]:
+    with db.get_session() as s:
+        row = s.get(BotMessage, message_id)
+        asked = s.get(BotMessage, row.parent_id) if row and row.parent_id else None
+        if asked is None:
+            return None
+        return int((_now().replace(tzinfo=None) - asked.created_at.replace(tzinfo=None)).total_seconds() * 1000)
+
+
 def create_bot_message(
     *,
     chat_id: str,

@@ -252,6 +252,8 @@
       "kinds": { "image": "图像", "images": "图像批次", "video": "视频", "audio": "音频", "model": "3D 模型", "text": "文本", "param": "参数" },
       "summary": "{inputs} 个输入 · {outputs} 个输出",
       "moveUp": "上移",
+      "expand": "展开成节点：在标签页里打开完整工作流，在那里保存后，这张卡片就用保存的版本",
+      "expandFailed": "展开成节点失败：{detail}",
       "asPrompt": "由卡片主提示词驱动（支持 {'@'} 引用）",
       "viaRef": "来自资产引用",
       "saveAs": "另存为…",
@@ -518,7 +520,7 @@
       },
       "enable-mcp": {
         "label": "启用 MCP 服务",
-        "desc": "开放 ComfyTV 的 MCP 端点(/comfytv/mcp),允许 agent 读取并操作画布。默认关闭。"
+        "desc": "开放 ComfyTV 的 MCP 端点(/api/comfytv/mcp),允许 agent 读取并操作画布。默认关闭。"
       },
       "enable-bot": {
         "label": "启用 ComfyTV Bot",
@@ -3440,6 +3442,36 @@
   },
   "bot": {
     "title": "ComfyTV Bot",
+    "toolAsk": {
+      "access": "ComfyTV Bot 想使用这台电脑上的 {app}。",
+      "accessDetail": "它可以查看和修改 {app} 里打开的内容。",
+      "effect": {
+        "edit": "ComfyTV Bot 想修改 {app} 里的内容：{what}",
+        "file": "ComfyTV Bot 想从 {app} 保存或导出文件：{what}",
+        "destructive": "ComfyTV Bot 想在 {app} 里执行这个操作，执行后无法撤销：{what}",
+        "run": "ComfyTV Bot 想在 {app} 里运行脚本：{what}"
+      },
+      "saveOp": "把这段脚本保存成 {app} 的操作“{title}”？以后的对话里 Agent 可以再次运行它。",
+      "replaces": "会替换已保存的同名操作。",
+      "params": "参数：{names}",
+      "everyTime": "这一项每次都会询问。",
+      "options": {
+        "deny": "不允许",
+        "always": "始终允许",
+        "chat": "允许本次对话",
+        "once": "只允许这一次",
+        "save": "保存",
+        "dontSave": "不保存"
+      },
+      "target": {
+        "unsaved": "有未保存的修改",
+        "writes": "会保存到 {file}",
+        "steps": "动作的步骤：",
+        "documents": "打开的文档：",
+        "packages": "会一起保存的未保存资源包：",
+        "none": "无"
+      }
+    },
     "tools": {
       "ToolSearch": "查找工具",
       "ask_user": "询问你",
@@ -3540,6 +3572,8 @@
     "askOtherPlaceholder": "或用自己的话回答…",
     "askExpired": "超时未回答",
     "askCancelled": "已取消",
+    "showStage": "在画布上找到这张卡",
+    "stageGone": "这张卡已经不在画布上",
     "insertFromCanvas": "引用画布上选中的 stage",
     "removeRef": "移除引用",
     "branch": "分支",

@@ -59,6 +59,7 @@ import { assetPreviewUrl } from '@/utils/assetMedia'
 import MediaMetaV2 from '@/v2/MediaMetaV2.vue'
 import MediaPreviewV2 from '@/v2/MediaPreviewV2.vue'
 import { TEXT_FILE_EXTENSIONS } from '@/utils/mediaFileTypes'
+import { mediaSrc } from '@/utils/mediaSrc'
 import { MODEL_FILE_EXTENSIONS } from '@/widgets/three/modelFormats'
 import type { StageState } from '@/stores/stageStore'
 
@@ -92,7 +93,7 @@ watch(
   (url) => {
     previewText.value = ''
     if (!url) return
-    void fetch(url)
+    void fetch(mediaSrc(url))
       .then(r => (r.ok ? r.text() : ''))
       .then(txt => { previewText.value = txt })
       .catch(() => {})

@@ -195,6 +195,16 @@ def test_set_custom_io_roundtrip(reset_db, tmp_path, monkeypatch):
     assert wdb.set_custom_io(99999, RAW) is None
 
 
+def test_a_preset_in_the_library_brings_its_exposed_inputs(reset_db, tmp_path, monkeypatch):
+    kdir = tmp_path / "workflows" / "custom"
+    kdir.mkdir(parents=True)
+    (kdir / "wf_preset.json").write_text(json.dumps({"meta": {"custom_io": {
+        "inputs": [{"node": "1", "input": "text", "kind": "text", "default": "Hi"}],
+        "outputs": [{"node": "1", "kind": "video"}]}}}))
+    bound = _seed(tmp_path, monkeypatch).get_workflow_config("custom", "wf")["bindings"]
+    assert [(b["input_name"], b["from"], b["default"]) for b in bound] == [("text", "option:cio_1_text", "Hi")]
+
+
 @pytest.fixture()
 async def client(reset_db, monkeypatch):
     from ComfyTV import api  # noqa: F401
@@ -331,7 +341,7 @@ def test_stage_params_blocked_for_custom(reset_db):
 async def test_stage_param_routes_block_custom(client):
     resp = await client.post("/comfytv/stage_params", json={"kind": "custom", "label": "Steps", "type": "int"})
     assert resp.status == 400 and "custom" in (await resp.json())["error"]
-    from ComfyTV.api.mcp_tools.stages import _stage_params_tool
+    from ComfyTV.api.mcp_tools.stage_params import _stage_params_tool
     with pytest.raises(ValueError, match="custom"):
         await _stage_params_tool({"action": "create", "kind": "custom", "label": "Steps", "type": "int"})
 

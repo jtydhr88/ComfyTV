@@ -261,11 +261,12 @@ class TestTranslateSubpromptEvent:
             'progress_state',
             {'nodes': {'1': {'state': 'running', 'value': 1, 'max': 4}},
              'prompt_id': 'sub'},
-            'sub', 71, self._agg)
+            'outer', 71, self._agg)
         assert len(out) == 1
         ev, payload = out[0]
         assert ev == 'progress'
         assert payload['node'] == '71'        # outer stage node, not inner '1'
+        assert payload['prompt_id'] == 'outer'
         assert payload['value'] == 1.0 and payload['max'] == 4.0
 
     def test_progress_state_empty_nodes_swallowed(self):
@@ -282,11 +283,12 @@ class TestTranslateSubpromptEvent:
     def test_progress_text_reattributed(self):
         out = lc._translate_subprompt_event(
             'progress_text', {'text': 'hi', 'node_id': '3', 'prompt_id': 'sub'},
-            'sub', 71, self._agg)
+            'outer', 71, self._agg)
         assert len(out) == 1
         ev, payload = out[0]
         assert ev == 'progress_text'
         assert payload['node_id'] == '71' and payload['nodeId'] == '71'
+        assert payload['prompt_id'] == 'outer'
 
 
 class TestFilterSubpromptPreview:

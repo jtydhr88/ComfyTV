@@ -11,7 +11,7 @@ const { part, answering = false } = defineProps<{
   answering?: boolean
 }>()
 const emit = defineEmits<{
-  answer: [askId: string, selection: 'run' | 'cancel']
+  answer: [askId: string, selection: import('@agent/comfytv/questionAsk').AskReply]
   openWorkflow: [workflowId: string, workflowName?: string]
 }>()
 

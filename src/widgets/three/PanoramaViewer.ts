@@ -9,6 +9,7 @@ import {
   ensureRendererSize
 } from './sharedWebGLRenderer'
 import { guardOrbitControlsDragEnd } from './orbitControlsGuard'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 
 export interface PanoramaViewerOptions {
@@ -113,19 +114,19 @@ export class PanoramaViewer {
     try {
       if (ext === 'hdr') {
         texture = await new Promise<THREE.Texture>((resolve, reject) => {
-          new RGBELoader().load(url, resolve, undefined, reject)
+          new RGBELoader().load(mediaSrc(url), resolve, undefined, reject)
         })
         this.view.state.toneMapping = THREE.ACESFilmicToneMapping
         this.view.state.toneMappingExposure = 1.0
       } else if (ext === 'exr') {
         texture = await new Promise<THREE.Texture>((resolve, reject) => {
-          new EXRLoader().load(url, resolve, undefined, reject)
+          new EXRLoader().load(mediaSrc(url), resolve, undefined, reject)
         })
         this.view.state.toneMapping = THREE.ACESFilmicToneMapping
         this.view.state.toneMappingExposure = 1.0
       } else {
         texture = await new Promise<THREE.Texture>((resolve, reject) => {
-          new THREE.TextureLoader().load(url, resolve, undefined, reject)
+          new THREE.TextureLoader().load(mediaSrc(url), resolve, undefined, reject)
         })
         texture.colorSpace = THREE.SRGBColorSpace
         this.view.state.toneMapping = THREE.NoToneMapping
@@ -242,17 +243,17 @@ export async function capturePanoramaOffscreen(
   let isHDR = false
   if (ext === 'hdr') {
     texture = await new Promise<THREE.Texture>((resolve, reject) => {
-      new RGBELoader().load(url, resolve, undefined, reject)
+      new RGBELoader().load(mediaSrc(url), resolve, undefined, reject)
     })
     isHDR = true
   } else if (ext === 'exr') {
     texture = await new Promise<THREE.Texture>((resolve, reject) => {
-      new EXRLoader().load(url, resolve, undefined, reject)
+      new EXRLoader().load(mediaSrc(url), resolve, undefined, reject)
     })
     isHDR = true
   } else {
     texture = await new Promise<THREE.Texture>((resolve, reject) => {
-      new THREE.TextureLoader().load(url, resolve, undefined, reject)
+      new THREE.TextureLoader().load(mediaSrc(url), resolve, undefined, reject)
     })
     texture.colorSpace = THREE.SRGBColorSpace
   }

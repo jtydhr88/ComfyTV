@@ -7,6 +7,7 @@ import time
 from pathlib import Path
 from typing import Optional
 
+from . import shared_tools
 from ._cli_common import (
     CliStreamParser,
     MCP_TOOL_TIMEOUT_MS,
@@ -137,7 +138,7 @@ def write_project_settings(host: AgentHost, home_dir: str, mcp_endpoint: str,
         "httpUrl": mcp_endpoint,
         "trust": True,
         "timeout": MCP_TOOL_TIMEOUT_MS,
-        "includeTools": list(host.core_tools),
+        "includeTools": [*host.core_tools, *shared_tools.tools(exclude=set(host.core_tools))],
     }
     allow = [host.name]
     if comfy_mcp_argv:

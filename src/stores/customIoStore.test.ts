@@ -2,6 +2,7 @@ import { createPinia, setActivePinia } from 'pinia'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { computed, nextTick, watch } from 'vue'
 
+import { fetchWorkflowConfig } from '@/api'
 import { useCustomIoStore } from './customIoStore'
 
 vi.mock('@/api', () => ({
@@ -24,5 +25,15 @@ describe('customIoStore', () => {
     await nextTick()
     expect(seen).toEqual([true, false])
     expect(entry.value.config?.id).toBe(1)
+  })
+
+  it('refresh reads again only a workflow that is in use', async () => {
+    const store = useCustomIoStore()
+    await store.load('wf')
+    vi.mocked(fetchWorkflowConfig).mockClear()
+    store.refresh('other')
+    store.refresh('wf')
+    await vi.waitFor(() => expect(store.entry('wf').version).toBe(2))
+    expect(vi.mocked(fetchWorkflowConfig).mock.calls).toEqual([['custom', 'wf']])
   })
 })

@@ -9,7 +9,7 @@
       <FxSlider v-model="seed" :label="$t('cardText.seed')" :min="0" :max="9999" :step="1" :decimals="0" :reset-to="7" />
       <a
         v-if="midiUrl"
-        :href="midiUrl"
+        :href="mediaSrc(midiUrl)"
         download="performance.mid"
         class="ctv:text-2xs ctv:text-primary-background ctv:underline"
       >{{ $t('music.downloadMidi') }}</a>
@@ -43,6 +43,7 @@ import FxSlider from '@/components/widgets/fx/FxSlider.vue'
 import FxChips from '@/components/widgets/fx/FxChips.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useNumWidget, useStrWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

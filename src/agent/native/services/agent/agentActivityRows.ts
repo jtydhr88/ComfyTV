@@ -7,6 +7,7 @@ interface ToolRow {
   ok?: boolean
   count: number
   durationMs?: number
+  progress?: string
 }
 
 interface ThinkingRow {
@@ -38,6 +39,7 @@ export function foldActivity(parts: readonly ActivityPart[]): ActivityRow[] {
     const previous = rows.at(-1)
     if (previous?.kind === 'tool' && previous.name === part.name) {
       previous.count += 1
+      previous.progress = part.progress ?? previous.progress
       if (part.state === 'streaming') previous.state = 'streaming'
       if (part.ok === false) previous.ok = false
       if (part.durationMs !== undefined)
@@ -49,13 +51,10 @@ export function foldActivity(parts: readonly ActivityPart[]): ActivityRow[] {
         state: part.state,
         ok: part.ok,
         count: 1,
-        durationMs: part.durationMs
+        durationMs: part.durationMs,
+        progress: part.progress
       })
     }
   }
   return rows
-}
-
-export function totalDurationMs(parts: readonly ActivityPart[]): number {
-  return parts.reduce((total, part) => total + (part.durationMs ?? 0), 0)
 }

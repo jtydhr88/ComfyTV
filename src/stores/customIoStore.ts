@@ -33,7 +33,7 @@ export const useCustomIoStore = defineStore('comfytv-custom-io', () => {
   async function load(label: string, force = false): Promise<CustomIoEntry> {
     const e = entry(label)
     if (!label) return e
-    if (!force && (e.config || inflight.has(label))) return inflight.get(label) ?? e
+    if (inflight.has(label) || (!force && e.config)) return inflight.get(label) ?? e
     e.loading = true
     e.error = null
     const p = (async () => {
@@ -55,6 +55,10 @@ export const useCustomIoStore = defineStore('comfytv-custom-io', () => {
     return p
   }
 
+  function refresh(label: string): void {
+    if (entries[label]?.config) void load(label, true)
+  }
+
   async function save(label: string, io: CustomIo): Promise<CustomIoEntry> {
     const e = entry(label)
     if (!e.config) throw new Error('workflow config not loaded')
@@ -64,6 +68,7 @@ export const useCustomIoStore = defineStore('comfytv-custom-io', () => {
         required: it.required, ptype: it.ptype, props: it.props, default: it.default,
         prompt: it.prompt,
         random: it.random,
+        group: it.group,
       })),
       outputs: io.outputs.map(o => ({ node: o.node, kind: o.kind, label: o.label })),
     })
@@ -86,5 +91,5 @@ export const useCustomIoStore = defineStore('comfytv-custom-io', () => {
     return save(e.label, io)
   }
 
-  return { entries, entry, load, save, saveAs }
+  return { entries, entry, load, refresh, save, saveAs }
 })

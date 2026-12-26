@@ -9,6 +9,9 @@ const project = vi.hoisted(() => ({
   tagOutputStageUid: vi.fn(),
 }))
 vi.mock('@/stores/projectStore', () => ({ useProjectStore: () => project }))
+vi.mock('@/stores/customIoStore', () => ({
+  useCustomIoStore: () => ({ load: async (label: string) => ({ config: { label: label === 'Old name' ? 'New name' : label } }) }),
+}))
 const store: any = {
   setOutputSlot: (state: any, slot: number, value: any) => {
     state.outputs[slot] = value
@@ -17,6 +20,7 @@ const store: any = {
 }
 
 import { bindOutputRestore } from './stageRestore'
+import { earlierWorkflows, succeedWorkflow } from './workflowSuccession'
 
 function makeState(): any {
   return reactive({ outputId: null as number | null, output: null as string | null, outputs: [null, null] as any[], durationMs: null, pickedIndex: 1, inputs: [] })
@@ -71,6 +75,33 @@ describe('restoreLatestOutput', () => {
     bindOutputRestore({ node, state: makeState(), store, kind: 'image', variant: 'generator' })
     await flush()
     expect(project.adoptOutputs.mock.calls[0][5]).toBe('2026-09-06T10:00:00.000Z')
+  })
+
+  it('keeps the result of the workflow a card had before it was expanded', async () => {
+    const node: any = makeNode()
+    node.widgets.push({ name: 'workflow', value: 'Lower' })
+    succeedWorkflow(node, 'Lower-2')
+    project.adoptOutputs.mockResolvedValue(null)
+    for (const [ran, shown] of [['Lower', '/kept'], ['Lower-2', '/kept'], ['Other', null]]) {
+      project.fetchLatestOutput.mockResolvedValue({ id: 9, payload_url: '/kept', params_json: { workflow: ran } })
+      const state = makeState()
+      bindOutputRestore({ node, state, store, kind: 'custom', variant: 'generator' })
+      await flush()
+      expect(state.output).toBe(shown)
+    }
+    node.widgets[1].value = 'Chosen by hand'
+    expect(earlierWorkflows(node)).toEqual([])
+  })
+
+  it('keeps the result of a film that got a new title after the canvas was saved', async () => {
+    const node: any = makeNode()
+    node.widgets.push({ name: 'workflow', value: 'Old name' })
+    project.adoptOutputs.mockResolvedValue(null)
+    project.fetchLatestOutput.mockResolvedValue({ id: 9, payload_url: '/kept', params_json: { workflow: 'New name' } })
+    const state = makeState()
+    bindOutputRestore({ node, state, store, kind: 'custom', variant: 'generator' })
+    await flush()
+    expect(state.output).toBe('/kept')
   })
 
   it('does not adopt for freshly created stages', async () => {

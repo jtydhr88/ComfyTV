@@ -10,7 +10,7 @@ def shim_url() -> str:
         port = getattr(PromptServer.instance, "port", None) or 8188
     except Exception:
         port = 8188
-    return f"http://127.0.0.1:{port}/comfytv/llm/v1"
+    return f"http://127.0.0.1:{port}/api/comfytv/llm/v1"
 
 
 class ComfyUiLlmProvider(LocalLlmProvider):

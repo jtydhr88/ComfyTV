@@ -12,6 +12,7 @@ import type {
 } from '../../../services/agent/agentMessageParts'
 import { toolGlyph, toolLabel } from '../../../services/agent/agentToolGlyph'
 import { formatDurationCompact } from '../../../utils/formatDuration'
+import { framesOf } from '@agent/comfytv/toolProgress'
 
 const { parts, live = false } = defineProps<{
   parts: readonly ActivityPart[]
@@ -40,7 +41,7 @@ function glyphOf(row: ActivityRow): string {
 // recognisable as unchanged by its contents.
 function rowSignature(row: ActivityRow): string {
   return row.kind === 'tool'
-    ? `tool:${row.name}:${row.state}:${row.ok}:${row.count}:${row.durationMs}`
+    ? `tool:${row.name}:${row.state}:${row.ok}:${row.count}:${row.durationMs}:${row.progress}`
     : `think:${row.state}:${row.durationMs}:${row.text}`
 }
 </script>
@@ -81,6 +82,11 @@ function rowSignature(row: ActivityRow): string {
             v-if="row.count > 1"
             class="ctv:mt-0.5 ctv:shrink-0 ctv:text-xs ctv:text-muted-foreground"
             >×{{ row.count }}</span
+          >
+          <span
+            v-if="framesOf(row.progress)"
+            class="ctv:mt-0.5 ctv:ml-auto ctv:shrink-0 ctv:text-xs/4 ctv:text-muted-foreground"
+            >{{ t('agent.toolFrame', framesOf(row.progress)!) }}</span
           >
         </template>
         <span

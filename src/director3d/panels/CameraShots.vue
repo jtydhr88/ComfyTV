@@ -3,7 +3,7 @@
     <div v-if="title" class="d3-shot-group-title">{{ title }}</div>
     <div class="d3-shot-grid">
       <figure v-for="s in camera.screenshots" :key="s.id" class="d3-shot">
-        <img :src="s.imageUrl" @click="full = { title: name(s), url: s.imageUrl }">
+        <img :src="mediaSrc(s.imageUrl)" @click="full = { title: name(s), url: s.imageUrl }">
         <div class="d3-shot-acts">
           <button :title="t('d3.sendToCanvas')" :aria-label="t('d3.sendShot', name(s))" @click="sendShots(camera.id, [s])"><IconSend /></button>
           <button :title="t('d3g.toImage')" :aria-label="t('d3g.toImage')" @click="generate(s, false)"><IconImage :size="14" /></button>
@@ -31,6 +31,7 @@ import ShotPreview from '@/director3d/panels/ShotPreview.vue'
 import { removeShot } from '@/director3d/panels/shotsEdit'
 import { sendShots } from '@/director3d/shots'
 import { scene } from '@/director3d/store'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{ camera: Camera; title?: string }>()
 

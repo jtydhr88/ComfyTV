@@ -82,5 +82,5 @@ def _safe_stem(filename: str) -> str:
     stem = Path(filename or "").name
     if stem.lower().endswith(".json"):
         stem = stem[:-5]
-    stem = re.sub(r"[^A-Za-z0-9._-]+", "-", stem).strip("-._ ")
+    stem = re.sub(r"[^\w.-]+", "-", stem).strip("-._ ")
     return stem

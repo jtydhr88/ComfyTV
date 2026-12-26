@@ -36,7 +36,7 @@
           />
           <video
             v-else-if="it.url && it.type === 'video'"
-            :src="it.url"
+            :src="mediaSrc(it.url)"
             muted
             playsinline
             preload="metadata"
@@ -86,6 +86,7 @@ import ThumbImg from '@/components/widgets/ThumbImg.vue'
 import type { MediaType } from '@/composables/stages/mediaOrder'
 import { type StripItem, useMediaStrip } from '@/composables/stages/useMediaStrip'
 import type { LGraphNode } from '@/lib/comfyApp'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const MAX_VISIBLE = 12
 const DRAG_THRESHOLD = 4

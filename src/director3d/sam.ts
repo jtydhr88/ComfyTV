@@ -3,6 +3,7 @@ import { promptHistory, queuePrompt, waitForFiles, waitForText } from '@/directo
 import { imageDims } from '@/director3d/host/media'
 import type { Character, Composition, SamSkinnedMesh, Vec3 } from '@/director3d/model'
 import { facingYaw } from '@/director3d/ops'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export const BODY_MODEL = 'sam_3d_body_dinov3_bf16.safetensors'
 export const DETR_MODEL = 'rt_detr_v4-x-hgnet_fp32.safetensors'
@@ -88,7 +89,7 @@ export async function reconstructBodies(image: string, boxes: (Box | null)[]): P
   return Promise.all(saves.map(async (node, i) => {
     const file = node && outputs[node]?.['3d']?.[0]
     if (!file) return null
-    const { glb, info } = patchGlb(await (await fetch(viewUrl(file))).arrayBuffer())
+    const { glb, info } = patchGlb(await (await fetch(mediaSrc(viewUrl(file)))).arrayBuffer())
     return { format: 'glb' as const, url: await uploadFile(glb, `sam3d_${tag}_${i}.glb`), ...info }
   }))
 }

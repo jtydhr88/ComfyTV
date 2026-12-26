@@ -11,6 +11,7 @@ import { htmlReplyAssets } from '../../../utils/replyAssets'
 import { cn } from '@comfyorg/tailwind-utils'
 import { renderMarkdownToHtml } from '@agent/utils/markdownRendererUtil'
 
+import StageLinks from '@agent/comfytv/StageLinks.vue'
 import AgentMessageGroup from './AgentMessageGroup.vue'
 import MessageFeedback from './MessageFeedback.vue'
 import type { AgentMessageGroup as Group } from './agentMessageGroup'
@@ -33,7 +34,7 @@ const { t } = useI18n()
 
 const emit = defineEmits<{
   feedback: [vote: 'up' | 'down' | null]
-  answerAsk: [askId: string, selection: 'run' | 'cancel']
+  answerAsk: [askId: string, selection: import('@agent/comfytv/questionAsk').AskReply]
   openWorkflow: [workflowId: string, workflowName?: string]
   paywallAction: [action: AgentPaywallAction]
 }>()
@@ -63,6 +64,8 @@ const groups = computed<Group[]>(() => {
       else out.push({ kind: 'tabLinks', parts: [part] })
     } else if (part.type === 'runApproval') {
       out.push({ kind: 'runApproval', part })
+    } else if (part.type === 'askRecord') {
+      out.push({ kind: 'askRecord', part })
     } else if (part.type === 'paywall') {
       out.push({ kind: 'paywall', part })
     } else {
@@ -128,6 +131,7 @@ const status = computed(() => {
         :group
         :streaming="message.streaming"
         :activity-parts="activityParts"
+        :worked-ms="message.workedMs"
         :answering-ask-ids="answeringAskIds"
         :paywall-presentation="paywallPresentation"
         @answer="(askId, selection) => emit('answerAsk', askId, selection)"
@@ -146,6 +150,14 @@ const status = computed(() => {
       <span :class="cn('ctv:size-4 ctv:shrink-0', status.icon)" />
       <span class="agent-shimmer-text ctv:min-w-0 ctv:truncate">{{ status.text }}</span>
     </div>
+
+    <p v-if="message.stopped" class="ctv:m-0 ctv:px-2 ctv:text-sm/5 ctv:text-muted-foreground">
+      {{ t('bot.aborted') }}
+    </p>
+    <StageLinks
+      v-if="!message.streaming && message.stages?.length"
+      :stages="message.stages"
+    />
 
     <MessageFeedback
       v-if="showActions"

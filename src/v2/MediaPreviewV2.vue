@@ -144,6 +144,8 @@ const hasContent = computed(() =>
   width: 100%;
   height: 100%;
   object-fit: contain;
+}
+.v2-mp :deep(video:not(.ctv-alpha-checker)) {
   background: #000;
 }
 .v2-mp__audiowrap {

@@ -1,14 +1,16 @@
-import { useResizeObserver, useTimeoutFn } from '@vueuse/core'
-import { effectScope, watch, type EffectScope } from 'vue'
+import { until, useResizeObserver, useTimeoutFn } from '@vueuse/core'
+import { effectScope, ref, watch, type EffectScope } from 'vue'
 
 import { t } from '@/i18n'
 import { app, type ComfyNode } from '@/lib/comfyApp'
 import { useServerStore } from '@/stores/serverStore'
 import { useStageStore, type StageState } from '@/stores/stageStore'
+import { isLodFar, LOD_MEDIA_ATTR } from '@/v2/lodV2'
 
 const RING_FADE_MS = 400
 const CARD_MIN_WIDTH = 210
 const CARD_MIN_HEIGHT = 200
+const LAYOUT_WAIT_MS = 2000
 
 export const I = (d: string, sw = 1.7) =>
   `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${sw}">${d}</svg>`
@@ -58,7 +60,20 @@ export function bindCardHeight(node: ComfyNode, opts: {
   const anyNode = node as any
   const { card, flexible, min, state } = opts
   const laidOut = () => card.offsetHeight > 0
+  const laidOutInFull = (read: () => void) => {
+    const far = isLodFar() && card.hasAttribute(LOD_MEDIA_ATTR)
+    if (far) card.removeAttribute(LOD_MEDIA_ATTR)
+    card.style.contentVisibility = 'visible'
+    read()
+    card.style.contentVisibility = ''
+    if (far) card.setAttribute(LOD_MEDIA_ATTR, '')
+  }
   const chromeOf = () => card.offsetHeight - flexible.offsetHeight
+  const overflow = () => {
+    const root = card.closest<HTMLElement>('[data-node-id]')
+    const height = root ? parseFloat(getComputedStyle(root).minHeight) : NaN
+    return height > 0 ? Math.max(0, root!.offsetHeight - height) : 0
+  }
 
   let chrome = -1
   let applied = -1
@@ -70,16 +85,17 @@ export function bindCardHeight(node: ComfyNode, opts: {
   let dragged = false
   let lastCard = -1
   let fitPending = false
+  const ready = ref(false)
 
   // Panels hydrate asynchronously after mount — islands, and a media strip that waits on the
   // server. Absorbing that into the preview is what flexbox would do and keeps a saved node at
   // the height it was saved at, so only take over once the user is demonstrably working here.
-  const sample = () => {
+  const sample = () => laidOutInFull(() => {
     chrome = chromeOf()
-    offset = card.offsetHeight - node.size[1]
+    offset = card.offsetHeight - overflow() - node.size[1]
     wanted = flexible.offsetHeight
     applied = node.size[1]
-  }
+  })
 
   const goLive = () => {
     if (live || !laidOut()) return
@@ -90,12 +106,29 @@ export function bindCardHeight(node: ComfyNode, opts: {
   const apply = () => {
     goLive()
     if (!live || !laidOut()) return
-    chrome = chromeOf()
+    laidOutInFull(() => { chrome = chromeOf() })
     const h = chrome + wanted - offset
     applied = h
     if (Math.abs(h - node.size[1]) < 1) return
     node.setSize([node.size[0], h])
     ;(app as any).graph?.setDirtyCanvas?.(true, true)
+  }
+
+  const fit = (w: number, h: number) => {
+    wanted = Math.max(wanted, Math.round(flexible.clientWidth * h / w))
+    apply()
+  }
+
+  anyNode.__comfytvFitMedia = async (w: number, h: number) => {
+    await until(ready).toBe(true, { timeout: LAYOUT_WAIT_MS, throwOnTimeout: false })
+    goLive()
+    fit(w, h)
+  }
+
+  const fitLoaded = () => {
+    fitPending = true
+    const m = flexible.querySelector<HTMLElement>('video, img')
+    if (m) fitMedia({ target: m } as unknown as Event)
   }
 
   const fitMedia = (e: Event) => {
@@ -104,8 +137,7 @@ export function bindCardHeight(node: ComfyNode, opts: {
     const h = m.naturalHeight || m.videoHeight
     if (!fitPending || dragged || !w || !h || m.closest('.v2-strip')) return
     fitPending = false
-    wanted = Math.max(wanted, Math.round(flexible.clientWidth * h / w))
-    apply()
+    fit(w, h)
   }
 
   card.dataset.v2Height = '1'
@@ -121,10 +153,18 @@ export function bindCardHeight(node: ComfyNode, opts: {
   opts.scope.run(() => {
     const onResize = () => {
       if (!laidOut()) return
+      ready.value = true
+      if (isLodFar()) return
       if (!live) {
         if (chromeOf() === chrome && lastCard >= 0 && card.offsetHeight !== lastCard) dragged = true
         chrome = chromeOf()
         lastCard = card.offsetHeight
+        if (overflow() > 1) {
+          goLive()
+          wanted = Math.max(min, wanted)
+          apply()
+          fitLoaded()
+        }
         return
       }
       // chrome moved: we drive the node. chrome steady but the card moved: the user did.

@@ -355,6 +355,7 @@ export const useAssetStore = defineStore('assets', () => {
     if (!api?.addEventListener) return
     wsInstalled = true
     api.addEventListener('comfytv-assets', (event: any) => {
+      if (!hydrating) return
       const detail = event?.detail ?? event
       if (hydrating !== 'fetched' || !applyAssetEvent(detail)) void refreshDebounced()
     })

@@ -29,7 +29,7 @@
 
           <video
             v-if="clipBySlot.get(seg.slot)"
-            :src="clipBySlot.get(seg.slot)!.url"
+            :src="mediaSrc(clipBySlot.get(seg.slot)!.url)"
             class="ctv:shrink-0 ctv:w-12 ctv:h-7 ctv:rounded ctv:object-cover ctv:bg-black ctv:border ctv:pointer-events-none"
             :style="{ borderColor: clipBySlot.get(seg.slot)!.color }"
             muted playsinline preload="metadata"
@@ -123,6 +123,7 @@ import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
 import { TRANSITIONS, useSequenceItems } from '@/composables/stages/useSequenceItems'
 import { videoClipsFromInputs } from '@/composables/stages/videoClipInputs'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

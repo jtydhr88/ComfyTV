@@ -10,6 +10,7 @@ import { createAgentEventTransport } from '../../services/agent/agentEventTransp
 import type { AssistantMessage } from '../../services/agent/agentMessageParts'
 import { createAssistantMessage } from '../../services/agent/agentMessageParts'
 import { normalizeAgentTranscript } from '../../services/agent/agentTranscript'
+import { settleAsk } from '@agent/comfytv/questionAsk'
 import type { UserAttachment } from '../../services/agent/agentTranscript'
 import type { WorkflowReference } from '../../types/workflowReference'
 
@@ -121,24 +122,26 @@ export const useAgentConversationStore = defineStore(
       transport = createAgentEventTransport(message, replaceActive)
     }
 
-    function dropAsk(askId: string): void {
+    function dropAsk(
+      askId: string,
+      outcome?: Parameters<typeof settleAsk>[2]
+    ): void {
       for (const message of messages.value) {
         if (
           message.parts.some(
             (part) => part.type === 'runApproval' && part.askId === askId
           )
         )
-          message.parts = message.parts.filter(
-            (part) => part.type !== 'runApproval' || part.askId !== askId
-          )
+          message.parts = settleAsk(message.parts, askId, outcome)
       }
     }
 
     function ingest(event: AgentChatEvent): void {
-      if (event.type === 'agent_ask_resolved') dropAsk(event.data.ask_id)
+      if (event.type === 'agent_ask_resolved')
+        dropAsk(event.data.ask_id, event.data)
       if (transport && event.data.message_id === activeTurnId.value) {
         if (event.type === 'agent_message_done') {
-          transport.settle()
+          transport.settle(event.data)
           clearActive()
           return
         }
@@ -161,7 +164,7 @@ export const useAgentConversationStore = defineStore(
       const entry = backgroundTurns.get(eventThreadId)
       if (!entry || entry.messageId !== event.data.message_id) return
       if (event.type === 'agent_message_done') {
-        entry.transport.settle()
+        entry.transport.settle(event.data)
         entry.settled = true
         return
       }
@@ -195,6 +198,14 @@ export const useAgentConversationStore = defineStore(
       const entry = backgroundTurns.get(threadId.value)
       if (!entry) return
       backgroundTurns.delete(threadId.value)
+      if (liveMessage !== null && activeTurnId.value === entry.messageId) {
+        entry.message.id = liveMessage.id
+        messages.value[activeIndex.value] = entry.message
+        transport = entry.transport
+        liveMessage = entry.message
+        if (entry.settled) clearActive()
+        return
+      }
       // The stash keys a turn by its message_id while hydrate() re-keys the same
       // turn by the server's turn_id; row.id bridges the two. Matching turns by
       // identity, not by shared user text, is what stops a repeated prompt from

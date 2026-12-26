@@ -16,6 +16,7 @@ except ImportError:
 from ._cli_common import (
     PROBE_CACHE_S,
     TOOL_RESULT_CAP,
+    TURN_MAX_S,
     base_spawn_env,
     kill_process_tree,
     normalize_usage,
@@ -34,8 +35,6 @@ from .providers import (
     TurnRequest,
     TurnResult,
 )
-
-_MCP_TOOL_TIMEOUT_SEC = 600
 
 # The user's own Codex features that run inside every turn; quiet_home turns them off for the agent.
 QUIET_FEATURES = ("hooks", "plugins", "memories", "apps")
@@ -336,7 +335,7 @@ class CodexCodeProvider(AgentProvider):
             flags += [
                 "-c", f'mcp_servers.{self._host.name}.url="{turn.mcp_endpoint}"',
                 "-c", f"mcp_servers.{self._host.name}.required=true",
-                "-c", f"mcp_servers.{self._host.name}.tool_timeout_sec={_MCP_TOOL_TIMEOUT_SEC}",
+                "-c", f"mcp_servers.{self._host.name}.tool_timeout_sec={TURN_MAX_S}",
             ]
         flags += self._mcp_lockdown_args()
         flags += ["-c", "features.shell_tool=false"]

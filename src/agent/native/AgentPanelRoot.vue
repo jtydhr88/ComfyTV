@@ -51,6 +51,7 @@ import {
   openEaglePicker
 } from '@agent/comfytv/eagle'
 import { agentBusy, newChatRequests } from '@agent/comfytv/actions'
+import { loadToolTitles } from '@agent/comfytv/toolNames'
 import type { ComfyWorkflowJSON } from '@agent/platform/workflow/validation/schemas/workflowSchema'
 import { blankGraph } from '@agent/scripts/defaultGraph'
 import { useAgentNodeSelectionStore } from '@agent/stores/agentNodeSelectionStore'
@@ -684,6 +685,7 @@ async function onAgentActiveTab(
 }
 
 start()
+void loadToolTitles()
 if (
   agentPanelStore.canRestoreWorkflow &&
   localStorage.getItem('ComfyTV.Agent.ThreadId') === null

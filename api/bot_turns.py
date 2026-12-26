@@ -7,7 +7,7 @@ from server import PromptServer
 from .. import storage
 from ..bot._cli_common import resolve_comfy_mcp_argv
 from ..bot.turns import TurnRunner
-from . import agent_events
+from . import agent_events, agent_messages
 from ._common import spawn
 
 _log = logging.getLogger(__name__)
@@ -22,7 +22,7 @@ def _broadcast(event: str, payload: dict) -> None:
 
 def _mcp_endpoint(chat_id: str) -> str:
     port = getattr(PromptServer.instance, "port", None) or 8188
-    return f"http://127.0.0.1:{port}/comfytv/mcp?bot_chat={chat_id}"
+    return f"http://127.0.0.1:{port}/api/comfytv/mcp?bot_chat={chat_id}"
 
 
 def _comfy_mcp_argv() -> list[str]:
@@ -138,7 +138,8 @@ class _Store:
 def _turn_done(chat_id: str, message_id: str, blocks: list[dict], error: str, usage: dict | None) -> None:
     if error and not any(b.get("type") == "text" for b in blocks):
         agent_events.message_delta(chat_id, message_id, f"⚠ {error}")
-    agent_events.message_done(chat_id, message_id, usage)
+    agent_events.message_done(chat_id, message_id, usage, storage.bot_turn_ms(message_id),
+                              storage.bot_message_status(message_id) == "aborted", agent_messages.stage_links(blocks))
 
 
 RUNNER = TurnRunner(

@@ -38,7 +38,7 @@
       >
         <video
           v-if="entry.kind === 'videos'"
-          :src="entry.url"
+          :src="mediaSrc(entry.url)"
           muted
           playsinline
           preload="metadata"
@@ -50,7 +50,7 @@
         ><i class="pi pi-volume-up ctv:text-lg" /></div>
         <img
           v-else
-          :src="entry.url"
+          :src="mediaSrc(entry.url)"
           class="ctv:block ctv:size-full ctv:object-cover"
           draggable="false"
         />
@@ -132,6 +132,7 @@ import { useAssetStore } from '@/stores/assetStore'
 import { usePinnedBatchStore } from '@/stores/pinnedBatchStore'
 import { useProjectStore } from '@/stores/projectStore'
 import { useSelectionStore } from '@/stores/selectionStore'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   node: LGraphNode

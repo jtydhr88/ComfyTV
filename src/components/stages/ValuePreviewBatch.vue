@@ -104,7 +104,7 @@
           :src="track.image_url" class="ctv:block ctv:w-full ctv:max-h-32 ctv:rounded-sm ctv:bg-black"
           controls muted playsinline preload="metadata"
           @click.stop />
-        <audio v-else :src="track.image_url" class="ctv:block ctv:w-full ctv:h-8" controls preload="metadata"
+        <audio v-else :src="mediaSrc(track.image_url)" class="ctv:block ctv:w-full ctv:h-8" controls preload="metadata"
                @click.stop />
         <div :class="imgActionsClass">
           <MediaActionBar
@@ -143,6 +143,7 @@ import {
 } from '@/composables/stages/useValuePreview'
 import type { BatchImage, ItemClickPayload } from '@/types/payloads'
 import { THUMB_CELL } from '@/utils/thumbUrl'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 import {
   audioRowClass,

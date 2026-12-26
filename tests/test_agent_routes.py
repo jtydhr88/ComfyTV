@@ -35,6 +35,13 @@ class TestAgentMessages:
         assert msg["pending_ask"]["ask_id"] == "a1"
         assert msg["pending_ask"]["context"] == {"workflow_name": "图像阶段 #3"}
 
+    def test_the_cards_of_a_turn_are_linked_once(self):
+        blocks = [{"type": "stage", "uid": "u1", "title": "old"}, {"type": "text", "text": "done"},
+                  {"type": "stage", "uid": "u2", "title": "cover"}, {"type": "stage", "uid": "u1", "title": "film"}]
+        out = agent_messages.assistant_content(blocks)
+        assert out["stages"] == [{"uid": "u1", "title": "film"}, {"uid": "u2", "title": "cover"}]
+        assert out["text"] == "done"
+
     def test_user_row_keeps_input_attachments(self):
         blocks = [{"type": "image", "url": "/api/view?filename=a.png&type=input",
                    "input_name": "a.png"},
@@ -49,13 +56,13 @@ class TestAgentMessages:
             "attachment_labels": {}}
 
     def test_user_row_keeps_library_assets(self):
-        blocks = [{"type": "image", "url": "/comfytv/assets/7/payload", "asset_id": 7,
+        blocks = [{"type": "image", "url": "/view?filename=cat.png&type=input", "asset_id": 7,
                    "name": "cat.png"}, {"type": "text", "text": "look"}]
         row = {"id": "u1", "chat_id": "c", "parent_id": None, "role": "user",
                "status": "done", "content": json.dumps(blocks), "created_at": None}
         content = agent_messages.to_agent_message(row, 0)["content"]
         assert content["attachments"] == ["asset:7"]
-        assert content["attachment_previews"] == {"asset:7": "/comfytv/assets/7/payload"}
+        assert content["attachment_previews"] == {"asset:7": "/api/view?filename=cat.png&type=input"}
         assert content["attachment_labels"] == {"asset:7": "cat.png"}
 
 
@@ -115,6 +122,33 @@ class TestAgentRoutes:
         rows = await _wait_done(bot_client, ack["thread_id"])
         assert rows[0]["content"]["text"] == "two people at a table"
         assert fake_provider.last_turn.user_text.endswith("[inside 3D director node 9]")
+
+    async def test_a_question_takes_an_answer_in_the_users_own_words(self, bot_client, fake_provider):
+        from ComfyTV.bot import bot_asks
+        ack = await (await bot_client.post(
+            "/comfytv/agent/threads/new/messages", json={"content": "hi", "provider": fake_provider.id})).json()
+        await _wait_done(bot_client, ack["thread_id"])
+        ask = bot_asks.create_ask(ack["thread_id"], ack["message_id"], {
+            "prompt": "Which?", "options": [{"id": "a", "label": "A"}], "min_selections": 1, "max_selections": 1, "allow_other": True})
+        resp = await bot_client.post(f"/comfytv/agent/threads/{ack['thread_id']}/asks/{ask.id}/answer",
+                                     json={"selected": [], "other_text": "neither"})
+        assert resp.status == 202
+        assert ask.future.result() == {"status": "answered", "selected": [], "other_text": "neither"}
+
+    async def test_the_end_of_a_turn_says_that_it_was_stopped(self, bot_client, fake_provider, monkeypatch):
+        from ComfyTV.api import agent_events
+        ended = []
+        monkeypatch.setattr(agent_events, "emit", lambda kind, data: ended.append(data) if kind == "agent_message_done" else None)
+        for stop in (False, True):
+            fake_provider.gate = asyncio.Event() if stop else None
+            ack = await (await bot_client.post(
+                "/comfytv/agent/threads/new/messages", json={"content": "hi", "provider": fake_provider.id})).json()
+            await asyncio.sleep(0.15)
+            if stop:
+                await bot_client.post(f"/comfytv/agent/threads/{ack['thread_id']}/messages/{ack['message_id']}/cancel")
+            await _wait_done(bot_client, ack["thread_id"])
+            await asyncio.sleep(0.05)
+        assert [e["stopped"] for e in ended] == [False, True]
 
     async def test_second_message_on_busy_thread_is_rejected(self, bot_client, fake_provider):
         fake_provider.gate = asyncio.Event()

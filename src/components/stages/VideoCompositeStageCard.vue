@@ -11,7 +11,7 @@
       </div>
       <template v-else>
         <video
-          ref="videoEl" :src="bgUrl" muted playsinline preload="metadata"
+          ref="videoEl" :src="mediaSrc(bgUrl)" muted playsinline preload="metadata"
           class="ctv:absolute ctv:inset-0 ctv:size-full ctv:object-contain"
           @loadedmetadata="onMeta"
           @timeupdate="onTime"
@@ -110,6 +110,7 @@ import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useCompositeOverlay } from '@/composables/stages/useCompositeOverlay'
 import { useKeyframes } from '@/composables/widgets/useKeyframes'
 import { useNumWidget, useStrWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

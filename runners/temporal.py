@@ -68,7 +68,7 @@ def _windowed_process(view_url: str, back: int, fwd: int, emit_fn,
 
         n = 0
         for packet in inp.demux():
-            if packet.dts is None:
+            if packet.dts is None and packet.stream is not in_v:
                 continue
             if packet.stream is in_v:
                 for frame in packet.decode():

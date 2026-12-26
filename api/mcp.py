@@ -6,10 +6,14 @@ from aiohttp import web
 from server import PromptServer
 
 from .. import storage
+from ..bot.bot_asks import shared_context
 from ..bot.mcp_server import McpServer, rpc_error
+from . import agent_events
 from ._common import routes
+from .bot_turns import ACTIVE_TURNS
 from .capabilities import VERSION
-from .mcp_tools import TOOLS
+from .mcp_tools import TOOLS, _show_approval
+from .shared_film import film_values, place_film
 
 _log = logging.getLogger(__name__)
 
@@ -51,7 +55,9 @@ INSTRUCTIONS = (
     "once an MCP client connects — right after connecting, retry get_canvas "
     "after ~10 seconds before concluding no page is open. Typical loop: "
     "get_canvas -> add_stage/set_stage/connect_stages -> run_stage -> poll "
-    "get_canvas ('running' -> 'ok'/'error') and outputs. For machine-level "
+    "get_canvas ('running' -> 'ok'/'error') and outputs. A stage result "
+    "/view?filename=F&subfolder=S&type=output is the file 'S/F [output]' for "
+    "tools that take a media file. For machine-level "
     "operations (installing nodes, downloading models, running raw ComfyUI "
     "workflows) pair this server with the official comfy-mcp server."
 )
@@ -64,6 +70,22 @@ def _tool_visible(name: str) -> bool:
         return True
     from .. import skill_store
     return skill_store.skills_enabled()
+
+
+def _shared_context() -> dict:
+    return shared_context(BOT_CHAT_ID.get(), _show_approval, film=place_film, film_values=film_values)
+
+
+def _show_progress(name: str, arguments: dict, message: str) -> None:
+    chat_id = BOT_CHAT_ID.get()
+    state = ACTIVE_TURNS.get(chat_id)
+    blocks = state.blocks if state is not None else []
+    done = {b.get("id") for b in blocks if b.get("type") == "tool_result"}
+    for b in reversed(blocks):
+        if (b.get("type") == "tool_use" and b.get("id") and b["id"] not in done
+                and b["name"].split("__")[-1] == name and b["input"] == arguments):
+            agent_events.tool_call(chat_id, state.message_id, b["id"], b["name"], "running", progress=message)
+            return
 
 
 def _prompts_list() -> list[dict]:
@@ -93,7 +115,9 @@ def _prompts_get(name: str) -> dict | None:
 
 
 SERVER = McpServer(name="comfytv-mcp", title="ComfyTV", version=VERSION, instructions=INSTRUCTIONS,
-                   tools=TOOLS, tool_visible=_tool_visible, prompts=_prompts_list, get_prompt=_prompts_get)
+                   tools=TOOLS, tool_visible=_tool_visible, prompts=_prompts_list, get_prompt=_prompts_get,
+                   shared=True, shared_context=_shared_context, on_progress=_show_progress)
+routes.get("/comfytv/bot/tool_titles")(SERVER.tool_titles)
 
 
 @routes.get("/comfytv/mcp_activity")

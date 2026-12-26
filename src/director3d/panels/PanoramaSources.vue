@@ -36,6 +36,7 @@ import type { PanoramaSource } from '@/director3d/model'
 import { generatePanorama } from '@/director3d/panoramaAi'
 import { useDirector } from '@/director3d/store'
 import '@/director3d/styles/d3import.css'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const GAP = 120
 
@@ -64,7 +65,7 @@ function attach(nodeId: string, data: NodePatch, source: PanoramaSource): string
 
 async function toInput(url: string): Promise<string> {
   const name = new URL(url, location.origin).searchParams.get('filename') ?? 'panorama.png'
-  return uploadFile(await (await fetch(url)).blob(), name)
+  return uploadFile(await (await fetch(mediaSrc(url))).blob(), name)
 }
 
 async function generate(nodeId: string, reference: string) {

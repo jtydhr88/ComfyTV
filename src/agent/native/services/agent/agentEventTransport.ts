@@ -1,4 +1,4 @@
-import type { AgentWsEvent } from '../../schemas/agentApiSchema'
+import type { AgentTurnEnd, AgentWsEvent } from '../../schemas/agentApiSchema'
 
 import type {
   AssistantMessage,
@@ -8,6 +8,9 @@ import type {
   ToolPart
 } from './agentMessageParts'
 import { snapshotMessage } from './agentMessageParts'
+import { questionOf, settleAsk } from '@agent/comfytv/questionAsk'
+import { toolAskOf } from '@agent/comfytv/toolAsk'
+import { isRefusedTool } from '@agent/comfytv/toolProgress'
 
 export type AgentChatEvent = Extract<
   AgentWsEvent,
@@ -25,7 +28,7 @@ export type AgentChatEvent = Extract<
 
 export interface AgentEventTransport {
   ingest: (event: AgentChatEvent) => void
-  settle: () => void
+  settle: (end?: AgentTurnEnd) => void
 }
 
 export function createAgentEventTransport(
@@ -99,7 +102,12 @@ export function createAgentEventTransport(
           tools.set(event.data.tool_call_id, part)
           message.parts.push(part)
         }
+        if (isRefusedTool(event.data.tool_name, event.data.status)) {
+          message.parts = message.parts.filter((other) => other !== part)
+          break
+        }
         part.name = event.data.tool_name
+        part.progress = event.data.progress
         if (event.data.status !== 'running') {
           part.state = 'done'
           part.ok = event.data.status === 'success'
@@ -127,7 +135,6 @@ export function createAgentEventTransport(
         break
       }
       case 'agent_ask': {
-        if (event.data.kind !== 'run_approval') return
         closeOpenText()
         closeOpenThinking()
         message.thinking = false
@@ -136,15 +143,18 @@ export function createAgentEventTransport(
           type: 'runApproval',
           askId: event.data.ask_id,
           workflowId: event.data.context?.workflow_id || undefined,
-          workflowName: event.data.context?.workflow_name || undefined
+          workflowName: event.data.context?.workflow_name || undefined,
+          ask: toolAskOf(event.data),
+          question: questionOf(event.data)
         }
         message.parts.push(part)
         break
       }
       case 'agent_ask_resolved':
-        message.parts = message.parts.filter(
-          (part) =>
-            part.type !== 'runApproval' || part.askId !== event.data.ask_id
+        message.parts = settleAsk(
+          message.parts,
+          event.data.ask_id,
+          event.data
         )
         break
       case 'agent_message_delta':
@@ -154,15 +164,18 @@ export function createAgentEventTransport(
         ;(openText ?? openNewText()).text += event.data.delta
         break
       case 'agent_message_done':
-        settle()
+        settle(event.data)
         return
     }
     emit(snapshotMessage(message))
   }
 
-  function settle(): void {
+  function settle(end?: AgentTurnEnd): void {
     if (settled) return
     settled = true
+    message.workedMs = end?.duration_ms
+    message.stopped = end?.stopped
+    message.stages = end?.stages
     closeOpenText()
     closeOpenThinking()
     message.thinking = false

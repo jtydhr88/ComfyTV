@@ -8,7 +8,7 @@
     <audio
       v-if="sourceAudioUrl"
       ref="audioEl"
-      :src="sourceAudioUrl"
+      :src="mediaSrc(sourceAudioUrl)"
       preload="metadata"
       class="ctv:hidden"
     />
@@ -135,6 +135,7 @@ import {
 } from '@/composables/widgets/useMediaTrim'
 import { useAudioWaveform } from '@/composables/widgets/useAudioWaveform'
 import './mediaTrackV2.css'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = withDefaults(defineProps<{
   sourceAudioUrl: string | null

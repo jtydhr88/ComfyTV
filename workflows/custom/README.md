@@ -2,11 +2,11 @@
 
 # `custom/` workflows
 
-Workflows in this folder appear in the **Custom Stage** dropdown. Nothing ships here — this kind exists for your own workflows.
+Workflows in this folder appear in the **Custom Stage** dropdown. This kind is for your own workflows.
 
 ## Stage inputs
 
-None are fixed. Select the stage on the canvas, click **Expose I/O** on the card, and tick the workflow nodes you want exposed. Media loaders (`LoadImage`, `LoadVideo`, `LoadAudio`, `Load3D`) become sockets, `STRING` widgets become text sockets with an on-card editor, other widgets become on-card parameters.
+None are fixed. Select the stage on the canvas, click **Expose I/O** on the card, and tick the workflow nodes you want exposed. Media loaders (`LoadImage`, `LoadVideo`, `LoadAudio`, `Load3D`) become sockets, `STRING` widgets become text sockets with an on-card editor, other widgets become on-card parameters; a widget that holds a colour gets a colour picker.
 
 ## What your workflow needs
 

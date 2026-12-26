@@ -68,7 +68,7 @@
 
         <div class="ctv:flex ctv:gap-1.5">
           <div class="ctv-hover-host ctv:relative ctv:shrink-0 ctv:w-24 ctv:h-[72px] ctv:rounded ctv:overflow-hidden ctv:bg-black ctv:border ctv:border-border-subtle">
-            <img v-if="shot.image_url" :src="shot.image_url" :alt="`shot ${idx + 1}`"
+            <img v-if="shot.image_url" :src="mediaSrc(shot.image_url)" :alt="`shot ${idx + 1}`"
                  class="ctv:size-full ctv:object-cover" draggable="false" />
             <ViewFullButton
               v-if="shot.image_url"
@@ -177,6 +177,7 @@ import ViewFullButton from '@/components/ViewFullButton.vue'
 import { useStoryboardShots, type Shot } from '@/composables/stages/useStoryboardShots'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const META_FIELDS: ReadonlyArray<{ key: keyof Shot; label: string; multiline?: boolean }> = [
   { key: 'character',  label: 'storyboard.cols.character' },

@@ -176,3 +176,30 @@ class TestStageExecute:
             strokes='[{"mode":"color","color":"#00FF00","radius":10,'
                     '"points":[{"x":50,"y":50}]}]',
             video=clip_b)
+
+
+class TestFrameCount:
+    def test_reencoding_keeps_the_last_reordered_frames(self, clip):
+        from ComfyTV.runners import media, media_filter, media_torch, temporal
+
+        def count(url):
+            with av.open(str(media.localize(url))) as c:
+                return sum(1 for _ in c.decode(video=0))
+
+        with av.open(str(media.localize(clip))) as c:
+            assert c.streams.video[0].codec_context.has_b_frames
+        assert count(clip) == 48
+        assert count(media_torch.composite_videos(clip, clip)) == 48
+        assert count(media_filter.filter_video(clip, [('scale', 'w=80:h=60')])) == 48
+        assert count(temporal.frame_blend_video(clip)) == 48
+
+    def test_a_webm_overlay_stays_on_the_frame_of_the_video(self, clip):
+        from ComfyTV.runners import media, media_torch
+
+        def levels(url):
+            with av.open(str(media.localize(url))) as c:
+                return [f.to_ndarray(format='gray').mean() for f in c.decode(video=0)]
+
+        webm = media_torch.torch_process_video(clip, lambda t, _: t, alpha_in=True, out_alpha=True)
+        out = levels(media_torch.composite_videos(clip, webm))
+        assert np.abs(np.subtract(out, levels(clip))).max() < 4

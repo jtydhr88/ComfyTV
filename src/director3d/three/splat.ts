@@ -3,6 +3,7 @@ import * as THREE from 'three'
 import { create } from '@/director3d/host/zustand'
 
 import { groundHeight, type GroundField } from '@/director3d/three/groundField'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export const SPLAT_FORMATS = ['ply', 'splat', 'spz', 'ksplat']
 export type GroundStatus = 'idle' | 'building' | 'ready' | 'failed'
@@ -36,7 +37,7 @@ export class SplatSpace {
     useSplat.setState({ loading: true, failed: false, ground: 'idle' })
     try {
       const { SplatMesh } = await spark()
-      const mesh = new SplatMesh({ url, fileName: name })
+      const mesh = new SplatMesh({ url: mediaSrc(url), fileName: name })
       await mesh.initialized
       if (key !== this.key) return mesh.dispose()
       mesh.maxSh = shDegree

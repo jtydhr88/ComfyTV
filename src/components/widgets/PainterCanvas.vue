@@ -12,7 +12,7 @@
     >
       <img
         v-if="sourceImageUrl"
-        :src="sourceImageUrl"
+        :src="mediaSrc(sourceImageUrl)"
         class="ctv:absolute ctv:inset-0 ctv:size-full ctv:object-contain ctv:pointer-events-none ctv:select-none"
         draggable="false"
         @dragstart.prevent
@@ -116,6 +116,7 @@ import { computed, ref } from 'vue'
 import type { LGraphNode } from '@/lib/comfyApp'
 import { usePainter } from '@/composables/widgets/usePainter'
 import StageIcon from '@/components/widgets/StageIcon.vue'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   node: LGraphNode

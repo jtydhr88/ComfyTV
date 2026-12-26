@@ -1,11 +1,12 @@
 import { uploadFile } from './api'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export function loadImage(src: string): Promise<HTMLImageElement> {
   return new Promise((resolve, reject) => {
     const img = new Image()
     img.onload = () => resolve(img)
     img.onerror = () => reject(new Error('could not read the image'))
-    img.src = src
+    img.src = mediaSrc(src)
   })
 }
 
@@ -23,7 +24,7 @@ export function openVideo(src: string, until: 'metadata' | 'data' = 'metadata'):
     v.preload = until === 'data' ? 'auto' : 'metadata'
     v[until === 'data' ? 'onloadeddata' : 'onloadedmetadata'] = () => resolve(v)
     v.onerror = () => reject(new Error('could not read the video'))
-    v.src = src
+    v.src = mediaSrc(src)
   })
 }
 

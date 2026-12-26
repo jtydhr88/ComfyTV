@@ -1,3 +1,4 @@
+import copy
 import hashlib
 import json
 import logging
@@ -98,12 +99,43 @@ def missing_node_types(file_path: str) -> list[str]:
                   and t not in _UI_ONLY_NODE_TYPES and not is_subgraph_uuid(t))
 
 
+def _dict_widget_types(object_info: dict) -> set[str]:
+    return {name for name, schema in object_info.items()
+            for section in ("required", "optional")
+            for spec in ((schema.get("input") or {}).get(section) or {}).values()
+            if isinstance(spec, list) and len(spec) > 1 and isinstance(spec[1], dict)
+            and isinstance(spec[1].get("default"), dict)}
+
+
+def _without_dict_values(gui_json: dict, types: set[str], held: dict[str, dict]) -> dict:
+    gui_json = copy.deepcopy(gui_json)
+    subgraphs = (gui_json.get("definitions") or {}).get("subgraphs") or []
+    lists = [graph.get("nodes") for graph in (gui_json, *subgraphs)]
+    for node in [n for nodes in lists if isinstance(nodes, list) for n in nodes if isinstance(n, dict)]:
+        values = node.get("widgets_values")
+        if node.get("type") not in types or not isinstance(values, list):
+            continue
+        for i, value in enumerate(values):
+            if isinstance(value, dict):
+                values[i] = f"comfytv-dict-{len(held)}"
+                held[values[i]] = value
+    return gui_json
+
+
 def convert_gui_to_api(gui_json: dict) -> dict:
-    return convert_ui_to_api(gui_json, build_object_info())
+    object_info = build_object_info()
+    held: dict[str, dict] = {}
+    api_json = convert_ui_to_api(
+        _without_dict_values(gui_json, _dict_widget_types(object_info), held), object_info)
+    for node in api_json.values():
+        inputs = node["inputs"]
+        inputs.update({k: held[v] for k, v in inputs.items() if isinstance(v, str) and v in held})
+    return api_json
 
 
 def convert_row(s, row) -> dict:
     from .bindings import _prune_orphaned_bindings
+    from .exposed import refresh_defaults
 
     path = Path(row.file_path or "")
     if not row.file_path or not path.exists():
@@ -125,6 +157,7 @@ def convert_row(s, row) -> dict:
     row.api_nodes_hash = installed_nodes_hash()
     row.file_mtime = mtime
     _prune_orphaned_bindings(s, row, api_json)
+    refresh_defaults(s, row, api_json)
     s.commit()
     _log.info(
         "[ComfyTV/convert] converted %s/%s server-side (%d nodes)",

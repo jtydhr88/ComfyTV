@@ -7,6 +7,7 @@ import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import type { ControlDef } from '@/composables/stages/useMeshOp'
 import { downloadFile } from '@/utils/download'
 import { bindWidgetCallback, getWidget, onNodeConfigure, writeWidget } from '@/utils/widget'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export const LINE_ART_CONTROLS: ControlDef[] = [
   { widget: 'width', labelKey: 'lineArt.width', type: 'int', min: 256, max: 4096, step: 64 },
@@ -81,6 +82,7 @@ export function useLineArt(node: LGraphNode, stageState: StageState) {
   watch(resultUrl, (v) => { if (v) showResult.value = true })
 
   function assetUrl(path: string): string {
+    if (path.startsWith('/view?')) return mediaSrc(path)
     const api = (app as { api?: { fileURL?: (p: string) => string } }).api
     return typeof api?.fileURL === 'function' ? api.fileURL(path) : path
   }

@@ -94,14 +94,14 @@
             <template #onion>
               <img
                 v-if="sb.onionPrevUrl.value"
-                :src="sb.onionPrevUrl.value"
+                :src="mediaSrc(sb.onionPrevUrl.value)"
                 class="ctv:absolute ctv:top-0 ctv:left-0 ctv:size-full ctv:pointer-events-none ctv:mix-blend-multiply ctv:opacity-40"
                 style="filter: grayscale(1) sepia(1) saturate(3) hue-rotate(-30deg)"
                 draggable="false"
               />
               <img
                 v-if="sb.onionNextUrl.value"
-                :src="sb.onionNextUrl.value"
+                :src="mediaSrc(sb.onionNextUrl.value)"
                 class="ctv:absolute ctv:top-0 ctv:left-0 ctv:size-full ctv:pointer-events-none ctv:mix-blend-multiply ctv:opacity-30"
                 style="filter: grayscale(1) sepia(1) saturate(3) hue-rotate(90deg)"
                 draggable="false"
@@ -136,7 +136,7 @@
           >
             <img
               v-if="sb.playingBoard.value && playingImageUrl"
-              :src="playingImageUrl"
+              :src="mediaSrc(playingImageUrl)"
               class="ctv:max-h-full ctv:max-w-full ctv:object-contain"
               draggable="false"
             />
@@ -230,6 +230,7 @@ import { boardImageUrl } from '@/widgets/storyboard/boardDoc'
 import { downloadBlob, exportStoryboardPdf } from '@/widgets/storyboard/pdfExport'
 import { exportStoryboardAnimationPsd, exportStoryboardArtboardsPsd } from '@/widgets/storyboard/psdExport'
 import { onNodeConfigure, readWidgetStr } from '@/utils/widget'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState
@@ -342,7 +343,7 @@ async function onExportZip(): Promise<void> {
 
 function downloadUrl(url: string, filename: string): void {
   const a = document.createElement('a')
-  a.href = url
+  a.href = mediaSrc(url)
   a.download = filename
   document.body.appendChild(a)
   a.click()

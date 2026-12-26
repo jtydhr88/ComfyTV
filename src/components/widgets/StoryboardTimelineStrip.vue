@@ -120,7 +120,7 @@
         <div class="ctv:aspect-video ctv:w-full">
           <img
             v-if="boardImageUrl(board)"
-            :src="boardImageUrl(board)!"
+            :src="mediaSrc(boardImageUrl(board)!)"
             class="ctv:size-full ctv:object-cover"
             draggable="false"
           />
@@ -187,6 +187,7 @@ import { ref } from 'vue'
 import { openLightbox } from '@/composables/useLightbox'
 import type { StoryboardEditorController } from '@/composables/widgets/useStoryboardEditor'
 import { boardDurationMs, boardImageUrl } from '@/widgets/storyboard/boardDoc'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   sb: StoryboardEditorController

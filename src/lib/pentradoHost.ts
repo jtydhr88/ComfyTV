@@ -18,6 +18,7 @@ import { useLoaderFileDrop } from '@/composables/stages/useLoaderFileDrop'
 import { t } from '@/i18n'
 import { app, type LGraphNode } from '@/lib/comfyApp'
 import { downloadBlob } from '@/utils/download'
+import { mediaSrc } from '@/utils/mediaSrc'
 import { uploadBlobNamed, uploadCanvas } from '@/utils/uploadCanvas'
 import { onNodeConfigure, readWidgetStr, writeWidget } from '@/utils/widget'
 
@@ -35,6 +36,7 @@ export function assetToMedia(asset: Asset): PentradoMediaInput {
 export const pentradoHost: PentradoHost = {
   uploadBlob: (blob, opts) => uploadBlobNamed(blob, opts),
   uploadCanvas: (canvas, opts) => uploadCanvas(canvas, opts),
+  mediaUrl: mediaSrc,
   download: downloadBlob,
   notify(kind, message) {
     ;(app as any)?.extensionManager?.toast?.add?.({

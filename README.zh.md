@@ -120,10 +120,18 @@ ComfyTV 天生就是给 AI agent 和人一起用的。三块能力,都在**设�
 
 **ComfyTV Bot** —— 内嵌在侧边栏的聊天代理（✨）。说出你要什么,它就搭节点、跑工作流、等渲染、用真视觉看结果并迭代。驱动的是你本机已装的 agent CLI——**Claude Code、Codex、Qwen Code**——或任何 OpenAI 兼容的**本地 LLM 服务**;绝不存任何 API key。支持图/视频/音频附件、按 provider 选模型、对话持久化。[指南 →](docs/bot.zh.md)
 
-**MCP 服务** —— 内置的 [MCP](https://modelcontextprotocol.io) 端点 `/comfytv/mcp`,共 **51 个工具**：读实时画布、建/跑/等 stage、亲眼检查结果（`view_image` 返回真像素）、编辑**原生 ComfyUI 图**（`graph_edit` / `graph_run`——任何插件的任何节点）、管理工作流绑定。跑在 ComfyUI 服务进程里,零额外安装：
+装了 [ComfyUI-Code2Video](https://github.com/jtydhr88/ComfyUI-Code2Video) 之后，Bot 还能用代码做片子，做好的片子是画布上的一张阶段卡。要求符合下面任意一条，它就会用 Code2Video 来做：
+
+- 提到“代码”“Code2Video”或“c2v”，哪种语言都行，比如“用代码做一个 10 秒的片头”。
+- 要的东西视频生成模型给不了：准确的文字、数字和版式，用你的数据画的图表，跟着音乐节拍或念白走的动画，叠在你自己素材上的动态图形和动画标题，或者做完以后还要改文字、颜色和数字再重新渲染的片子。
+- 想要 Code2Video 自带的特效，比如逐字动起来的文字、互相融合的形状。
+
+其他要求，比如“一只猫在沙滩上的视频”，可能会交给视频生成模型。想指定用 Code2Video，在要求里写上它的名字就行。
+
+**MCP 服务** —— 内置的 [MCP](https://modelcontextprotocol.io) 端点 `/api/comfytv/mcp`,共 **51 个工具**：读实时画布、建/跑/等 stage、亲眼检查结果（`view_image` 返回真像素）、编辑**原生 ComfyUI 图**（`graph_edit` / `graph_run`——任何插件的任何节点）、管理工作流绑定。跑在 ComfyUI 服务进程里,零额外安装：
 
 ```
-claude mcp add --transport http comfytv http://127.0.0.1:8188/comfytv/mcp
+claude mcp add --transport http comfytv http://127.0.0.1:8188/api/comfytv/mcp
 ```
 
 画布写操作由打开着的 ComfyTV 页面执行（Comfy Desktop 或浏览器）。端点与 ComfyUI 共用同一信任边界——8188 端口的暴露请自行斟酌。搭配官方 [comfy-mcp](https://github.com/Comfy-Org/comfy-mcp) 覆盖机器层（装节点、下模型）。[指南 →](docs/mcp.zh.md)

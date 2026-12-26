@@ -142,6 +142,7 @@ import { useFxChain } from '@/composables/stages/useFxChain'
 import { useStrWidget } from '@/composables/widgets/useWidgetModel'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   node: LGraphNode
@@ -215,7 +216,7 @@ function onDownload() {
   const url = outputUrl.value
   if (!url) return
   const a = document.createElement('a')
-  a.href = url
+  a.href = mediaSrc(url)
   a.download = decodeURIComponent(url.split('filename=')[1]?.split('&')[0] || 'output.mp4')
   a.click()
 }

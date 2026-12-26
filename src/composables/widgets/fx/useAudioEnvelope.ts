@@ -1,9 +1,10 @@
 import { ref, type Ref } from 'vue'
 import { envelopeDb } from '@/utils/audioViz'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export async function decodeEnvelope(url: string, blockMs = 10): Promise<Float32Array | null> {
   try {
-    const buf = await (await fetch(url)).arrayBuffer()
+    const buf = await (await fetch(mediaSrc(url))).arrayBuffer()
     const ac = new AudioContext()
     try {
       const audio = await ac.decodeAudioData(buf)

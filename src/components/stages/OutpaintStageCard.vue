@@ -15,7 +15,7 @@
       <template v-else>
         <div class="ctv:absolute ctv-pad-area" :style="padAreaStyle" />
         <img
-          :src="sourceImageUrl"
+          :src="mediaSrc(sourceImageUrl)"
           class="ctv:absolute ctv:pointer-events-none ctv:outline ctv:outline-1 ctv:outline-white/70"
           :style="imgStyle"
           draggable="false"
@@ -96,6 +96,7 @@ import StageCard from '@/components/stages/StageCard.vue'
 import { SIDES, useOutpaintCanvas } from '@/composables/stages/useOutpaintCanvas'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

@@ -2,7 +2,7 @@
   <div class="ctv:flex ctv:flex-col ctv:gap-1.5 ctv:size-full" @contextmenu.stop.prevent>
     <div v-if="state.output" class="ctv-hover-host ctv:relative">
       <img
-        :src="state.output"
+        :src="mediaSrc(state.output)"
         class="ctv:block ctv:w-full ctv:rounded ctv:border ctv:border-border-subtle"
       >
       <ViewFullButton class="ctv:top-1 ctv:right-1" :url="state.output" />
@@ -60,6 +60,7 @@ import FxSlider from '@/components/widgets/fx/FxSlider.vue'
 import FxChips from '@/components/widgets/fx/FxChips.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useNumWidget, useStrWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

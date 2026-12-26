@@ -35,7 +35,7 @@
         @pointercancel="onTileUp"
       >
         <img
-          :src="clip.url"
+          :src="mediaSrc(clip.url)"
           class="ctv:block ctv:w-full ctv:h-16 ctv:object-cover ctv:pointer-events-none"
           draggable="false"
         />
@@ -69,7 +69,7 @@
           borderColor: dragClip.color,
         }"
       >
-        <img :src="dragClip.url" class="ctv:block ctv:size-full ctv:object-cover" draggable="false" />
+        <img :src="mediaSrc(dragClip.url)" class="ctv:block ctv:size-full ctv:object-cover" draggable="false" />
         <span class="ctv:absolute ctv:top-0.5 ctv:left-0.5 ctv:py-px ctv:px-1.5 ctv:text-3xs ctv:font-bold
                      ctv:rounded ctv:text-black"
               :style="{ background: dragClip.color }">
@@ -87,6 +87,7 @@ import { imageClipLabel } from '@/composables/stages/imageConcatInputs'
 import { useClipReorder } from '@/composables/stages/useClipReorder'
 import type { VideoClip } from '@/composables/stages/videoClipInputs'
 import type { LGraphNode } from '@/lib/comfyApp'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   node: LGraphNode

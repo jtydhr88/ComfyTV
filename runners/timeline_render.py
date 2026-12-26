@@ -23,6 +23,7 @@ _SILENCE_ENV_RATE = 50
 
 def _grab_frames(src, times):
     import av
+    from ..bot.media_sheet import _decode, _image
     imgs = []
     with av.open(str(src)) as c:
         v = c.streams.video[0] if c.streams.video else None
@@ -36,7 +37,7 @@ def _grab_frames(src, times):
                 except Exception:
                     pass
             picked = None
-            for frame in c.decode(v):
+            for frame in _decode(c, v):
                 picked = frame
                 if frame.pts is None:
                     continue
@@ -44,7 +45,7 @@ def _grab_frames(src, times):
                     break
             if picked is None:
                 raise RuntimeError(f"no decodable frame at {t:.2f}s in {src}")
-            imgs.append(picked.to_image())
+            imgs.append(_image(picked))
     return imgs
 
 
@@ -101,6 +102,7 @@ def render_timeline_image(view_url, start=0.0, end=None, n_frames=10,
                           words=None):
     import numpy as np
     from PIL import Image, ImageDraw
+    from ._alpha import over_gray
     from .media import get_video_info
 
     src = localize(view_url)
@@ -118,7 +120,8 @@ def render_timeline_image(view_url, start=0.0, end=None, n_frames=10,
     step = (end - start) / (n_frames - 1)
     pad = min(step / 2, 0.04)
     times = [min(start + i * step, end - pad) for i in range(n_frames)]
-    thumbs = _grab_frames(src, times)
+    shown = [over_gray(img) for img in _grab_frames(src, times)]
+    thumbs = [img for img, _ in shown]
 
     mono = None
     if info['has_audio']:
@@ -205,6 +208,7 @@ def render_timeline_image(view_url, start=0.0, end=None, n_frames=10,
         'end': round(end, 3),
         'n_frames': n_frames,
         'silences': [list(s) for s in silences],
+        **({'transparent': True} if any(t for _, t in shown) else {}),
     }
 
 

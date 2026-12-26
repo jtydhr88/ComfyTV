@@ -10,6 +10,7 @@ import { bodyPreset, DEFAULT_PROP_COLOR } from '@/director3d/presets'
 import { buildProp } from '@/director3d/props'
 import { loadHuman, Rig } from '@/director3d/rig'
 import { seatUnder } from '@/director3d/seating'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const D2R = THREE.MathUtils.DEG2RAD
 const LABEL_HEIGHT = 1.75 + 0.14
@@ -187,7 +188,7 @@ export class SceneSync {
   private texture(url: string): THREE.Texture {
     let t = this.textures.get(url)
     if (!t) {
-      t = new THREE.TextureLoader().load(url, () => this.changed())
+      t = new THREE.TextureLoader().load(mediaSrc(url), () => this.changed())
       t.colorSpace = THREE.SRGBColorSpace
       shared.add(t)
       this.textures.set(url, t)

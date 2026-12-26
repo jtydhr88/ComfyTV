@@ -15,7 +15,7 @@
           :title="$t('timeline.addSegment')"
           @click="addSegment(i)"
         >
-          <img :src="url" :alt="`#${i + 1}`" class="ctv:w-full ctv:h-full ctv:object-cover" />
+          <img :src="mediaSrc(url)" :alt="`#${i + 1}`" class="ctv:w-full ctv:h-full ctv:object-cover" />
           <span class="ctv:absolute ctv:bottom-px ctv:left-0.5 ctv:text-3xs ctv:py-0 ctv:px-0.5 ctv:rounded-sm
                        ctv:bg-black/70 ctv:text-white/90">{{ i + 1 }}</span>
         </button>
@@ -48,7 +48,7 @@
             :style="segStyle(idx)"
             @pointerdown="onSegPointerDown($event, seg, idx)"
           >
-            <img v-if="seg.imageUrl" :src="seg.imageUrl"
+            <img v-if="seg.imageUrl" :src="mediaSrc(seg.imageUrl)"
                  class="ctv:h-full ctv:w-auto ctv:object-cover ctv:pointer-events-none" draggable="false" />
             <span class="ctv:absolute ctv:bottom-px ctv:right-[14px] ctv:text-3xs ctv:py-0 ctv:px-0.5 ctv:rounded-sm
                          ctv:bg-black/60 ctv:text-white ctv:pointer-events-none">{{ seg.length }}f</span>
@@ -153,6 +153,7 @@ import StageCard from '@/components/stages/StageCard.vue'
 import { PPF as ppf, useTimelineEditor } from '@/composables/stages/useTimelineEditor'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

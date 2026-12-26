@@ -91,6 +91,7 @@
     "selectWorkflowToGenerate": "Select a workflow to generate in",
     "switchWorkflow": "Switch workflow",
     "modelAuto": "Auto",
+    "toolFrame": "Frame {frame} of {total}",
     "runModeTriggerAsk": "Ask",
     "runModeTriggerAuto": "Auto",
     "runModeTriggerAskTooltip": "Ask for permission",

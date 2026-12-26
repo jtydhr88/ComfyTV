@@ -14,6 +14,7 @@ import {
 import { type LGraphNode } from '@/lib/comfyApp'
 import { uploadBlobNamed } from '@/utils/uploadCanvas'
 import { getWidget } from '@/utils/widget'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 
 export interface UsePainterOptions {
@@ -547,7 +548,7 @@ export function usePainter(options: UsePainterOptions) {
     img.onerror = () => {
       console.warn('[ComfyTV/painter] failed to load source image:', url)
     }
-    img.src = url
+    img.src = mediaSrc(url)
   }
 
   function writeMaskWidget(annotatedPath: string) {

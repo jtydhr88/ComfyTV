@@ -5,7 +5,7 @@
       <template v-for="m in rows" :key="m.id">
         <div v-if="m.role === 'user'" class="cr-msg-user">
           <div v-if="m.content.attachments?.length" class="cr-msg-media">
-            <img v-for="a in m.content.attachments" :key="a" :src="m.content.attachment_previews?.[a]">
+            <img v-for="a in m.content.attachments" :key="a" :src="mediaSrc(m.content.attachment_previews?.[a])">
           </div>
           <div v-if="m.content.text" class="cr-bubble">{{ m.content.text }}</div>
         </div>
@@ -38,6 +38,7 @@ import { stepLabel, type Row, type ToolCall } from '@/director3d/composer'
 import { t } from '@/director3d/host/i18n'
 import { IconChevron } from '@/director3d/host/icons'
 import '@/director3d/styles/d3agent.css'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{ rows: Row[]; onClose: () => void }>()
 

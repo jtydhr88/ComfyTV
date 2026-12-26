@@ -15,7 +15,7 @@
         <video
           v-if="kind === 'video'"
           :key="current.url"
-          :src="current.url"
+          :src="mediaSrc(current.url)"
           class="ctv:block ctv:max-w-[80vw] ctv:max-h-[80vh] ctv:object-contain ctv:cursor-default
                  ctv:shadow-[0_8px_40px_rgb(0_0_0/0.6)]"
           controls
@@ -41,7 +41,7 @@
           </svg>
           <audio
             :key="current.url"
-            :src="current.url"
+            :src="mediaSrc(current.url)"
             class="ctv:w-full"
             controls
             autoplay
@@ -60,7 +60,7 @@
         <img
           v-else
           ref="img"
-          :src="current.url"
+          :src="mediaSrc(current.url)"
           class="ctv:block ctv:max-w-[60vw] ctv:max-h-[60vh] ctv:object-contain ctv:cursor-[inherit]
                  ctv:shadow-[0_8px_40px_rgb(0_0_0/0.6)]"
           draggable="false"
@@ -121,6 +121,7 @@ import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useImagePanZoom } from '@/composables/widgets/useImagePanZoom'
 import { lightboxKind, useLightbox } from '@/composables/useLightbox'
 import ModelPreview from '@/components/stages/ModelPreview.vue'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const { isOpen, current, count, index, hasPrev, hasNext, close, prev, next } =
   useLightbox()

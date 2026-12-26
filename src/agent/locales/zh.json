@@ -125,6 +125,7 @@
     "runModeLimit": "有限制地自动运行",
     "runModeLimitDescription": "仅当工作流运行超出您的积分限额时，Bot 才会确认",
     "runModeSaveFailed": "无法保存运行权限。请重试。",
+    "toolFrame": "第 {frame} 帧，共 {total} 帧",
     "runModeTriggerAsk": "询问",
     "runModeTriggerAskTooltip": "请求许可",
     "runModeTriggerAuto": "自动",

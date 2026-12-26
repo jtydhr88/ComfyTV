@@ -7,6 +7,7 @@ import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js'
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js'
 
 import { decryptAsset } from '@/utils/assetCipher'
+import { mediaSrc } from '@/utils/mediaSrc'
 import { share } from '@/director3d/three/dispose'
 
 const cache = new Map<string, Promise<THREE.Object3D>>()
@@ -19,17 +20,17 @@ manager.onProgress = () => {
 export const formatOf = (name: string) => name.split('?')[0].split('.').pop()?.toLowerCase() ?? ''
 
 export async function loadGltf(url: string): Promise<GLTF> {
-  const res = await fetch(url)
+  const res = await fetch(mediaSrc(url))
   if (!res.ok) throw new Error(`${url}: ${res.status}`)
   return new GLTFLoader(manager).parseAsync(await decryptAsset(await res.arrayBuffer()), THREE.LoaderUtils.extractUrlBase(url))
 }
 
 async function parse(url: string, format: string): Promise<THREE.Object3D> {
   if (format === 'glb' || format === 'gltf') return (await loadGltf(url)).scene
-  if (format === 'fbx') return new FBXLoader(manager).loadAsync(url)
-  if (format === 'obj') return new OBJLoader(manager).loadAsync(url)
-  if (format === 'dae') return (await new ColladaLoader(manager).loadAsync(url))!.scene
-  if (format === 'stl') return new THREE.Mesh(await new STLLoader(manager).loadAsync(url), new THREE.MeshStandardMaterial({ color: '#d7e7ff' }))
+  if (format === 'fbx') return new FBXLoader(manager).loadAsync(mediaSrc(url))
+  if (format === 'obj') return new OBJLoader(manager).loadAsync(mediaSrc(url))
+  if (format === 'dae') return (await new ColladaLoader(manager).loadAsync(mediaSrc(url)))!.scene
+  if (format === 'stl') return new THREE.Mesh(await new STLLoader(manager).loadAsync(mediaSrc(url)), new THREE.MeshStandardMaterial({ color: '#d7e7ff' }))
   throw new Error(`unsupported model format: ${format}`)
 }
 

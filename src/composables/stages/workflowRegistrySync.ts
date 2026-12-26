@@ -6,12 +6,17 @@ import {
   setDefaultOptionInDefs,
 } from '@/composables/stages/workflowCombo'
 import { invalidateWorkflowInfo } from '@/composables/stages/useWorkflowValidator'
+import { useCustomIoStore } from '@/stores/customIoStore'
 
 export function applyWorkflowEvent(app: any, detail: any): boolean {
   const event = String(detail?.event ?? '')
   const kind = String(detail?.kind ?? '')
   const label = String(detail?.label ?? '')
   invalidateWorkflowInfo()
+  if (event === 'exposed') {
+    for (const l of detail?.labels ?? []) useCustomIoStore().refresh(String(l))
+    return true
+  }
   switch (event) {
     case 'import':
       if (!kind || !label) return false

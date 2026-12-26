@@ -102,7 +102,7 @@
         class="vp-img-host ctv:group ctv:relative ctv:w-full"
       >
         <audio
-          :src="String(content)"
+          :src="mediaSrc(String(content))"
           class="ctv:block ctv:w-full ctv:mt-3.5"
           controls preload="metadata"
         />
@@ -245,6 +245,7 @@ import { parseMaterialState } from '@/widgets/material/types'
 import type { ItemClickPayload } from '@/types/payloads'
 import { downloadFile } from '@/utils/download'
 import { THUMB_CELL, THUMB_PREVIEW, thumbUrl } from '@/utils/thumbUrl'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 import {
   compactSummary,
@@ -324,10 +325,10 @@ const mainThumbFailed = ref(false)
 watch(() => props.content, () => { mainThumbFailed.value = false })
 const mainImgSrc = computed(() => {
   const src = String(props.content ?? '')
-  return mainThumbFailed.value ? src : thumbUrl(src, THUMB_PREVIEW)
+  return mediaSrc(mainThumbFailed.value ? src : thumbUrl(src, THUMB_PREVIEW))
 })
 function onMainImgError() {
-  if (!mainThumbFailed.value && mainImgSrc.value !== String(props.content ?? '')) {
+  if (!mainThumbFailed.value && mainImgSrc.value !== mediaSrc(String(props.content ?? ''))) {
     mainThumbFailed.value = true
   }
 }

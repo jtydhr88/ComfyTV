@@ -109,7 +109,7 @@ class TestLegacyMigration:
         (user_root / "image").mkdir(parents=True)
         (user_root / "image" / "ship.json").write_text(json.dumps({"nodes": []}))
         monkeypatch.setattr(
-            wdb.bindings, "_git_tracked_cache",
+            wdb.listing, "_git_tracked_cache",
             (frozenset(), frozenset({"image/ship.json"})),
         )
         wdb.seed_workflows_from_disk(("image",))

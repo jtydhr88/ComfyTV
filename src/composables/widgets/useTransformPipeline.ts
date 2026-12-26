@@ -1,6 +1,7 @@
 import { ref, watch, type Ref } from 'vue'
 import { useStageStore, type StageState } from '@/stores/stageStore'
 import { uploadBlob } from '@/utils/uploadCanvas'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 
 export interface UseTransformPipelineOptions {
@@ -39,7 +40,7 @@ export function useTransformPipeline(options: UseTransformPipelineOptions) {
       img.crossOrigin = 'anonymous'
       img.onload = () => { cachedImg = img; cachedUrl = url; resolve(img) }
       img.onerror = (e) => reject(e)
-      img.src = url
+      img.src = mediaSrc(url)
     })
   }
 

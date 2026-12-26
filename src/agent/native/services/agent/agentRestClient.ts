@@ -236,11 +236,12 @@ export function createAgentRestClient() {
   async function answerAsk(
     threadId: string,
     askId: string,
-    selected: string[]
+    selected: string[],
+    otherText = ''
   ): Promise<AgentAnswerAccepted> {
     return request(
       `/comfytv/agent/threads/${encodeURIComponent(threadId)}/asks/${encodeURIComponent(askId)}/answer`,
-      jsonInit('POST', { selected }),
+      jsonInit('POST', { selected, other_text: otherText }),
       zAgentAnswerAccepted
     )
   }

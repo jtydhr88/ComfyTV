@@ -3,6 +3,7 @@ import type { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 
 import type { SpaceSettings } from '@/director3d/model'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export interface SpaceHost {
   root: THREE.Group
@@ -56,7 +57,7 @@ export class SpaceController {
       this.url = url
       this.clear()
       if (!url) return
-      const scene = (await new GLTFLoader().loadAsync(url)).scene
+      const scene = (await new GLTFLoader().loadAsync(mediaSrc(url))).scene
       if (url !== this.url) return
       unlit(scene)
       scene.updateMatrixWorld(true)

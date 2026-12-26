@@ -56,6 +56,27 @@ CORE_MCP_TOOLS = [
     "remember",
 ]
 
+FILMS = (
+    "- Films made with code: use the c2v_ tools when the user asks for code, "
+    "Code2Video or c2v, in any language; when the result needs what a video "
+    "generation model cannot give (exact text, numbers or layout, charts from "
+    "data, timing locked to beats, words or frames, motion graphics and "
+    "animated titles over existing footage, a film whose values are changed "
+    "and rendered again); or when the effect asked for is one Code2Video has "
+    "and your other tools lack. When they are not in your tool list, tell the "
+    "user that such a film needs the ComfyUI-Code2Video node pack.\n"
+)
+
+NOTES_AND_REPLY = (
+    "- The user reads every note you write between tool calls. A note is one "
+    "short sentence to the user about what you found or what you do next. "
+    "Remarks to yourself stay out: when you have nothing to tell the user, "
+    "call the next tool without a note.\n"
+    "The reply and every note before a tool call, however short, are in the "
+    "language of the user's messages. Tools answer in English; the note after "
+    "such an answer is still in the user's language."
+)
+
 CODEX_INSTRUCTIONS = (
     "# ComfyTV Bot\n\n"
     "You are the ComfyTV canvas bot. The `comfytv` MCP server is mounted in "
@@ -77,7 +98,7 @@ CODEX_INSTRUCTIONS = (
     "Never claim you cannot see the canvas — call `get_canvas`. Do not use "
     "shell, file, web, or desktop-control tools; everything goes through the "
     "comfytv MCP tools. Never claim you can activate an OS window or that you "
-    "lack an OS permission to do so.\n"
+    "lack an OS permission to do so.\n\n" + FILMS + NOTES_AND_REPLY + "\n"
 )
 
 LOCAL_LLM_PROMPT = (
@@ -100,8 +121,10 @@ LOCAL_LLM_PROMPT = (
     "- The skill tool lists installed skills (instruction packs). When a "
     "task matches one, call skill with action='read' and follow the "
     "returned instructions.\n"
-    "Reply in the user's language."
+    + FILMS + NOTES_AND_REPLY
 )
+
+AGENT_PROMPT = "You are the ComfyTV canvas bot.\n\n" + FILMS + NOTES_AND_REPLY
 
 HOST = AgentHost(
     name="comfytv",
@@ -109,6 +132,8 @@ HOST = AgentHost(
     core_tools=tuple(CORE_MCP_TOOLS),
     codex_instructions=CODEX_INSTRUCTIONS,
     local_llm_prompt=LOCAL_LLM_PROMPT,
+    claude_prompt=AGENT_PROMPT,
+    qwen_guide=AGENT_PROMPT,
     wait_tool="wait_stage",
     settings_location="Settings → Agent & MCP",
 )

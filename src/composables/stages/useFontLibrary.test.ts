@@ -92,8 +92,8 @@ describe('useFontLibrary', () => {
     const api = setup()
     await flushPromises()
     const [brand, inter] = api.fontOptions.value
-    expect(brand!.image).toBe('/comfytv/text_font_thumb?name=BrandSans&text=BrandSans&v=abc')
-    expect(inter!.image).toBe('/comfytv/text_font_thumb?name=Inter-Regular&text=Inter&v=')
+    expect(brand!.image).toBe('/api/comfytv/text_font_thumb?name=BrandSans&text=BrandSans&v=abc')
+    expect(inter!.image).toBe('/api/comfytv/text_font_thumb?name=Inter-Regular&text=Inter&v=')
   })
 
   it('keeps the built-in fonts when listing fails', async () => {

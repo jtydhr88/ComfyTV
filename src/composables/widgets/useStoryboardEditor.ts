@@ -24,6 +24,7 @@ import {
 import { fountainToBoards } from '@/widgets/storyboard/fountain'
 import { buildZip, type ZipEntry } from '@/widgets/storyboard/zipWriter'
 import { uploadBlob } from '@/utils/uploadCanvas'
+import { mediaSrc } from '@/utils/mediaSrc'
 import {
   useLayerEditorStage,
   type LayerEditorStorage,
@@ -431,7 +432,7 @@ export function useStoryboardEditor(node: LGraphNode, state: StageState, opts?: 
         const b = doc.value.boards[i]
         const url = boardImageUrl(b)
         if (!url) continue
-        const resp = await fetch(url)
+        const resp = await fetch(mediaSrc(url))
         if (!resp.ok) continue
         const buf = new Uint8Array(await resp.arrayBuffer())
         entries.push({ name: `board-${String(i + 1).padStart(3, '0')}-${labels[i]}-${b.uid}.png`, data: buf })

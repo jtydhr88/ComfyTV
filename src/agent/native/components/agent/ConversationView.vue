@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { useIntersectionObserver } from '@vueuse/core'
-import { computed, nextTick, ref, watch } from 'vue'
+import { useIntersectionObserver, useResizeObserver } from '@vueuse/core'
+import { ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import Button from '@agent/components/ui/button/Button.vue'
@@ -34,11 +34,13 @@ const {
 const emit = defineEmits<{
   feedback: [turnId: string, vote: 'up' | 'down' | null]
   editPrompt: [prompt: PromptSnapshot]
-  answerAsk: [askId: string, selection: 'run' | 'cancel']
+  answerAsk: [askId: string, selection: import('@agent/comfytv/questionAsk').AskReply]
   openWorkflow: [workflowId: string, workflowName?: string]
   openReferenceWorkflow: [workflowId: string, workflowName: string]
   paywallAction: [action: AgentPaywallAction]
 }>()
+
+const FOLLOW_MARGIN = 32
 
 const { t } = useI18n()
 
@@ -56,28 +58,32 @@ useIntersectionObserver(top, ([entry]) => {
   atTop.value = entry?.isIntersecting ?? true
 })
 
+const content = ref<HTMLElement>()
+let following = true
+let lastTop = 0
+let lastHeight = 0
+
 function scrollToLatest(): void {
+  following = true
   bottom.value?.scrollIntoView({ block: 'end' })
 }
 
-const latestContentSignal = computed(() => {
-  const last = entries.at(-1)
-  if (!last || !('parts' in last)) return `${entries.length}`
-  const tail = last.parts.at(-1)
-  const tailText = tail && 'text' in tail ? tail.text.length : 0
-  const settled = last.parts.filter(
-    (part) => 'state' in part && part.state === 'done'
-  ).length
-  return `${entries.length}:${last.streaming}:${last.parts.length}:${settled}:${tailText}`
+function onScroll(event: Event): void {
+  const { scrollTop, scrollHeight, clientHeight } =
+    event.currentTarget as HTMLElement
+  if (scrollHeight - clientHeight - scrollTop < FOLLOW_MARGIN) following = true
+  else if (scrollTop < lastTop && scrollHeight === lastHeight) following = false
+  lastTop = scrollTop
+}
+
+useResizeObserver(content, () => {
+  if (following) scrollToLatest()
+  lastHeight = content.value?.parentElement?.scrollHeight ?? 0
 })
 
 watch(
-  latestContentSignal,
-  async () => {
-    if (!atBottom.value) return
-    await nextTick()
-    scrollToLatest()
-  },
+  () => entries.findLast((entry) => entry.role === 'user')?.id,
+  () => scrollToLatest(),
   { flush: 'post' }
 )
 </script>
@@ -92,9 +98,10 @@ watch(
           !atBottom && 'ctv:mask-b-from-[calc(100%-2rem)]'
         )
       "
+      @scroll="onScroll"
     >
       <div ref="top" />
-      <div class="ctv:mx-auto ctv:max-w-[640px] ctv:p-4">
+      <div ref="content" class="ctv:mx-auto ctv:max-w-[640px] ctv:p-4">
         <div class="ctv:flex ctv:flex-col ctv:gap-4">
           <template v-for="entry in entries" :key="`${entry.role}-${entry.id}`">
             <UserMessage
@@ -117,7 +124,7 @@ watch(
               :paywall-presentation
               @feedback="emit('feedback', entry.id, $event)"
               @answer-ask="
-                (askId: string, selection: 'run' | 'cancel') =>
+                (askId: string, selection: import('@agent/comfytv/questionAsk').AskReply) =>
                   emit('answerAsk', askId, selection)
               "
               @open-workflow="

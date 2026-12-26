@@ -11,7 +11,7 @@
       </div>
       <template v-else>
         <video
-          ref="videoEl" :src="sourceVideoUrl" muted playsinline preload="metadata"
+          ref="videoEl" :src="mediaSrc(sourceVideoUrl)" muted playsinline preload="metadata"
           class="ctv:absolute ctv:inset-0 ctv:size-full ctv:object-contain"
           @loadedmetadata="onMeta"
         />
@@ -98,6 +98,7 @@ import FxChips from '@/components/widgets/fx/FxChips.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { usePaintStrokeEditor } from '@/composables/stages/usePaintStrokeEditor'
 import { useNumWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

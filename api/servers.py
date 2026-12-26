@@ -109,7 +109,7 @@ async def test_server(request: web.Request) -> web.Response:
     if not host:
         return web.json_response({"error": "host is required"}, status=400)
 
-    url = f"http://{host}:{port}/system_stats"
+    url = f"http://{host}:{port}/api/system_stats"
     try:
         timeout = aiohttp.ClientTimeout(total=_TEST_TIMEOUT_S)
         async with aiohttp.ClientSession(timeout=timeout) as session:
@@ -147,7 +147,7 @@ async def probe_server_capabilities(request: web.Request) -> web.Response:
     if not host:
         return web.json_response({"error": "host is required"}, status=400)
 
-    url = f"http://{host}:{port}/comfytv/capabilities"
+    url = f"http://{host}:{port}/api/comfytv/capabilities"
     try:
         timeout = aiohttp.ClientTimeout(total=_TEST_TIMEOUT_S)
         async with aiohttp.ClientSession(timeout=timeout) as session:
@@ -192,7 +192,7 @@ async def server_native_workflows(request: web.Request) -> web.Response:
         return err
     kind = request.query.get("kind") or ""
 
-    url = f"http://{server['host']}:{server['port']}/comfytv/workflows/native"
+    url = f"http://{server['host']}:{server['port']}/api/comfytv/workflows/native"
     try:
         timeout = aiohttp.ClientTimeout(total=_TEST_TIMEOUT_S)
         async with aiohttp.ClientSession(timeout=timeout) as session:
@@ -238,7 +238,7 @@ async def server_pull_workflow(request: web.Request) -> web.Response:
 
     encoded = quote(f"workflows/{path}", safe="")
     url = yarl.URL(
-        f"http://{server['host']}:{server['port']}/userdata/{encoded}",
+        f"http://{server['host']}:{server['port']}/api/userdata/{encoded}",
         encoded=True,
     )
     try:
@@ -271,7 +271,7 @@ async def server_pull_workflow(request: web.Request) -> web.Response:
 
 async def _fetch_server_queue(session: aiohttp.ClientSession, server: dict) -> dict:
     sid = server["id"]
-    url = f"http://{server['host']}:{server['port']}/queue"
+    url = f"http://{server['host']}:{server['port']}/api/queue"
     try:
         async with session.get(url) as resp:
             if resp.status != 200:

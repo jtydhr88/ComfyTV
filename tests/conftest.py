@@ -70,6 +70,7 @@ def _ensure_comfyui_stubs():
             client_id = None
 
         ps = _PS()
+        ps.app = web.Application()
         ps.routes = web.RouteTableDef()
         ps.send_sync = lambda *a, **k: None
         ps.on_prompt_handlers = []

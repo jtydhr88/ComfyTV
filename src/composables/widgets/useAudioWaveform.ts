@@ -1,9 +1,10 @@
 import { onBeforeUnmount, ref, watch, type Ref } from 'vue'
 import { waveformPeaks } from '@/utils/audioViz'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export async function decodeSamples(url: string): Promise<Float32Array | null> {
   try {
-    const buf = await (await fetch(url)).arrayBuffer()
+    const buf = await (await fetch(mediaSrc(url))).arrayBuffer()
     const ac = new AudioContext()
     try {
       const audio = await ac.decodeAudioData(buf)

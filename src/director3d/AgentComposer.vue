@@ -10,7 +10,7 @@
       </button>
       <template v-else>
         <span v-for="r in refs" :key="r.src" class="d3t-composer-ref">
-          <img :src="r.src" :alt="r.name">
+          <img :src="mediaSrc(r.src)" :alt="r.name">
           <button :aria-label="t('d3t.removeRef')" @click="refs = []"><IconClose :size="10" /></button>
         </span>
         <button v-if="!refs.length" class="d3t-composer-add" :disabled="running" :aria-label="t('d3t.addRef')" @click="attach"><IconPlus :size="16" /></button>
@@ -45,6 +45,7 @@ import { IconArrowUp, IconChevronRight, IconClose, IconPlus, IconStop } from '@/
 import { attempt } from '@/director3d/host/toast'
 import { useDirector } from '@/director3d/store'
 import '@/director3d/styles/director3d.css'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{ expanded: boolean; onExpand: () => void }>()
 

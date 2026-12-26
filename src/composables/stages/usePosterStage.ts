@@ -2,6 +2,7 @@ import { computed, ref, watch } from 'vue'
 
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
+import { mediaSrc } from '@/utils/mediaSrc'
 import { getWidget, readWidgetNum, readWidgetStr, writeWidget } from '@/utils/widget'
 import {
   clamp, eff, handlePts, hitTest, rectPx,
@@ -109,7 +110,7 @@ export function usePosterStage(node: LGraphNode, state: () => StageState) {
       .sort((a, b) => a.idx - b.idx)
     const origin = typeof window !== 'undefined' ? window.location.origin : ''
     return rows.map(r => {
-      try { return new URL(r.url, origin).href } catch { return r.url }
+      try { return new URL(mediaSrc(r.url), origin).href } catch { return r.url }
     })
   }
 

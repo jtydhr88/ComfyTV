@@ -148,6 +148,7 @@ const zAgentToolCallData = z
     tool_call_id: z.string(),
     tool_name: z.string(),
     status: z.enum(['running', 'success', 'error']),
+    progress: z.string().optional(),
     args: z.never().optional(),
     duration_ms: z.number().optional(),
     message_id: z.string(),
@@ -177,9 +178,15 @@ const zAgentMessageDoneData = z
   .object({
     message_id: z.string(),
     thread_id: z.string(),
-    usage: zAgentUsage.nullish().catch(undefined)
+    usage: zAgentUsage.nullish().catch(undefined),
+    duration_ms: z.number().optional(),
+    stopped: z.boolean().optional(),
+    stages: z
+      .array(z.object({ uid: z.string(), title: z.string() }))
+      .optional()
   })
   .passthrough()
+export type AgentTurnEnd = Partial<z.infer<typeof zAgentMessageDoneData>>
 
 const zAgentActiveTabData = z
   .object({
@@ -234,7 +241,8 @@ const zAgentAskResolvedEvent = z.object({
       message_id: z.string(),
       ask_id: z.string(),
       status: z.enum(['answered', 'cancelled', 'expired']),
-      selected: z.array(z.string()).nullable()
+      selected: z.array(z.string()).nullable(),
+      other_text: z.string().optional()
     })
     .passthrough()
 })

@@ -67,7 +67,7 @@
 
     <div v-if="state.output" class="ctv-hover-host ctv:relative">
       <img
-        :src="state.output"
+        :src="mediaSrc(state.output)"
         class="ctv:block ctv:w-full ctv:rounded ctv:border ctv:border-border-subtle"
       >
       <ViewFullButton class="ctv:top-1 ctv:right-1" :url="state.output" />
@@ -102,6 +102,7 @@ import FxChips from '@/components/widgets/fx/FxChips.vue'
 import FxSlider from '@/components/widgets/fx/FxSlider.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useBoolWidget, useNumWidget, useStrWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

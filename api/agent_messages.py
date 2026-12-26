@@ -1,6 +1,8 @@
 import json
 from typing import Any, Optional
 
+from ..bot.bot_asks import card_context, is_approval
+
 
 _STATUS = {
     "done": "complete",
@@ -42,7 +44,14 @@ def ask_payload(message_id: str, ask_id: str, spec: dict) -> dict:
         payload["kind"] = str(kind)
         if kind == "run_approval":
             payload["context"] = {"workflow_name": str(spec.get("workflow_name") or "")}
+        elif is_approval(spec):
+            payload["context"] = card_context(spec)
     return payload
+
+
+def stage_links(blocks: list[dict]) -> list[dict]:
+    links = {b["uid"]: {"uid": b["uid"], "title": b["title"]} for b in blocks if b.get("type") == "stage"}
+    return list(links.values())
 
 
 def pending_ask(blocks: list[dict], message_id: str) -> Optional[dict]:
@@ -97,7 +106,8 @@ def user_content(blocks: list[dict]) -> dict:
             continue
         refs.append(ref)
         if b.get("url"):
-            previews[ref] = str(b["url"])
+            url = str(b["url"])
+            previews[ref] = f"/api{url}" if url.startswith("/view?") else url
         if b.get("name"):
             labels[ref] = str(b["name"])
     if refs:
@@ -111,7 +121,7 @@ def user_content(blocks: list[dict]) -> dict:
 
 
 def assistant_content(blocks: list[dict]) -> dict:
-    return {"text": _text_of(blocks), "blocks": native_blocks(blocks)}
+    return {"text": _text_of(blocks), "blocks": native_blocks(blocks), "stages": stage_links(blocks)}
 
 
 def to_agent_message(row: dict, seq: int, live_blocks: Optional[list[dict]] = None) -> dict:

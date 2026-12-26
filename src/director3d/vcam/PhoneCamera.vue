@@ -27,6 +27,7 @@
 import { useTimeoutFn } from '@vueuse/core'
 import { computed, ref, watch } from 'vue'
 
+import { api } from '@/director3d/host/api'
 import { t } from '@/director3d/host/i18n'
 import { MAX_DURATION } from '@/director3d/model'
 import { scene, useDirector } from '@/director3d/store'
@@ -174,7 +175,7 @@ watch([() => props.cameraId, () => props.disabled, attempt], ([cameraId, disable
   void (async () => {
     if (typeof WebSocket === 'undefined') return (phase.value = 'unsupported')
     if (!engine) return fail(t('d3v.sceneNotReady'))
-    const res = await fetch('/comfytv/director3d/vcam/info').catch(() => null)
+    const res = await api('/comfytv/director3d/vcam/info').catch(() => null)
     const next: Info | null = res?.ok ? await res.json() : null
     if (closed) return
     if (!next) return fail(t('d3v.startFailed'))

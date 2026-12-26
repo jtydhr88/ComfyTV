@@ -4,7 +4,7 @@ import { nextTick } from 'vue'
 import ThumbImg from './ThumbImg.vue'
 
 const SRC = '/view?filename=a.png&type=output'
-const THUMB = `/comfytv/thumb?url=${encodeURIComponent(SRC)}&max=512`
+const THUMB = `/api/comfytv/thumb?url=${encodeURIComponent(SRC)}&max=512`
 
 describe('ThumbImg', () => {
   it('renders the thumb url for local image views', () => {
@@ -20,14 +20,14 @@ describe('ThumbImg', () => {
   it('falls back to the original src on error', async () => {
     const w = mount(ThumbImg, { props: { src: SRC } })
     await w.get('img').trigger('error')
-    expect(w.get('img').attributes('src')).toBe(SRC)
+    expect(w.get('img').attributes('src')).toBe(`/api${SRC}`)
   })
 
   it('does not loop when the original also errors', async () => {
     const w = mount(ThumbImg, { props: { src: SRC } })
     await w.get('img').trigger('error')
     await w.get('img').trigger('error')
-    expect(w.get('img').attributes('src')).toBe(SRC)
+    expect(w.get('img').attributes('src')).toBe(`/api${SRC}`)
   })
 
   it('resets the fallback when src changes', async () => {
@@ -37,7 +37,7 @@ describe('ThumbImg', () => {
     await w.setProps({ src: next })
     await nextTick()
     expect(w.get('img').attributes('src'))
-      .toBe(`/comfytv/thumb?url=${encodeURIComponent(next)}&max=512`)
+      .toBe(`/api/comfytv/thumb?url=${encodeURIComponent(next)}&max=512`)
   })
 
   it('passes non-view sources straight through', () => {

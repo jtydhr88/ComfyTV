@@ -20,7 +20,7 @@ TURN_IDLE_TIMEOUT_S = 600
 TURN_MAX_S = 4 * 3600
 TOOL_RESULT_CAP = 4000
 PROBE_CACHE_S = 60
-MCP_TOOL_TIMEOUT_MS = 600_000
+MCP_TOOL_TIMEOUT_MS = TURN_MAX_S * 1000
 
 def resolve_comfy_mcp_argv(command: str) -> list[str]:
     command = (command or "").strip()

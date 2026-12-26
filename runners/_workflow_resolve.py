@@ -126,7 +126,7 @@ def _cast(value: Any, cast: str | None) -> Any:
         return value
     if cast == "int":   return int(value)
     if cast == "float": return float(value)
-    if cast == "str":   return str(value)
+    if cast in ("str", "text"): return str(value)
     if cast == "bool":
         if isinstance(value, bool): return value
         s = str(value).strip().lower()
@@ -179,6 +179,8 @@ class _Resolver:
         elif src.startswith("option:"):
             key = src.split(":", 1)[1]
             v = self.ctx.options.get(key)
+            if v == "" and cast == "text":
+                return ""
             value = v if v not in (None, "") else None
         elif src == "computed:width":
             value = self._wh_cached()[0]

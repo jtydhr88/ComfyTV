@@ -294,7 +294,7 @@ class TestLogitsPatch:
 
 class TestProvider:
     def test_base_url_points_at_shim(self):
-        assert shim_url() == "http://127.0.0.1:8188/comfytv/llm/v1"
+        assert shim_url() == "http://127.0.0.1:8188/api/comfytv/llm/v1"
 
     def test_provider_is_not_offered(self):
         assert get_provider("comfyui-llm") is None

@@ -2,7 +2,7 @@
   <div class="v2-ed" @pointerdown.stop>
     <div class="v2-ed__canvas">
       <div class="v2-ed__fit">
-        <img v-if="state.output && clips.length" :src="state.output" draggable="false" @dragstart.prevent />
+        <img v-if="state.output && clips.length" :src="mediaSrc(state.output)" draggable="false" @dragstart.prevent />
       </div>
       <div v-if="!clips.length" class="v2-ed__empty">{{ $t('imageConcat.connectImages') }}</div>
     </div>
@@ -72,6 +72,7 @@ import type { VideoClip } from '@/composables/stages/videoClipInputs'
 import { t } from '@/i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const GAP_STEP = 4
 

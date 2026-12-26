@@ -69,3 +69,10 @@ class TestModelOverride:
         assert resp.status == 200
         await _wait_done(client, chat["id"])
         assert fake_provider.last_turn.model == ""
+
+
+def test_the_language_rule_every_agent_gets_covers_the_notes_before_tool_calls():
+    from ComfyTV.bot.guide import HOST
+    for prompt in (HOST.claude_prompt, HOST.codex_instructions, HOST.qwen_guide, HOST.local_llm_prompt):
+        rule = next(line for line in prompt.splitlines() if "language of the user's messages" in line)
+        assert "The reply" in rule and "every note before a tool call" in rule

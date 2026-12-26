@@ -11,19 +11,19 @@
           <canvas ref="canvasEl" class="ctv:block ctv:size-full ctv:object-contain" />
           <video
             ref="videoAEl"
-            :src="srcA ?? undefined"
+            :src="mediaSrc(srcA ?? undefined)"
             class="ctv:hidden"
             muted playsinline preload="metadata"
           />
           <video
             ref="videoBEl"
-            :src="srcB ?? undefined"
+            :src="mediaSrc(srcB ?? undefined)"
             class="ctv:hidden"
             muted playsinline preload="metadata"
           />
           <img
             ref="lumaEl"
-            :src="lumaSrc || undefined"
+            :src="mediaSrc(lumaSrc)"
             crossorigin="anonymous"
             class="ctv:hidden"
             @load="preview.renderOnce()"
@@ -137,6 +137,7 @@ import FxChips from '@/components/widgets/fx/FxChips.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { useVideoTransitionPreview } from '@/composables/stages/useVideoTransitionPreview'
 import { useBoolWidget, useNumWidget, useStrWidget } from '@/composables/widgets/useWidgetModel'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState
@@ -161,7 +162,7 @@ const lumaImageUrl = computed(() => pickSourceImageUrl(props.state.inputs, 'luma
 const lumaWired = computed(() => Boolean(lumaImageUrl.value))
 const lumaSrc = computed(() => {
   if (lumaImageUrl.value) return lumaImageUrl.value
-  return `/comfytv/luma_map?kind=${encodeURIComponent(lumaMap.value)}&w=320&h=180`
+  return `/api/comfytv/luma_map?kind=${encodeURIComponent(lumaMap.value)}&w=320&h=180`
 })
 
 const LUMA_MAP_OPTS = ['linear_x', 'linear_y', 'bilinear_x', 'bilinear_y',

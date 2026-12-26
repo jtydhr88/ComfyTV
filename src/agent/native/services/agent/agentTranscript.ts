@@ -3,6 +3,8 @@ import type { WorkflowReference } from '../../types/workflowReference'
 import { parseWorkflowReferences } from '../../utils/workflowReferenceText'
 import type { AssistantMessage } from './agentMessageParts'
 import { createAssistantMessage } from './agentMessageParts'
+import { questionOf, spokenParts } from '@agent/comfytv/questionAsk'
+import { toolAskOf } from '@agent/comfytv/toolAsk'
 
 /**
  * A file attached to a user turn. `ref` is the uploaded input-namespace
@@ -144,21 +146,23 @@ export function normalizeAgentTranscript(
     if (row.role === 'assistant') {
       const message = assistants.get(turnId) ?? createAssistantMessage(turnId)
       message.streaming = false
-      if (text)
-        message.parts = [
-          ...message.parts,
-          { type: 'text', text, state: 'done' }
-        ]
-      if (
-        row.status === 'streaming' &&
-        row.pending_ask?.kind === 'run_approval'
-      ) {
-        message.parts.push({
-          type: 'runApproval',
-          askId: row.pending_ask.ask_id,
-          workflowId: row.pending_ask.context?.workflow_id || undefined,
-          workflowName: row.pending_ask.context?.workflow_name || undefined
-        })
+      message.stopped = row.status === 'interrupted'
+      message.stages = row.content?.stages as AssistantMessage['stages']
+      message.parts = [
+        ...message.parts,
+        ...spokenParts(text, row.content?.blocks)
+      ]
+      if (row.status === 'streaming') {
+        if (row.pending_ask)
+          message.parts.push({
+            type: 'runApproval',
+            askId: row.pending_ask.ask_id,
+            workflowId: row.pending_ask.context?.workflow_id || undefined,
+            workflowName:
+              row.pending_ask.context?.workflow_name || undefined,
+            ask: toolAskOf(row.pending_ask),
+            question: questionOf(row.pending_ask)
+          })
         message.streaming = true
         pending = {
           messageId: row.id as TurnId,

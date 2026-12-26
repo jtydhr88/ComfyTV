@@ -10,7 +10,7 @@ export function createStageImport(ctx: StageCtx) {
 
   async function addImageFromUrl(url: string, name: string): Promise<void> {
     try {
-      const img = await loadImageElement(url)
+      const img = await loadImageElement(ctx.host.mediaUrl(url))
       const scale = Math.min(1, MAX_CONTENT_DIM / Math.max(img.width, img.height))
       const nw = Math.max(1, Math.round(img.width * scale))
       const nh = Math.max(1, Math.round(img.height * scale))
@@ -101,7 +101,7 @@ export function createStageImport(ctx: StageCtx) {
     return true
   }
   function loadUrlToCanvas(url: string): Promise<HTMLCanvasElement> {
-    return withHydrateGate(() => waitForBudgetHeadroom().then(() => loadImageElement(url)).then((img) => {
+    return withHydrateGate(() => waitForBudgetHeadroom().then(() => loadImageElement(ctx.host.mediaUrl(url))).then((img) => {
       const c = newCanvas(img.width, img.height)
       c.getContext('2d')!.drawImage(img, 0, 0)
       return c

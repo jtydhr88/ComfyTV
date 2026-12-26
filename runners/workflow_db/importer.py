@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Optional
 
 from ... import db
+from .convert import installed_nodes_hash
 from .labels import _free_label, _is_gui_format, _label_from_stem, _safe_stem
 from .seed import _upsert_workflow_row, _workflows_dir
 
@@ -93,6 +94,7 @@ def create_workflow(kind: str, label: str, *, graph: Optional[str] = None,
         row.meta_json = json.dumps(meta, ensure_ascii=False)
         if api_json is not None:
             row.api_json = json.dumps(api_json)
+            row.api_nodes_hash = installed_nodes_hash()
         label_out = row.label
         s.commit()
 

@@ -14,6 +14,7 @@ def contact_sheet_image(view_url: str, *, cols: int = 4, rows: int = 4,
                         progress=None) -> str:
     import av
     from PIL import Image, ImageDraw
+    from ..bot.media_sheet import _decode, _image
 
     c = max(1, min(12, int(cols)))
     r = max(1, min(12, int(rows)))
@@ -38,14 +39,17 @@ def contact_sheet_image(view_url: str, *, cols: int = 4, rows: int = 4,
     grabbed = 0
     with av.open(str(src)) as container:
         stream = container.streams.video[0]
-        for frame in container.decode(stream):
+        for frame in _decode(container, stream):
             if grabbed >= n:
                 break
             t = (float(frame.pts * frame.time_base)
                  if frame.pts is not None else grabbed / fps)
             if t + 1e-6 < targets[grabbed]:
                 continue
-            img = frame.to_image().resize((cell_w, cell_h))
+            img = _image(frame).resize((cell_w, cell_h))
+            if img.mode == 'RGBA' and sheet.mode == 'RGB':
+                sheet = sheet.convert('RGBA')
+                draw = ImageDraw.Draw(sheet)
             col = grabbed % c
             row = grabbed // c
             x = pad + col * (cell_w + pad)
@@ -62,6 +66,8 @@ def contact_sheet_image(view_url: str, *, cols: int = 4, rows: int = 4,
 
     if grabbed == 0:
         raise RuntimeError("contact sheet: no frames decoded")
+    if sheet.mode == 'RGBA' and sheet.getextrema()[3][0] == 255:
+        sheet = sheet.convert('RGB')
     out = fresh_output_path('.png')
     sheet.save(str(out))
     return path_to_view_url(out)

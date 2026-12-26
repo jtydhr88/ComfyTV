@@ -16,7 +16,7 @@
       <template v-else>
         <img
           ref="imageEl"
-          :src="imageUrl"
+          :src="mediaSrc(imageUrl)"
           :alt="$t('imageCrop.cropPreviewAlt')"
           class="ctv:absolute ctv:inset-0 ctv:size-full ctv:object-contain ctv:pointer-events-none ctv:select-none"
           draggable="false"
@@ -133,6 +133,7 @@ watch(boundsRef, (v) => {
 }, { deep: true })
 
 import { computed } from 'vue'
+import { mediaSrc } from '@/utils/mediaSrc'
 const sourceImageUrlRef = computed(() => props.sourceImageUrl)
 
 const {

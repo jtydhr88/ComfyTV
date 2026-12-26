@@ -181,7 +181,7 @@ def filter_video(view_url: str,
         video_done = False
         audio_done = agraph is None
         for packet in inp.demux():
-            if packet.dts is None:
+            if packet.dts is None and (vgraph if packet.stream is in_v else agraph) is None:
                 continue
             if windowed and video_done and audio_done:
                 break

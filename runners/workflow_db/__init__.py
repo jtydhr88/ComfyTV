@@ -1,4 +1,4 @@
-from . import seed, presets, config, bindings, convert, link, pull, custom_io  # noqa: F401 — for test monkeypatching
+from . import seed, presets, config, bindings, convert, link, listing, pull, custom_io  # noqa: F401 — for test monkeypatching
 from .convert import (
     build_object_info,
     convert_gui_to_api,
@@ -17,6 +17,11 @@ from .link import (
     unlink_workflow,
     list_native_workflows,
 )
+from .listing import (
+    list_workflow_bindings,
+    list_workflows,
+    list_workflows_overview,
+)
 from .pull import (
     import_pulled_workflow,
     pulled_workflows,
@@ -29,7 +34,8 @@ from .config import (
     _exposed_widgets, _extract_gui_view,
     node_primitive_outputs,
 )
-from .custom_io import set_custom_io, duplicate_workflow
+from .custom_io import set_custom_io, duplicate_workflow, expand_workflow
+from .films import film_workflows, put_film_workflow, renamed_to
 from .bindings import (
     upsert_input_binding,
     delete_input_binding,
@@ -39,9 +45,6 @@ from .bindings import (
     set_hidden_workflow,
     get_default_label,
     get_favorite_labels,
-    list_workflow_bindings,
-    list_workflows,
-    list_workflows_overview,
     get_workflow_state,
     read_workflow_file,
     set_api_json,
@@ -64,6 +67,10 @@ __all__ = [
     "get_workflow_config",
     "set_custom_io",
     "duplicate_workflow",
+    "expand_workflow",
+    "film_workflows",
+    "put_film_workflow",
+    "renamed_to",
     "upsert_input_binding",
     "delete_input_binding",
     "update_workflow_meta",

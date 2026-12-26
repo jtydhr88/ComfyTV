@@ -17,7 +17,7 @@
         <video
           ref="videoEl"
           data-ctv-media
-          :src="effectiveUrl ?? undefined"
+          :src="mediaSrc(effectiveUrl ?? undefined)"
           :muted="muted"
           :style="videoStyle"
           class="ctv:block ctv:size-full ctv:object-contain ctv:cursor-pointer"
@@ -128,6 +128,7 @@ import { useProxiedVideoUrl } from '@/composables/widgets/useProxiedVideoUrl'
 import { useVideoPlayback } from '@/composables/widgets/useVideoPlayback'
 import { useAudioWaveform } from '@/composables/widgets/useAudioWaveform'
 import { formatTime } from '@/composables/widgets/useVideoTrim'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = withDefaults(defineProps<{
   sourceVideoUrl: string | null
@@ -252,13 +253,3 @@ function onMeta() {
 
 defineExpose({ videoEl, boxEl, duration })
 </script>
-
-<style scoped>
-.ctv-alpha-checker {
-  background-image:
-    linear-gradient(45deg, #333 25%, transparent 25%, transparent 75%, #333 75%),
-    linear-gradient(45deg, #333 25%, #222 25%, #222 75%, #333 75%);
-  background-size: 16px 16px;
-  background-position: 0 0, 8px 8px;
-}
-</style>

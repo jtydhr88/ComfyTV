@@ -252,6 +252,8 @@
       "kinds": { "image": "image", "images": "image batch", "video": "video", "audio": "audio", "model": "3D model", "text": "text", "param": "param" },
       "summary": "{inputs} inputs · {outputs} outputs",
       "moveUp": "Move up",
+      "expand": "Expand to nodes: open the whole workflow in a tab; once saved there, this card uses it",
+      "expandFailed": "Could not expand to nodes: {detail}",
       "asPrompt": "Feed from the card's main prompt ({'@'} references work there)",
       "viaRef": "From asset reference",
       "saveAs": "Save as…",
@@ -518,7 +520,7 @@
       },
       "enable-mcp": {
         "label": "Enable MCP server",
-        "desc": "Expose the ComfyTV MCP endpoint (/comfytv/mcp) so agents can read and drive the canvas. Off by default."
+        "desc": "Expose the ComfyTV MCP endpoint (/api/comfytv/mcp) so agents can read and drive the canvas. Off by default."
       },
       "enable-bot": {
         "label": "Enable ComfyTV Bot",
@@ -3440,6 +3442,36 @@
   },
   "bot": {
     "title": "ComfyTV Bot",
+    "toolAsk": {
+      "access": "ComfyTV Bot wants to use {app} on this computer.",
+      "accessDetail": "It can look at and change what is open in {app}.",
+      "effect": {
+        "edit": "ComfyTV Bot wants to change things in {app}: {what}",
+        "file": "ComfyTV Bot wants to save or export files from {app}: {what}",
+        "destructive": "ComfyTV Bot wants to do this in {app}, and it cannot be undone: {what}",
+        "run": "ComfyTV Bot wants to run a script in {app}: {what}"
+      },
+      "saveOp": "Save this script as the operation \"{title}\" in {app}? Agents can then run it again in later chats.",
+      "replaces": "This replaces the saved operation with the same name.",
+      "params": "Parameters: {names}",
+      "everyTime": "This one is asked every time.",
+      "options": {
+        "deny": "Don't allow",
+        "always": "Always allow",
+        "chat": "Allow in this chat",
+        "once": "Allow once",
+        "save": "Save",
+        "dontSave": "Don't save"
+      },
+      "target": {
+        "unsaved": "Has unsaved changes",
+        "writes": "Saves to {file}",
+        "steps": "Steps of the action:",
+        "documents": "Open documents:",
+        "packages": "Unsaved packages it saves:",
+        "none": "None"
+      }
+    },
     "tools": {
       "ToolSearch": "Find tools",
       "ask_user": "Ask you",
@@ -3540,6 +3572,8 @@
     "askOtherPlaceholder": "Or answer in your own words...",
     "askExpired": "Expired without an answer",
     "askCancelled": "Cancelled",
+    "showStage": "Show this card on the canvas",
+    "stageGone": "This card is no longer on the canvas",
     "insertFromCanvas": "Reference the stages selected on the canvas",
     "removeRef": "Remove reference",
     "branch": "Branch",

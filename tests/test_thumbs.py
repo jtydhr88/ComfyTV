@@ -126,12 +126,55 @@ class TestResolveThumb:
             r, g, b = im.getpixel((256, 128))
             assert r > 200 and g < 80 and b < 80
 
+    @pytest.mark.parametrize('which', ['video_url', 'image_url'])
+    def test_requests_at_the_same_time_make_one_thumb(self, which, request, monkeypatch):
+        import time
+        from concurrent.futures import ThreadPoolExecutor
+        from ComfyTV.runners import thumbs
+        url = request.getfixturevalue(which)
+        made = []
+        replace = thumbs.os.replace
+
+        def slow(tmp, dest):
+            time.sleep(0.05)
+            made.append(dest)
+            replace(tmp, dest)
+        monkeypatch.setattr(thumbs.os, 'replace', slow)
+        with ThreadPoolExecutor(8) as pool:
+            got = set(pool.map(lambda _: thumbs.resolve_thumb(url, 256), range(8)))
+        assert len(got) == 1 and len(made) == 1
+
     def test_video_thumb_cache_is_reused(self, video_url):
         from ComfyTV.runners.thumbs import resolve_thumb
         first = resolve_thumb(video_url, 512)
         mtime = first.stat().st_mtime_ns
         assert resolve_thumb(video_url, 512) == first
         assert first.stat().st_mtime_ns == mtime
+
+    def test_a_cover_time_shows_that_moment_of_a_transparent_video(self, image_path, reset_db):
+        import av
+        import numpy as np
+        from ComfyTV.runners import media
+        from ComfyTV.runners.thumbs import resolve_thumb
+        clip = image_path.with_name('lower.webm')
+        with av.open(str(clip), 'w') as out:
+            stream = out.add_stream('libvpx-vp9', rate=8)
+            stream.width, stream.height, stream.pix_fmt = 640, 320, 'yuva420p'
+            for i in range(16):
+                rgba = np.zeros((320, 640, 4), dtype=np.uint8)
+                if i >= 8:
+                    rgba[200:, :] = (250, 0, 0, 255)
+                out.mux(stream.encode(av.VideoFrame.from_ndarray(rgba, format='rgba').reformat(format='yuva420p')))
+            out.mux(stream.encode(None))
+        url = media.path_to_view_url(clip)
+        with Image.open(resolve_thumb(url, 512)) as im:
+            assert im.convert('RGBA').getpixel((256, 220))[3] == 0
+        with Image.open(resolve_thumb(url + '&cover=1.5', 512)) as im:
+            r, g, b, a = im.convert('RGBA').getpixel((256, 220))
+            assert r > 200 and g < 80 and a == 255
+            assert im.convert('RGBA').getpixel((256, 20))[3] == 0
+        with Image.open(resolve_thumb(url + '&cover=99', 512)) as im:
+            assert im.convert('RGBA').getpixel((256, 220))[3] == 255
 
     def test_source_change_makes_new_thumb(self, image_path, image_url):
         import os

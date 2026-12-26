@@ -2,6 +2,7 @@ import type { Source } from 'mediabunny'
 import { z } from 'zod'
 
 import { app } from '@/lib/comfyApp'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const zVideoMetadata = z.object({
   fps: z.number().positive().finite().nullable(),
@@ -174,7 +175,7 @@ async function probeVideoUrl(
 ): Promise<VideoMetadata | undefined> {
   try {
     const { UrlSource } = await loadMediabunny()
-    const source = new UrlSource(videoUrl, { getRetryDelay: () => null })
+    const source = new UrlSource(mediaSrc(videoUrl), { getRetryDelay: () => null })
     return await extractVideoMetadata(source)
   } catch {
     return undefined

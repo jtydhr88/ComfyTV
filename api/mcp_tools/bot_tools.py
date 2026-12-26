@@ -11,6 +11,11 @@ def _bot_turn_state():
     from ..bot import ACTIVE_TURNS
     return chat_id, ACTIVE_TURNS.get(chat_id)
 
+def link_stage(uid, title) -> None:
+    _, state = _bot_turn_state()
+    if state is not None and uid:
+        state.blocks.append({"type": "stage", "uid": str(uid), "title": str(title or "")})
+
 def _settle_ask(chat_id: str, state, block: dict, ask_id: str, outcome: dict) -> None:
     from .. import agent_events
     from ..bot_turns import _broadcast
@@ -29,7 +34,8 @@ def _settle_ask(chat_id: str, state, block: dict, ask_id: str, outcome: dict) ->
         "other_text": outcome.get("other_text"),
     })
     agent_events.ask_resolved(chat_id, state.message_id, ask_id,
-                              outcome["status"], outcome.get("selected"))
+                              outcome["status"], outcome.get("selected"),
+                              outcome.get("other_text") or "")
 
 async def _await_ask(chat_id: str, state, spec: dict, *,
                      timeout: float | None = None,
@@ -60,6 +66,10 @@ async def _await_ask(chat_id: str, state, spec: dict, *,
             return {"status": "pending", "ask_id": ask.id}
         bot_asks.resolve_ask(ask.id, "expired")
         outcome = {"status": "expired"}
+    except asyncio.CancelledError:
+        bot_asks.resolve_ask(ask.id, "cancelled")
+        _settle_ask(chat_id, state, block, ask.id, {"status": "cancelled"})
+        raise
     _settle_ask(chat_id, state, block, ask.id, outcome)
     return outcome
 
@@ -102,6 +112,14 @@ async def _ask_user(args: dict) -> dict:
             "selected": outcome.get("selected") or [],
             "other_text": outcome.get("other_text") or ""}
 
+async def _show_approval(spec: dict) -> dict:
+    from ...bot import bot_asks
+    chat_id, state = _bot_turn_state()
+    if state is None:
+        return {"status": "cancelled"}
+    return await _await_ask(chat_id, state, spec, timeout=bot_asks.run_approval_wait_s(),
+                            keep_pending_on_timeout=True)
+
 async def _maybe_ask_run_approval(action: str, name: str = "") -> dict | None:
     chat_id, state = _bot_turn_state()
     if not chat_id or state is None:
@@ -115,22 +133,24 @@ async def _maybe_ask_run_approval(action: str, name: str = "") -> dict | None:
     if not chat or (chat.get("run_mode") or "auto") != "ask":
         return None
     from ...bot import bot_asks
-    outcome = bot_asks.take_run_approval_answer(chat_id, action)
+    spec = {
+        "prompt": action,
+        "options": [
+            {"id": "run", "label": "Run"},
+            {"id": "always", "label": "Always run",
+             "description": "run this and switch the chat back to Auto"},
+            {"id": "cancel", "label": "Cancel"},
+        ],
+        "min_selections": 1,
+        "max_selections": 1,
+        "allow_other": False,
+        "kind": bot_asks.RUN_APPROVAL_KIND,
+        "workflow_name": name,
+    }
+    outcome = bot_asks.take_approval_answer(chat_id, spec)
     if outcome is None:
-        outcome = await _await_ask(chat_id, state, {
-            "prompt": action,
-            "options": [
-                {"id": "run", "label": "Run"},
-                {"id": "always", "label": "Always run",
-                 "description": "run this and switch the chat back to Auto"},
-                {"id": "cancel", "label": "Cancel"},
-            ],
-            "min_selections": 1,
-            "max_selections": 1,
-            "allow_other": False,
-            "kind": bot_asks.RUN_APPROVAL_KIND,
-            "workflow_name": name,
-        }, timeout=bot_asks.RUN_APPROVAL_WAIT_S, keep_pending_on_timeout=True)
+        outcome = await _await_ask(chat_id, state, spec, timeout=bot_asks.RUN_APPROVAL_WAIT_S,
+                                   keep_pending_on_timeout=True)
     selected = outcome.get("selected") or []
     if outcome["status"] == "answered" and "always" in selected:
         storage.update_bot_chat(chat_id, run_mode="auto")

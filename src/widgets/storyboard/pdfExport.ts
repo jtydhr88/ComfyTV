@@ -5,6 +5,7 @@ import {
   totalDurationMs,
   type StoryboardDoc,
 } from './boardDoc'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 /** A4 landscape, in PDF points. */
 export const PAGE_W = 842
@@ -46,7 +47,7 @@ function loadImage(url: string): Promise<HTMLImageElement | null> {
     img.crossOrigin = 'anonymous'
     img.onload = () => resolve(img)
     img.onerror = () => resolve(null)
-    img.src = url
+    img.src = mediaSrc(url)
   })
 }
 

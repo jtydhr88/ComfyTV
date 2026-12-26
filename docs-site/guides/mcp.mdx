@@ -5,7 +5,7 @@ description: "ComfyTV ships an MCP server so AI agents can read and drive your c
 
 ## What it is
 
-ComfyTV exposes a [Model Context Protocol](https://modelcontextprotocol.io) endpoint at `POST /comfytv/mcp` on your ComfyUI server. Any MCP-capable agent (Claude Code, or anything speaking streamable HTTP JSON-RPC) can connect and use ComfyTV as a set of tools.
+ComfyTV exposes a [Model Context Protocol](https://modelcontextprotocol.io) endpoint at `POST /api/comfytv/mcp` on your ComfyUI server. Any MCP-capable agent (Claude Code, or anything speaking streamable HTTP JSON-RPC) can connect and use ComfyTV as a set of tools.
 
 The design has one important twist: **the canvas truth lives in the open ComfyTV page**. Read tools answer from the server, but write tools (adding nodes, setting prompts, running stages) are executed *by the open ComfyTV page* — inside Comfy Desktop or a browser — and the server relays commands to it over the websocket. No open page → write tools fail with a clear timeout message.
 
@@ -18,14 +18,14 @@ MCP is **off by default**. In the ComfyTV sidebar open **Settings → Agent & MC
 For Claude Code:
 
 ```bash
-claude mcp add --transport http comfytv http://127.0.0.1:8188/comfytv/mcp
+claude mcp add --transport http comfytv http://127.0.0.1:8188/api/comfytv/mcp
 ```
 
 For Codex, add the server to `~/.codex/config.toml`:
 
 ```toml
 [mcp_servers.comfytv]
-url = "http://127.0.0.1:8188/comfytv/mcp"
+url = "http://127.0.0.1:8188/api/comfytv/mcp"
 ```
 
 Any other MCP client: point it at the same URL with the streamable HTTP transport.

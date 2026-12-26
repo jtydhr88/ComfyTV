@@ -5,7 +5,7 @@
         <img
           v-if="sourceImageUrl"
           ref="imgEl"
-          :src="sourceImageUrl"
+          :src="mediaSrc(sourceImageUrl)"
           draggable="false"
           @load="onImgLoad"
           @dragstart.prevent
@@ -66,6 +66,7 @@ import { displayedImageRect, dividerBands, useGridSplit } from '@/composables/st
 import { t } from '@/i18n'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const BORDER_STEP = 2
 

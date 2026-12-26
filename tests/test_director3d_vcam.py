@@ -1,5 +1,8 @@
 from __future__ import annotations
 
+from aiohttp import web
+from aiohttp.test_utils import TestClient, TestServer
+
 from ComfyTV.api import director3d_vcam as vcam
 
 
@@ -68,6 +71,10 @@ async def test_without_cryptography_no_phone_port_is_offered(bot_client, monkeyp
     assert body["phone_port"] is None
 
 
-async def test_phone_assets_stay_inside_the_page_folder(bot_client):
-    assert (await bot_client.get("/comfytv/director3d/vcam/assets/..%2F..%2Fmain.js")).status == 404
-    assert (await bot_client.get("/comfytv/director3d/vcam/assets/missing.mjs")).status == 404
+async def test_phone_assets_stay_inside_the_page_folder():
+    app = web.Application()
+    app.add_routes(vcam.pages)
+    async with TestClient(TestServer(app)) as client:
+        assert (await client.get("/comfytv/director3d/vcam/")).status == 200
+        assert (await client.get("/comfytv/director3d/vcam/assets/..%2F..%2Fmain.js")).status == 404
+        assert (await client.get("/comfytv/director3d/vcam/assets/missing.mjs")).status == 404

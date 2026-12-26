@@ -20,5 +20,5 @@ export function thumbUrl(src: string | null | undefined, max: number): string {
   }
   const clean = filename.replace(ANNOTATION_RE, '')
   if (!IMAGE_EXT_RE.test(clean) && !VIDEO_EXT_RE.test(clean)) return src
-  return `/comfytv/thumb?url=${encodeURIComponent(src)}&max=${max}`
+  return `/api/comfytv/thumb?url=${encodeURIComponent(src)}&max=${max}`
 }

@@ -6,6 +6,7 @@ import { persistModelThumbnail } from '@/api/nativeAssets'
 import { applyMaterialParams } from '@/widgets/material/three'
 import type { MaterialParams } from '@/widgets/material/types'
 import { OVERLAY_FLAG, type ViewChannel } from '@/widgets/three/channelShading'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 export const THUMBNAIL_SIZE = 256
 export const THUMBNAIL_DELAY_MS = 600
@@ -17,6 +18,7 @@ export interface ModelStats {
 }
 
 export function modelAssetUrl(path: string): string {
+  if (path.startsWith('/view?')) return mediaSrc(path)
   const api = (app as any).api
   return typeof api?.fileURL === 'function' ? api.fileURL(path) : path
 }

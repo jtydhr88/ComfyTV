@@ -4,7 +4,7 @@
       <div class="v2-ed__fit">
         <img
           v-if="sourceImageUrl"
-          :src="sourceImageUrl"
+          :src="mediaSrc(sourceImageUrl)"
           :style="previewStyle"
           draggable="false"
           @dragstart.prevent
@@ -62,6 +62,7 @@ import { useTransformPipeline } from '@/composables/widgets/useTransformPipeline
 import { useNumWidget } from '@/composables/widgets/useWidgetModel'
 import type { LGraphNode } from '@/lib/comfyApp'
 import type { StageState } from '@/stores/stageStore'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const SNAPS = [
   { d: -90, l: '⟲ 90°' },

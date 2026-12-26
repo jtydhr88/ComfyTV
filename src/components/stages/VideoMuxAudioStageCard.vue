@@ -17,7 +17,7 @@
         <span class="ctv:min-w-9 ctv:text-2xs ctv:uppercase ctv:tracking-wide ctv:text-muted-foreground">{{ $t('videoMux.audioTrack') }}</span>
         <audio
           v-if="sourceAudioUrl"
-          :src="sourceAudioUrl"
+          :src="mediaSrc(sourceAudioUrl)"
           class="ctv:flex-1 ctv:h-7 ctv:min-w-0"
           controls preload="metadata"
         />
@@ -77,6 +77,7 @@ import FxCardShell from '@/components/stages/FxCardShell.vue'
 import VideoPlayerLite from '@/components/widgets/VideoPlayerLite.vue'
 import { pickSourceImageUrl } from '@/composables/stages/stageInputs'
 import { bindWidgetCallback, onNodeConfigure, readWidgetNum, readWidgetStr, writeWidget } from '@/utils/widget'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState

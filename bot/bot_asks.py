@@ -1,10 +1,23 @@
 import asyncio
+import hashlib
+import json
+import time
 import uuid
-from typing import Optional
+from typing import Awaitable, Callable, Optional
+
+from . import shared_tools
+from ._cli_common import TURN_MAX_S
 
 ASK_TIMEOUT_S = 540.0
 RUN_APPROVAL_WAIT_S = 45.0
 RUN_APPROVAL_KIND = "run_approval"
+APP_ACCESS_KIND = "app_access"
+APP_EFFECT_KIND = "app_effect"
+APP_SAVE_OP_KIND = "app_save_op"
+SHARED_KINDS = (APP_EFFECT_KIND, APP_SAVE_OP_KIND)
+APPROVAL_KINDS = (RUN_APPROVAL_KIND, APP_ACCESS_KIND, *SHARED_KINDS)
+CARD_FIELDS = ("app", "effect", "title", "each_time", "detail", "intent", "code", "target",
+               "name", "description", "params", "replaces")
 # A tool call that may wait for an answer (ask_user, or a tool behind a run approval) is given this long by the
 # providers that time tool calls themselves; it stays under the turn's idle timeout.
 ANSWER_TOOL_TIMEOUT_S = 560.0
@@ -25,6 +38,8 @@ def run_approval_wait_s() -> float:
 
 def tool_call_timeout_s(name: str, default: float) -> float:
     """How long a provider waits for one tool call: long enough for an answer when the tool may wait for one."""
+    if name in shared_tools.tools():
+        return TURN_MAX_S
     return ANSWER_TOOL_TIMEOUT_S if name == "ask_user" or _long_approvals else default
 
 _MAX_OPTIONS = 12
@@ -42,7 +57,8 @@ class PendingAsk:
 
 
 PENDING: dict[str, PendingAsk] = {}
-ANSWERED_RUN_APPROVALS: dict[tuple[str, str], dict] = {}
+ANSWERED_APPROVALS: dict[tuple[str, str], tuple[float, dict]] = {}
+_FORM_KEYS = ("options", "min_selections", "max_selections", "allow_other")
 
 
 def _options(raw_options, where: str) -> list[dict]:
@@ -130,18 +146,44 @@ def is_run_approval(spec: dict) -> bool:
     return (spec or {}).get("kind") == RUN_APPROVAL_KIND
 
 
+def is_approval(spec: dict) -> bool:
+    """Approvals keep a late answer for the next call that shows the same card and stay open when the user sends a message."""
+    return (spec or {}).get("kind") in APPROVAL_KINDS
+
+
+def approval_key(chat_id: str, spec: dict) -> tuple[str, str]:
+    shown = {key: value for key, value in spec.items() if key not in _FORM_KEYS}
+    return chat_id, hashlib.sha256(json.dumps(shown, sort_keys=True, ensure_ascii=False, default=str).encode()).hexdigest()
+
+
 def create_ask(chat_id: str, message_id: str, spec: dict) -> PendingAsk:
-    if is_run_approval(spec):
+    if is_approval(spec):
+        key = approval_key(chat_id, spec)
         for stale in [a for a in PENDING.values()
-                      if a.chat_id == chat_id and is_run_approval(a.spec)]:
+                      if a.chat_id == chat_id and a.spec.get("kind") == spec.get("kind")
+                      and (is_run_approval(spec) or approval_key(chat_id, a.spec) == key)]:
             resolve_ask(stale.id, "cancelled")
     ask = PendingAsk(chat_id, message_id, spec)
     PENDING[ask.id] = ask
     return ask
 
 
-def take_run_approval_answer(chat_id: str, prompt: str) -> Optional[dict]:
-    return ANSWERED_RUN_APPROVALS.pop((chat_id, prompt), None)
+def take_approval_answer(chat_id: str, spec: dict) -> Optional[dict]:
+    kept = ANSWERED_APPROVALS.pop(approval_key(chat_id, spec), None)
+    return kept[1] if kept and time.monotonic() - kept[0] < TURN_MAX_S else None
+
+
+def card_context(spec: dict) -> dict:
+    if spec.get("kind") == APP_ACCESS_KIND:
+        return {"app": str(spec.get("prompt") or "")}
+    return {key: spec[key] for key in CARD_FIELDS if key in spec} if spec.get("kind") in SHARED_KINDS else {}
+
+
+def shared_context(chat_id: str, show: Callable[[dict], Awaitable[dict]], **hooks) -> dict:
+    async def ask(spec: dict) -> dict:
+        return take_approval_answer(chat_id, spec) or await show(spec)
+
+    return {**hooks, **({"chat": chat_id, "ask": ask, "kinds": SHARED_KINDS} if chat_id else {})}
 
 
 def abandon_ask(ask_id: str) -> None:
@@ -165,8 +207,11 @@ def resolve_ask(ask_id: str, status: str,
     if answers is not None:
         outcome["answers"] = answers
     nobody_waiting = ask.future.done() or ask.abandoned
-    if nobody_waiting and status == "answered" and is_run_approval(ask.spec):
-        ANSWERED_RUN_APPROVALS[(ask.chat_id, str(ask.spec.get("prompt") or ""))] = outcome
+    if nobody_waiting and status == "answered" and is_approval(ask.spec):
+        now = time.monotonic()
+        for key in [key for key, (at, _) in ANSWERED_APPROVALS.items() if now - at >= TURN_MAX_S]:
+            del ANSWERED_APPROVALS[key]
+        ANSWERED_APPROVALS[approval_key(ask.chat_id, ask.spec)] = (now, outcome)
     if not ask.future.done():
         ask.future.set_result(outcome)
     return ask
@@ -174,7 +219,11 @@ def resolve_ask(ask_id: str, status: str,
 
 def cancel_chat_asks(chat_id: str, *, include_run_approvals: bool = False) -> list[PendingAsk]:
     stale = [a for a in PENDING.values()
-             if a.chat_id == chat_id and (include_run_approvals or not is_run_approval(a.spec))]
+             if a.chat_id == chat_id and (include_run_approvals or not is_approval(a.spec))]
+    if include_run_approvals:
+        for key in [key for key in ANSWERED_APPROVALS if key[0] == chat_id]:
+            del ANSWERED_APPROVALS[key]
+    shared_tools.cancel_calls(chat_id)
     return [ask for a in stale
             if (ask := resolve_ask(a.id, "cancelled")) is not None]
 

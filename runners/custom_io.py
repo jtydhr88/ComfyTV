@@ -30,10 +30,11 @@ RESULT_TYPE_FOR_OUTPUT: dict[str, str] = {
 }
 
 PARAM_CASTS: dict[str, str | None] = {
-    'INT': 'int', 'FLOAT': 'float', 'BOOLEAN': 'bool', 'STRING': None, 'COMBO': None,
+    'INT': 'int', 'FLOAT': 'float', 'BOOLEAN': 'bool', 'STRING': None, 'COMBO': None, 'COLOR': None,
+    'TEXT': 'text',
 }
 
-_KEY_SAFE = re.compile(r'[^A-Za-z0-9_]+')
+_KEY_SAFE = re.compile(r'[^\w]+')
 
 
 def option_key(node_id: str, input_name: str) -> str:
@@ -59,12 +60,16 @@ def normalize_custom_io(raw: Any) -> dict:
             'input': name,
             'kind': kind,
             'label': str(it.get('label') or name),
-            'key': option_key(node, name),
+            'key': str(it.get('key') or option_key(node, name)),
         }
+        if it.get('group'):
+            entry['group'] = str(it['group'])
         if kind in SLOT_GROUPS:
             entry['slot'] = counters[kind]
             counters[kind] += 1
             entry['required'] = bool(it.get('required', kind in MEDIA_KINDS))
+        if kind in MEDIA_KINDS and it.get('default') is not None:
+            entry['default'] = it['default']
         if kind in ('param', 'text'):
             entry['ptype'] = str(it.get('ptype') or 'STRING').upper()
             entry['props'] = it.get('props') if isinstance(it.get('props'), dict) else {}
@@ -73,6 +78,8 @@ def normalize_custom_io(raw: Any) -> dict:
             entry['random'] = bool(it.get('random')) and entry['ptype'] == 'INT'
         if kind == 'text':
             entry['prompt'] = bool(it.get('prompt'))
+        if it.get('file_value') is not None:
+            entry['file_value'] = it['file_value']
         inputs.append(entry)
 
     outputs: list[dict] = []
@@ -107,6 +114,8 @@ def bindings_for(custom_io: dict) -> list[dict]:
             }
             if spec['required']:
                 spec['error_msg'] = f"\"{it['label']}\" needs an upstream {kind} — wire one into the stage."
+            if it.get('default') is not None:
+                spec['default'] = str(it['default'])
             out.append(spec)
             continue
         default = it.get('default')

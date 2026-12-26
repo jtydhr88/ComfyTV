@@ -34,7 +34,7 @@
         <div class="ctv:aspect-[8/5] ctv:flex ctv:items-center ctv:justify-center ctv:bg-base-background">
           <img
             v-if="g.thumbnail_url"
-            :src="g.thumbnail_url"
+            :src="mediaSrc(g.thumbnail_url)"
             :alt="g.name"
             draggable="false"
             class="ctv:size-full ctv:object-contain"
@@ -78,6 +78,7 @@ import IconBoxes from '~icons/lucide/boxes'
 import IconPencil from '~icons/lucide/pencil'
 import IconPlus from '~icons/lucide/plus'
 import IconTrash2 from '~icons/lucide/trash-2'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{ active?: boolean }>()
 

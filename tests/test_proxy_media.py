@@ -73,6 +73,18 @@ class TestLifecycle:
         assert ensure_proxy(clip_url)['status'] == 'candidate'
         assert ensure_proxy(clip_url)['status'] == 'candidate'
 
+    def test_a_transparent_video_plays_as_it_is(self, clip_path, force_proxy):
+        import av
+        from ComfyTV.runners import media
+        from ComfyTV.runners.proxy import ensure_proxy
+        clip = clip_path.with_name('alpha.webm')
+        with av.open(str(clip), 'w') as out:
+            stream = out.add_stream('libvpx-vp9', rate=8)
+            stream.width, stream.height, stream.pix_fmt = 160, 120, 'yuva420p'
+            out.mux(stream.encode(av.VideoFrame(160, 120, 'yuva420p')))
+            out.mux(stream.encode(None))
+        assert ensure_proxy(media.path_to_view_url(clip))['status'] == 'original'
+
     def test_create_marks_pending_then_build_makes_ready(self, clip_url,
                                                          force_proxy):
         from ComfyTV.runners.proxy import build_proxy, ensure_proxy

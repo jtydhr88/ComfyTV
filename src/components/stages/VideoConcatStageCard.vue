@@ -36,7 +36,7 @@
           @pointercancel="onTileUp"
         >
           <video
-            :src="clip.url"
+            :src="mediaSrc(clip.url)"
             class="ctv:block ctv:w-full ctv:h-18 ctv:object-cover ctv:pointer-events-none"
             muted playsinline preload="metadata"
           />
@@ -88,7 +88,7 @@
         }"
       >
         <video
-          :src="dragClip.url"
+          :src="mediaSrc(dragClip.url)"
           class="ctv:block ctv:size-full ctv:object-cover"
           muted playsinline preload="metadata"
         />
@@ -109,6 +109,7 @@ import type { StageState } from '@/stores/stageStore'
 import StageCard from '@/components/stages/StageCard.vue'
 import { useClipReorder } from '@/composables/stages/useClipReorder'
 import { videoClipsFromInputs } from '@/composables/stages/videoClipInputs'
+import { mediaSrc } from '@/utils/mediaSrc'
 
 const props = defineProps<{
   state: StageState
