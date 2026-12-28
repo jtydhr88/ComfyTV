@@ -226,6 +226,8 @@
     "saveFailedTitle": "Save failed"
   },
   "agentBar": {
+    "subagents": "Sub-agents",
+    "subagentsHint": "Several agents share the task; uses more quota",
     "provider": "Provider",
     "model": "Model",
     "defaultModel": "default model",

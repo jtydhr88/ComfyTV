@@ -1,6 +1,14 @@
 import asyncio
 import json
 from ... import storage
+from ...bot.subagents import subagent_tool
+from ..bot_turns import RUNNER
+
+SUBAGENT_GUIDE = (
+    "You are a sub-agent of the ComfyTV bot, working on the same canvas with the same comfytv tools. "
+    "Do only the task below, then reply with a short report of what you did or found, "
+    "with the ids of the stages you created or changed. "
+    "Do not call ask_user, remember or run_subagents.\n\nTask: ")
 
 
 def _bot_turn_state():
@@ -229,4 +237,5 @@ TOOLS: dict[str, dict] = {
         },
         "handler": _remember,
     },
+    "run_subagents": subagent_tool(RUNNER, lambda: _bot_turn_state()[0], guide=SUBAGENT_GUIDE, label="ComfyTV"),
 }

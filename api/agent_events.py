@@ -1,3 +1,4 @@
+import json
 import logging
 from typing import Any, Optional
 
@@ -73,14 +74,30 @@ def ask_resolved(thread_id: str, message_id: str, ask_id: str, status: str,
         "status": status, "selected": selected, "other_text": other_text})
 
 
+def _subagent_lines(ev) -> str:
+    if not ev.name.endswith("run_subagents"):
+        return ""
+    try:
+        agents = (ev.input if ev.t == "tool_use" else json.loads(ev.text))["agents"]
+    except (KeyError, TypeError, ValueError):
+        return ""
+    lines = []
+    for a in agents if isinstance(agents, list) else []:
+        said = str(a.get("reply") or a.get("error") or a.get("task") or "") if isinstance(a, dict) else ""
+        if said.strip():
+            lines.append(" ".join((f"{a['name']}: {said}" if a.get("name") else said).split()))
+    return "\n".join(lines)
+
+
 def from_bot_event(thread_id: str, message_id: str, ev, payload: dict) -> None:
     if ev.t == "delta":
         message_delta(thread_id, message_id, ev.text)
     elif ev.t == "thinking":
         thinking(thread_id, message_id, ev.text)
     elif ev.t == "tool_use":
-        tool_call(thread_id, message_id, ev.id or ev.name, ev.name, "running")
+        tool_call(thread_id, message_id, ev.id or ev.name, ev.name, "running",
+                  progress=_subagent_lines(ev))
     elif ev.t == "tool_result":
         tool_call(thread_id, message_id, ev.id or ev.name, ev.name,
                   "error" if ev.is_error else "success",
-                  payload.get("duration_ms"))
+                  payload.get("duration_ms"), _subagent_lines(ev))

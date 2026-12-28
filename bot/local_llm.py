@@ -217,6 +217,7 @@ class LocalLlmProvider(AgentProvider):
             for _ in range(_MAX_WAIT_SLICES):
                 if handle.stop_requested:
                     break
+                handle.touch()
                 raw, _images = await self._mcp_call_tool(
                     session, endpoint, self._host.wait_tool, args)
                 try:

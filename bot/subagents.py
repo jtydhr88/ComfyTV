@@ -3,6 +3,8 @@ from typing import Callable
 from .turns import SUBAGENT_REPLY_MAX, TurnRunner
 
 SUBAGENT_MAX = 4
+SUBAGENTS_OFF = ("Sub-agents are off in this chat. The user can turn them on with the Sub-agents (多 Agent 协作) "
+                 "switch next to the message input; do this work yourself.")
 
 
 def parse_tasks(args: dict, max_agents: int = SUBAGENT_MAX) -> list[dict]:
@@ -20,10 +22,17 @@ def subagent_tool(runner: TurnRunner, chat_id: Callable[[], str], *, guide: str,
         current = chat_id()
         if not current or current not in runner.active:
             raise ValueError(f"run_subagents is only available inside a {label} Agent turn")
+        if not runner.active[current].subagents:
+            raise ValueError(SUBAGENTS_OFF)
         tasks = parse_tasks(args, max_agents)
         return {"agents": await runner.run_subagents(current, tasks, guide=guide, reply_max=reply_max)}
 
+    def offered() -> bool:
+        state = runner.active.get(chat_id())
+        return state is not None and state.subagents
+
     return {
+        "offered": offered,
         "description": (
             f"Hand independent parts of the work to up to {max_agents} sub-agents that run in parallel, each a "
             f"fresh session of the same agent with the same {label} tools: for example one sub-agent per "

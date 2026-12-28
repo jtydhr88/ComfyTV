@@ -4,6 +4,7 @@ import time
 from typing import Awaitable, Callable, Optional, Protocol
 
 from . import bot_asks
+from ._cli_common import run_watched
 from .agent_host import COMFY_MCP_ALLOWED_TOOLS
 from .errors import code_of, coded
 from .providers import BotEvent, TurnHandle, TurnRequest, get_provider
@@ -38,7 +39,8 @@ SUBAGENT_REPLY_MAX = 800
 
 
 class TurnState:
-    def __init__(self, handle: TurnHandle, chat_id: str, message_id: str, client_id: str = "") -> None:
+    def __init__(self, handle: TurnHandle, chat_id: str, message_id: str, client_id: str = "",
+                 subagents: bool = False) -> None:
         self.handle = handle
         self.chat_id = chat_id
         self.message_id = message_id
@@ -46,6 +48,7 @@ class TurnState:
         self.blocks: list[dict] = []
         self.last_persist = 0.0
         self.tool_started: dict[str, float] = {}
+        self.subagents = subagents
         self.children: list[TurnHandle] = []
         self.stopped = False
         self.hold_queue = False
@@ -188,10 +191,10 @@ class TurnRunner:
         return next((s for s in map(compact_summary, reversed(self.store.list_messages(chat_id))) if s), "")
 
     def begin(self, chat: dict, *, text: str, provider_text: str, attachments: list[dict],
-              user_msg: dict, client_id: str = "") -> dict:
+              user_msg: dict, client_id: str = "", subagents: bool = False) -> dict:
         assistant_msg = self.store.create_message(chat_id=chat["id"], role="assistant", blocks=[],
                                                   status="streaming", parent_id=user_msg["id"])
-        state = TurnState(TurnHandle(), chat["id"], assistant_msg["id"], client_id)
+        state = TurnState(TurnHandle(), chat["id"], assistant_msg["id"], client_id, subagents)
         self.active[chat["id"]] = state
         self._send("turn_start", {"chat_id": chat["id"], "user_message": user_msg,
                                   "assistant_message": assistant_msg})
@@ -340,7 +343,7 @@ class TurnRunner:
         user_msg = self.store.update_message(chat_id, item["user_msg"]["id"], status="done")
         self.begin(chat, text=item["text"], provider_text=item["provider_text"],
                    attachments=item["attachments"], user_msg=user_msg or item["user_msg"],
-                   client_id=item.get("client_id", ""))
+                   client_id=item.get("client_id", ""), subagents=item.get("subagents", False))
 
     def drop_queued(self, chat_id: str, message_ids: list[str]) -> None:
         # Needs a store with delete_message(chat_id, message_id).
@@ -460,16 +463,17 @@ class TurnRunner:
         tools: list[str] = []
 
         async def emit(ev: BotEvent) -> None:
+            handle.touch()
             if ev.t == "delta":
                 reply.append(ev.text)
             elif ev.t == "tool_use":
                 tools.append(ev.name.rpartition("__")[2])
 
         try:
-            result = await provider.send(TurnRequest(
+            result = await run_watched(provider.send(TurnRequest(
                 chat_id=f"{chat['id']}-sub{index}", user_text=guide + task["task"], history=[],
                 mcp_endpoint=self.mcp_endpoint(chat["id"]), allowed_tools=allowed_tools(self.mcp_name, []),
-                model=self.provider_model(chat["provider"])), emit, handle)
+                model=self.provider_model(chat["provider"])), emit, handle), handle, state.handle)
         finally:
             state.children.remove(handle)
         status = "stopped" if result.aborted else "error" if result.error else "done"

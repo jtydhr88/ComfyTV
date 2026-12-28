@@ -13,6 +13,18 @@ def client(bot_client):
     return bot_client
 
 
+@pytest.fixture()
+def active_turn(client, fake_provider):
+    from ComfyTV import storage
+    from ComfyTV.api.bot import ACTIVE_TURNS
+    from ComfyTV.bot.providers import TurnHandle
+    from ComfyTV.bot.turns import TurnState
+    chat = storage.create_bot_chat(provider="fake-test")
+    msg = storage.create_bot_message(chat_id=chat["id"], role="assistant", status="streaming")
+    ACTIVE_TURNS[chat["id"]] = state = TurnState(TurnHandle(), chat["id"], msg["id"], subagents=True)
+    return chat, state
+
+
 class TestBotEndpoints:
     async def test_status_lists_providers(self, client, fake_provider):
         resp = await client.get("/comfytv/bot/status")
@@ -371,6 +383,92 @@ async def test_status_reports_the_code_of_an_unavailable_provider(client, fake_p
                  if p["id"] == "fake-test")
     assert entry["detail"] == "fake executable not found"
     assert entry["detail_code"] == "cli_not_found" and entry["detail_params"] == {"cli": "fake"}
+
+
+async def _subagents(client, chat, tasks):
+    resp = await client.post(f"/comfytv/mcp?bot_chat={chat['id']}", json={
+        "jsonrpc": "2.0", "id": 1, "method": "tools/call",
+        "params": {"name": "run_subagents", "arguments": {"agents": tasks}}})
+    return (await resp.json())["result"]
+
+
+async def test_the_bot_hands_work_to_subagents_on_the_same_canvas(client, active_turn, fake_provider):
+    fake_provider.script = [BotEvent(t="tool_use", name="mcp__comfytv__add_stage", input={}),
+                            BotEvent(t="delta", text="made s-1")]
+    chat, state = active_turn
+    result = await _subagents(client, chat, [{"name": "first", "task": "do one"}, {"task": "do two"}, {"task": " "}])
+    agents = json.loads(result["content"][0]["text"])["agents"]
+    assert result["isError"] is False and [a["name"] for a in agents] == ["first", ""]
+    assert all(a["status"] == "done" and a["reply"] == "made s-1" and a["tools"] == ["add_stage"] for a in agents)
+    turn = fake_provider.last_turn
+    assert turn.chat_id.startswith(chat["id"] + "-sub") and turn.resume_token is None
+    assert turn.mcp_endpoint.endswith(f"bot_chat={chat['id']}") and "Task: do " in turn.user_text
+    assert state.children == []
+
+
+@pytest.mark.parametrize("ends", ["stop", "cancel", "delete"])
+async def test_ending_the_turn_ends_its_subagents(client, active_turn, fake_provider, ends):
+    fake_provider.gate = asyncio.Event()
+    chat, state = active_turn
+    call = asyncio.create_task(_subagents(client, chat, [{"task": "a"}]))
+    for _ in range(200):
+        if state.children:
+            break
+        await asyncio.sleep(0.01)
+    assert (await _subagents(client, chat, [{"task": "b"}]))["isError"] is True
+    if ends == "delete":
+        await client.delete(f"/comfytv/bot/chats/{chat['id']}")
+    else:
+        await client.post(f"/comfytv/bot/chats/{chat['id']}/stop" if ends == "stop" else
+                          f"/comfytv/agent/threads/{chat['id']}/messages/{state.message_id}/cancel")
+    assert "cancelled" in (await asyncio.wait_for(call, 5))["content"][0]["text"] and state.children == []
+
+
+async def _tool_names(client, query=""):
+    resp = await client.post(f"/comfytv/mcp{query}", json={"jsonrpc": "2.0", "id": 1, "method": "tools/list"})
+    return {t["name"] for t in (await resp.json())["result"]["tools"]}
+
+
+@pytest.mark.parametrize("on", [False, True])
+@pytest.mark.parametrize("route", ["bot", "agent"])
+async def test_the_switch_sent_with_a_message_decides_whether_its_turn_has_subagents(client, fake_provider, route, on):
+    from ComfyTV.api.bot import QUEUED
+    from ComfyTV.bot.subagents import SUBAGENTS_OFF
+    fake_provider.gate = asyncio.Event()
+    chat = (await (await client.post("/comfytv/bot/chats", json={"provider": "fake-test"})).json())["chat"]
+    switch = {"subagents": True} if on else {}
+    if route == "bot":
+        for text in ("draw", "queued"):
+            await client.post(f"/comfytv/bot/chats/{chat['id']}/send", json={"text": text, **switch})
+        assert QUEUED.pop(chat["id"])[0]["subagents"] is on
+    else:
+        await client.post(f"/comfytv/agent/threads/{chat['id']}/messages", json={"content": "draw", **switch})
+    assert ("run_subagents" in await _tool_names(client, f"?bot_chat={chat['id']}")) is on
+    assert "run_subagents" not in await _tool_names(client)
+    if not on:
+        refusal = await _subagents(client, chat, [{"task": "a"}])
+        assert refusal["isError"] is True and SUBAGENTS_OFF in refusal["content"][0]["text"]
+    await client.post(f"/comfytv/bot/chats/{chat['id']}/stop")
+
+
+def test_the_guide_does_not_mention_subagents():
+    from ComfyTV.bot.guide import HOST
+    texts = (HOST.claude_prompt, HOST.local_llm_prompt, HOST.codex_instructions, HOST.qwen_guide)
+    assert not [text for text in texts if "agents" in text]
+
+
+def test_the_panel_hears_what_each_subagent_does_and_reports(monkeypatch):
+    from ComfyTV.api import agent_events
+    sent = []
+    monkeypatch.setattr(agent_events, "emit", lambda event, data: sent.append(data.get("progress")))
+    name = "mcp__comfytv__run_subagents"
+    tasks = [{"name": "Poster A", "task": "draw\nthe red shoes"}, {"task": "draw the blue shoes"}, {"task": " "}, "junk"]
+    agent_events.from_bot_event("t", "m", BotEvent(t="tool_use", name=name, input={"agents": tasks}), {})
+    done = json.dumps({"agents": [{"name": "Poster A", "reply": "made s-1"}, {"name": "", "reply": "", "error": "no model"}]})
+    agent_events.from_bot_event("t", "m", BotEvent(t="tool_result", name=name, text=done), {})
+    agent_events.from_bot_event("t", "m", BotEvent(t="tool_result", name=name, text="cancelled"), {})
+    agent_events.from_bot_event("t", "m", BotEvent(t="tool_use", name="get_canvas", input={"agents": tasks}), {})
+    assert sent == ["Poster A: draw the red shoes\ndraw the blue shoes", "Poster A: made s-1\nno model", None, None]
 
 
 async def test_non_object_bodies_are_rejected(client, fake_provider):

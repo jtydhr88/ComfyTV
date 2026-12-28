@@ -14,6 +14,7 @@ RUN_APPROVAL_KIND = "run_approval"
 APP_ACCESS_KIND = "app_access"
 APP_EFFECT_KIND = "app_effect"
 APP_SAVE_OP_KIND = "app_save_op"
+RUN_SUBAGENTS = "run_subagents"
 SHARED_KINDS = (APP_EFFECT_KIND, APP_SAVE_OP_KIND)
 APPROVAL_KINDS = (RUN_APPROVAL_KIND, APP_ACCESS_KIND, *SHARED_KINDS)
 CARD_FIELDS = ("app", "effect", "title", "each_time", "detail", "intent", "code", "target",
@@ -38,7 +39,7 @@ def run_approval_wait_s() -> float:
 
 def tool_call_timeout_s(name: str, default: float) -> float:
     """How long a provider waits for one tool call: long enough for an answer when the tool may wait for one."""
-    if name in shared_tools.tools():
+    if name == RUN_SUBAGENTS or name in shared_tools.tools():
         return TURN_MAX_S
     return ANSWER_TOOL_TIMEOUT_S if name == "ask_user" or _long_approvals else default
 

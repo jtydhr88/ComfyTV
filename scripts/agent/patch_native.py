@@ -3,6 +3,7 @@ import re
 import shutil
 
 from question_patches import QUESTIONS
+from subagents_patches import SUBAGENTS
 from tool_ask_patches import ANSWERERS, REPLACEMENTS
 from tool_progress_patches import TOOL_PROGRESS
 from turn_end_patches import TURN_END
@@ -410,7 +411,7 @@ rw("stores/agent/agentConversationStore.ts", conversation_drop_ask)
 rw("services/agent/agentToolGlyph.ts", tool_names)
 rw("utils/attachableFiles.ts", attach_docx)
 rw("agentPanel.css", shimmer_colors)
-for rel, pairs in [*REPLACEMENTS, *WORKED_TIME, *TOOL_PROGRESS, *QUESTIONS, *TURN_END]:
+for rel, pairs in [*REPLACEMENTS, *WORKED_TIME, *TOOL_PROGRESS, *QUESTIONS, *TURN_END, *SUBAGENTS]:
     for old, new in pairs:
         rw(rel, lambda s: replace_once(s, old, new))
 for rel in ANSWERERS:

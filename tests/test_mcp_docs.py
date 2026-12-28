@@ -2,7 +2,7 @@ import re
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-BOT_ONLY = {"ask_user", "remember"}
+BOT_ONLY = {"ask_user", "remember", "run_subagents"}
 
 
 def test_mcp_docs_list_every_tool_and_the_right_count():

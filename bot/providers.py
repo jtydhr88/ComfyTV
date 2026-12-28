@@ -1,3 +1,4 @@
+import time
 from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Any, Awaitable, Callable, Optional
@@ -56,6 +57,13 @@ class TurnHandle:
     def __init__(self) -> None:
         self.process: Any = None
         self.stop_requested = False
+        self.touch()
+
+    def touch(self) -> None:
+        self.last_activity = time.monotonic()
+
+    def idle_s(self) -> float:
+        return time.monotonic() - self.last_activity
 
 
 EmitFn = Callable[[BotEvent], Awaitable[None]]

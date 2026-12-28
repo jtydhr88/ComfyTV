@@ -2,7 +2,7 @@ var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 var _a;
-import { cp as defineComponent, fh as useVModel, ez as toRefs, e_ as useForwardExpose, dK as openBlock, cd as createBlock, fr as withCtx, d_ as renderSlot, eI as unref, aX as Primitive, cf as createContext, f1 as useId, dW as ref, fn as watch, dy as nextTick, dG as onMounted, eY as useEventListener, ck as createVNode, dp as mergeProps, ce as createCommentVNode, aW as Presence_default, c7 as computed, cg as createElementBlock, d1 as injectPopperContentContext, dD as normalizeStyle, eX as useEmitAsProps, dC as normalizeProps, cS as guardReactiveProps, aH as MenuItem_default, cX as hostStore, bM as app, dP as parseNodeLocatorId, cY as hostVersion, cW as hostManager, cq as defineStore, fc as useStorage, eB as toValue, c4 as clsx, dA as normalizeClass, c5 as cn, f7 as useModel, fd as useTemplateRef, fs as withDirectives, fk as vModelText, dn as mergeModels, bA as _export_sfc, bn as TooltipProvider_default, bo as TooltipRoot_default, bp as TooltipTrigger_default, cc as createBaseVNode, fv as withModifiers, bm as TooltipPortal_default, bl as TooltipContent_default, cj as createTextVNode, ew as toDisplayString, f0 as useI18n, R as Fragment, dZ as renderList, H as DropdownMenuRoot_default, I as DropdownMenuTrigger_default, E as DropdownMenuPortal_default, z as DropdownMenuContent_default, cO as getCurrentScope, dH as onScopeDispose, fw as workflowReferenceParts, b7 as Schema, d7 as isNodeLocatorId, cV as history, da as keymap, dV as redo, eF as undo, bS as baseKeymap, L as EditorView, q as DOMParser$1, ba as Slice, S as Fragment$1, c3 as closeHistory, v as Decoration, w as DecorationSet, bj as TextSelection, dF as onBeforeUnmount, K as EditorState, ei as shallowRef, eq as storeToRefs, eS as useAgentRunModeStore, f2 as useId$1, e1 as resolveDirective, bX as buildTooltipConfig, F as DropdownMenuRadioGroup_default, G as DropdownMenuRadioItem_default, e0 as reportError, de as listSkills, bY as builtinSkillText, d0 as inject, cE as findStageNode, bN as app$1, dM as otherTab, cP as getStageUid, bB as activateExistingTab, cU as handleCanvasFocus, c6 as comfyToolLabel, d6 as isMemoSame, cJ as framesOf, eT as useClipboard, fo as watchDebounced, bL as api, dT as reactiveOmit, e$ as useForwardPropsEmits, bc as SliderRoot_default, be as SliderTrack_default, bb as SliderRange_default, bd as SliderThumb_default, f6 as useMediaControls, fq as whenever, ey as toRef, co as defineAsyncComponent, f5 as useLocalStorage, fj as useWorkflowStore, ex as toRaw, eR as useAgentPanelStore, ft as withKeys, r as DOMSerializer, eU as useClipboardItems, f3 as useIntersectionObserver, fa as useResizeObserver, ci as createSlots, bi as Teleport, ch as createNodeLocatorId, eW as useElementBounding, eZ as useFloating, bR as autoUpdate, Q as FocusScope_default, dE as offset, ek as shift, fi as useWindowSize, cZ as i18n, eQ as useAgentConversationStore, d$ as replyArgs, d as AgentApiError, eA as toTurnId, d2 as isAgentEvent, dN as parseAgentWsEvent, ef as serializeWorkflowReferences, fy as zDisownedWorkflowError, fx as zAgentAdmissionError, A as AGENT_WS_EVENT_TYPES, fg as useTimestamp, dO as parseNodeId, di as loadToolTitles, du as newChatRequests, bH as agentBusy, dS as provide, cx as eagleAvailable, dL as openEaglePicker, c2 as closeEaglePicker, dJ as openAssetPicker, d3 as isComfyTVAssetDrag, d4 as isEagleDrag, cv as droppedEagleAssets, cu as droppedComfyTVAssets, eN as uploadToLibrary, ev as toAttachment, cb as createAgentRestClient, bO as assetIdOf, dU as readonly } from "./main-DDpKPkNU.mjs";
+import { cr as defineComponent, fl as useVModel, eD as toRefs, f2 as useForwardExpose, dM as openBlock, cf as createBlock, fv as withCtx, e0 as renderSlot, eM as unref, aX as Primitive, ch as createContext, f5 as useId, dY as ref, fr as watch, dA as nextTick, dI as onMounted, f0 as useEventListener, cm as createVNode, dr as mergeProps, cg as createCommentVNode, aW as Presence_default, c9 as computed, ci as createElementBlock, d3 as injectPopperContentContext, dF as normalizeStyle, e$ as useEmitAsProps, dE as normalizeProps, cU as guardReactiveProps, aH as MenuItem_default, cZ as hostStore, bO as app, dR as parseNodeLocatorId, c_ as hostVersion, cY as hostManager, cs as defineStore, fg as useStorage, eF as toValue, c6 as clsx, dC as normalizeClass, c7 as cn, fb as useModel, fh as useTemplateRef, fw as withDirectives, fo as vModelText, dq as mergeModels, bC as _export_sfc, bp as TooltipProvider_default, bq as TooltipRoot_default, br as TooltipTrigger_default, ce as createBaseVNode, fz as withModifiers, bo as TooltipPortal_default, bn as TooltipContent_default, cl as createTextVNode, eA as toDisplayString, f4 as useI18n, R as Fragment, d$ as renderList, H as DropdownMenuRoot_default, I as DropdownMenuTrigger_default, E as DropdownMenuPortal_default, z as DropdownMenuContent_default, cQ as getCurrentScope, dJ as onScopeDispose, fA as workflowReferenceParts, b7 as Schema, d9 as isNodeLocatorId, cX as history, dc as keymap, dX as redo, eJ as undo, bU as baseKeymap, L as EditorView, q as DOMParser$1, ba as Slice, S as Fragment$1, c5 as closeHistory, v as Decoration, w as DecorationSet, bl as TextSelection, dH as onBeforeUnmount, K as EditorState, ek as shallowRef, es as storeToRefs, eW as useAgentRunModeStore, f6 as useId$1, e3 as resolveDirective, bZ as buildTooltipConfig, F as DropdownMenuRadioGroup_default, G as DropdownMenuRadioItem_default, e2 as reportError, dg as listSkills, b_ as builtinSkillText, eu as subagentsOn, bh as SwitchRoot_default, da as isRef, bi as SwitchThumb_default, d2 as inject, cG as findStageNode, bP as app$1, dO as otherTab, cR as getStageUid, bD as activateExistingTab, cW as handleCanvasFocus, c8 as comfyToolLabel, d8 as isMemoSame, et as subAgentLines, cL as framesOf, eX as useClipboard, fs as watchDebounced, bN as api, dV as reactiveOmit, f3 as useForwardPropsEmits, bc as SliderRoot_default, be as SliderTrack_default, bb as SliderRange_default, bd as SliderThumb_default, fa as useMediaControls, fu as whenever, eC as toRef, cq as defineAsyncComponent, f9 as useLocalStorage, fn as useWorkflowStore, eB as toRaw, eV as useAgentPanelStore, fx as withKeys, r as DOMSerializer, eY as useClipboardItems, f7 as useIntersectionObserver, fe as useResizeObserver, ck as createSlots, bk as Teleport, cj as createNodeLocatorId, e_ as useElementBounding, f1 as useFloating, bT as autoUpdate, Q as FocusScope_default, dG as offset, em as shift, fm as useWindowSize, c$ as i18n, eU as useAgentConversationStore, e1 as replyArgs, d as AgentApiError, eE as toTurnId, d4 as isAgentEvent, dP as parseAgentWsEvent, eh as serializeWorkflowReferences, fC as zDisownedWorkflowError, fB as zAgentAdmissionError, A as AGENT_WS_EVENT_TYPES, fk as useTimestamp, dQ as parseNodeId, dk as loadToolTitles, dw as newChatRequests, bJ as agentBusy, dU as provide, cz as eagleAvailable, dN as openEaglePicker, c4 as closeEaglePicker, dL as openAssetPicker, d5 as isComfyTVAssetDrag, d6 as isEagleDrag, cx as droppedEagleAssets, cw as droppedComfyTVAssets, eR as uploadToLibrary, ez as toAttachment, cd as createAgentRestClient, bQ as assetIdOf, dW as readonly } from "./main-49lF0itV.mjs";
 const [injectCollapsibleRootContext, provideCollapsibleRootContext] = /* @__PURE__ */ createContext("CollapsibleRoot");
 var CollapsibleRoot_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   __name: "CollapsibleRoot",
@@ -225,11 +225,11 @@ var CollapsibleTrigger_vue_vue_type_script_setup_true_lang_default = /* @__PURE_
   }
 });
 var CollapsibleTrigger_default = CollapsibleTrigger_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$y = {
+const _hoisted_1$z = {
   key: 0,
   d: "M0 0L6 6L12 0"
 };
-const _hoisted_2$t = {
+const _hoisted_2$u = {
   key: 1,
   d: "M0 0L4.58579 4.58579C5.36683 5.36683 6.63316 5.36684 7.41421 4.58579L12 0"
 };
@@ -270,7 +270,7 @@ var Arrow_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
         viewBox: _ctx.asChild ? void 0 : "0 0 12 6",
         preserveAspectRatio: _ctx.asChild ? void 0 : "none"
       }), {
-        default: withCtx(() => [renderSlot(_ctx.$slots, "default", {}, () => [!_ctx.rounded ? (openBlock(), createElementBlock("path", _hoisted_1$y)) : (openBlock(), createElementBlock("path", _hoisted_2$t))])]),
+        default: withCtx(() => [renderSlot(_ctx.$slots, "default", {}, () => [!_ctx.rounded ? (openBlock(), createElementBlock("path", _hoisted_1$z)) : (openBlock(), createElementBlock("path", _hoisted_2$u))])]),
         _: 3
       }, 16, [
         "width",
@@ -978,16 +978,16 @@ const buttonVariants = cva({
     size: "md"
   }
 });
-const _hoisted_1$x = {
+const _hoisted_1$y = {
   key: 0,
   class: "ctv:icon-[lucide--loader-circle] ctv:animate-spin",
   "aria-hidden": "true"
 };
-const _hoisted_2$s = {
+const _hoisted_2$t = {
   key: 1,
   class: "ctv:sr-only"
 };
-const _sfc_main$A = /* @__PURE__ */ defineComponent({
+const _sfc_main$B = /* @__PURE__ */ defineComponent({
   __name: "Button",
   props: {
     variant: {},
@@ -1008,8 +1008,8 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
         class: normalizeClass(unref(cn)(unref(buttonVariants)({ variant: __props.variant, size: __props.size }), __props.class))
       }, {
         default: withCtx(() => [
-          __props.loading ? (openBlock(), createElementBlock("i", _hoisted_1$x)) : createCommentVNode("", true),
-          __props.loading ? (openBlock(), createElementBlock("span", _hoisted_2$s, [
+          __props.loading ? (openBlock(), createElementBlock("i", _hoisted_1$y)) : createCommentVNode("", true),
+          __props.loading ? (openBlock(), createElementBlock("span", _hoisted_2$t, [
             renderSlot(_ctx.$slots, "default")
           ])) : renderSlot(_ctx.$slots, "default", { key: 2 })
         ]),
@@ -1018,7 +1018,7 @@ const _sfc_main$A = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _sfc_main$z = /* @__PURE__ */ defineComponent({
+const _sfc_main$A = /* @__PURE__ */ defineComponent({
   __name: "Input",
   props: /* @__PURE__ */ mergeModels({
     class: { type: [Boolean, null, String, Object, Array] }
@@ -1080,17 +1080,17 @@ function resolveAgentPaywallPresentation({
 }) {
   return { kind: "local" };
 }
-const _sfc_main$y = {};
-const _hoisted_1$w = { class: "ctv:hidden" };
+const _sfc_main$z = {};
+const _hoisted_1$x = { class: "ctv:hidden" };
 function _sfc_render(_ctx, _cache) {
-  return openBlock(), createElementBlock("span", _hoisted_1$w);
+  return openBlock(), createElementBlock("span", _hoisted_1$x);
 }
-const AgentFeedbackCaption = /* @__PURE__ */ _export_sfc(_sfc_main$y, [["render", _sfc_render]]);
+const AgentFeedbackCaption = /* @__PURE__ */ _export_sfc(_sfc_main$z, [["render", _sfc_render]]);
 function useModalLiftedZIndex(_open) {
   return computed(() => void 0);
 }
-const _hoisted_1$v = ["aria-label", "data-testid"];
-const _sfc_main$x = /* @__PURE__ */ defineComponent({
+const _hoisted_1$w = ["aria-label", "data-testid"];
+const _sfc_main$y = /* @__PURE__ */ defineComponent({
   __name: "AccessibleTooltip",
   props: {
     label: {},
@@ -1155,7 +1155,7 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
                       onClick: _cache[0] || (_cache[0] = withModifiers(($event) => open.value = true, ["stop"]))
                     }, [
                       renderSlot(_ctx.$slots, "default")
-                    ], 10, _hoisted_1$v)
+                    ], 10, _hoisted_1$w)
                   ])
                 ]),
                 _: 3
@@ -1197,9 +1197,9 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$u = { class: "ctv:flex ctv:h-full ctv:flex-col ctv:overflow-hidden" };
-const _hoisted_2$r = { class: "ctv:flex ctv:h-10 ctv:shrink-0 ctv:items-center ctv:gap-1 ctv:px-2" };
-const _hoisted_3$m = { class: "ctv:m-0 ctv:text-xs ctv:font-normal ctv:text-muted-foreground" };
+const _hoisted_1$v = { class: "ctv:flex ctv:h-full ctv:flex-col ctv:overflow-hidden" };
+const _hoisted_2$s = { class: "ctv:flex ctv:h-10 ctv:shrink-0 ctv:items-center ctv:gap-1 ctv:px-2" };
+const _hoisted_3$n = { class: "ctv:m-0 ctv:text-xs ctv:font-normal ctv:text-muted-foreground" };
 const _hoisted_4$j = { class: "ctv:min-h-0 ctv:flex-1 ctv:overflow-y-auto ctv:p-2" };
 const _hoisted_5$f = {
   key: 0,
@@ -1214,7 +1214,7 @@ const _hoisted_8$6 = { class: "ctv:truncate" };
 const _hoisted_9$3 = { class: "ctv:truncate" };
 const _hoisted_10$2 = { class: "ctv:truncate" };
 const MAX_TITLE_LENGTH = 200;
-const _sfc_main$w = /* @__PURE__ */ defineComponent({
+const _sfc_main$x = /* @__PURE__ */ defineComponent({
   __name: "ChatHistoryScreen",
   props: {
     groups: {}
@@ -1278,9 +1278,9 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
       }
     }
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", _hoisted_1$u, [
-        createBaseVNode("div", _hoisted_2$r, [
-          createVNode(_sfc_main$x, {
+      return openBlock(), createElementBlock("div", _hoisted_1$v, [
+        createBaseVNode("div", _hoisted_2$s, [
+          createVNode(_sfc_main$y, {
             label: unref(t)("agent.backToPreviousChat"),
             side: "bottom",
             "skip-delay-duration": 0,
@@ -1288,7 +1288,7 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
             "collision-padding": 8
           }, {
             trigger: withCtx(() => [
-              createVNode(_sfc_main$A, {
+              createVNode(_sfc_main$B, {
                 type: "button",
                 variant: "muted-textonly",
                 size: "icon-sm",
@@ -1304,7 +1304,7 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["label"]),
-          createBaseVNode("h2", _hoisted_3$m, toDisplayString(unref(t)("agent.history")), 1)
+          createBaseVNode("h2", _hoisted_3$n, toDisplayString(unref(t)("agent.history")), 1)
         ]),
         createBaseVNode("div", _hoisted_4$j, [
           isEmpty.value ? (openBlock(), createElementBlock("p", _hoisted_5$f, toDisplayString(unref(t)("agent.historyEmpty")), 1)) : createCommentVNode("", true),
@@ -1321,7 +1321,7 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
                 }, [
                   renamingId.value === session.id ? (openBlock(), createElementBlock("div", _hoisted_7$b, [
                     _cache[3] || (_cache[3] = createBaseVNode("span", { class: "ctv:icon-[lucide--circle-check] ctv:size-4 ctv:shrink-0 ctv:text-muted-foreground" }, null, -1)),
-                    createVNode(_sfc_main$z, {
+                    createVNode(_sfc_main$A, {
                       ref_for: true,
                       ref: focusInput,
                       modelValue: renameDraft.value,
@@ -1334,7 +1334,7 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
                       onBlur: ($event) => commitRename(session)
                     }, null, 8, ["modelValue", "aria-label", "onKeydown", "onBlur"])
                   ])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
-                    createVNode(_sfc_main$A, {
+                    createVNode(_sfc_main$B, {
                       type: "button",
                       variant: "muted-textonly",
                       size: "unset",
@@ -1347,14 +1347,14 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
                       ]),
                       _: 2
                     }, 1032, ["onClick"]),
-                    createVNode(_sfc_main$x, {
+                    createVNode(_sfc_main$y, {
                       label: unref(t)("agent.copyMarkdown"),
                       "skip-delay-duration": 0,
                       "disable-hoverable-content": "",
                       "collision-padding": 8
                     }, {
                       trigger: withCtx(() => [
-                        createVNode(_sfc_main$A, {
+                        createVNode(_sfc_main$B, {
                           type: "button",
                           variant: "muted-textonly",
                           size: "icon-sm",
@@ -1374,7 +1374,7 @@ const _sfc_main$w = /* @__PURE__ */ defineComponent({
                       default: withCtx(() => [
                         createVNode(unref(DropdownMenuTrigger_default), { "as-child": "" }, {
                           default: withCtx(() => [
-                            createVNode(_sfc_main$A, {
+                            createVNode(_sfc_main$B, {
                               variant: "muted-textonly",
                               size: "icon-sm",
                               class: "ctv:size-6 ctv:shrink-0",
@@ -3301,7 +3301,7 @@ function promptDocumentPosition(doc, textOffset) {
   });
   return position;
 }
-const _sfc_main$v = /* @__PURE__ */ defineComponent({
+const _sfc_main$w = /* @__PURE__ */ defineComponent({
   ...{ inheritAttrs: false },
   __name: "InlinePromptEditor",
   props: /* @__PURE__ */ mergeModels({
@@ -4352,11 +4352,11 @@ function iconForMediaType(mediaType) {
       return "ctv:icon-[lucide--image]";
   }
 }
-const _hoisted_1$t = ["data-attachment-name"];
-const _hoisted_2$q = ["aria-label"];
-const _hoisted_3$l = ["src", "alt"];
+const _hoisted_1$u = ["data-attachment-name"];
+const _hoisted_2$r = ["aria-label"];
+const _hoisted_3$m = ["src", "alt"];
 const _hoisted_4$i = { class: "ctv:max-w-32 ctv:truncate" };
-const _sfc_main$u = /* @__PURE__ */ defineComponent({
+const _sfc_main$v = /* @__PURE__ */ defineComponent({
   __name: "AttachmentChip",
   props: {
     name: {},
@@ -4380,17 +4380,17 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
           key: 0,
           "aria-label": _ctx.$t("agent.uploading"),
           class: "ctv:icon-[lucide--loader-circle] ctv:size-3.5 ctv:animate-spin ctv:text-muted-foreground"
-        }, null, 8, _hoisted_2$q)) : __props.previewUrl && kind.value === "image" ? (openBlock(), createElementBlock("img", {
+        }, null, 8, _hoisted_2$r)) : __props.previewUrl && kind.value === "image" ? (openBlock(), createElementBlock("img", {
           key: 1,
           src: __props.previewUrl,
           alt: __props.name,
           class: "ctv:size-3.5 ctv:shrink-0 ctv:rounded-sm ctv:object-cover"
-        }, null, 8, _hoisted_3$l)) : (openBlock(), createElementBlock("span", {
+        }, null, 8, _hoisted_3$m)) : (openBlock(), createElementBlock("span", {
           key: 2,
           class: normalizeClass(unref(cn)(kindIconClass.value, "ctv:size-3.5 ctv:shrink-0"))
         }, null, 2)),
         createBaseVNode("span", _hoisted_4$i, toDisplayString(__props.name), 1),
-        createVNode(_sfc_main$A, {
+        createVNode(_sfc_main$B, {
           type: "button",
           variant: "muted-textonly",
           size: "unset",
@@ -4403,16 +4403,16 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
           ])]),
           _: 1
         }, 8, ["aria-label"])
-      ], 8, _hoisted_1$t);
+      ], 8, _hoisted_1$u);
     };
   }
 });
-const _hoisted_1$s = { class: "ctv:flex ctv:flex-col ctv:gap-0.5" };
-const _hoisted_2$p = {
+const _hoisted_1$t = { class: "ctv:flex ctv:flex-col ctv:gap-0.5" };
+const _hoisted_2$q = {
   "aria-hidden": "true",
   class: "ctv:text-sm/5 ctv:font-medium ctv:text-base-foreground"
 };
-const _hoisted_3$k = ["id"];
+const _hoisted_3$l = ["id"];
 const _hoisted_4$h = { class: "ctv:min-w-0 ctv:flex-1" };
 const _hoisted_5$e = { class: "ctv:block ctv:text-sm/5 ctv:text-base-foreground" };
 const _hoisted_6$c = { class: "ctv:mt-0.5 ctv:block ctv:text-xs/4 ctv:text-muted-foreground" };
@@ -4421,7 +4421,7 @@ const _hoisted_7$a = {
   role: "status",
   class: "ctv:sr-only"
 };
-const _sfc_main$t = /* @__PURE__ */ defineComponent({
+const _sfc_main$u = /* @__PURE__ */ defineComponent({
   __name: "RunModePopover",
   setup(__props) {
     const { t } = useI18n();
@@ -4486,7 +4486,7 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
         default: withCtx(() => [
           createVNode(unref(DropdownMenuTrigger_default), { "as-child": "" }, {
             default: withCtx(() => [
-              withDirectives((openBlock(), createBlock(_sfc_main$A, {
+              withDirectives((openBlock(), createBlock(_sfc_main$B, {
                 variant: "muted-textonly",
                 size: "md",
                 class: normalizeClass(unref(cn)("ctv:gap-1", open.value && "ctv:bg-secondary-background-hover"))
@@ -4520,13 +4520,13 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
                 class: "agent-scope ctv:z-1100 ctv:flex ctv:w-80 ctv:flex-col ctv:gap-2.5 ctv:rounded-lg ctv:border ctv:border-border-default ctv:bg-secondary-background ctv:p-2.5 ctv:text-base-foreground ctv:shadow-lg ctv:outline-none ctv:data-[side=bottom]:slide-in-from-top-2 ctv:data-[side=top]:slide-in-from-bottom-2 ctv:data-[state=closed]:animate-out ctv:data-[state=closed]:fade-out-0 ctv:data-[state=closed]:zoom-out-95 ctv:data-[state=open]:animate-in ctv:data-[state=open]:fade-in-0 ctv:data-[state=open]:zoom-in-95"
               }, {
                 default: withCtx(() => [
-                  createBaseVNode("div", _hoisted_1$s, [
-                    createBaseVNode("div", _hoisted_2$p, toDisplayString(unref(t)("agent.runPermissions")), 1),
+                  createBaseVNode("div", _hoisted_1$t, [
+                    createBaseVNode("div", _hoisted_2$q, toDisplayString(unref(t)("agent.runPermissions")), 1),
                     createBaseVNode("div", {
                       id: unref(descriptionId),
                       "aria-hidden": "true",
                       class: "ctv:text-xs/4 ctv:text-muted-foreground"
-                    }, toDisplayString(unref(t)("agent.runPermissionsDescription")), 9, _hoisted_3$k)
+                    }, toDisplayString(unref(t)("agent.runPermissionsDescription")), 9, _hoisted_3$l)
                   ]),
                   createVNode(unref(DropdownMenuRadioGroup_default), {
                     "model-value": unref(store).mode,
@@ -4546,7 +4546,7 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
                           }, ["prevent"]))
                         }, {
                           default: withCtx(() => [
-                            createVNode(_sfc_main$A, {
+                            createVNode(_sfc_main$B, {
                               variant: unref(store).mode === option.mode ? "tertiary" : "muted-textonly",
                               size: "unset",
                               class: normalizeClass(
@@ -4646,12 +4646,12 @@ function useSkillSlash(draft, onPick) {
   }
   return { open, matches, active, onKeydown };
 }
-const _hoisted_1$r = ["aria-label"];
-const _hoisted_2$o = { class: "ctv:flex ctv:h-6 ctv:items-center ctv:px-1.5 ctv:py-1 ctv:text-xs/4 ctv:text-muted-foreground" };
-const _hoisted_3$j = ["data-active", "onMouseenter", "onClick"];
+const _hoisted_1$s = ["aria-label"];
+const _hoisted_2$p = { class: "ctv:flex ctv:h-6 ctv:items-center ctv:px-1.5 ctv:py-1 ctv:text-xs/4 ctv:text-muted-foreground" };
+const _hoisted_3$k = ["data-active", "onMouseenter", "onClick"];
 const _hoisted_4$g = { class: "ctv:shrink-0 ctv:font-mono" };
 const _hoisted_5$d = { class: "ctv:min-w-0 ctv:flex-1 ctv:truncate ctv:text-muted-foreground" };
-const _sfc_main$s = /* @__PURE__ */ defineComponent({
+const _sfc_main$t = /* @__PURE__ */ defineComponent({
   __name: "SkillSlashMenu",
   props: {
     draft: {}
@@ -4675,7 +4675,7 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
         onMousedown: _cache[0] || (_cache[0] = withModifiers(() => {
         }, ["prevent"]))
       }, [
-        createBaseVNode("div", _hoisted_2$o, toDisplayString(unref(t)("agentBar.skills")), 1),
+        createBaseVNode("div", _hoisted_2$p, toDisplayString(unref(t)("agentBar.skills")), 1),
         (openBlock(true), createElementBlock(Fragment, null, renderList(unref(matches), (skill, index) => {
           return openBlock(), createElementBlock("div", {
             key: skill.name,
@@ -4690,9 +4690,44 @@ const _sfc_main$s = /* @__PURE__ */ defineComponent({
           }, [
             createBaseVNode("span", _hoisted_4$g, "/" + toDisplayString(skill.name), 1),
             createBaseVNode("span", _hoisted_5$d, toDisplayString(unref(builtinSkillText)(skill, "description") ?? (skill.display_name || skill.description)), 1)
-          ], 42, _hoisted_3$j);
+          ], 42, _hoisted_3$k);
         }), 128))
-      ], 40, _hoisted_1$r)) : createCommentVNode("", true);
+      ], 40, _hoisted_1$s)) : createCommentVNode("", true);
+    };
+  }
+});
+const _hoisted_1$r = { class: "ctv:min-w-0 ctv:flex-1" };
+const _hoisted_2$o = { class: "ctv:block ctv:text-sm/5 ctv:font-medium ctv:text-base-foreground" };
+const _hoisted_3$j = { class: "ctv:block ctv:text-xs/4 ctv:text-muted-foreground" };
+const _sfc_main$s = /* @__PURE__ */ defineComponent({
+  __name: "SubagentsSwitch",
+  setup(__props) {
+    const { t } = useI18n();
+    return (_ctx, _cache) => {
+      return openBlock(), createElementBlock("label", {
+        class: normalizeClass([
+          "ctv:mx-3 ctv:flex ctv:cursor-pointer ctv:items-center ctv:gap-2.5 ctv:rounded-lg ctv:border ctv:px-2.5 ctv:py-2",
+          unref(subagentsOn) ? "ctv:border-primary-background" : "ctv:border-border-default"
+        ])
+      }, [
+        createBaseVNode("span", _hoisted_1$r, [
+          createBaseVNode("span", _hoisted_2$o, toDisplayString(unref(t)("agentBar.subagents")), 1),
+          createBaseVNode("span", _hoisted_3$j, toDisplayString(unref(t)("agentBar.subagentsHint")), 1)
+        ]),
+        createVNode(unref(SwitchRoot_default), {
+          modelValue: unref(subagentsOn),
+          "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => isRef(subagentsOn) ? subagentsOn.value = $event : null),
+          class: normalizeClass([
+            "ctv:h-5 ctv:w-9 ctv:shrink-0 ctv:cursor-pointer ctv:rounded-full ctv:border-none ctv:p-0.5 ctv:transition-colors",
+            unref(subagentsOn) ? "ctv:bg-primary-background" : "ctv:bg-interface-stroke"
+          ])
+        }, {
+          default: withCtx(() => [
+            createVNode(unref(SwitchThumb_default), { class: "ctv:block ctv:size-4 ctv:rounded-full ctv:bg-white ctv:transition-transform ctv:data-[state=checked]:translate-x-4" })
+          ]),
+          _: 1
+        }, 8, ["modelValue", "class"])
+      ], 2);
     };
   }
 });
@@ -4960,7 +4995,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       const _directive_tooltip = resolveDirective("tooltip");
       return openBlock(), createElementBlock("div", _hoisted_1$q, [
-        createVNode(_sfc_main$s, {
+        createVNode(_sfc_main$t, {
           ref_key: "skillMenuRef",
           ref: skillMenuRef,
           draft: unref(composer).draft.value,
@@ -4980,7 +5015,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
         }, [
           unref(mentionSection) === "root" ? (openBlock(), createElementBlock("div", _hoisted_3$i, toDisplayString(unref(t)("agent.reference")), 1)) : createCommentVNode("", true),
           (openBlock(true), createElementBlock(Fragment, null, renderList(unref(mentionMatches), (match, index) => {
-            return openBlock(), createBlock(_sfc_main$x, {
+            return openBlock(), createBlock(_sfc_main$y, {
               key: `${match.kind}:${match.id}`,
               label: __props.nodeReferenceDisabledReason ?? "",
               disabled: !unref(isNodeReferenceDisabled)(match),
@@ -5051,7 +5086,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                     class: normalizeClass(duplicateIdClass)
                   }, "#" + toDisplayString(tag.id), 1)) : createCommentVNode("", true)
                 ]),
-                withDirectives((openBlock(), createBlock(_sfc_main$A, {
+                withDirectives((openBlock(), createBlock(_sfc_main$B, {
                   type: "button",
                   variant: "muted-textonly",
                   size: "unset",
@@ -5076,7 +5111,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
           ])) : createCommentVNode("", true),
           unref(composer).attachments.value.length ? (openBlock(), createElementBlock("div", _hoisted_17$1, [
             (openBlock(true), createElementBlock(Fragment, null, renderList(unref(composer).attachments.value, (item) => {
-              return openBlock(), createBlock(_sfc_main$u, {
+              return openBlock(), createBlock(_sfc_main$v, {
                 key: item.id,
                 name: item.name,
                 "preview-url": item.previewUrl,
@@ -5091,7 +5126,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
               createTextVNode(" " + toDisplayString(unref(t)("agent.savingWorkflow")), 1)
             ])) : createCommentVNode("", true),
             createBaseVNode("div", _hoisted_20, [
-              createVNode(_sfc_main$v, {
+              createVNode(_sfc_main$w, {
                 ref_key: "editorRef",
                 ref: editorRef,
                 "model-value": unref(composer).prompt.value,
@@ -5113,7 +5148,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
               }, null, 8, ["model-value", "label", "expanded", "active-descendant", "history-epoch", "editable-workflow-id", "onUpdate:modelValue", "onKeyup", "onInput", "onClick"]),
               !unref(composer).draft.value && !unref(composer).prompt.value.references.length ? (openBlock(), createElementBlock("div", _hoisted_21, [
                 createBaseVNode("span", null, toDisplayString(placeholderHint.value.text), 1),
-                createVNode(_sfc_main$x, {
+                createVNode(_sfc_main$y, {
                   label: __props.nodeReferenceDisabledReason ?? "",
                   disabled: !__props.nodeReferenceDisabledReason,
                   "skip-delay-duration": 0,
@@ -5121,7 +5156,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                   "collision-padding": 8
                 }, {
                   trigger: withCtx(() => [
-                    createVNode(_sfc_main$A, {
+                    createVNode(_sfc_main$B, {
                       type: "button",
                       variant: "link",
                       size: "unset",
@@ -5142,6 +5177,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
               ])) : createCommentVNode("", true)
             ])
           ]),
+          createVNode(_sfc_main$s),
           createBaseVNode("div", _hoisted_23, [
             createVNode(unref(DropdownMenuRoot_default), {
               open: addMenuOpen.value,
@@ -5150,7 +5186,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
               default: withCtx(() => [
                 createVNode(unref(DropdownMenuTrigger_default), { "as-child": "" }, {
                   default: withCtx(() => [
-                    withDirectives((openBlock(), createBlock(_sfc_main$A, {
+                    withDirectives((openBlock(), createBlock(_sfc_main$B, {
                       variant: "muted-textonly",
                       size: "icon",
                       "aria-label": unref(t)("agent.addToPrompt")
@@ -5179,7 +5215,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
                       class: "agent-scope ctv:z-1100 ctv:box-border ctv:w-max ctv:min-w-46.5 ctv:rounded-lg ctv:border ctv:border-border-subtle ctv:bg-secondary-background ctv:p-1 ctv:font-inter ctv:shadow-lg"
                     }, {
                       default: withCtx(() => [
-                        createVNode(_sfc_main$x, {
+                        createVNode(_sfc_main$y, {
                           label: __props.nodeReferenceDisabledReason ?? "",
                           disabled: !__props.nodeReferenceDisabledReason,
                           "skip-delay-duration": 0,
@@ -5249,15 +5285,15 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
               _: 1
             }, 8, ["open"]),
             createBaseVNode("div", _hoisted_28, [
-              createVNode(_sfc_main$t),
-              createVNode(_sfc_main$x, {
+              createVNode(_sfc_main$u),
+              createVNode(_sfc_main$y, {
                 label: primaryActionTooltip.value,
                 "skip-delay-duration": 0,
                 "disable-hoverable-content": "",
                 "collision-padding": 8
               }, {
                 trigger: withCtx(() => [
-                  createVNode(_sfc_main$A, {
+                  createVNode(_sfc_main$B, {
                     type: "button",
                     variant: running.value ? "secondary" : "inverted",
                     size: "icon",
@@ -6612,7 +6648,7 @@ const _sfc_main$q = /* @__PURE__ */ defineComponent({
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", _hoisted_1$p, [
         (openBlock(true), createElementBlock(Fragment, null, renderList(__props.stages, (stage) => {
-          return openBlock(), createBlock(_sfc_main$A, {
+          return openBlock(), createBlock(_sfc_main$B, {
             key: stage.uid,
             type: "button",
             variant: "outline",
@@ -6728,13 +6764,16 @@ const _hoisted_3$h = {
   key: 0,
   class: "ctv:mt-1 ctv:w-px ctv:flex-1 ctv:bg-component-node-border"
 };
-const _hoisted_4$e = { class: "ctv:flex ctv:min-w-0 ctv:flex-1 ctv:items-start ctv:gap-2 ctv:pb-3" };
-const _hoisted_5$b = {
+const _hoisted_4$e = {
   key: 0,
   class: "ctv:mt-0.5 ctv:shrink-0 ctv:text-xs ctv:text-muted-foreground"
 };
-const _hoisted_6$a = {
+const _hoisted_5$b = {
   key: 1,
+  class: "ctv:order-last ctv:flex ctv:basis-full ctv:flex-col ctv:gap-1"
+};
+const _hoisted_6$a = {
+  key: 2,
   class: "ctv:mt-0.5 ctv:ml-auto ctv:shrink-0 ctv:text-xs/4 ctv:text-muted-foreground"
 };
 const _hoisted_7$8 = {
@@ -6779,7 +6818,14 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
               }, null, 2),
               index < rows.value.length - 1 ? (openBlock(), createElementBlock("span", _hoisted_3$h)) : createCommentVNode("", true)
             ]),
-            createBaseVNode("div", _hoisted_4$e, [
+            createBaseVNode("div", {
+              class: normalizeClass(
+                unref(cn)(
+                  "ctv:flex ctv:min-w-0 ctv:flex-1 ctv:items-start ctv:gap-2 ctv:pb-3",
+                  row.kind === "tool" && unref(subAgentLines)(row.name, row.progress).length > 0 && "ctv:flex-wrap"
+                )
+              )
+            }, [
               row.kind === "thinking" ? (openBlock(), createElementBlock("span", {
                 key: 0,
                 class: normalizeClass(
@@ -6789,11 +6835,19 @@ const _sfc_main$p = /* @__PURE__ */ defineComponent({
                 createBaseVNode("span", {
                   class: normalizeClass(labelClass(row.state))
                 }, toDisplayString(unref(toolLabel)(row.name, row.state, unref(t))), 3),
-                row.count > 1 ? (openBlock(), createElementBlock("span", _hoisted_5$b, "×" + toDisplayString(row.count), 1)) : createCommentVNode("", true),
+                row.count > 1 ? (openBlock(), createElementBlock("span", _hoisted_4$e, "×" + toDisplayString(row.count), 1)) : createCommentVNode("", true),
+                unref(subAgentLines)(row.name, row.progress).length ? (openBlock(), createElementBlock("ul", _hoisted_5$b, [
+                  (openBlock(true), createElementBlock(Fragment, null, renderList(unref(subAgentLines)(row.name, row.progress), (line, i) => {
+                    return openBlock(), createElementBlock("li", {
+                      key: i,
+                      class: "ctv:line-clamp-2 ctv:text-xs/4 ctv:text-muted-foreground"
+                    }, toDisplayString(line), 1);
+                  }), 128))
+                ])) : createCommentVNode("", true),
                 unref(framesOf)(row.progress) ? (openBlock(), createElementBlock("span", _hoisted_6$a, toDisplayString(unref(t)("agent.toolFrame", unref(framesOf)(row.progress))), 1)) : createCommentVNode("", true)
               ], 64)),
               row.durationMs !== void 0 ? (openBlock(), createElementBlock("span", _hoisted_7$8, toDisplayString(unref(formatDurationCompact)(row.durationMs)), 1)) : createCommentVNode("", true)
-            ])
+            ], 2)
           ], 2));
           _item.memo = _memo;
           return _item;
@@ -6854,7 +6908,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
           ])
         ]),
         showAddCredits.value || showSubscribe.value || showUpgrade.value ? (openBlock(), createElementBlock("div", _hoisted_6$9, [
-          showUpgrade.value ? (openBlock(), createBlock(_sfc_main$A, {
+          showUpgrade.value ? (openBlock(), createBlock(_sfc_main$B, {
             key: 0,
             variant: "secondary",
             size: "sm",
@@ -6865,7 +6919,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           })) : createCommentVNode("", true),
-          showSubscribe.value ? (openBlock(), createBlock(_sfc_main$A, {
+          showSubscribe.value ? (openBlock(), createBlock(_sfc_main$B, {
             key: 1,
             variant: "inverted",
             size: "sm",
@@ -6876,7 +6930,7 @@ const _sfc_main$o = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           })) : createCommentVNode("", true),
-          showAddCredits.value ? (openBlock(), createBlock(_sfc_main$A, {
+          showAddCredits.value ? (openBlock(), createBlock(_sfc_main$B, {
             key: 2,
             variant: "inverted",
             size: "sm",
@@ -6960,7 +7014,7 @@ const _sfc_main$m = /* @__PURE__ */ defineComponent({
             _cache[1] || (_cache[1] = createBaseVNode("span", { class: "ctv:icon-[lucide--file-code] ctv:size-3.5" }, null, -1)),
             createBaseVNode("span", _hoisted_4$c, toDisplayString(__props.lang), 1)
           ]),
-          createVNode(_sfc_main$A, {
+          createVNode(_sfc_main$B, {
             type: "button",
             variant: "outline",
             size: "sm",
@@ -7428,7 +7482,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
           src: __props.asset.url,
           preload: "metadata"
         }, null, 8, _hoisted_2$h),
-        createVNode(_sfc_main$A, {
+        createVNode(_sfc_main$B, {
           type: "button",
           variant: "secondary",
           size: "icon-lg",
@@ -7461,7 +7515,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
               "onUpdate:modelValue": onScrub
             }, null, 8, ["model-value"]),
             createBaseVNode("div", _hoisted_7$7, [
-              createVNode(_sfc_main$A, {
+              createVNode(_sfc_main$B, {
                 type: "button",
                 variant: "muted-textonly",
                 size: "icon-sm",
@@ -7476,7 +7530,7 @@ const _sfc_main$k = /* @__PURE__ */ defineComponent({
                 ]),
                 _: 1
               }, 8, ["aria-label", "onClick"]),
-              createVNode(_sfc_main$A, {
+              createVNode(_sfc_main$B, {
                 type: "button",
                 variant: "muted-textonly",
                 size: "icon-sm",
@@ -7575,10 +7629,10 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
       { immediate: true }
     );
     const Load3dViewerContent = defineAsyncComponent(
-      () => import("./Load3dViewerContent-rQrnIoey.mjs")
+      () => import("./Load3dViewerContent-CXx_W_Ga.mjs")
     );
     const MediaLightbox = defineAsyncComponent(
-      () => import("./MediaLightbox-BgdAli3p.mjs")
+      () => import("./MediaLightbox-iOE7YPb2.mjs")
     );
     function refreshModelThumbnail(asset, retry = true) {
       if (!isAssetPreviewSupported() || modelThumbnails.value[asset.url]) return;
@@ -7676,7 +7730,7 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
             ], 10, _hoisted_2$g);
           }), 128))
         ], 2)) : createCommentVNode("", true),
-        collapsible.value ? (openBlock(), createBlock(_sfc_main$A, {
+        collapsible.value ? (openBlock(), createBlock(_sfc_main$B, {
           key: 1,
           type: "button",
           variant: "outline",
@@ -7702,7 +7756,7 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
               title: assetNames.value[asset.url] || asset.filename
             }, null, 8, ["asset", "title"]);
           }), 128)),
-          audioCollapsible.value ? (openBlock(), createBlock(_sfc_main$A, {
+          audioCollapsible.value ? (openBlock(), createBlock(_sfc_main$B, {
             key: 0,
             type: "button",
             variant: "outline",
@@ -7786,7 +7840,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
       return out;
     });
     const MediaLightbox = defineAsyncComponent(
-      () => import("./MediaLightbox-BgdAli3p.mjs")
+      () => import("./MediaLightbox-iOE7YPb2.mjs")
     );
     const proseItems = ref([]);
     const proseIndex = ref(-1);
@@ -7877,7 +7931,7 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
           createBaseVNode("p", _hoisted_3$c, toDisplayString(unref(t)("agent.runApproval.lead")), 1),
           createBaseVNode("ul", _hoisted_4$9, [
             createBaseVNode("li", null, [
-              __props.part.workflowId ? (openBlock(), createBlock(_sfc_main$A, {
+              __props.part.workflowId ? (openBlock(), createBlock(_sfc_main$B, {
                 key: 0,
                 type: "button",
                 variant: "link",
@@ -7895,7 +7949,7 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
           createBaseVNode("p", _hoisted_6$6, toDisplayString(unref(t)("agent.runApproval.question")), 1)
         ]),
         createBaseVNode("div", _hoisted_7$6, [
-          createVNode(_sfc_main$A, {
+          createVNode(_sfc_main$B, {
             variant: "secondary",
             size: "sm",
             disabled: __props.answering,
@@ -7907,7 +7961,7 @@ const _sfc_main$h = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["disabled", "aria-busy"]),
-          createVNode(_sfc_main$A, {
+          createVNode(_sfc_main$B, {
             variant: "primary",
             size: "sm",
             disabled: __props.answering,
@@ -8272,7 +8326,7 @@ const _sfc_main$g = /* @__PURE__ */ defineComponent({
       }
     }
     return (_ctx, _cache) => {
-      return unref(agentEnabled) && tab.value ? (openBlock(), createBlock(_sfc_main$A, {
+      return unref(agentEnabled) && tab.value ? (openBlock(), createBlock(_sfc_main$B, {
         key: 0,
         type: "button",
         variant: "outline",
@@ -8430,7 +8484,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
           role: multi.value ? "group" : "radiogroup"
         }, [
           (openBlock(true), createElementBlock(Fragment, null, renderList(__props.question.options, (option) => {
-            return openBlock(), createBlock(_sfc_main$A, {
+            return openBlock(), createBlock(_sfc_main$B, {
               key: option.id,
               type: "button",
               variant: "outline",
@@ -8454,7 +8508,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
             }, 1032, ["role", "aria-checked", "disabled", "onClick"]);
           }), 128))
         ], 8, _hoisted_3$9)) : createCommentVNode("", true),
-        __props.question.allowOther ? (openBlock(), createBlock(_sfc_main$z, {
+        __props.question.allowOther ? (openBlock(), createBlock(_sfc_main$A, {
           key: 1,
           "model-value": otherText.value,
           placeholder: unref(t)("bot.askOtherPlaceholder"),
@@ -8464,7 +8518,7 @@ const _sfc_main$d = /* @__PURE__ */ defineComponent({
           onKeydown: withKeys(onEnter, ["enter"])
         }, null, 8, ["model-value", "placeholder", "disabled"])) : createCommentVNode("", true),
         createBaseVNode("div", _hoisted_7$5, [
-          createVNode(_sfc_main$A, {
+          createVNode(_sfc_main$B, {
             variant: "primary",
             size: "sm",
             disabled: !ready.value,
@@ -8613,7 +8667,7 @@ const _sfc_main$c = /* @__PURE__ */ defineComponent({
         __props.ask.each_time ? (openBlock(), createElementBlock("p", _hoisted_17, toDisplayString(unref(t)("bot.toolAsk.everyTime")), 1)) : createCommentVNode("", true),
         createBaseVNode("div", _hoisted_18, [
           (openBlock(true), createElementBlock(Fragment, null, renderList(buttons.value, (button, i) => {
-            return openBlock(), createBlock(_sfc_main$A, {
+            return openBlock(), createBlock(_sfc_main$B, {
               key: button.id,
               variant: i === buttons.value.length - 1 ? "primary" : "secondary",
               size: "sm",
@@ -8761,7 +8815,7 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
     }
     return (_ctx, _cache) => {
       return openBlock(), createElementBlock("div", _hoisted_1$a, [
-        __props.assets.length ? (openBlock(), createBlock(_sfc_main$x, {
+        __props.assets.length ? (openBlock(), createBlock(_sfc_main$y, {
           key: 0,
           label: unref(t)("agent.downloadAssets"),
           "skip-delay-duration": 0,
@@ -8769,7 +8823,7 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
           "collision-padding": 8
         }, {
           trigger: withCtx(() => [
-            createVNode(_sfc_main$A, {
+            createVNode(_sfc_main$B, {
               type: "button",
               variant: "muted-textonly",
               size: "icon-sm",
@@ -8787,14 +8841,14 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
           _: 1
         }, 8, ["label"])) : createCommentVNode("", true),
         createBaseVNode("div", _hoisted_2$9, [
-          createVNode(_sfc_main$x, {
+          createVNode(_sfc_main$y, {
             label: unref(copied) ? unref(t)("agent.copied") : unref(t)("agent.copy"),
             "skip-delay-duration": 0,
             "disable-hoverable-content": "",
             "collision-padding": 8
           }, {
             trigger: withCtx(() => [
-              createVNode(_sfc_main$A, {
+              createVNode(_sfc_main$B, {
                 type: "button",
                 variant: "muted-textonly",
                 size: "unset",
@@ -8826,7 +8880,7 @@ const _sfc_main$a = /* @__PURE__ */ defineComponent({
             default: withCtx(() => [
               createVNode(unref(DropdownMenuTrigger_default), { "as-child": "" }, {
                 default: withCtx(() => [
-                  createVNode(_sfc_main$A, {
+                  createVNode(_sfc_main$B, {
                     variant: "muted-textonly",
                     size: "icon-sm",
                     "aria-label": unref(t)("agent.copyMarkdown"),
@@ -9209,7 +9263,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
           }), 128))
         ], 512)) : createCommentVNode("", true),
         readableText.value ? (openBlock(), createElementBlock("div", _hoisted_8$3, [
-          __props.editable && (__props.text || __props.workflowReferences.length) ? (openBlock(), createBlock(_sfc_main$x, {
+          __props.editable && (__props.text || __props.workflowReferences.length) ? (openBlock(), createBlock(_sfc_main$y, {
             key: 0,
             label: unref(t)("g.edit"),
             "skip-delay-duration": 0,
@@ -9217,7 +9271,7 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
             "collision-padding": 8
           }, {
             trigger: withCtx(() => [
-              createVNode(_sfc_main$A, {
+              createVNode(_sfc_main$B, {
                 type: "button",
                 variant: "muted-textonly",
                 size: "icon-sm",
@@ -9233,14 +9287,14 @@ const _sfc_main$8 = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["label"])) : createCommentVNode("", true),
-          createVNode(_sfc_main$x, {
+          createVNode(_sfc_main$y, {
             label: copied.value ? unref(t)("agent.copied") : unref(t)("agent.copy"),
             "skip-delay-duration": 0,
             "disable-hoverable-content": "",
             "collision-padding": 8
           }, {
             trigger: withCtx(() => [
-              createVNode(_sfc_main$A, {
+              createVNode(_sfc_main$B, {
                 type: "button",
                 variant: "muted-textonly",
                 size: "icon-sm",
@@ -9376,7 +9430,7 @@ const _sfc_main$7 = /* @__PURE__ */ defineComponent({
             ])
           ], 512)
         ], 34),
-        !atBottom.value ? withDirectives((openBlock(), createBlock(_sfc_main$A, {
+        !atBottom.value ? withDirectives((openBlock(), createBlock(_sfc_main$B, {
           key: 0,
           type: "button",
           variant: "secondary",
@@ -9446,7 +9500,7 @@ const _sfc_main$6 = /* @__PURE__ */ defineComponent({
           ]),
           createBaseVNode("div", _hoisted_7$2, [
             (openBlock(true), createElementBlock(Fragment, null, renderList(prompts.value, (prompt, index) => {
-              return openBlock(), createBlock(_sfc_main$A, {
+              return openBlock(), createBlock(_sfc_main$B, {
                 key: index,
                 type: "button",
                 variant: "secondary",
@@ -9501,7 +9555,7 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
       return openBlock(), createElementBlock("header", _hoisted_1$5, [
         createBaseVNode("h1", _hoisted_2$4, toDisplayString(unref(t)("agent.title")), 1),
         createBaseVNode("div", _hoisted_3$3, [
-          withDirectives((openBlock(), createBlock(_sfc_main$A, {
+          withDirectives((openBlock(), createBlock(_sfc_main$B, {
             variant: "muted-textonly",
             size: "icon",
             "aria-label": unref(t)("agent.newChat"),
@@ -9519,7 +9573,7 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
               { bottom: true }
             ]
           ]),
-          withDirectives((openBlock(), createBlock(_sfc_main$A, {
+          withDirectives((openBlock(), createBlock(_sfc_main$B, {
             variant: "muted-textonly",
             size: "icon",
             "aria-label": sizeToggleLabel.value,
@@ -9539,7 +9593,7 @@ const _sfc_main$5 = /* @__PURE__ */ defineComponent({
               { bottom: true }
             ]
           ]),
-          withDirectives((openBlock(), createBlock(_sfc_main$A, {
+          withDirectives((openBlock(), createBlock(_sfc_main$B, {
             variant: "muted-textonly",
             size: "icon",
             "aria-label": unref(t)("agent.close"),
@@ -9693,7 +9747,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
           onToggleSize: _cache[0] || (_cache[0] = ($event) => emit("toggleSize")),
           onClose: _cache[1] || (_cache[1] = ($event) => emit("close"))
         }, null, 8, ["is-maximized"]),
-        showHistory.value ? (openBlock(), createBlock(_sfc_main$w, {
+        showHistory.value ? (openBlock(), createBlock(_sfc_main$x, {
           key: 0,
           groups: __props.historyGroups,
           class: "ctv:min-h-0 ctv:flex-1",
@@ -9704,7 +9758,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
           onRename: _cache[5] || (_cache[5] = (id, title) => emit("renameHistory", id, title))
         }, null, 8, ["groups"])) : (openBlock(), createElementBlock(Fragment, { key: 1 }, [
           createBaseVNode("div", _hoisted_2$3, [
-            withDirectives((openBlock(), createBlock(_sfc_main$A, {
+            withDirectives((openBlock(), createBlock(_sfc_main$B, {
               id: "agent-chat-history",
               type: "button",
               variant: "muted-textonly",
@@ -9725,7 +9779,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
                 { bottom: true }
               ]
             ]),
-            renaming.value ? (openBlock(), createBlock(_sfc_main$z, {
+            renaming.value ? (openBlock(), createBlock(_sfc_main$A, {
               key: 0,
               ref_key: "renameInput",
               ref: renameInput,
@@ -9742,7 +9796,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
               "aria-label": unref(t)("agent.chatOptions"),
               class: "ctv:flex ctv:w-fit ctv:max-w-full ctv:min-w-0 ctv:items-center"
             }, [
-              createVNode(_sfc_main$A, {
+              createVNode(_sfc_main$B, {
                 ref_key: "titleButton",
                 ref: titleButton,
                 type: "button",
@@ -9761,7 +9815,7 @@ const _sfc_main$4 = /* @__PURE__ */ defineComponent({
                 default: withCtx(() => [
                   createVNode(unref(DropdownMenuTrigger_default), { "as-child": "" }, {
                     default: withCtx(() => [
-                      withDirectives((openBlock(), createBlock(_sfc_main$A, {
+                      withDirectives((openBlock(), createBlock(_sfc_main$B, {
                         variant: "muted-textonly",
                         size: "icon-sm",
                         "aria-label": unref(t)("agent.chatOptions"),
@@ -10118,7 +10172,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
             ]),
             actions: withCtx(() => [
               createBaseVNode("div", _hoisted_2$1, [
-                liveNodes.value.length > 0 ? (openBlock(), createBlock(_sfc_main$A, {
+                liveNodes.value.length > 0 ? (openBlock(), createBlock(_sfc_main$B, {
                   key: 0,
                   variant: "secondary",
                   size: "sm",
@@ -10130,7 +10184,7 @@ const _sfc_main$2 = /* @__PURE__ */ defineComponent({
                   ]),
                   _: 1
                 })) : createCommentVNode("", true),
-                isComplete.value ? (openBlock(), createBlock(_sfc_main$A, {
+                isComplete.value ? (openBlock(), createBlock(_sfc_main$B, {
                   key: 1,
                   variant: "muted-textonly",
                   size: "icon",
@@ -10358,7 +10412,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
                     }, toDisplayString(unref(step).body), 9, _hoisted_7)
                   ]),
                   createBaseVNode("div", _hoisted_8, [
-                    createVNode(_sfc_main$A, {
+                    createVNode(_sfc_main$B, {
                       variant: "secondary",
                       size: "md",
                       onClick: unref(finish)
@@ -10368,7 +10422,7 @@ const _sfc_main$1 = /* @__PURE__ */ defineComponent({
                       ]),
                       _: 1
                     }, 8, ["onClick"]),
-                    createVNode(_sfc_main$A, {
+                    createVNode(_sfc_main$B, {
                       variant: "inverted",
                       size: "md",
                       onClick: unref(next)
@@ -12363,4 +12417,4 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
 export {
   _sfc_main as default
 };
-//# sourceMappingURL=AgentPanelRoot-DoF0PS8P.mjs.map
+//# sourceMappingURL=AgentPanelRoot-BnZUA4kO.mjs.map

@@ -27,6 +27,10 @@ With [ComfyUI-Code2Video](https://github.com/jtydhr88/ComfyUI-Code2Video) instal
 
 Other requests, such as "a video of a cat on the beach", may go to a video generation model. Add "with Code2Video" to choose it yourself.
 
+## Sub-agents
+
+The **Sub-agents** switch at the message box is off by default. Turn it on and the bot can split a task with independent parts (one per character, scene or shot) among up to 4 sub-agents that work at the same time on the same canvas; the chat lists what each one does. It is faster for such tasks and uses more of your agent quota. The switch applies to the messages you send from then on and is remembered in this browser.
+
 ## No API keys, by design
 
 The bot does not talk to any cloud model API directly and ComfyTV never stores a key. Instead it drives an **agent CLI already installed on your machine** using that CLI's own login — or, with the Local LLM and ComfyUI LLM providers, a **model running on your own hardware**. Ten providers ship today:

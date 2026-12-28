@@ -2,6 +2,7 @@ import type { AgentPostMessageRequest } from '@comfyorg/ingest-types'
 import type { z } from 'zod'
 
 import { api } from '@agent/scripts/api'
+import { subagentsOn } from '@agent/comfytv/subagents'
 
 import {
   zAgentAnswerAccepted,
@@ -156,6 +157,7 @@ export function createAgentRestClient() {
     if (req.selection !== undefined) body.selection = req.selection
     if (req.attachments !== undefined) body.attachments = req.attachments
     if (req.draft !== undefined) body.draft = req.draft
+    body.subagents = subagentsOn.value
     return request(
       `/comfytv/agent/threads/${encodeURIComponent(threadId)}/messages`,
       jsonInit('POST', body),

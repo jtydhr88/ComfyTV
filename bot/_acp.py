@@ -6,6 +6,7 @@ import sys
 from typing import Any, Awaitable, Callable, Optional
 
 from ._cli_common import decode_console
+from .providers import TurnHandle
 
 _log = logging.getLogger(__name__)
 
@@ -39,7 +40,8 @@ RequestHandler = Callable[[str, dict], Awaitable[Any]]
 class AcpTransport:
     def __init__(self, argv: list[str], *, cwd: str, env: dict,
                  on_notification: NotificationHandler,
-                 on_request: RequestHandler) -> None:
+                 on_request: RequestHandler,
+                 handle: TurnHandle) -> None:
         self.argv = list(argv)
         self.cwd = cwd
         self.env = env
@@ -52,7 +54,7 @@ class AcpTransport:
         self._tasks: list[asyncio.Task] = []
         self._stderr = bytearray()
         self.on_stderr: Optional[Callable[[bytes], None]] = None
-        self.last_activity = 0.0
+        self.handle = handle
         self.closed_reason = ""
 
     @property
@@ -72,7 +74,7 @@ class AcpTransport:
             kwargs["creationflags"] = subprocess.CREATE_NEW_PROCESS_GROUP
         else:
             kwargs["start_new_session"] = True
-        self.last_activity = asyncio.get_running_loop().time()
+        self.handle.touch()
         self.proc = await asyncio.create_subprocess_exec(*self.argv, **kwargs)
         self._tasks = [asyncio.create_task(self._read_loop()),
                        asyncio.create_task(self._drain_stderr())]
@@ -89,7 +91,6 @@ class AcpTransport:
                 self.on_stderr(chunk)
 
     async def _read_loop(self) -> None:
-        loop = asyncio.get_running_loop()
         try:
             while True:
                 try:
@@ -99,7 +100,7 @@ class AcpTransport:
                     continue
                 if not line:
                     break
-                self.last_activity = loop.time()
+                self.handle.touch()
                 text = line.decode("utf-8", "replace").strip()
                 if not text:
                     continue
@@ -186,7 +187,7 @@ class AcpTransport:
                 if timeout is not None and now - started > timeout:
                     raise AcpError(CODE_LOCAL_TIMEOUT,
                                    f"{method} timed out after {int(timeout)}s")
-                if idle_timeout is not None and now - self.last_activity > idle_timeout:
+                if idle_timeout is not None and self.handle.idle_s() > idle_timeout:
                     raise AcpError(CODE_LOCAL_TIMEOUT,
                                    f"{method} timed out: no activity from the agent "
                                    f"for {int(idle_timeout)}s")

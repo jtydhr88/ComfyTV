@@ -123,7 +123,8 @@ def compose_provider_text(chat: dict, text: str, *, skill_name: str = "",
 
 
 def queue_or_begin(chat: dict, *, text: str, provider_text: str,
-                   attachments: list[dict], display_blocks: list[dict]) -> tuple[dict, Optional[dict]]:
+                   attachments: list[dict], display_blocks: list[dict],
+                   subagents: bool) -> tuple[dict, Optional[dict]]:
     if chat["id"] in ACTIVE_TURNS:
         user_msg = storage.create_bot_message(
             chat_id=chat["id"], role="user",
@@ -134,6 +135,7 @@ def queue_or_begin(chat: dict, *, text: str, provider_text: str,
             "text": text,
             "provider_text": provider_text,
             "attachments": attachments,
+            "subagents": subagents,
         })
         bot_turns._broadcast("message_queued", {
             "chat_id": chat["id"], "user_message": user_msg,
@@ -143,5 +145,5 @@ def queue_or_begin(chat: dict, *, text: str, provider_text: str,
         chat_id=chat["id"], role="user", content=json.dumps(display_blocks))
     assistant_msg = RUNNER.begin(
         chat, text=text, provider_text=provider_text,
-        attachments=attachments, user_msg=user_msg)
+        attachments=attachments, user_msg=user_msg, subagents=subagents)
     return user_msg, assistant_msg

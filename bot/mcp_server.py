@@ -109,7 +109,8 @@ class McpServer:
 
     def tools_list(self) -> dict:
         tools = []
-        own = {name: spec for name, spec in self.tools.items() if self.tool_visible(name)}
+        own = {name: spec for name, spec in self.tools.items()
+               if self.tool_visible(name) and ("offered" not in spec or spec["offered"]())}
         for name, spec in {**own, **self.shared_specs()}.items():
             describe = spec.get("describe")
             tool = {"name": name, "description": describe() if describe else spec["description"], "inputSchema": spec["inputSchema"]}

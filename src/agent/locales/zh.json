@@ -226,6 +226,8 @@
     "saveFailedTitle": "保存失败"
   },
   "agentBar": {
+    "subagents": "多 Agent 协作",
+    "subagentsHint": "把任务分给几个子 Agent 同时做，更费额度",
     "provider": "服务提供方",
     "model": "模型",
     "defaultModel": "默认模型",

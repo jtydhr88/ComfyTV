@@ -54,6 +54,7 @@ CORE_MCP_TOOLS = [
     "skill",
     "ask_user",
     "remember",
+    "run_subagents",
 ]
 
 FILMS = (

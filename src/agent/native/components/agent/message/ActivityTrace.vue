@@ -12,7 +12,7 @@ import type {
 } from '../../../services/agent/agentMessageParts'
 import { toolGlyph, toolLabel } from '../../../services/agent/agentToolGlyph'
 import { formatDurationCompact } from '../../../utils/formatDuration'
-import { framesOf } from '@agent/comfytv/toolProgress'
+import { framesOf, subAgentLines } from '@agent/comfytv/toolProgress'
 
 const { parts, live = false } = defineProps<{
   parts: readonly ActivityPart[]
@@ -66,7 +66,14 @@ function rowSignature(row: ActivityRow): string {
           class="ctv:mt-1 ctv:w-px ctv:flex-1 ctv:bg-component-node-border"
         />
       </div>
-      <div class="ctv:flex ctv:min-w-0 ctv:flex-1 ctv:items-start ctv:gap-2 ctv:pb-3">
+      <div
+        :class="
+          cn(
+            'ctv:flex ctv:min-w-0 ctv:flex-1 ctv:items-start ctv:gap-2 ctv:pb-3',
+            row.kind === 'tool' && subAgentLines(row.name, row.progress).length > 0 && 'ctv:flex-wrap'
+          )
+        "
+      >
         <span
           v-if="row.kind === 'thinking'"
           :class="
@@ -83,6 +90,18 @@ function rowSignature(row: ActivityRow): string {
             class="ctv:mt-0.5 ctv:shrink-0 ctv:text-xs ctv:text-muted-foreground"
             >×{{ row.count }}</span
           >
+          <ul
+            v-if="subAgentLines(row.name, row.progress).length"
+            class="ctv:order-last ctv:flex ctv:basis-full ctv:flex-col ctv:gap-1"
+          >
+            <li
+              v-for="(line, i) in subAgentLines(row.name, row.progress)"
+              :key="i"
+              class="ctv:line-clamp-2 ctv:text-xs/4 ctv:text-muted-foreground"
+            >
+              {{ line }}
+            </li>
+          </ul>
           <span
             v-if="framesOf(row.progress)"
             class="ctv:mt-0.5 ctv:ml-auto ctv:shrink-0 ctv:text-xs/4 ctv:text-muted-foreground"

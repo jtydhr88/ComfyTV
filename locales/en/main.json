@@ -3476,6 +3476,7 @@
       "ToolSearch": "Find tools",
       "ask_user": "Ask you",
       "remember": "Remember a preference",
+      "run_subagents": "Sub-agents",
       "get_canvas": "Read the canvas",
       "canvas_command": "Canvas command",
       "canvas_focus": "Focus the canvas",

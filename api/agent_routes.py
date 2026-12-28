@@ -174,7 +174,8 @@ async def agent_post_message(request: web.Request) -> web.Response:
         manifest_lines=manifest, extra_lines=_workflow_lines(body) + _context_lines(body))
     _user_msg, assistant = bot_send.queue_or_begin(
         chat, text=text, provider_text=provider_text,
-        attachments=attachments, display_blocks=display)
+        attachments=attachments, display_blocks=display,
+        subagents=bool(body.get("subagents")))
     if assistant is None:
         return _error("a turn is already running on this thread", 409)
     ack: dict[str, Any] = {"thread_id": chat["id"], "message_id": assistant["id"]}

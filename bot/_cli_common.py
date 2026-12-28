@@ -8,7 +8,7 @@ import signal
 import subprocess
 import sys
 import time
-from typing import Optional
+from typing import Awaitable, Optional
 
 from .errors import coded
 from .providers import BotEvent, EmitFn, TurnHandle, TurnResult
@@ -17,6 +17,7 @@ _log = logging.getLogger(__name__)
 
 STREAM_LIMIT = 10 * 1024 * 1024
 TURN_IDLE_TIMEOUT_S = 600
+WATCH_POLL_S = 1.0
 TURN_MAX_S = 4 * 3600
 TOOL_RESULT_CAP = 4000
 PROBE_CACHE_S = 60
@@ -301,31 +302,31 @@ async def run_cli_turn(
     timeout_kind = ""
     try:
         started = time.monotonic()
-        last_activity = started
+        handle.touch()
         while True:
             now = time.monotonic()
             if now - started >= TURN_MAX_S:
                 timeout_reason = f"turn exceeded the {TURN_MAX_S // 3600}h hard cap"
                 timeout_kind = "max"
                 raise asyncio.TimeoutError()
-            if now - last_activity >= TURN_IDLE_TIMEOUT_S:
+            if handle.idle_s() >= TURN_IDLE_TIMEOUT_S:
                 timeout_reason = (
                     f"no activity for {TURN_IDLE_TIMEOUT_S // 60} minutes")
                 timeout_kind = "idle"
                 raise asyncio.TimeoutError()
             wait = min(TURN_MAX_S - (now - started),
-                       TURN_IDLE_TIMEOUT_S - (now - last_activity))
+                       TURN_IDLE_TIMEOUT_S - handle.idle_s())
             try:
                 line = await asyncio.wait_for(proc.stdout.readline(), timeout=wait)
             except asyncio.TimeoutError:
                 continue
             except ValueError:
                 _log.warning("[%s] oversized stream line skipped", exe_label)
-                last_activity = time.monotonic()
+                handle.touch()
                 continue
             if not line:
                 break
-            last_activity = time.monotonic()
+            handle.touch()
             for ev in parser.parse_line(line.decode("utf-8", "replace")):
                 await emit(ev)
         await proc.wait()
@@ -355,3 +356,18 @@ async def run_cli_turn(
             usage=parser.usage,
         )
     return TurnResult(resume_token=parser.session_id, usage=parser.usage)
+
+
+async def run_watched(turn: Awaitable[TurnResult], handle: TurnHandle, lead: TurnHandle) -> TurnResult:
+    job = asyncio.ensure_future(turn)
+    try:
+        while not (await asyncio.wait({job}, timeout=WATCH_POLL_S))[0]:
+            lead.touch()
+            if handle.idle_s() > TURN_IDLE_TIMEOUT_S:
+                return TurnResult(error=coded("turn_idle_timeout", minutes=TURN_IDLE_TIMEOUT_S // 60))
+        return job.result()
+    finally:
+        lead.touch()
+        if not job.done():
+            job.cancel()
+            await asyncio.wait({job})

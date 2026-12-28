@@ -37,6 +37,7 @@ import { cn } from '@comfyorg/tailwind-utils'
 import AttachmentChip from './composer/AttachmentChip.vue'
 import RunModePopover from './composer/RunModePopover.vue'
 import SkillSlashMenu from '../../../shell/SkillSlashMenu.vue'
+import SubagentsSwitch from '../../../shell/SubagentsSwitch.vue'
 
 const {
   streaming = false,
@@ -530,6 +531,7 @@ defineExpose({
         </div>
       </div>
 
+      <SubagentsSwitch />
       <div class="ctv:flex ctv:items-center ctv:justify-between ctv:px-3 ctv:py-2">
         <DropdownMenuRoot v-model:open="addMenuOpen">
           <DropdownMenuTrigger as-child>

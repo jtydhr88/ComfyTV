@@ -3476,6 +3476,7 @@
       "ToolSearch": "查找工具",
       "ask_user": "询问你",
       "remember": "记住偏好",
+      "run_subagents": "多 Agent 协作",
       "get_canvas": "查看画布",
       "canvas_command": "画布操作",
       "canvas_focus": "定位画布",

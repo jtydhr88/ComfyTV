@@ -133,9 +133,9 @@ class AcpProvider(AgentProvider):
         async def ignore(method: str, params: dict) -> None:
             return None
 
-        transport = AcpTransport(launch.argv, cwd=launch.cwd, env=launch.env,
-                                 on_notification=ignore, on_request=self._on_request)
         handle = TurnHandle()
+        transport = AcpTransport(launch.argv, cwd=launch.cwd, env=launch.env,
+                                 on_notification=ignore, on_request=self._on_request, handle=handle)
         session_id, closable = "", False
         try:
             await transport.start()
@@ -285,7 +285,7 @@ class AcpProvider(AgentProvider):
                 await self._on_update(update, emit, names, live[3])
 
         transport = AcpTransport(launch.argv, cwd=launch.cwd, env=launch.env,
-                                 on_notification=on_notification, on_request=self._on_request)
+                                 on_notification=on_notification, on_request=self._on_request, handle=handle)
         live[0] = transport
         self._live[handle] = live
         try:
