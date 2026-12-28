@@ -196,3 +196,88 @@ class TestScopes:
         from ComfyTV.runners import media_filter as mf
         out = mf.filter_frame_image(clip_av, 'middle', [('waveform', None)])
         assert out.startswith('/view?')
+
+    @staticmethod
+    def _still(name, codec, fmt, linear=False):
+        from ComfyTV.runners import media
+        import folder_paths
+        src_dir = Path(folder_paths.get_output_directory()) / 'filter-src'
+        src_dir.mkdir(parents=True, exist_ok=True)
+        p = src_dir / name
+        rgb = np.zeros((120, 160, 3), dtype=np.float32)
+        rgb[:60] = np.linspace(0, 1, 160, dtype=np.float32)[None, :, None]
+        rgb[60:, :80] = (0.75, 0.5, 0.25)
+        rgb[60:, 80:] = 1.0
+        if linear:
+            rgb = np.where(rgb <= 0.04045, rgb / 12.92,
+                           ((rgb + 0.055) / 1.055) ** 2.4).astype(np.float32)
+            rgb[60:, 80:] = 8.0
+            frame = av.VideoFrame.from_ndarray(rgb, format='gbrpf32le')
+        else:
+            frame = av.VideoFrame.from_ndarray(
+                (rgb * 65535).round().astype(np.uint16), format='rgb48le')
+        with av.open(str(p), 'w') as out:
+            v = out.add_stream(codec, rate=24)
+            v.width, v.height, v.pix_fmt = 160, 120, fmt
+            for pkt in [*v.encode(frame.reformat(format=fmt)), *v.encode()]:
+                out.mux(pkt)
+        return media.path_to_view_url(p)
+
+    @staticmethod
+    def _scope(src, scope):
+        from PIL import Image
+        from ComfyTV.nodes.stages import video_analysis as va
+        from ComfyTV.runners.media import localize
+        out = va.VideoScopesStage.execute(project_id='p1', scope=scope, video=src)
+        with Image.open(localize(out.values[0])) as im:
+            return np.asarray(im.convert('RGB')).astype(np.int16)
+
+    @pytest.mark.parametrize("scope", ['waveform', 'waveform_parade',
+                                       'vectorscope', 'histogram', 'cie'])
+    @pytest.mark.parametrize("name,codec,fmt,linear", [
+        ('scope_rgb.exr', 'exr', 'gbrpf32le', True),
+        ('scope_rgba.exr', 'exr', 'gbrapf32le', True),
+        ('scope_gray.exr', 'exr', 'grayf32le', True),
+        ('scope_rgb16.png', 'png', 'rgb48be', False),
+        ('scope_rgba8.png', 'png', 'rgba', False),
+        ('scope_yuv10.mkv', 'ffv1', 'yuv420p10le', False),
+        ('scope_yuv16.mkv', 'ffv1', 'yuv444p16le', False),
+    ])
+    def test_input_formats(self, name, codec, fmt, linear, scope):
+        assert self._scope(self._still(name, codec, fmt, linear), scope).max() > 0
+
+    def test_linear_exr_reads_as_display_picture(self):
+        exr = self._still('scope_rgb.exr', 'exr', 'gbrpf32le', True)
+        png = self._still('scope_rgb16.png', 'png', 'rgb48be')
+        diff = np.abs(self._scope(exr, 'waveform') - self._scope(png, 'waveform'))
+        assert (diff.max(axis=2) > 0).mean() < 0.001
+
+    @pytest.mark.parametrize("name,options", [
+        ('scope_still.jpg', {'quality': 100, 'subsampling': 0}),
+        ('scope_still.webp', {'quality': 100}),
+        ('scope_still.bmp', {}),
+        ('scope_still.tiff', {}),
+    ])
+    def test_still_reads_as_png(self, name, options):
+        from PIL import Image
+        from ComfyTV.runners import media
+        import folder_paths
+        src_dir = Path(folder_paths.get_output_directory()) / 'filter-src'
+        src_dir.mkdir(parents=True, exist_ok=True)
+        rgb = np.zeros((120, 160, 3), dtype=np.uint8)
+        rgb[:, :80] = (200, 60, 20)
+        rgb[:, 80:] = 255
+        im = Image.fromarray(rgb)
+        im.save(src_dir / 'scope_still.png')
+        im.save(src_dir / name, **options)
+
+        def levels(n):
+            wave = self._scope(media.path_to_view_url(src_dir / n), 'waveform')
+            return [int(wave[:, x].min(axis=1).argmax()) for x in (40, 120)]
+
+        got, want = levels(name), levels('scope_still.png')
+        assert max(abs(a - b) for a, b in zip(got, want)) <= 2
+
+        for scope in ('waveform_parade', 'vectorscope', 'histogram', 'cie'):
+            src = media.path_to_view_url(src_dir / name)
+            assert self._scope(src, scope).max() > 0

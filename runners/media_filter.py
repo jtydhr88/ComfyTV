@@ -6,6 +6,7 @@ from .media import (
     localize, fresh_output_path, path_to_view_url, get_video_info,
     _new_aac_stream, _AUDIO_RATE, _AAC_FRAME,
 )
+from .media_info import IMAGE_EXT
 from ._avfilter import (  # noqa: F401
     FilterSpec,
     _OUT_TB,
@@ -18,6 +19,7 @@ from ._avfilter import (  # noqa: F401
     _drain,
     _frame_time,
     _patch_colorspace_specs,
+    _scope_input,
     _spec_str,
     _tag_from_frame,
     _tag_unspecified_color,
@@ -351,7 +353,7 @@ def filter_frame_image(view_url: str, position, video_specs) -> str:
 
     with av.open(str(src_path)) as c:
         in_v = c.streams.video[0]
-        if in_v.time_base:
+        if in_v.time_base and target_s >= in_v.time_base:
             try:
                 c.seek(int(target_s / float(in_v.time_base)),
                        stream=in_v, any_frame=False, backward=True)
@@ -366,10 +368,13 @@ def filter_frame_image(view_url: str, position, video_specs) -> str:
         if picked is None:
             raise RuntimeError(f"no decodable frame at {position!r}")
 
+        picked, convert = _scope_input(
+            picked, src_path.suffix.lower() in IMAGE_EXT)
         graph = av.filter.Graph()
-        buf = graph.add_buffer(template=in_v)
+        buf = graph.add_buffer(width=picked.width, height=picked.height,
+                               format=picked.format, time_base=in_v.time_base)
         prev = buf
-        for name, args in video_specs:
+        for name, args in convert + video_specs:
             f = graph.add(name, args) if args else graph.add(name)
             prev.link_to(f)
             prev = f

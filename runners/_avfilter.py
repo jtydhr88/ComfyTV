@@ -177,6 +177,9 @@ _COLOR_UNSPECIFIED = 2
 _COLOR_BT709 = 1
 
 
+_COLOR_LINEAR = 8
+
+
 def _tag_unspecified_color(frame):
     if frame.colorspace == _COLOR_UNSPECIFIED:
         frame.colorspace = _COLOR_BT709
@@ -185,6 +188,24 @@ def _tag_unspecified_color(frame):
     if frame.color_trc == _COLOR_UNSPECIFIED:
         frame.color_trc = _COLOR_BT709
     return frame
+
+
+def _scope_input(frame, still=False):
+    import av
+    import numpy as np
+
+    name = frame.format.name
+    if not still and name.replace('yuva', 'yuv').replace('yuvj', 'yuv') \
+            .removesuffix('le') in _CS_FILTER_FORMATS:
+        return frame, []
+    if frame.color_trc == _COLOR_LINEAR or 'f32' in name or 'f16' in name:
+        rgb = np.clip(frame.to_ndarray(format='gbrpf32le'), 0.0, 1.0)
+        rgb = np.where(rgb <= 0.0031308, rgb * 12.92,
+                       1.055 * rgb ** (1 / 2.4) - 0.055).astype(np.float32)
+        frame = av.VideoFrame.from_ndarray(rgb, format='gbrpf32le')
+    deep = frame.format.components[0].bits > 8
+    return frame, [('scale', 'out_color_matrix=bt709:out_range=limited'),
+                   ('format', 'yuv444p10le' if deep else 'yuv444p')]
 
 
 def _tag_from_frame(codec_context, frame):
