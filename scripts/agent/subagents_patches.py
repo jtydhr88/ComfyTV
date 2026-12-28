@@ -3,12 +3,12 @@ SUBAGENTS = [
         (
             "import SkillSlashMenu from '../../../shell/SkillSlashMenu.vue'\n",
             "import SkillSlashMenu from '../../../shell/SkillSlashMenu.vue'\n"
-            "import SubagentsSwitch from '../../../shell/SubagentsSwitch.vue'\n",
+            "import SubagentsButton from '../../../shell/SubagentsButton.vue'\n",
         ),
         (
-            '      <div class="flex items-center justify-between px-3 py-2">\n',
-            '      <SubagentsSwitch />\n'
-            '      <div class="flex items-center justify-between px-3 py-2">\n',
+            '          <RunModePopover />\n',
+            '          <SubagentsButton />\n'
+            '          <RunModePopover />\n',
         ),
     ]),
     ("services/agent/agentRestClient.ts", [

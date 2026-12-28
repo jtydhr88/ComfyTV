@@ -6,12 +6,12 @@ import { createI18n } from 'vue-i18n'
 import zh from './locales/zh.json'
 import ActivityTrace from './native/components/agent/message/ActivityTrace.vue'
 
-const global = { plugins: [createI18n({ legacy: false, locale: 'zh', messages: { zh: zh as any } })] }
+const global = { plugins: [createI18n({ legacy: false, locale: 'zh', messages: { zh: zh as any } })], directives: { tooltip: {} } }
 
 async function open() {
   vi.resetModules()
-  const { default: SubagentsSwitch } = await import('./shell/SubagentsSwitch.vue')
-  return mount(SubagentsSwitch, { global }).get('[role="switch"]')
+  const { default: SubagentsButton } = await import('./shell/SubagentsButton.vue')
+  return mount(SubagentsButton, { global }).get('button')
 }
 
 async function sentSwitch() {
@@ -36,13 +36,13 @@ describe('the sub-agents switch', () => {
 
   it('is off at first, goes out with each message and is remembered', async () => {
     const box = await open()
-    expect(box.attributes('aria-checked')).toBe('false')
+    expect(box.attributes('aria-pressed')).toBe('false')
     expect(await sentSwitch()).toBe(false)
     await box.trigger('click')
-    expect(box.attributes('aria-checked')).toBe('true')
+    expect(box.attributes('aria-pressed')).toBe('true')
     expect(await sentSwitch()).toBe(true)
     await nextTick()
-    expect((await open()).attributes('aria-checked')).toBe('true')
+    expect((await open()).attributes('aria-pressed')).toBe('true')
   })
 
   it('lists what each sub-agent does under the step', () => {

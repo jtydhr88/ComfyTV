@@ -2,7 +2,7 @@ var __defProp = Object.defineProperty;
 var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
 var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
 var _a;
-import { cr as defineComponent, fl as useVModel, eD as toRefs, f2 as useForwardExpose, dM as openBlock, cf as createBlock, fv as withCtx, e0 as renderSlot, eM as unref, aX as Primitive, ch as createContext, f5 as useId, dY as ref, fr as watch, dA as nextTick, dI as onMounted, f0 as useEventListener, cm as createVNode, dr as mergeProps, cg as createCommentVNode, aW as Presence_default, c9 as computed, ci as createElementBlock, d3 as injectPopperContentContext, dF as normalizeStyle, e$ as useEmitAsProps, dE as normalizeProps, cU as guardReactiveProps, aH as MenuItem_default, cZ as hostStore, bO as app, dR as parseNodeLocatorId, c_ as hostVersion, cY as hostManager, cs as defineStore, fg as useStorage, eF as toValue, c6 as clsx, dC as normalizeClass, c7 as cn, fb as useModel, fh as useTemplateRef, fw as withDirectives, fo as vModelText, dq as mergeModels, bC as _export_sfc, bp as TooltipProvider_default, bq as TooltipRoot_default, br as TooltipTrigger_default, ce as createBaseVNode, fz as withModifiers, bo as TooltipPortal_default, bn as TooltipContent_default, cl as createTextVNode, eA as toDisplayString, f4 as useI18n, R as Fragment, d$ as renderList, H as DropdownMenuRoot_default, I as DropdownMenuTrigger_default, E as DropdownMenuPortal_default, z as DropdownMenuContent_default, cQ as getCurrentScope, dJ as onScopeDispose, fA as workflowReferenceParts, b7 as Schema, d9 as isNodeLocatorId, cX as history, dc as keymap, dX as redo, eJ as undo, bU as baseKeymap, L as EditorView, q as DOMParser$1, ba as Slice, S as Fragment$1, c5 as closeHistory, v as Decoration, w as DecorationSet, bl as TextSelection, dH as onBeforeUnmount, K as EditorState, ek as shallowRef, es as storeToRefs, eW as useAgentRunModeStore, f6 as useId$1, e3 as resolveDirective, bZ as buildTooltipConfig, F as DropdownMenuRadioGroup_default, G as DropdownMenuRadioItem_default, e2 as reportError, dg as listSkills, b_ as builtinSkillText, eu as subagentsOn, bh as SwitchRoot_default, da as isRef, bi as SwitchThumb_default, d2 as inject, cG as findStageNode, bP as app$1, dO as otherTab, cR as getStageUid, bD as activateExistingTab, cW as handleCanvasFocus, c8 as comfyToolLabel, d8 as isMemoSame, et as subAgentLines, cL as framesOf, eX as useClipboard, fs as watchDebounced, bN as api, dV as reactiveOmit, f3 as useForwardPropsEmits, bc as SliderRoot_default, be as SliderTrack_default, bb as SliderRange_default, bd as SliderThumb_default, fa as useMediaControls, fu as whenever, eC as toRef, cq as defineAsyncComponent, f9 as useLocalStorage, fn as useWorkflowStore, eB as toRaw, eV as useAgentPanelStore, fx as withKeys, r as DOMSerializer, eY as useClipboardItems, f7 as useIntersectionObserver, fe as useResizeObserver, ck as createSlots, bk as Teleport, cj as createNodeLocatorId, e_ as useElementBounding, f1 as useFloating, bT as autoUpdate, Q as FocusScope_default, dG as offset, em as shift, fm as useWindowSize, c$ as i18n, eU as useAgentConversationStore, e1 as replyArgs, d as AgentApiError, eE as toTurnId, d4 as isAgentEvent, dP as parseAgentWsEvent, eh as serializeWorkflowReferences, fC as zDisownedWorkflowError, fB as zAgentAdmissionError, A as AGENT_WS_EVENT_TYPES, fk as useTimestamp, dQ as parseNodeId, dk as loadToolTitles, dw as newChatRequests, bJ as agentBusy, dU as provide, cz as eagleAvailable, dN as openEaglePicker, c4 as closeEaglePicker, dL as openAssetPicker, d5 as isComfyTVAssetDrag, d6 as isEagleDrag, cx as droppedEagleAssets, cw as droppedComfyTVAssets, eR as uploadToLibrary, ez as toAttachment, cd as createAgentRestClient, bQ as assetIdOf, dW as readonly } from "./main-49lF0itV.mjs";
+import { cp as defineComponent, fj as useVModel, eB as toRefs, f0 as useForwardExpose, dK as openBlock, cd as createBlock, ft as withCtx, d_ as renderSlot, eK as unref, aX as Primitive, cf as createContext, f3 as useId, dW as ref, fp as watch, dy as nextTick, dG as onMounted, e_ as useEventListener, ck as createVNode, dp as mergeProps, ce as createCommentVNode, aW as Presence_default, c7 as computed, cg as createElementBlock, d1 as injectPopperContentContext, dD as normalizeStyle, eZ as useEmitAsProps, dC as normalizeProps, cS as guardReactiveProps, aH as MenuItem_default, cX as hostStore, bM as app, dP as parseNodeLocatorId, cY as hostVersion, cW as hostManager, cq as defineStore, fe as useStorage, eD as toValue, c4 as clsx, dA as normalizeClass, c5 as cn, f9 as useModel, ff as useTemplateRef, fu as withDirectives, fm as vModelText, dn as mergeModels, bA as _export_sfc, bn as TooltipProvider_default, bo as TooltipRoot_default, bp as TooltipTrigger_default, cc as createBaseVNode, fx as withModifiers, bm as TooltipPortal_default, bl as TooltipContent_default, cj as createTextVNode, ey as toDisplayString, f2 as useI18n, R as Fragment, dZ as renderList, H as DropdownMenuRoot_default, I as DropdownMenuTrigger_default, E as DropdownMenuPortal_default, z as DropdownMenuContent_default, cO as getCurrentScope, dH as onScopeDispose, fy as workflowReferenceParts, b7 as Schema, d7 as isNodeLocatorId, cV as history, da as keymap, dV as redo, eH as undo, bS as baseKeymap, L as EditorView, q as DOMParser$1, ba as Slice, S as Fragment$1, c3 as closeHistory, v as Decoration, w as DecorationSet, bj as TextSelection, dF as onBeforeUnmount, K as EditorState, ei as shallowRef, eq as storeToRefs, eU as useAgentRunModeStore, f4 as useId$1, e1 as resolveDirective, bX as buildTooltipConfig, F as DropdownMenuRadioGroup_default, G as DropdownMenuRadioItem_default, e0 as reportError, de as listSkills, bY as builtinSkillText, es as subagentsOn, d0 as inject, cE as findStageNode, bN as app$1, dM as otherTab, cP as getStageUid, bB as activateExistingTab, cU as handleCanvasFocus, c6 as comfyToolLabel, d6 as isMemoSame, er as subAgentLines, cJ as framesOf, eV as useClipboard, fq as watchDebounced, bL as api, dT as reactiveOmit, f1 as useForwardPropsEmits, bc as SliderRoot_default, be as SliderTrack_default, bb as SliderRange_default, bd as SliderThumb_default, f8 as useMediaControls, fs as whenever, eA as toRef, co as defineAsyncComponent, f7 as useLocalStorage, fl as useWorkflowStore, ez as toRaw, eT as useAgentPanelStore, fv as withKeys, r as DOMSerializer, eW as useClipboardItems, f5 as useIntersectionObserver, fc as useResizeObserver, ci as createSlots, bi as Teleport, ch as createNodeLocatorId, eY as useElementBounding, e$ as useFloating, bR as autoUpdate, Q as FocusScope_default, dE as offset, ek as shift, fk as useWindowSize, cZ as i18n, eS as useAgentConversationStore, d$ as replyArgs, d as AgentApiError, eC as toTurnId, d2 as isAgentEvent, dN as parseAgentWsEvent, ef as serializeWorkflowReferences, fA as zDisownedWorkflowError, fz as zAgentAdmissionError, A as AGENT_WS_EVENT_TYPES, fi as useTimestamp, dO as parseNodeId, di as loadToolTitles, du as newChatRequests, bH as agentBusy, dS as provide, cx as eagleAvailable, dL as openEaglePicker, c2 as closeEaglePicker, dJ as openAssetPicker, d3 as isComfyTVAssetDrag, d4 as isEagleDrag, cv as droppedEagleAssets, cu as droppedComfyTVAssets, eP as uploadToLibrary, ex as toAttachment, cb as createAgentRestClient, bO as assetIdOf, dU as readonly } from "./main-tvzGgEYD.mjs";
 const [injectCollapsibleRootContext, provideCollapsibleRootContext] = /* @__PURE__ */ createContext("CollapsibleRoot");
 var CollapsibleRoot_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineComponent({
   __name: "CollapsibleRoot",
@@ -225,11 +225,11 @@ var CollapsibleTrigger_vue_vue_type_script_setup_true_lang_default = /* @__PURE_
   }
 });
 var CollapsibleTrigger_default = CollapsibleTrigger_vue_vue_type_script_setup_true_lang_default;
-const _hoisted_1$z = {
+const _hoisted_1$y = {
   key: 0,
   d: "M0 0L6 6L12 0"
 };
-const _hoisted_2$u = {
+const _hoisted_2$t = {
   key: 1,
   d: "M0 0L4.58579 4.58579C5.36683 5.36683 6.63316 5.36684 7.41421 4.58579L12 0"
 };
@@ -270,7 +270,7 @@ var Arrow_vue_vue_type_script_setup_true_lang_default = /* @__PURE__ */ defineCo
         viewBox: _ctx.asChild ? void 0 : "0 0 12 6",
         preserveAspectRatio: _ctx.asChild ? void 0 : "none"
       }), {
-        default: withCtx(() => [renderSlot(_ctx.$slots, "default", {}, () => [!_ctx.rounded ? (openBlock(), createElementBlock("path", _hoisted_1$z)) : (openBlock(), createElementBlock("path", _hoisted_2$u))])]),
+        default: withCtx(() => [renderSlot(_ctx.$slots, "default", {}, () => [!_ctx.rounded ? (openBlock(), createElementBlock("path", _hoisted_1$y)) : (openBlock(), createElementBlock("path", _hoisted_2$t))])]),
         _: 3
       }, 16, [
         "width",
@@ -978,12 +978,12 @@ const buttonVariants = cva({
     size: "md"
   }
 });
-const _hoisted_1$y = {
+const _hoisted_1$x = {
   key: 0,
   class: "ctv:icon-[lucide--loader-circle] ctv:animate-spin",
   "aria-hidden": "true"
 };
-const _hoisted_2$t = {
+const _hoisted_2$s = {
   key: 1,
   class: "ctv:sr-only"
 };
@@ -1008,8 +1008,8 @@ const _sfc_main$B = /* @__PURE__ */ defineComponent({
         class: normalizeClass(unref(cn)(unref(buttonVariants)({ variant: __props.variant, size: __props.size }), __props.class))
       }, {
         default: withCtx(() => [
-          __props.loading ? (openBlock(), createElementBlock("i", _hoisted_1$y)) : createCommentVNode("", true),
-          __props.loading ? (openBlock(), createElementBlock("span", _hoisted_2$t, [
+          __props.loading ? (openBlock(), createElementBlock("i", _hoisted_1$x)) : createCommentVNode("", true),
+          __props.loading ? (openBlock(), createElementBlock("span", _hoisted_2$s, [
             renderSlot(_ctx.$slots, "default")
           ])) : renderSlot(_ctx.$slots, "default", { key: 2 })
         ]),
@@ -1081,15 +1081,15 @@ function resolveAgentPaywallPresentation({
   return { kind: "local" };
 }
 const _sfc_main$z = {};
-const _hoisted_1$x = { class: "ctv:hidden" };
+const _hoisted_1$w = { class: "ctv:hidden" };
 function _sfc_render(_ctx, _cache) {
-  return openBlock(), createElementBlock("span", _hoisted_1$x);
+  return openBlock(), createElementBlock("span", _hoisted_1$w);
 }
 const AgentFeedbackCaption = /* @__PURE__ */ _export_sfc(_sfc_main$z, [["render", _sfc_render]]);
 function useModalLiftedZIndex(_open) {
   return computed(() => void 0);
 }
-const _hoisted_1$w = ["aria-label", "data-testid"];
+const _hoisted_1$v = ["aria-label", "data-testid"];
 const _sfc_main$y = /* @__PURE__ */ defineComponent({
   __name: "AccessibleTooltip",
   props: {
@@ -1155,7 +1155,7 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
                       onClick: _cache[0] || (_cache[0] = withModifiers(($event) => open.value = true, ["stop"]))
                     }, [
                       renderSlot(_ctx.$slots, "default")
-                    ], 10, _hoisted_1$w)
+                    ], 10, _hoisted_1$v)
                   ])
                 ]),
                 _: 3
@@ -1197,9 +1197,9 @@ const _sfc_main$y = /* @__PURE__ */ defineComponent({
     };
   }
 });
-const _hoisted_1$v = { class: "ctv:flex ctv:h-full ctv:flex-col ctv:overflow-hidden" };
-const _hoisted_2$s = { class: "ctv:flex ctv:h-10 ctv:shrink-0 ctv:items-center ctv:gap-1 ctv:px-2" };
-const _hoisted_3$n = { class: "ctv:m-0 ctv:text-xs ctv:font-normal ctv:text-muted-foreground" };
+const _hoisted_1$u = { class: "ctv:flex ctv:h-full ctv:flex-col ctv:overflow-hidden" };
+const _hoisted_2$r = { class: "ctv:flex ctv:h-10 ctv:shrink-0 ctv:items-center ctv:gap-1 ctv:px-2" };
+const _hoisted_3$m = { class: "ctv:m-0 ctv:text-xs ctv:font-normal ctv:text-muted-foreground" };
 const _hoisted_4$j = { class: "ctv:min-h-0 ctv:flex-1 ctv:overflow-y-auto ctv:p-2" };
 const _hoisted_5$f = {
   key: 0,
@@ -1278,8 +1278,8 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
       }
     }
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("div", _hoisted_1$v, [
-        createBaseVNode("div", _hoisted_2$s, [
+      return openBlock(), createElementBlock("div", _hoisted_1$u, [
+        createBaseVNode("div", _hoisted_2$r, [
           createVNode(_sfc_main$y, {
             label: unref(t)("agent.backToPreviousChat"),
             side: "bottom",
@@ -1304,7 +1304,7 @@ const _sfc_main$x = /* @__PURE__ */ defineComponent({
             ]),
             _: 1
           }, 8, ["label"]),
-          createBaseVNode("h2", _hoisted_3$n, toDisplayString(unref(t)("agent.history")), 1)
+          createBaseVNode("h2", _hoisted_3$m, toDisplayString(unref(t)("agent.history")), 1)
         ]),
         createBaseVNode("div", _hoisted_4$j, [
           isEmpty.value ? (openBlock(), createElementBlock("p", _hoisted_5$f, toDisplayString(unref(t)("agent.historyEmpty")), 1)) : createCommentVNode("", true),
@@ -4352,9 +4352,9 @@ function iconForMediaType(mediaType) {
       return "ctv:icon-[lucide--image]";
   }
 }
-const _hoisted_1$u = ["data-attachment-name"];
-const _hoisted_2$r = ["aria-label"];
-const _hoisted_3$m = ["src", "alt"];
+const _hoisted_1$t = ["data-attachment-name"];
+const _hoisted_2$q = ["aria-label"];
+const _hoisted_3$l = ["src", "alt"];
 const _hoisted_4$i = { class: "ctv:max-w-32 ctv:truncate" };
 const _sfc_main$v = /* @__PURE__ */ defineComponent({
   __name: "AttachmentChip",
@@ -4380,12 +4380,12 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
           key: 0,
           "aria-label": _ctx.$t("agent.uploading"),
           class: "ctv:icon-[lucide--loader-circle] ctv:size-3.5 ctv:animate-spin ctv:text-muted-foreground"
-        }, null, 8, _hoisted_2$r)) : __props.previewUrl && kind.value === "image" ? (openBlock(), createElementBlock("img", {
+        }, null, 8, _hoisted_2$q)) : __props.previewUrl && kind.value === "image" ? (openBlock(), createElementBlock("img", {
           key: 1,
           src: __props.previewUrl,
           alt: __props.name,
           class: "ctv:size-3.5 ctv:shrink-0 ctv:rounded-sm ctv:object-cover"
-        }, null, 8, _hoisted_3$m)) : (openBlock(), createElementBlock("span", {
+        }, null, 8, _hoisted_3$l)) : (openBlock(), createElementBlock("span", {
           key: 2,
           class: normalizeClass(unref(cn)(kindIconClass.value, "ctv:size-3.5 ctv:shrink-0"))
         }, null, 2)),
@@ -4403,16 +4403,16 @@ const _sfc_main$v = /* @__PURE__ */ defineComponent({
           ])]),
           _: 1
         }, 8, ["aria-label"])
-      ], 8, _hoisted_1$u);
+      ], 8, _hoisted_1$t);
     };
   }
 });
-const _hoisted_1$t = { class: "ctv:flex ctv:flex-col ctv:gap-0.5" };
-const _hoisted_2$q = {
+const _hoisted_1$s = { class: "ctv:flex ctv:flex-col ctv:gap-0.5" };
+const _hoisted_2$p = {
   "aria-hidden": "true",
   class: "ctv:text-sm/5 ctv:font-medium ctv:text-base-foreground"
 };
-const _hoisted_3$l = ["id"];
+const _hoisted_3$k = ["id"];
 const _hoisted_4$h = { class: "ctv:min-w-0 ctv:flex-1" };
 const _hoisted_5$e = { class: "ctv:block ctv:text-sm/5 ctv:text-base-foreground" };
 const _hoisted_6$c = { class: "ctv:mt-0.5 ctv:block ctv:text-xs/4 ctv:text-muted-foreground" };
@@ -4520,13 +4520,13 @@ const _sfc_main$u = /* @__PURE__ */ defineComponent({
                 class: "agent-scope ctv:z-1100 ctv:flex ctv:w-80 ctv:flex-col ctv:gap-2.5 ctv:rounded-lg ctv:border ctv:border-border-default ctv:bg-secondary-background ctv:p-2.5 ctv:text-base-foreground ctv:shadow-lg ctv:outline-none ctv:data-[side=bottom]:slide-in-from-top-2 ctv:data-[side=top]:slide-in-from-bottom-2 ctv:data-[state=closed]:animate-out ctv:data-[state=closed]:fade-out-0 ctv:data-[state=closed]:zoom-out-95 ctv:data-[state=open]:animate-in ctv:data-[state=open]:fade-in-0 ctv:data-[state=open]:zoom-in-95"
               }, {
                 default: withCtx(() => [
-                  createBaseVNode("div", _hoisted_1$t, [
-                    createBaseVNode("div", _hoisted_2$q, toDisplayString(unref(t)("agent.runPermissions")), 1),
+                  createBaseVNode("div", _hoisted_1$s, [
+                    createBaseVNode("div", _hoisted_2$p, toDisplayString(unref(t)("agent.runPermissions")), 1),
                     createBaseVNode("div", {
                       id: unref(descriptionId),
                       "aria-hidden": "true",
                       class: "ctv:text-xs/4 ctv:text-muted-foreground"
-                    }, toDisplayString(unref(t)("agent.runPermissionsDescription")), 9, _hoisted_3$l)
+                    }, toDisplayString(unref(t)("agent.runPermissionsDescription")), 9, _hoisted_3$k)
                   ]),
                   createVNode(unref(DropdownMenuRadioGroup_default), {
                     "model-value": unref(store).mode,
@@ -4646,9 +4646,9 @@ function useSkillSlash(draft, onPick) {
   }
   return { open, matches, active, onKeydown };
 }
-const _hoisted_1$s = ["aria-label"];
-const _hoisted_2$p = { class: "ctv:flex ctv:h-6 ctv:items-center ctv:px-1.5 ctv:py-1 ctv:text-xs/4 ctv:text-muted-foreground" };
-const _hoisted_3$k = ["data-active", "onMouseenter", "onClick"];
+const _hoisted_1$r = ["aria-label"];
+const _hoisted_2$o = { class: "ctv:flex ctv:h-6 ctv:items-center ctv:px-1.5 ctv:py-1 ctv:text-xs/4 ctv:text-muted-foreground" };
+const _hoisted_3$j = ["data-active", "onMouseenter", "onClick"];
 const _hoisted_4$g = { class: "ctv:shrink-0 ctv:font-mono" };
 const _hoisted_5$d = { class: "ctv:min-w-0 ctv:flex-1 ctv:truncate ctv:text-muted-foreground" };
 const _sfc_main$t = /* @__PURE__ */ defineComponent({
@@ -4675,7 +4675,7 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
         onMousedown: _cache[0] || (_cache[0] = withModifiers(() => {
         }, ["prevent"]))
       }, [
-        createBaseVNode("div", _hoisted_2$p, toDisplayString(unref(t)("agentBar.skills")), 1),
+        createBaseVNode("div", _hoisted_2$o, toDisplayString(unref(t)("agentBar.skills")), 1),
         (openBlock(true), createElementBlock(Fragment, null, renderList(unref(matches), (skill, index) => {
           return openBlock(), createElementBlock("div", {
             key: skill.name,
@@ -4690,44 +4690,39 @@ const _sfc_main$t = /* @__PURE__ */ defineComponent({
           }, [
             createBaseVNode("span", _hoisted_4$g, "/" + toDisplayString(skill.name), 1),
             createBaseVNode("span", _hoisted_5$d, toDisplayString(unref(builtinSkillText)(skill, "description") ?? (skill.display_name || skill.description)), 1)
-          ], 42, _hoisted_3$k);
+          ], 42, _hoisted_3$j);
         }), 128))
-      ], 40, _hoisted_1$s)) : createCommentVNode("", true);
+      ], 40, _hoisted_1$r)) : createCommentVNode("", true);
     };
   }
 });
-const _hoisted_1$r = { class: "ctv:min-w-0 ctv:flex-1" };
-const _hoisted_2$o = { class: "ctv:block ctv:text-sm/5 ctv:font-medium ctv:text-base-foreground" };
-const _hoisted_3$j = { class: "ctv:block ctv:text-xs/4 ctv:text-muted-foreground" };
 const _sfc_main$s = /* @__PURE__ */ defineComponent({
-  __name: "SubagentsSwitch",
+  __name: "SubagentsButton",
   setup(__props) {
     const { t } = useI18n();
+    const label = computed(() => `${t("agentBar.subagents")}: ${t("agentBar.subagentsHint")}`);
     return (_ctx, _cache) => {
-      return openBlock(), createElementBlock("label", {
-        class: normalizeClass([
-          "ctv:mx-3 ctv:flex ctv:cursor-pointer ctv:items-center ctv:gap-2.5 ctv:rounded-lg ctv:border ctv:px-2.5 ctv:py-2",
-          unref(subagentsOn) ? "ctv:border-primary-background" : "ctv:border-border-default"
-        ])
-      }, [
-        createBaseVNode("span", _hoisted_1$r, [
-          createBaseVNode("span", _hoisted_2$o, toDisplayString(unref(t)("agentBar.subagents")), 1),
-          createBaseVNode("span", _hoisted_3$j, toDisplayString(unref(t)("agentBar.subagentsHint")), 1)
-        ]),
-        createVNode(unref(SwitchRoot_default), {
-          modelValue: unref(subagentsOn),
-          "onUpdate:modelValue": _cache[0] || (_cache[0] = ($event) => isRef(subagentsOn) ? subagentsOn.value = $event : null),
-          class: normalizeClass([
-            "ctv:h-5 ctv:w-9 ctv:shrink-0 ctv:cursor-pointer ctv:rounded-full ctv:border-none ctv:p-0.5 ctv:transition-colors",
-            unref(subagentsOn) ? "ctv:bg-primary-background" : "ctv:bg-interface-stroke"
-          ])
-        }, {
-          default: withCtx(() => [
-            createVNode(unref(SwitchThumb_default), { class: "ctv:block ctv:size-4 ctv:rounded-full ctv:bg-white ctv:transition-transform ctv:data-[state=checked]:translate-x-4" })
-          ]),
-          _: 1
-        }, 8, ["modelValue", "class"])
-      ], 2);
+      const _directive_tooltip = resolveDirective("tooltip");
+      return withDirectives((openBlock(), createBlock(_sfc_main$B, {
+        variant: "muted-textonly",
+        size: "icon",
+        class: normalizeClass(unref(subagentsOn) && "ctv:text-primary-background"),
+        "aria-label": label.value,
+        "aria-pressed": unref(subagentsOn),
+        onClick: _cache[0] || (_cache[0] = ($event) => subagentsOn.value = !unref(subagentsOn))
+      }, {
+        default: withCtx(() => [..._cache[1] || (_cache[1] = [
+          createBaseVNode("span", { class: "ctv:icon-[lucide--users] ctv:size-4" }, null, -1)
+        ])]),
+        _: 1
+      }, 8, ["class", "aria-label", "aria-pressed"])), [
+        [
+          _directive_tooltip,
+          unref(buildTooltipConfig)(label.value),
+          void 0,
+          { top: true }
+        ]
+      ]);
     };
   }
 });
@@ -5177,7 +5172,6 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
               ])) : createCommentVNode("", true)
             ])
           ]),
-          createVNode(_sfc_main$s),
           createBaseVNode("div", _hoisted_23, [
             createVNode(unref(DropdownMenuRoot_default), {
               open: addMenuOpen.value,
@@ -5285,6 +5279,7 @@ const _sfc_main$r = /* @__PURE__ */ defineComponent({
               _: 1
             }, 8, ["open"]),
             createBaseVNode("div", _hoisted_28, [
+              createVNode(_sfc_main$s),
               createVNode(_sfc_main$u),
               createVNode(_sfc_main$y, {
                 label: primaryActionTooltip.value,
@@ -7629,10 +7624,10 @@ const _sfc_main$j = /* @__PURE__ */ defineComponent({
       { immediate: true }
     );
     const Load3dViewerContent = defineAsyncComponent(
-      () => import("./Load3dViewerContent-CXx_W_Ga.mjs")
+      () => import("./Load3dViewerContent-DOcdx1LG.mjs")
     );
     const MediaLightbox = defineAsyncComponent(
-      () => import("./MediaLightbox-iOE7YPb2.mjs")
+      () => import("./MediaLightbox-6lj8VRzq.mjs")
     );
     function refreshModelThumbnail(asset, retry = true) {
       if (!isAssetPreviewSupported() || modelThumbnails.value[asset.url]) return;
@@ -7840,7 +7835,7 @@ const _sfc_main$i = /* @__PURE__ */ defineComponent({
       return out;
     });
     const MediaLightbox = defineAsyncComponent(
-      () => import("./MediaLightbox-iOE7YPb2.mjs")
+      () => import("./MediaLightbox-6lj8VRzq.mjs")
     );
     const proseItems = ref([]);
     const proseIndex = ref(-1);
@@ -12417,4 +12412,4 @@ const _sfc_main = /* @__PURE__ */ defineComponent({
 export {
   _sfc_main as default
 };
-//# sourceMappingURL=AgentPanelRoot-BnZUA4kO.mjs.map
+//# sourceMappingURL=AgentPanelRoot-DhDg65u4.mjs.map

@@ -1,7 +1,7 @@
 [project]
 name = "ComfyTV"
 description = "LibTV-style Canvas pipeline for ComfyUI"
-version = "1.20.0"
+version = "1.20.1"
 license = {text = "GPL-3.0-only"}
 dependencies = []
 
